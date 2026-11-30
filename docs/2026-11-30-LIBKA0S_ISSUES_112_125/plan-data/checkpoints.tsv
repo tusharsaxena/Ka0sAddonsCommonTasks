@@ -1,1 +1,2 @@
 milestone	date	evidence	pushed_heads
+M1+M2	2026-12-01 03:50	LibKa0s green gate at 93a940cc: Retail 5852 passed / 0 failed / 4 skipped; forever same; luacheck 0/0 in 445 files; seeds pytest 51 passed; testkit==tests/_kit; no .lua over 1500. 10 independent reviews (notes ka0s-review), 2 must-fix (LK-124B) fixed in 9bd4d203; 4 should-fix fixed.	LibKa0s origin/feat/2026-11-30-libka0s-112-125=93a940cc; notes 549e8b76
