@@ -1,0 +1,15 @@
+id	ms	repo	title	deps	effort	smoke	traces
+LK-112	M1	LibKa0s	testkit: a failing static check that every core/modules/settings path in a TOC comment resolves to a file (Kit.VERSION bump, kit re-vendored into tests/_kit)	-	S	-	LibKa0s#112
+LK-115	M1	LibKa0s	testkit: Kit.keybindThroughTab takes an optional mock argument	-	S	-	LibKa0s#115
+LK-117	M1	LibKa0s	Core: public Core.PixelSize() (documented; __PixelSize kept as an alias)	-	S	-	LibKa0s#117
+LK-118	M1	LibKa0s	Feed: an onClose(row, reason) host callback when a row is freed (fade, drop, dismiss, clear)	-	S	K-S2	LibKa0s#118
+LK-119	M1	LibKa0s	docs/releasing.md: re-derive the Toast consumers rows from the sibling checkouts	-	S	-	LibKa0s#119
+LK-125	M1	LibKa0s	Options shownWhen: an all (AND) form beside any, same re-render semantics, nested any/all	-	S	K-S3	LibKa0s#125
+LK-114	M1	LibKa0s	WidgetsHeader: HeaderButton badge/active state from skin tokens that survives a repaint, ink-box crop, shown flag	-	M	K-S1	LibKa0s#114
+LK-124A	M2	LibKa0s	Tooltip minor 2: PlaceOr, FollowGrowth, HideFor, ShowLines	LK-117	M	K-S4	LibKa0s#124
+LK-124B	M2	LibKa0s	New major LibKa0s-TooltipBlock-1.0: reads, block lifecycle, painters (AppendRows, Separator, LineFont/RestoreFonts), Hang/ResetWidth; majors.lua row	LK-117	L	K-S5	LibKa0s#124 LibKa0s#116
+LK-123	M2	LibKa0s	IconBrowser: O.IconChooser schema row, IB.Lease seam, IB.Resolve, fileIdOnly mode; API doc; CONSUMERS.md IconBrowser census	-	L	K-S6	LibKa0s#123
+LK-120D	M3	Ka0sAddonsCommonTasks	#120 unlock-mode design: spec + HTML mockup in this bundle, owner grilled	-	M	-	LibKa0s#120
+LK-120	M3	LibKa0s	#120 unlock mode: anchor as wide as its frame, on the grow side, strip outside the anchor, right-click to the right page, snap-safe drop	LK-120D	L	K-S7	LibKa0s#120
+STD-01	M4	WowAddonStandards	standard ripple: library-stack-§7 counts and module rows (TooltipBlock), Tooltip/IconBrowser/Header/Feed rows, #120 rules (preview-mode/standalone-windows), frame-layering if new frames	LK-120	M	-	LibKa0s#120 LibKa0s#124
+REL-01	M4	LibKa0s	release prep v1.123.0: CHANGELOG, docs/api per moved major, test-cases regen, version-bearing lines, CONSUMERS re-sweep (NO consumer re-vendor: owner re-vendors)	STD-01	M	-	all

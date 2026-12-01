@@ -1,0 +1,173 @@
+<title>Unlock Mode Redesign</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Sans+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design review the owner signs off
+   IDEA the WoW screen itself: frames on a dark world with their anchors and strips drawn to scale
+   PICTURE six live layouts of anchor + strip around the frames they move
+   COLOUR WoW night ground, parchment ink, Blizzard gold anchor, amber test strip, cyan sim
+   TYPE Fira Sans (the collection's mockup face)
+   LAYOUT title + rules, then a grid of cases (3 across on laptop, 1 on phone), then drop behavior, then open questions */
+:root{color-scheme:dark;--bg:#141210;--sheet:#1c1916;--line:#3a322b;--ink:#e9e3d6;--muted:#9a9184;--dim:#6f675c;--gold:#ffd100;--gold2:#e8b84a;--amber:#ffb020;--cyan:#4fd1e8;--green:#4ade50;--red:#ff4d4d;--note:#2f6fd6;--notebg:rgba(47,111,214,.12);--ui:"Fira Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--ui);margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font:700 clamp(28px,4vw,42px)/1.08 var(--ui);letter-spacing:-.02em;color:var(--gold);margin:0 0 10px}
+h2{font:600 21px/1.25 var(--ui);color:var(--gold2);margin:0 0 12px}
+.lead{color:var(--ink);max-width:70ch;margin:0 0 16px;font-size:16px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.rules li{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:14px}
+.rules b{color:var(--gold2);display:block;font-weight:600;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.case{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.case h3{margin:0;font:600 15px/1.3 var(--ui);color:var(--ink)}
+.case p{margin:0;color:var(--muted);font-size:13.5px}
+.screen{background:radial-gradient(120% 90% at 50% 0%,#2a3640 0%,#151b20 60%,#0c0f12 100%);border:1px solid #000;border-radius:3px;padding:18px 16px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden}
+.screen.top{justify-content:flex-start;padding-top:0}
+.screen .edge{position:absolute;left:0;right:0;top:0;height:2px;background:repeating-linear-gradient(90deg,var(--red) 0 6px,transparent 6px 12px);opacity:.7}
+.stack{display:flex;flex-direction:column;gap:4px;width:min(260px,100%)}
+.anchor{display:flex;align-items:center;gap:6px;height:22px;background:rgba(0,0,0,.78);border:1px solid rgba(255,209,0,.6);color:var(--gold);font:600 12px/1 var(--ui);padding:0 6px;width:100%}
+.anchor .t{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk{width:12px;height:12px;display:inline-flex;color:#b4b4b8;flex:none}
+.strip{font-size:11.5px;color:#1a1306;background:var(--amber);padding:3px 8px;display:flex;justify-content:space-between;gap:8px;font-weight:600;width:100%}
+.strip span{font-weight:500;color:#3b2a06;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip.sim{background:var(--cyan);color:#05252b}.strip.sim span{color:#0b3a42}
+.toast{display:flex;gap:8px;background:linear-gradient(90deg,#2a221d,#201a16);border:1px solid #000;box-shadow:0 0 0 1px #3d342c inset;padding:5px;align-items:center;min-height:34px;font-size:13px;font-weight:600}
+.toast i{width:24px;height:24px;border:1px solid #000;flex:none;background:linear-gradient(135deg,#7a5cff,#2b1d6b)}
+.toast i.g{background:linear-gradient(135deg,#ffcf4a,#8a5a00)}.toast i.r{background:linear-gradient(135deg,#4ade50,#155a1a)}
+.bar{height:22px;background:#0b0e10;border:1px solid #000;position:relative}
+.bar::before{content:"";position:absolute;inset:1px auto 1px 1px;width:68%;background:linear-gradient(#e9f1ff,#8fb6ff)}
+.bar em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 11px var(--ui);color:#fff;text-shadow:0 0 2px #000}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.icons div{aspect-ratio:1;border:1px solid #000;background:linear-gradient(135deg,#ff8a1f,#5a2600)}
+.icons div:nth-child(3n){background:linear-gradient(135deg,#5aa9ff,#123a6b)}
+.ghost{outline:1px dashed rgba(255,255,255,.18);outline-offset:2px}
+.cap{font:600 12px/1.2 var(--ui);color:var(--green)}.cap.old{color:var(--red)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.drop{position:relative;height:200px;background:radial-gradient(120% 90% at 50% 0%,#2a3640,#0c0f12);border:1px solid #000;border-radius:3px;overflow:hidden}
+.drop .f{position:absolute;width:42%;display:flex;flex-direction:column;gap:3px}
+.drop .tt{height:18px;background:linear-gradient(90deg,#2a221d,#201a16);border:1px solid #000}
+.drop .a{height:14px;background:rgba(0,0,0,.78);border:1px solid rgba(255,209,0,.6)}
+.drop .gh{border:1px dashed rgba(255,255,255,.35);background:transparent}
+.drop .arrow{position:absolute;font:700 18px var(--ui);color:var(--red)}
+.drop .ok{color:var(--green)}
+.drop .hl{outline:2px solid var(--green);outline-offset:2px}
+.qs{counter-reset:q;display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.qs li{background:var(--notebg);border:1px solid var(--note);border-radius:4px;padding:10px 12px;font-size:14px;counter-increment:q}
+.qs li::before{content:"Q" counter(q) "  ";font-weight:700;color:#8fb8ff}
+.qs em{font-style:normal;color:var(--gold2)}
+code{font-size:13px;color:#d9c9a5;overflow-wrap:anywhere}
+</style>
+
+<div class="band">
+  <h1>Unlock mode, redesigned in the library</h1>
+  <p class="lead">LibKa0s#120. One library composite, <code>W.UnlockAnchor</code>, owns where the anchor and the Test mode strip go, so every movable display in every addon behaves the same way. Windows keep their title-bar drag.</p>
+  <ul class="rules">
+    <li><b>1. As wide as the display</b>The anchor spans the display's visible extent (the whole block, the whole grid, the toast column), never just its label.</li>
+    <li><b>2. On the side it grows away from</b>Grows up: anchor below. Grows down, sideways or not at all: anchor on top.</li>
+    <li><b>3. Strip outside the anchor</b>The strip stacks beyond the anchor on the same side and never covers content.</li>
+    <li><b>4. Right-click opens its settings</b>Anchor and strip both open that display's own page, with that instance selected.</li>
+    <li><b>5. A drop stays where you drop it</b>No clamp or snap-back. Snapping is opt-in, highlighted, and measured on the display.</li>
+  </ul>
+</div>
+
+<div class="band" style="padding-top:0">
+  <h2>The six layouts</h2>
+  <div class="grid">
+    <div class="case">
+      <h3>A feed that grows up</h3>
+      <div class="screen"><div class="stack">
+        <div class="toast"><i></i>+1,500 XP</div>
+        <div class="toast"><i class="r"></i><span style="color:var(--green)">+250</span>&nbsp;<span style="color:var(--cyan)">Sample faction</span></div>
+        <div class="anchor"><span class="t">&#9650; Loot &middot; grows up</span><span class="mk">?</span><span class="mk">&#9881;</span></div>
+        <div class="strip"><b>Test mode</b><span>drag to move &middot; right-click for settings</span></div>
+      </div></div>
+      <p>Toasts, then the anchor, then the strip. New toasts push upward, away from the anchor.</p>
+    </div>
+    <div class="case">
+      <h3>A feed that grows down</h3>
+      <div class="screen"><div class="stack">
+        <div class="strip"><b>Test mode</b><span>drag to move &middot; right-click for settings</span></div>
+        <div class="anchor"><span class="t">&#9660; Progress &middot; grows down</span><span class="mk">?</span><span class="mk">&#9881;</span></div>
+        <div class="toast"><i class="g"></i><span style="color:var(--gold)">Leatherworking +1</span></div>
+        <div class="toast"><i></i>+1,500 XP</div>
+      </div></div>
+      <p>The mirror image: strip, anchor, then the toasts.</p>
+    </div>
+    <div class="case">
+      <h3>A bar that does not grow</h3>
+      <div class="screen"><div class="stack">
+        <div class="strip"><b>Test mode</b><span>right-click for settings</span></div>
+        <div class="anchor"><span class="t">Absorb (player)</span><span class="mk">?</span><span class="mk">&#9881;</span></div>
+        <div class="bar"><em>12,480 absorb</em></div>
+      </div></div>
+      <p>No growth: the anchor sits on top, as wide as the bar (today some anchors only fit their label).</p>
+    </div>
+    <div class="case">
+      <h3>A grid that grows right, then down</h3>
+      <div class="screen"><div class="stack">
+        <div class="strip sim"><b>Sim mode</b><span>right-click for settings</span></div>
+        <div class="anchor"><span class="t">&#9660; Interrupts &middot; grows down</span><span class="mk">?</span><span class="mk">&#9881;</span></div>
+        <div class="icons ghost"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      </div></div>
+      <p>A compound direction decides by its vertical part. The width is the grid's full extent, and an empty grid keeps a minimum extent (dashed) so the anchor never shrinks to one icon.</p>
+    </div>
+    <div class="case">
+      <h3>Near the top of the screen</h3>
+      <div class="screen top"><span class="edge"></span><div class="stack" style="margin-top:6px">
+        <div class="bar"><em>Cast bar</em></div>
+        <div class="anchor"><span class="t">Cast bar (target)</span><span class="mk">?</span><span class="mk">&#9881;</span></div>
+        <div class="strip"><b>Test mode</b><span>right-click for settings</span></div>
+      </div></div>
+      <p>When the anchor and strip would leave the screen, they flip to the other side together, in the same order.</p>
+    </div>
+    <div class="case">
+      <h3>Locked, in test mode</h3>
+      <div class="screen"><div class="stack">
+        <div class="strip"><b>Test mode</b><span>right-click for settings</span></div>
+        <div class="bar"><em>12,480 absorb</em></div>
+      </div></div>
+      <p>No anchor while locked, so the strip takes the anchor's slot. It still takes a right-click, which opens settings.</p>
+    </div>
+  </div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <h2>Dropping next to another display</h2>
+  <div class="two">
+    <div class="case">
+      <span class="cap old">Today: a far drop is clamped back</span>
+      <div class="drop">
+        <div class="f" style="left:4%;top:18%"><div class="a"></div><div class="tt"></div><div class="tt"></div></div>
+        <div class="f gh" style="left:54%;top:18%;border-style:dashed"><div class="a gh"></div><div class="tt gh"></div><div class="tt gh"></div></div>
+        <div class="f" style="left:28%;top:56%"><div class="a"></div><div class="tt"></div></div>
+        <span class="arrow" style="left:46%;top:44%">&#8601; jumps back</span>
+      </div>
+      <p>The feed saved its drop as a nudge from its old slot, capped at 600 units, so a long move (often beside another feed) was clamped back.</p>
+    </div>
+    <div class="case">
+      <span class="cap">New: the drop stays; snapping is opt-in</span>
+      <div class="drop">
+        <div class="f" style="left:4%;top:18%"><div class="a"></div><div class="tt"></div><div class="tt"></div></div>
+        <div class="f" style="left:52%;top:18%"><div class="a"></div><div class="tt"></div><div class="tt"></div></div>
+        <span class="arrow ok" style="left:50%;top:62%">&#10003; kept, right beside it</span>
+      </div>
+      <p>The library saves the dropped point relative to UIParent, clamped only to the screen. A host that wants magnetism (AuraMaster's attach, Character Ledger's merge) passes <code>snap</code>, which highlights the target and is measured on the display, not its anchor.</p>
+    </div>
+  </div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <h2>Questions for you</h2>
+  <ol class="qs">
+    <li>Look: keep today's 18 px handle and skin edge, add a dashed-edge skin token (on under Ka0s Default), and widen the gap to 4 px? <em>Recommended: yes.</em> A taller handle would shift every stacked bar.</li>
+    <li>Label: show the arrow and "grows up/down" on every display that has a grow setting? <em>Recommended: yes.</em></li>
+    <li>One marker: the strip always shows in test or sim mode, and the option to tag the handle instead is retired? <em>Recommended: yes.</em></li>
+    <li>Sideways or centered growth: anchor on top? <em>Recommended: yes.</em></li>
+    <li>Close (X) on HUD anchors: optional, since closing a HUD anchor just means locking it? <em>Recommended: optional.</em></li>
+    <li>Coverage: every movable HUD display adopts it, including Combat Trail lanes and Party Frame Enhanced holders; Panel Master's panel editing is exempt? <em>Recommended: yes.</em></li>
+    <li>Snapping: free drop by default, magnetism only as an opt-in? Also lift the feed's 600-unit drop clamp. <em>Recommended: yes.</em></li>
+    <li>Right-click depth: the display's page with that instance selected, opened on the tab holding its position and size rows? <em>Recommended: yes.</em></li>
+  </ol>
+</div>
