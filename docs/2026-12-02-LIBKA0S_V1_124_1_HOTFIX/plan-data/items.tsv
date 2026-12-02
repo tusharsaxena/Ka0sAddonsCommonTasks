@@ -1,0 +1,22 @@
+id	milestone	repo	title
+LK-1241	M0	LibKa0s	Secret-safe finite readers, v1.124.1
+RV1241-AT	M1	AbsorbTracker	Re-vendor LibKa0s v1.124.1
+RV1241-AM	M1	AuraMaster	Re-vendor LibKa0s v1.124.1
+RV1241-BL	M1	BankLedger	Re-vendor LibKa0s v1.124.1
+RV1241-CT	M1	CombatTrail	Re-vendor LibKa0s v1.124.1
+RV1241-CM	M1	ConsumableMaster	Re-vendor LibKa0s v1.124.1
+RV1241-DW	M1	DropWatcher	Re-vendor LibKa0s v1.124.1
+RV1241-IS	M1	ItemSearch	Re-vendor LibKa0s v1.124.1
+RV1241-KC	M1	KickCD	Re-vendor LibKa0s v1.124.1
+RV1241-ST	M1	LibKa0sSkinTester	Re-vendor LibKa0s v1.124.1
+RV1241-LH	M1	LootHistory	Re-vendor LibKa0s v1.124.1
+RV1241-MM	M1	MultiMeters	Re-vendor LibKa0s v1.124.1
+RV1241-OR	M1	OutfitterReborn	Re-vendor LibKa0s v1.124.1
+RV1241-PM	M1	PanelMaster	Re-vendor LibKa0s v1.124.1
+RV1241-PFE	M1	PartyFrameEnhanced	Re-vendor LibKa0s v1.124.1
+RV1241-PGFE	M1	PremadeGroupsFilterExtension	Re-vendor LibKa0s v1.124.1
+RV1241-PC	M1	PrettyChat	Re-vendor LibKa0s v1.124.1
+RV1241-QC	M1	QuickComms	Re-vendor LibKa0s v1.124.1
+RV1241-RM	M1	RangeMaster	Re-vendor LibKa0s v1.124.1
+RV1241-CL	M1	CharacterLedger	Re-vendor LibKa0s v1.124.1
+RV1241-WG	M1	WhatGroup	Re-vendor LibKa0s v1.124.1
