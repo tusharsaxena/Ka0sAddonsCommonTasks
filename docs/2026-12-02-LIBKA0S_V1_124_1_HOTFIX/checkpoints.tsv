@@ -1,0 +1,2 @@
+milestone	date	evidence
+FIN	2026-12-02	LibKa0s 2189d2e0 + tag v1.124.1 pushed; 20 addons merged --no-ff and pushed (AT e76c83c, AM bd531fc, BL 967e5b4, CT 9a8c130, CM bef25a8, DW df3fcb4, IS 27898b3, KC ff1c7e6, ST a4a6cd5, LH 508b80f, MM fd5c46e, OR aa17413, PM 11f25e6, PFE a451464, PGFE 241539a, PC 25b2c86, QC 499dca9, RM dd7d0e6, CL 6f5c132, WG 303b8ea); every merge tree == reviewed branch tree; 21/21 reviewed (ka0s-review notes pushed); branches deleted; no version bump; smoke HF-01..10 owed
