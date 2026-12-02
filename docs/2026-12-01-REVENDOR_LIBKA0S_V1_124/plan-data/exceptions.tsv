@@ -1,0 +1,2 @@
+id	repo	claim	proof
+RV124-LH	LootHistory	master (7f60c78) already vendors v1.124.0 via 1b6eae4; payload byte-identical, test_toc_paths declared, gate green (Retail 2959/0/2); review passed	S=$(mktemp -d); git -C ../LibKa0s archive v1.124.0 testkit | tar -x -C $S; diff -r $S/testkit ../LootHistory/tests/_kit && grep -q test_toc_paths ../LootHistory/tests/run.lua && grep -q "v1.124.0 (MIT)" ../LootHistory/CLAUDE.md

@@ -1,0 +1,16 @@
+repo	candidate	first-pass	reason
+BankLedger	showlines	skip	owner ruling 2026-12-01 (not chosen) or skeptic skip; recorded in the addon bundle, no issue
+DropWatcher	itemtip-refill-rows	owner	owner ruling 2026-12-01 (not chosen) or skeptic skip; recorded in the addon bundle, no issue
+DropWatcher	tipgrid-tooltipblock	owner	owner ruling 2026-12-01 (not chosen) or skeptic skip; recorded in the addon bundle, no issue
+ItemSearch	showlines	owner	owner ruling 2026-12-01 (not chosen) or skeptic skip; recorded in the addon bundle, no issue
+MultiMeters	tooltipblock	skip	owner ruling 2026-12-01 (not chosen) or skeptic skip; recorded in the addon bundle, no issue
+MultiMeters	placeor-meter	skip	owner ruling 2026-12-01 (not chosen) or skeptic skip; recorded in the addon bundle, no issue
+MultiMeters	header-mark-state	skip	owner ruling 2026-12-01 (not chosen) or skeptic skip; recorded in the addon bundle, no issue
+OutfitterReborn	tooltipblock-hook	owner	owner ruling 2026-12-01 (not chosen) or skeptic skip; recorded in the addon bundle, no issue
+OutfitterReborn	followgrowth	owner	owner ruling 2026-12-01 (not chosen) or skeptic skip; recorded in the addon bundle, no issue
+PanelMaster	panelsnap	owner	owner ruling 2026-12-01 (not chosen) or skeptic skip; recorded in the addon bundle, no issue
+PanelMaster	pixelsize	skip	owner ruling 2026-12-01 (not chosen) or skeptic skip; recorded in the addon bundle, no issue
+PartyFrameEnhanced	dropRecord	owner	owner ruling 2026-12-01 (not chosen) or skeptic skip; recorded in the addon bundle, no issue
+PartyFrameEnhanced	draghandle-place	skip	owner ruling 2026-12-01 (not chosen) or skeptic skip; recorded in the addon bundle, no issue
+PrettyChat	tooltipshowlines	skip	owner ruling 2026-12-01 (not chosen) or skeptic skip; recorded in the addon bundle, no issue
+RangeMaster	pagebanner-four-acts	skip	owner ruling 2026-12-01 (not chosen) or skeptic skip; recorded in the addon bundle, no issue

@@ -1,0 +1,76 @@
+id	milestone	repo	title	deps	effort	smoke
+RV124-AT	M1	AbsorbTracker	Re-vendor LibKa0s v1.113.0 -> v1.124.0	-	S	SM-01
+RV124-AM	M1	AuraMaster	Re-vendor LibKa0s v1.113.0 -> v1.124.0	-	S	SM-01
+RV124-BL	M1	BankLedger	Re-vendor LibKa0s v1.114.0 -> v1.124.0	-	S	SM-01
+RV124-CT	M1	CombatTrail	Re-vendor LibKa0s v1.113.0 -> v1.124.0	-	S	SM-01
+RV124-CM	M1	ConsumableMaster	Re-vendor LibKa0s v1.113.0 -> v1.124.0	-	S	SM-01
+RV124-DW	M1	DropWatcher	Re-vendor LibKa0s v1.120.0 -> v1.124.0	-	S	SM-01
+RV124-IS	M1	ItemSearch	Re-vendor LibKa0s v1.120.0 -> v1.124.0	-	S	SM-01
+RV124-KC	M1	KickCD	Re-vendor LibKa0s v1.113.0 -> v1.124.0	-	S	SM-01
+RV124-ST	M1	LibKa0sSkinTester	Re-vendor LibKa0s v1.113.0 -> v1.124.0	-	S	SM-01
+RV124-LH	M1	LootHistory	Already on v1.124.0: verify only	-	S	SM-01
+RV124-MM	M1	MultiMeters	Re-vendor LibKa0s v1.113.0 -> v1.124.0	-	S	SM-01
+RV124-OR	M1	OutfitterReborn	Re-vendor LibKa0s v1.114.0 -> v1.124.0	-	S	SM-01
+RV124-PM	M1	PanelMaster	Re-vendor LibKa0s v1.113.0 -> v1.124.0	-	S	SM-01
+RV124-PFE	M1	PartyFrameEnhanced	Re-vendor LibKa0s v1.113.0 -> v1.124.0	-	S	SM-01
+RV124-PGFE	M1	PremadeGroupsFilterExtension	Re-vendor LibKa0s v1.113.0 -> v1.124.0	-	S	SM-01
+RV124-PC	M1	PrettyChat	Re-vendor LibKa0s v1.113.0 -> v1.124.0	-	S	SM-01
+RV124-QC	M1	QuickComms	Re-vendor LibKa0s v1.113.0 -> v1.124.0	-	S	SM-01
+RV124-RM	M1	RangeMaster	Re-vendor LibKa0s v1.113.0 -> v1.124.0	-	S	SM-01
+RV124-CL	M1	CharacterLedger	Re-vendor LibKa0s v1.120.0 -> v1.124.0	-	S	SM-01
+RV124-WG	M1	WhatGroup	Re-vendor LibKa0s v1.113.0 -> v1.124.0	-	S	SM-01
+PS-AT	M2	AbsorbTracker	DragHandle place spec (spec.place = { extent = bar }), and the sim strip on dock = "anchor" (LibKa0s#120: Widg	RV124-AT	M	SM-PS
+PS-AM	M2	AuraMaster	DragHandle unlock anchor: spec.place {extent, grow, side} + DockTestStrip dock="anchor" (LibKa0s#120, WidgetsD	RV124-AM	L	SM-PS
+RV124A-BL	M2	BankLedger	Clear-win adoptions: followgrowth, hidefor, placeor, headersetart	RV124-BL	S	SM-02
+RV124A-CL	M2	CharacterLedger	Clear-win adoptions: shownwhen-all, tooltipblock-fonts-width	RV124-CL	S	SM-02
+HB-CL	M2	CharacterLedger	WidgetsHeader minor 3: HeaderButton badge / texCoord crop / shown flag, SetArt, onLayout, Relayout (LibKa0s#11	RV124A-CL	M	SM-HB
+RV124A-CT	M2	CombatTrail	Clear-win adoptions: followgrowth	RV124-CT	S	SM-02
+RV124A-CM	M2	ConsumableMaster	Clear-win adoptions: placeor, followgrowth, hidefor	RV124-CM	S	SM-02
+PS-CM	M2	ConsumableMaster	DragHandle place spec (#120) for the macro bar's unlock strip	RV124A-CM	M	SM-PS
+IC-CM	M2	ConsumableMaster	O.IconChooser row (fileIdOnly) + IB.Lease for a player-chosen empty-macro icon	RV124A-CM	M	SM-IC
+RV124A-DW	M2	DropWatcher	Clear-win adoptions: tooltip2-placeor-follow, pixelsize, keybind-mock	RV124-DW	S	SM-02
+RV124A-IS	M2	ItemSearch	Clear-win adoptions: pixelsize, placeor-followgrowth, hidefor, lockmark-setart	RV124-IS	S	SM-02
+HB-IS	M2	ItemSearch	WidgetsHeader minor 3 badge/shown/Relayout for the section-header marks (Filter, Sort, Reset)	RV124A-IS	M	SM-HB
+TB-IS	M2	ItemSearch	New major LibKa0s-TooltipBlock-1.0 (HookType, ItemID, Writable, IsComparison, ShownItemID, NumLines, NewBlock:	RV124A-IS	L	SM-TB
+RV124A-KC	M2	KickCD	Clear-win adoptions: tipfollow	RV124-KC	S	SM-02
+PS-KC	M2	KickCD	DragHandle place spec / unlock anchor (#120): spec.place = { extent, grow[, side] }	RV124A-KC	M	SM-PS
+RV124A-ST	M2	LibKa0sSkinTester	Clear-win adoptions: tooltipplaceor, kitbindmock	RV124-ST	S	SM-02
+ST-FEED	M2	LibKa0sSkinTester	FeedPreview minor 1: Feed.PreviewRow, a stand-alone skinned toast row	RV124A-ST	M	SM-ST
+ST-HB	M2	LibKa0sSkinTester	WidgetsHeader minor 3: header mark badge (SetBadge or an extra's badge), texCoord crop and shown flag	RV124A-ST	S	SM-ST
+RV124A-LH	M2	LootHistory	Clear-win adoptions: placeor-followgrowth, pixelsize, headersetart, iconbrowserlease	RV124-LH	S	SM-02
+TB-LH	M2	LootHistory	New major LibKa0s-TooltipBlock-1.0 for the holdings block (kept separator, line fonts, marks, guard, AppendRow	RV124A-LH	L	SM-TB
+HB-LH	M2	LootHistory	WidgetsHeader minor 3 badge (SetBadge(token)) for the farm stopwatch's clock-state color	RV124A-LH	M	SM-HB
+IC-LH	M2	LootHistory	O.IconChooser row (OptionsIconChooser 1) for the Tooltip page's per-container icon, Choose icon..., clear and 	RV124A-LH	L	SM-IC
+RV124A-MM	M2	MultiMeters	Clear-win adoptions: showlines-glyph	RV124-MM	S	SM-02
+RV124A-OR	M2	OutfitterReborn	Clear-win adoptions: placeor, iconbrowser-lease	RV124-OR	S	SM-02
+IC-OR	M2	OutfitterReborn	Options minor 39 O.IconChooser row for a default outfit icon	RV124A-OR	M	SM-IC
+RV124A-PGFE	M2	PremadeGroupsFilterExtension	Clear-win adoptions: tipplaceor, headersetart, tiphidefor	RV124-PGFE	S	SM-02
+RV124A-QC	M2	QuickComms	Clear-win adoptions: placeor, showlines, hidefor, iblease, kitmock, headerart	RV124-QC	S	SM-02
+IC-QC	M2	QuickComms	O.IconChooser row (promoted from Ed.IconChooser)	RV124A-QC	M	SM-IC
+PS-QC	M2	QuickComms	DragHandle place spec (#120), placement only, optionally the free drop	RV124A-QC	M	SM-PS
+RV124A-RM	M2	RangeMaster	Clear-win adoptions: shownwhen-all, tooltip-showlines	RV124-RM	S	SM-02
+PS-RM	M2	RangeMaster	DragHandle place spec / unlock anchor / dock = "anchor" / openSettings (LK-120, WidgetsDragHandle 18, Widgets 	RV124A-RM	M	SM-PS
+RV124A-WG	M2	WhatGroup	Clear-win adoptions: placeor, headerart, keybindmock	RV124-WG	S	SM-02
+SD124-AT	M3	AbsorbTracker	Comprehensive sync-docs	M2	M	-
+SD124-AM	M3	AuraMaster	Comprehensive sync-docs	M2	M	-
+SD124-BL	M3	BankLedger	Comprehensive sync-docs	M2	M	-
+SD124-CT	M3	CombatTrail	Comprehensive sync-docs	M2	M	-
+SD124-CM	M3	ConsumableMaster	Comprehensive sync-docs	M2	M	-
+SD124-DW	M3	DropWatcher	Comprehensive sync-docs	M2	M	-
+SD124-IS	M3	ItemSearch	Comprehensive sync-docs	M2	M	-
+SD124-KC	M3	KickCD	Comprehensive sync-docs	M2	M	-
+SD124-ST	M3	LibKa0sSkinTester	Comprehensive sync-docs	M2	M	-
+SD124-LH	M3	LootHistory	Comprehensive sync-docs	M2	M	-
+SD124-MM	M3	MultiMeters	Comprehensive sync-docs	M2	M	-
+SD124-OR	M3	OutfitterReborn	Comprehensive sync-docs	M2	M	-
+SD124-PM	M3	PanelMaster	Comprehensive sync-docs	M2	M	-
+SD124-PFE	M3	PartyFrameEnhanced	Comprehensive sync-docs	M2	M	-
+SD124-PGFE	M3	PremadeGroupsFilterExtension	Comprehensive sync-docs	M2	M	-
+SD124-PC	M3	PrettyChat	Comprehensive sync-docs	M2	M	-
+SD124-QC	M3	QuickComms	Comprehensive sync-docs	M2	M	-
+SD124-RM	M3	RangeMaster	Comprehensive sync-docs	M2	M	-
+SD124-CL	M3	CharacterLedger	Comprehensive sync-docs	M2	M	-
+SD124-WG	M3	WhatGroup	Comprehensive sync-docs	M2	M	-
+SD124-LK	M3	LibKa0s	Comprehensive sync-docs	M2	M	-
+SD124-STD	M3	WowAddonStandards	Comprehensive sync-docs	M2	M	-
+SD124-DC	M3	dev-copilot	Comprehensive sync-docs	M2	M	-
