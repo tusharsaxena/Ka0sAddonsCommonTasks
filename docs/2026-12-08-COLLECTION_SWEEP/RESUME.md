@@ -23,3 +23,8 @@
 7. **Finish** only on the owner's go-ahead: `/dev-copilot:finalize`, then delete every run branch, stash
    and worktree. The LibKa0s merge and tag are the one pre-authorized exception (M3).
 8. **Declines** go in `DECLINES.md`, never in a GitHub issue.
+
+**State at 2026-12-09:** M0 to M7 are checkpointed and every run branch is pushed. The run is waiting for the
+owner's go-ahead. Finalize in the order `99_REPORT.md` §7 gives: WowAddonStandards, then LibKa0s's
+post-release branch, then the 21 addons and this repo. After the merges, run the "after-merge" actions in
+`plan-data/gh-plan.json`, then clean up.

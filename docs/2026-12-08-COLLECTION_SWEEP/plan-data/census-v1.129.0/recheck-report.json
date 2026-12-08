@@ -1,0 +1,5015 @@
+{
+ "run": "ISS-LK129 repair (Ka0sAddonsCommonTasks docs/2026-12-08-COLLECTION_SWEEP), after the independent review failed the first census commit 19ac4651",
+ "why": "The first hand read took only the 261 UNREAD rows. A scan-thin row, or a zero row that already had a verdict, kept the scan's blind spots: Recipes lib.Get and lib.ByReagent listed TradeCraft alone, though ItemSearch b7cd4440 calls both through the reader it hands on (modules/ItemSearch.lua:340 R.Get with R = shippedRecipes() = NS.Recipes, core/RecipesSetup.lua:20; modules/ItemSearchModel.lua:473-474 reader.Get / reader.ByReagent on ctx.recipes).",
+ "scope": "Every scan-thin (one or two scan hosts) and scan-zero row of the six majors new since v1.109.0 (Recipes, Export, ForeverDB, TooltipBlock, Verdict, Feed) and of every row new to the census since v1.109.0 (the 487 new rows, which hold the members added in v1.110.0 to v1.129.0 and the instance members the patched tool enumerates for the first time): 457 rows. Each member found holding a host instance was then checked for every member called through it, whatever its row count, which reached Toast Clear/Show, TooltipBlock Mark and the strip dock rows dock/titleBar/window/target/onOffset/gap.",
+ "method": "Each roster addon read at the snapshots.txt SHA (each equal to its feat/2026-12-08-collection-sweep head, LootHistory's head 5f9d949d a README-only commit past 8ec2a0c1), as a git archive in a scratch folder, libs/ and tests/ excluded. For each row, every addon whose files name the major (step9-lookups.tsv) and is not already a host was searched for the member name (member access, a string forwarder, or a key assignment for a descriptor field); then each host's holders of the major's instances (fields, getters, wrappers, handed-on readers) were listed and every member called through them read at the line. LibStub lookups of each newer major across all 21 snapshots matched step9-lookups.tsv.",
+ "changes": [
+  {
+   "row": "Recipes|lib|Get",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "TradeCraft"
+   ],
+   "hosts_after": [
+    "ItemSearch",
+    "TradeCraft"
+   ],
+   "hand_hosts": "ItemSearch modules/ItemSearch.lua:340;TradeCraft core/Compat.lua:698"
+  },
+  {
+   "row": "Recipes|lib|ByReagent",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "TradeCraft"
+   ],
+   "hosts_after": [
+    "ItemSearch",
+    "TradeCraft"
+   ],
+   "hand_hosts": "ItemSearch modules/ItemSearchModel.lua:474;TradeCraft modules/ReagentCard.lua:133"
+  },
+  {
+   "row": "ForeverDB|lib|Spots",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "TradeCraft"
+   ],
+   "hosts_after": [
+    "ItemSearch",
+    "TradeCraft"
+   ],
+   "hand_hosts": "ItemSearch modules/ItemSearch.lua:384;TradeCraft core/WaypointSetup.lua:48"
+  },
+  {
+   "row": "TooltipBlock|instance|LineFont",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "ItemSearch",
+    "LootHistory"
+   ],
+   "hosts_after": [
+    "CharacterLedger",
+    "ItemSearch",
+    "LootHistory"
+   ],
+   "hand_hosts": "CharacterLedger modules/Chrome.lua:239;ItemSearch modules/ItemSearchTip.lua:1107;LootHistory modules/HoldingsTip.lua:493"
+  },
+  {
+   "row": "TooltipBlock|instance|Mark",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "ItemSearch",
+    "LootHistory",
+    "TradeCraft"
+   ],
+   "hosts_after": [
+    "CharacterLedger",
+    "ItemSearch",
+    "LootHistory",
+    "TradeCraft"
+   ],
+   "hand_hosts": "CharacterLedger modules/Chrome.lua:214;ItemSearch modules/ItemSearchTip.lua:1230;LootHistory modules/HoldingsTip.lua:519;TradeCraft modules/Tooltip.lua:319"
+  },
+  {
+   "row": "Feed|instance|Paint",
+   "verdict_before": "documented",
+   "hosts_before": [],
+   "hosts_after": [
+    "LibKa0sSkinTester",
+    "LootHistory"
+   ],
+   "hand_hosts": "LibKa0sSkinTester modules/ShowroomWidgets.lua:334;LootHistory settings/PanelToastLayout.lua:551"
+  },
+  {
+   "row": "Feed|instance|Regions",
+   "verdict_before": "documented",
+   "hosts_before": [],
+   "hosts_after": [
+    "LootHistory"
+   ],
+   "hand_hosts": "LootHistory settings/PanelToastLayout.lua:514"
+  },
+  {
+   "row": "Feed|instance|Release",
+   "verdict_before": "by-hand",
+   "hosts_before": [
+    "LootHistory"
+   ],
+   "hosts_after": [
+    "LibKa0sSkinTester",
+    "LootHistory"
+   ],
+   "hand_hosts": "LibKa0sSkinTester modules/ShowroomWidgets.lua:345;LootHistory modules/ToastFeed.lua:439"
+  },
+  {
+   "row": "Feed|descriptor|owner",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "LootHistory"
+   ],
+   "hosts_after": [
+    "LibKa0sSkinTester",
+    "LootHistory"
+   ],
+   "hand_hosts": "LibKa0sSkinTester modules/ShowroomWidgets.lua:340;LootHistory core/FeedSetup.lua:45"
+  },
+  {
+   "row": "Core|lib|PixelSize",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "DropWatcher",
+    "TradeCraft"
+   ],
+   "hand_hosts": "DropWatcher modules/IconStyle.lua:149;TradeCraft modules/MatsBarSlot.lua:126"
+  },
+  {
+   "row": "Skin|lib|Escape",
+   "verdict_before": "by-hand",
+   "hosts_before": [
+    "CombatTrail",
+    "PartyFrameEnhanced",
+    "RangeMaster",
+    "WhatGroup"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "PartyFrameEnhanced",
+    "RangeMaster",
+    "TradeCraft",
+    "WhatGroup"
+   ],
+   "hand_hosts": "CombatTrail core/SkinSetup.lua:324;PartyFrameEnhanced modules/StandIn.lua:34;RangeMaster modules/Anchors_Screen.lua:107;TradeCraft core/SkinSetup.lua:164;WhatGroup modules/FrameSkin.lua:71"
+  },
+  {
+   "row": "WaypointArrow|instance|ResetPosition",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CharacterLedger"
+   ],
+   "hosts_after": [
+    "CharacterLedger",
+    "ItemSearch"
+   ],
+   "hand_hosts": "CharacterLedger modules/WaypointArrow.lua:371;ItemSearch modules/ItemSearchWaypoint.lua:243"
+  },
+  {
+   "row": "WaypointArrow|instance|SetTarget",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CharacterLedger"
+   ],
+   "hosts_after": [
+    "CharacterLedger",
+    "ItemSearch",
+    "TradeCraft"
+   ],
+   "hand_hosts": "CharacterLedger modules/WaypointArrow.lua:274;ItemSearch modules/ItemSearchWaypoint.lua:222;TradeCraft core/WaypointSetup.lua:135"
+  },
+  {
+   "row": "WaypointArrow|instance|Target",
+   "verdict_before": "documented",
+   "hosts_before": [],
+   "hosts_after": [
+    "TradeCraft"
+   ],
+   "hand_hosts": "TradeCraft modules/Diagnostics.lua:127"
+  },
+  {
+   "row": "IconBrowser|instance|Browser",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "OutfitterReborn"
+   ],
+   "hosts_after": [
+    "LootHistory",
+    "OutfitterReborn",
+    "QuickComms"
+   ],
+   "hand_hosts": "LootHistory settings/PanelTooltip.lua:245;OutfitterReborn modules/IconBrowserSetup.lua:205;QuickComms settings/IconBrowser.lua:82"
+  },
+  {
+   "row": "IconBrowser|instance|Open",
+   "verdict_before": "by-hand",
+   "hosts_before": [
+    "OutfitterReborn",
+    "QuickComms"
+   ],
+   "hosts_after": [
+    "LootHistory",
+    "OutfitterReborn",
+    "QuickComms"
+   ],
+   "hand_hosts": "LootHistory settings/PanelToastElement.lua:345;OutfitterReborn modules/IconBrowserSetup.lua:194;QuickComms settings/IconBrowser.lua:97"
+  },
+  {
+   "row": "IconBrowser|instance|StandDown",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "OutfitterReborn"
+   ],
+   "hosts_after": [
+    "LootHistory",
+    "OutfitterReborn"
+   ],
+   "hand_hosts": "LootHistory settings/PanelTooltip.lua:294;OutfitterReborn modules/IconBrowserSetup.lua:256"
+  },
+  {
+   "row": "IconBrowser|instance|StandUp",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "OutfitterReborn"
+   ],
+   "hosts_after": [
+    "LootHistory",
+    "OutfitterReborn"
+   ],
+   "hand_hosts": "LootHistory settings/PanelTooltip.lua:300;OutfitterReborn modules/IconBrowserSetup.lua:260"
+  },
+  {
+   "row": "Toast|descriptor|name",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "TradeCraft"
+   ],
+   "hosts_after": [
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "QuickComms",
+    "TradeCraft"
+   ],
+   "hand_hosts": "CharacterLedger modules/Alerts.lua:461;CombatTrail modules/BestToast.lua:359;DropWatcher modules/Toast.lua:549;QuickComms modules/AutoThank_Toast.lua:233;TradeCraft modules/Tracker.lua:98"
+  },
+  {
+   "row": "Toast|descriptor|build",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "TradeCraft"
+   ],
+   "hosts_after": [
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "QuickComms",
+    "TradeCraft"
+   ],
+   "hand_hosts": "CharacterLedger modules/Alerts.lua:461;CombatTrail modules/BestToast.lua:360;DropWatcher modules/Toast.lua:550;QuickComms modules/AutoThank_Toast.lua:234;TradeCraft modules/Tracker.lua:98"
+  },
+  {
+   "row": "Toast|descriptor|duration",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "QuickComms"
+   ],
+   "hand_hosts": "CharacterLedger modules/Alerts.lua:469;CombatTrail modules/BestToast.lua:363;DropWatcher modules/Toast.lua:563;QuickComms modules/AutoThank_Toast.lua:235"
+  },
+  {
+   "row": "Toast|descriptor|stack",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CharacterLedger",
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CharacterLedger",
+    "DropWatcher",
+    "QuickComms"
+   ],
+   "hand_hosts": "CharacterLedger modules/Alerts.lua:462;DropWatcher modules/Toast.lua:556;QuickComms modules/AutoThank_Toast.lua:236"
+  },
+  {
+   "row": "Toast|descriptor|maxQueue",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "DropWatcher",
+    "QuickComms"
+   ],
+   "hand_hosts": "DropWatcher modules/Toast.lua:553;QuickComms modules/AutoThank_Toast.lua:238"
+  },
+  {
+   "row": "Toast|descriptor|draggable",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "QuickComms"
+   ],
+   "hand_hosts": "CharacterLedger modules/Alerts.lua:470;CombatTrail modules/BestToast.lua:367;DropWatcher modules/Toast.lua:567;QuickComms modules/AutoThank_Toast.lua:239"
+  },
+  {
+   "row": "Toast|descriptor|getPosition",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "QuickComms"
+   ],
+   "hand_hosts": "CharacterLedger modules/Alerts.lua:472;CombatTrail modules/BestToast.lua:368;DropWatcher modules/Toast.lua:568;QuickComms modules/AutoThank_Toast.lua:240"
+  },
+  {
+   "row": "Toast|descriptor|setPosition",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "QuickComms"
+   ],
+   "hand_hosts": "CharacterLedger modules/Alerts.lua:473;CombatTrail modules/BestToast.lua:369;DropWatcher modules/Toast.lua:569;QuickComms modules/AutoThank_Toast.lua:244"
+  },
+  {
+   "row": "Toast|descriptor|defaultPosition",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "DropWatcher",
+    "QuickComms"
+   ],
+   "hand_hosts": "DropWatcher modules/Toast.lua:562;QuickComms modules/AutoThank_Toast.lua:246"
+  },
+  {
+   "row": "Toast|instance|Attach",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "DropWatcher",
+    "QuickComms"
+   ],
+   "hand_hosts": "DropWatcher modules/Toast.lua:393;QuickComms modules/AutoThank_Toast.lua:95"
+  },
+  {
+   "row": "Toast|instance|Clear",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CombatTrail",
+    "DropWatcher",
+    "TradeCraft"
+   ],
+   "hosts_after": [
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "QuickComms",
+    "TradeCraft"
+   ],
+   "hand_hosts": "CharacterLedger modules/Alerts.lua:481;CombatTrail modules/BestToast.lua:482;DropWatcher modules/Toast.lua:741;QuickComms modules/AutoThank_Toast.lua:410;TradeCraft modules/Tracker.lua:461"
+  },
+  {
+   "row": "Toast|instance|Hold",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "DropWatcher",
+    "QuickComms"
+   ],
+   "hand_hosts": "DropWatcher modules/Toast.lua:580;QuickComms modules/AutoThank_Toast.lua:376"
+  },
+  {
+   "row": "Toast|instance|Preview",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CombatTrail"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "QuickComms"
+   ],
+   "hand_hosts": "CombatTrail modules/BestToast.lua:454;QuickComms modules/AutoThank_Toast.lua:357"
+  },
+  {
+   "row": "Toast|instance|Refresh",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CombatTrail",
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher"
+   ],
+   "hand_hosts": "CharacterLedger modules/Alerts.lua:484;CombatTrail modules/BestToast.lua:475;DropWatcher modules/Toast.lua:762"
+  },
+  {
+   "row": "Toast|instance|Release",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "DropWatcher",
+    "QuickComms"
+   ],
+   "hand_hosts": "DropWatcher modules/Toast.lua:580;QuickComms modules/AutoThank_Toast.lua:310"
+  },
+  {
+   "row": "Toast|instance|Remove",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CombatTrail",
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "QuickComms"
+   ],
+   "hand_hosts": "CharacterLedger modules/Alerts.lua:220;CombatTrail modules/BestToast.lua:406;DropWatcher modules/Toast.lua:612;QuickComms modules/AutoThank_Toast.lua:80"
+  },
+  {
+   "row": "Toast|instance|Show",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CombatTrail",
+    "DropWatcher",
+    "TradeCraft"
+   ],
+   "hosts_after": [
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "QuickComms",
+    "TradeCraft"
+   ],
+   "hand_hosts": "CharacterLedger modules/Alerts.lua:157;CombatTrail modules/BestToast.lua:393;DropWatcher modules/Toast.lua:598;QuickComms modules/AutoThank_Toast.lua:276;TradeCraft modules/Tracker.lua:106"
+  },
+  {
+   "row": "Charts|instance|Pool",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "hand_hosts": "CombatTrail modules/Results_Insights.lua:411;DropWatcher modules/InsightsSections.lua:126;LootHistory modules/Analytics.lua:252"
+  },
+  {
+   "row": "Charts|instance|ReleaseAll",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "hand_hosts": "CombatTrail modules/Results_Insights.lua:979;DropWatcher modules/WindowInsights.lua:304;LootHistory modules/Analytics.lua:634"
+  },
+  {
+   "row": "Charts|instance|acquire",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "DropWatcher"
+   ],
+   "hand_hosts": "CombatTrail modules/Results_Insights.lua:485;DropWatcher modules/InsightsSections.lua:126"
+  },
+  {
+   "row": "Charts|instance|card",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CombatTrail",
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "hand_hosts": "CombatTrail modules/Results_Insights.lua:778;DropWatcher modules/WindowInsights.lua:145;LootHistory modules/FarmInsightsView.lua:221"
+  },
+  {
+   "row": "Charts|instance|listPanel",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CombatTrail",
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "hand_hosts": "CombatTrail modules/Results_Insights.lua:787;DropWatcher modules/InsightsSections.lua:98;LootHistory modules/Analytics.lua:241"
+  },
+  {
+   "row": "Charts|instance|placeHeader",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "DropWatcher"
+   ],
+   "hand_hosts": "CombatTrail modules/Results_Insights.lua:513;DropWatcher modules/InsightsSections.lua:150"
+  },
+  {
+   "row": "Charts|instance|renderBarSection",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "hand_hosts": "CombatTrail modules/Results_Insights.lua:434;DropWatcher modules/InsightsSections.lua:159;LootHistory modules/Analytics.lua:338"
+  },
+  {
+   "row": "Charts|instance|renderLegend",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "hand_hosts": "CombatTrail modules/Results_Insights.lua:414;DropWatcher modules/InsightsSections.lua:167;LootHistory modules/Analytics.lua:545"
+  },
+  {
+   "row": "Charts|instance|renderListPanel",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "hand_hosts": "CombatTrail modules/Results_Insights.lua:590;DropWatcher modules/InsightsSections.lua:223;LootHistory modules/Analytics.lua:526"
+  },
+  {
+   "row": "Charts|instance|renderRangeSection",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "DropWatcher"
+   ],
+   "hand_hosts": "CombatTrail modules/Results_Insights.lua:448;DropWatcher modules/InsightsSections.lua:256"
+  },
+  {
+   "row": "Charts|instance|renderStackedBarSection",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "hand_hosts": "CombatTrail modules/Results_Insights.lua:564;DropWatcher modules/InsightsSections.lua:166;LootHistory modules/Analytics.lua:567"
+  },
+  {
+   "row": "Charts|instance|renderStrip",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "hand_hosts": "CombatTrail modules/Results_Insights.lua:411;DropWatcher modules/InsightsSections.lua:267;LootHistory modules/Analytics.lua:461"
+  },
+  {
+   "row": "Charts|instance|sectionDivider",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "hand_hosts": "DropWatcher modules/InsightsSections.lua:97;LootHistory modules/AnalyticsCharts.lua:53"
+  },
+  {
+   "row": "Charts|instance|sectionHeader",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CombatTrail",
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "hand_hosts": "CombatTrail modules/Results_Insights.lua:782;DropWatcher modules/InsightsSections.lua:96;LootHistory modules/Analytics.lua:214"
+  },
+  {
+   "row": "Charts|instance|setCard",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "hand_hosts": "CombatTrail modules/Results_Insights.lua:967;DropWatcher modules/WindowInsights.lua:278;LootHistory modules/FarmInsightsView.lua:293"
+  },
+  {
+   "row": "Charts|instance|strip",
+   "verdict_before": "(none)",
+   "hosts_before": [
+    "CombatTrail",
+    "DropWatcher"
+   ],
+   "hosts_after": [
+    "CombatTrail",
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "hand_hosts": "CombatTrail modules/Results_Insights.lua:785;DropWatcher modules/InsightsSections.lua:99;LootHistory modules/Analytics.lua:238"
+  },
+  {
+   "row": "Widgets|descriptor|dock",
+   "verdict_before": "by-hand",
+   "hosts_before": [
+    "AbsorbTracker",
+    "AuraMaster",
+    "BankLedger",
+    "KickCD",
+    "MultiMeters",
+    "OutfitterReborn",
+    "RangeMaster"
+   ],
+   "hosts_after": [
+    "AbsorbTracker",
+    "AuraMaster",
+    "BankLedger",
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "ItemSearch",
+    "KickCD",
+    "LootHistory",
+    "MultiMeters",
+    "OutfitterReborn",
+    "RangeMaster",
+    "TradeCraft"
+   ],
+   "hand_hosts": "AbsorbTracker modules/Bar.lua:220;AuraMaster modules/Anchors.lua:1278;BankLedger modules/Browser.lua:764;CharacterLedger modules/Window.lua:433;CombatTrail core/WidgetsSetup.lua:114;DropWatcher core/WidgetsSetup.lua:117;ItemSearch modules/ItemSearchWindow.lua:361;KickCD modules/SimStrip.lua:93;LootHistory core/WidgetsSetup.lua:395;MultiMeters modules/Window_Frame.lua:221;OutfitterReborn modules/Window.lua:142;RangeMaster modules/Container.lua:690;TradeCraft modules/MatsBar.lua:428"
+  },
+  {
+   "row": "Widgets|descriptor|handle",
+   "verdict_before": "by-hand",
+   "hosts_before": [
+    "AuraMaster",
+    "KickCD",
+    "RangeMaster"
+   ],
+   "hosts_after": [
+    "AbsorbTracker",
+    "AuraMaster",
+    "KickCD",
+    "RangeMaster",
+    "TradeCraft"
+   ],
+   "hand_hosts": "AbsorbTracker modules/Bar.lua:221;AuraMaster modules/Anchors.lua:1278;KickCD modules/SimStrip.lua:93;RangeMaster modules/Container.lua:690;TradeCraft modules/MatsBar.lua:429"
+  },
+  {
+   "row": "Widgets|descriptor|titleBar",
+   "verdict_before": "by-hand",
+   "hosts_before": [
+    "BankLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "LootHistory",
+    "MultiMeters",
+    "OutfitterReborn"
+   ],
+   "hosts_after": [
+    "BankLedger",
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "ItemSearch",
+    "LootHistory",
+    "MultiMeters",
+    "OutfitterReborn",
+    "TradeCraft"
+   ],
+   "hand_hosts": "BankLedger modules/Browser.lua:764;CharacterLedger modules/Window.lua:433;CombatTrail modules/Results.lua:558;DropWatcher modules/Window.lua:377;ItemSearch modules/ItemSearchWindow.lua:361;LootHistory modules/Browser.lua:601;MultiMeters modules/Window_Frame.lua:221;OutfitterReborn modules/Window.lua:142;TradeCraft modules/TreeChrome.lua:245"
+  },
+  {
+   "row": "Widgets|descriptor|window",
+   "verdict_before": "by-hand",
+   "hosts_before": [
+    "BankLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "LootHistory",
+    "MultiMeters"
+   ],
+   "hosts_after": [
+    "BankLedger",
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "ItemSearch",
+    "LootHistory",
+    "MultiMeters",
+    "TradeCraft"
+   ],
+   "hand_hosts": "BankLedger modules/Browser.lua:764;CharacterLedger modules/Window.lua:433;CombatTrail modules/Results.lua:558;DropWatcher modules/Window.lua:377;ItemSearch modules/ItemSearchWindow.lua:361;LootHistory modules/Browser.lua:601;MultiMeters modules/Window_Frame.lua:221;TradeCraft modules/TreeChrome.lua:245"
+  },
+  {
+   "row": "Widgets|descriptor|target",
+   "verdict_before": "by-hand",
+   "hosts_before": [
+    "AbsorbTracker",
+    "AuraMaster",
+    "DropWatcher",
+    "KickCD",
+    "RangeMaster"
+   ],
+   "hosts_after": [
+    "DropWatcher",
+    "KickCD",
+    "RangeMaster",
+    "TradeCraft"
+   ],
+   "hand_hosts": "DropWatcher modules/RollPopup.lua:430;KickCD modules/SimStrip.lua:93;RangeMaster modules/Container.lua:691;TradeCraft modules/Tracker.lua:305"
+  },
+  {
+   "row": "Widgets|descriptor|onOffset",
+   "verdict_before": "by-hand",
+   "hosts_before": [
+    "BankLedger",
+    "DropWatcher",
+    "LootHistory",
+    "MultiMeters"
+   ],
+   "hosts_after": [
+    "BankLedger",
+    "DropWatcher",
+    "ItemSearch",
+    "LootHistory",
+    "MultiMeters",
+    "TradeCraft"
+   ],
+   "hand_hosts": "BankLedger modules/Browser.lua:764;DropWatcher modules/Window.lua:377;ItemSearch modules/ItemSearchWindow.lua:362;LootHistory modules/Browser.lua:601;MultiMeters modules/Window_Frame.lua:222;TradeCraft modules/TreeChrome.lua:246"
+  },
+  {
+   "row": "Widgets|descriptor|gap",
+   "verdict_before": "by-hand",
+   "hosts_before": [
+    "RangeMaster"
+   ],
+   "hosts_after": [
+    "RangeMaster"
+   ],
+   "hand_hosts": "RangeMaster modules/Container.lua:691"
+  },
+  {
+   "row": "Skin|lib|OnLooksChanged",
+   "verdict_before": "by-hand",
+   "hosts_before": [
+    "AbsorbTracker",
+    "AuraMaster",
+    "BankLedger",
+    "ConsumableMaster",
+    "DropWatcher",
+    "KickCD",
+    "LibKa0sSkinTester",
+    "LootHistory",
+    "MultiMeters",
+    "PanelMaster",
+    "PartyFrameEnhanced",
+    "PremadeGroupsFilterExtension",
+    "PrettyChat",
+    "QuickComms",
+    "WhatGroup"
+   ],
+   "hosts_after": [
+    "AbsorbTracker",
+    "AuraMaster",
+    "BankLedger",
+    "ConsumableMaster",
+    "DropWatcher",
+    "KickCD",
+    "LibKa0sSkinTester",
+    "LootHistory",
+    "MultiMeters",
+    "PanelMaster",
+    "PartyFrameEnhanced",
+    "PremadeGroupsFilterExtension",
+    "PrettyChat",
+    "QuickComms",
+    "WhatGroup"
+   ],
+   "hand_hosts": "AbsorbTracker core/SkinSetup.lua:525;AuraMaster modules/Anchors.lua:1329;BankLedger modules/Browser.lua:642;ConsumableMaster modules/MacroBar.lua:763;DropWatcher core/SkinSetup.lua:825;KickCD core/SkinSetup.lua:256;LibKa0sSkinTester modules/Showroom.lua:485;LootHistory modules/AnalyticsCharts.lua:102;MultiMeters modules/WindowManager.lua:561;PanelMaster modules/Unlock.lua:296;PartyFrameEnhanced modules/Anchor.lua:274;PremadeGroupsFilterExtension modules/Panel.lua:397;PrettyChat settings/Profiles.lua:69;QuickComms modules/Pad_Render.lua:102;WhatGroup modules/FrameSkin.lua:135"
+  }
+ ],
+ "not_changed_with_reason": [
+  "Verdict: DropWatcher's Sim:Cover(NS.SimSeam, NS.VerdictEngine.R, ...) (core/VerdictSetup.lua:200) wraps the instance's reads and its Sim providers (modules/SimWorld.lua P.BagItemLink and the rest) answer them by name; no host line calls a read, so the reads stay read inside the library only. ItemSearch reaches the engine as NS.VerdictEngine and calls Judge, Signature, StandUp, StandDown and ScorerInUse, all scan hosts already; DropWatcher's engine() calls are the scan's.",
+  "Export: LootHistory's view `formats` (modules/Export.lua:391, modules/Browser.lua:556) is the Open view's field, not the Window descriptor's; its Window descriptor (core/WidgetsSetup.lua:258) passes neither formats nor strings. The handle's Export method is not called; E:Table and E:CSV are the host's own.",
+  "TooltipBlock RULE_TEXTURE / RULE_INSET: ItemSearch's IST.RULE_TEXTURE and C.ITEM_SEARCH.RULE_INSET are its own. Repaint hits in LootHistory, TradeCraft and CharacterLedger are other objects' (TLP.Repaint, RL:Repaint, a stub bar).",
+  "ForeverDB Meta: TradeCraft's NS.Meta is Env.GetAddOnMetadata (core/EnvSetup.lua:9).",
+  "Feed: LootHistory's FeedSetup members are its library-absent stub; IsLocked/Visible/Update/RepaintAll have no host call.",
+  "IconBrowser descriptor fileIdOnly: OutfitterReborn sets req.fileIdOnly on an Open request (modules/IconBrowserSetup.lua:193) and fileIdOnly on an Options icon-chooser row (settings/OutfitWindow.lua:102); neither is the browser spec field the row counts.",
+  "Slash PerfHeldLine (KickCD, MultiMeters, RangeMaster settings/Slash.lua) and the Options IconChooser* members (AuraMaster, DropWatcher, KickCD, OutfitterReborn, PremadeGroupsFilterExtension, QuickComms settings/OptionsSetup.lua) are library-absent stubs.",
+  "Skin Escape: the other hosts' S.Escape lines are their library-absent facades; their NS.SkinEscape(name) is the older host escape over Skin.Color.",
+  "Callout instance rows: CombatTrail calls NS.Callout / CO members the scan already counts; NS.Callout:Set appears only in a comment.",
+  "Widgets autocomplete handle and bar: only Close is called on a handle (BankLedger, LootHistory, already by hand); bar calls are CharacterLedger's ApplyStyle/SetTimer/SetValues and RangeMaster's SetValues, already by hand.",
+  "Core PixelStop/RefreshPixels: PremadeGroupsFilterExtension alone; Compat bank rows: the scan's hosts; CombatTrail's Compat.PixelSize is its own sum, not a forward.",
+  "Charts paletteColor: LootHistory's Analytics.paletteColor (modules/AnalyticsFormat.lua:140) is its own copy of the context's paletteColor, beside the paletteMap copy DECLINES.md records; DropWatcher remains the one consumer (not a zero row, so no host-duplicate verdict; noted for the run lead)."
+ ],
+ "counts": {
+  "rows_rechecked": 457,
+  "verdict_rows_changed": 59,
+  "zero_to_thin": 3,
+  "thin_to_consumed": 19,
+  "table_after": {
+   "consumed": 438,
+   "consumed_read_by_hand": 52,
+   "thin": 390,
+   "thin_read_by_hand": 103,
+   "zero_carried": 293,
+   "zero_read_at_v1.129.0": 191,
+   "zero_read_split": {
+    "library_only": 148,
+    "no_reader": 29,
+    "descriptor_unpassed": 11,
+    "scan_artifact": 2,
+    "host_duplicate": 1
+   },
+   "total": 1312
+  }
+ },
+ "rows": [
+  {
+   "row": "Core|lib|PixelSize",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail",
+    "TradeCraft"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Core|lib|PixelStop",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Core|lib|RefreshPixels",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|lib|CurrencyID",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|lib|NumLines",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|lib|RULE_INSET",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|lib|RULE_TEXTURE",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|lib|RULE_TOKEN",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|lib|RightLine",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|lib|ShownItemID",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|lib|UnhookType",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|instance|Color",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger",
+    "ItemSearch",
+    "LootHistory",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|instance|Hang",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|instance|Held",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|instance|Hung",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|instance|LineFont",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "TooltipBlock|instance|MinWidth",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|instance|Repaint",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger",
+    "LootHistory",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|instance|ResetWidth",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|instance|RestoreFonts",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|instance|RuleOf",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|instance|Separator",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|instance|Unmark",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|descriptor|colorOf",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|descriptor|onClear",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "TooltipBlock|descriptor|perfKey",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Compat|lib|BankerKind",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Compat|lib|CONTAINER_PATTERNS_BY_CLIENT",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Compat|lib|CanViewCharacterBank",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Compat|lib|NumPurchasedBankTabs",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Compat|lib|UnreadyBankContainers",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|Available",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|FullCost",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|FullStatus",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|IsLoaded",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|Item",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|ItemSources",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|LoadFull",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|Meta",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|NPC",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|Object",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|Quest",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|QuestsForItem",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|RewardFrom",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|SearchItems",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|SkinnedFrom",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|Spots",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "ForeverDB|lib|StartsQuest",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|Status",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|TrainerSpells",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|VendorPrice",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|VendorPriceAt",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "ForeverDB|lib|WorldToMap",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Recipes|lib|Build",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Recipes|lib|ByMade",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Recipes|lib|ByReagent",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Recipes|lib|Count",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Recipes|lib|GatherNode",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Recipes|lib|Get",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Recipes|descriptor|build",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Recipes|descriptor|rows",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|C",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|CLIENTS",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|ClassData",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|Collect",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|Equippability",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|Evaluate",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|EventsFor",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|Facts",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|Gear",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|ItemRead",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|ItemVerdict",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|New",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|OffSpec",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|Reads",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|Score",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|Settings",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|SubClassKey",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|TierTokens",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|TrackDelta",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|lib|VerdictModeFor",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|BagItemLevelQuality",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|BagItemLink",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|BagSlotCount",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|CanRequestItemLoad",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|CanRequestSpellLoad",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|Candidate",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|Changed",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|ClassData",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|Client",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|CollectionsChanged",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|Config",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|Debug",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher",
+    "ItemSearch"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|DebugOnce",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher",
+    "ItemSearch"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|EffectiveItemLevel",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|Events",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|Facts",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|FactsCounts",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|GearScheduled",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|GetDetailedItemLevel",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|GetItemInfo",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher",
+    "ItemSearch"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|GetItemSpecs",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|GetItemStats",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|GetItemUniqueness",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|GetItemUpgradeInfo",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|GlobalString",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|InventoryItemLevel",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|InventoryItemLink",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|IsCosmeticItem",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|IsItemBindToAccount",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|IsItemBindToAccountUntilEquip",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|IsSecret",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher",
+    "ItemSearch"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|IsStoodDown",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher",
+    "ItemSearch"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|IsToy",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|ItemClassRestriction",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|ItemEquipLoc",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|ItemIDFromLink",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|ItemLevelAt",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|ItemOpens",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|ItemPrimaryStats",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|ItemUseText",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|Judge",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|JudgeFacts",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|LoadItem",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|MountCollected",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|MountFromItem",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|OffSpecGear",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|OnGearDeferEnd",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|OnGearEvent",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PawnClassScales",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PawnCustomScale",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PawnIsReady",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PawnItemData",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PawnItemValue",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PawnScale",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PawnScaleForSpec",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PawnScorer",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PawnUpgradeInfo",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PawnVisibleScale",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PerfNote",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PerfStart",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PetCollected",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PetSpeciesFromItem",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PlayerHasTransmog",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PlayerRole",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PlayerSpecID",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|PlayerTalentTree",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|ProfessionSkillLines",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|QualityAt",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|QualityFromLink",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|QualityOf",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|ReadFacts",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|ReadGear",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|ReadTooltipLine",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|RecipeKnown",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|RefreshGear",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|Request",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|RequestSpellLoad",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|RereadCollections",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|ScheduleGear",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|ScoreFor",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|Scorer",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|ScorerInUse",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|Signature",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|Snapshot",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|SpecName",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|StandDown",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|StandUp",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|TalentTreeNames",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|TierTokenSlot",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|ToyCollected",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|UnitClass",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher",
+    "ItemSearch"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|instance|UnitLevel",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher",
+    "ItemSearch"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|descriptor|L",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|descriptor|client",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|descriptor|config",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|descriptor|debug",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|descriptor|deferWhile",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|descriptor|onChange",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|descriptor|perf",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|descriptor|reads",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|descriptor|registerEvent",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Verdict|descriptor|unregisterEvent",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Toast|instance|Attach",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail",
+    "QuickComms",
+    "TradeCraft"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Toast|instance|Current",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [
+    "QuickComms",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Toast|instance|Dismiss",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Toast|instance|Frame",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger",
+    "CombatTrail",
+    "QuickComms",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Toast|instance|FrameFor",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Toast|instance|Hold",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger",
+    "CombatTrail",
+    "QuickComms",
+    "TradeCraft"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Toast|instance|Pause",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Toast|instance|Preview",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger",
+    "DropWatcher",
+    "QuickComms"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Toast|instance|Refresh",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger",
+    "QuickComms",
+    "TradeCraft"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Toast|instance|Release",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger",
+    "CombatTrail",
+    "QuickComms",
+    "TradeCraft"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Toast|instance|Remove",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger",
+    "QuickComms",
+    "TradeCraft"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Toast|instance|ResetPosition",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Toast|instance|Resume",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger",
+    "CombatTrail",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Toast|instance|SetStack",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Toast|instance|Stats",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Toast|instance|Visible",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger",
+    "CombatTrail",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|DROP_FADE",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|ENTER_TIME",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|FADE_TIME",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|GAP",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|HOLD",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|ICON_SIZE",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|MAX_DT",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|MAX_QUEUE",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|MERGE_WINDOW",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|NUDGE_LIMIT",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|NUDGE_MAX",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|New",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "LibKa0sSkinTester"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|PADDING",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|PULSE_TIME",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|PreviewRow",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|ROW_HEIGHT",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|SHOWN",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|SHOWN_MAX",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|SLIDE_TIME",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|SLOTS",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|SLOT_INSET",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|STRATA",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LibKa0sSkinTester",
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|lib|WIDTH",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|Clear",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|ClearPreview",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|Dismiss",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|Frame",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LibKa0sSkinTester"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|Get",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LibKa0sSkinTester"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|Hold",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LibKa0sSkinTester"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|IsLocked",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|Paint",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LibKa0sSkinTester",
+    "LootHistory"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Feed|instance|Preview",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|Push",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|Refresh",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LibKa0sSkinTester"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|Regions",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Feed|instance|Release",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LibKa0sSkinTester"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Feed|instance|Repaint",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|RepaintAll",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|SetClickThrough",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|SetLocked",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|SetStrip",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|Stats",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|Update",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|instance|Visible",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|descriptor|content",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LibKa0sSkinTester"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|descriptor|debug",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LibKa0sSkinTester"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|descriptor|merge",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|descriptor|name",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LibKa0sSkinTester"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|descriptor|onAnchorClick",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|descriptor|onClick",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LibKa0sSkinTester"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|descriptor|onClose",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LibKa0sSkinTester"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|descriptor|onEnter",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|descriptor|onLeave",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|descriptor|onMoved",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|descriptor|owner",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "LibKa0sSkinTester"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Feed|descriptor|strata",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Feed|descriptor|strings",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LibKa0sSkinTester"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Apply",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|BuildSettings",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Cancel",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Countdown",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Frame",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Get",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|GetColor",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|GetGlowColor",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Hide",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Locked",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Look",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Preview",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|ResetPosition",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Resume",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Running",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|SchemaRows",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Set",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|SetColor",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|SetLocked",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|SettingsRows",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|SettingsTab",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|SettingsTabs",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Show",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Stats",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Suspend",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Suspended",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|TestCountdown",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|TtsVoices",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Callout|instance|Voices",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|Apply",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|Colors",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger",
+    "ItemSearch",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|Configure",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|ConfigureFrom",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|Frame",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|Get",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger",
+    "ItemSearch",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|GetPosition",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|HideSample",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|IsLocked",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|IsShown",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|MenuItems",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|OpenMenu",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|ResetPosition",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch",
+    "TradeCraft"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "WaypointArrow|instance|Resume",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|SampleShown",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|SetLocked",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|SetPosition",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|SetProvider",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|SetTarget",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "ItemSearch",
+    "TradeCraft"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "WaypointArrow|instance|ShowSample",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|Stats",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|Suspend",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|Suspended",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "WaypointArrow|instance|Target",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger",
+    "TradeCraft"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "WaypointArrow|instance|Update",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|instance|PlaceTip",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|instance|Pool",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail",
+    "LootHistory"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Charts|instance|ReleaseAll",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail",
+    "LootHistory"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Charts|instance|Reskin",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|instance|acquire",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Charts|instance|bindBarText",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|instance|card",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Charts|instance|listPanel",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Charts|instance|paletteColor",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|instance|paletteMap",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|instance|placeAxisLine",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|instance|placeHeader",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Charts|instance|placeScale",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|instance|renderBarSection",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail",
+    "LootHistory"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Charts|instance|renderLegend",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail",
+    "LootHistory"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Charts|instance|renderListPanel",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail",
+    "LootHistory"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Charts|instance|renderRangeSection",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Charts|instance|renderStackedBarSection",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail",
+    "LootHistory"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Charts|instance|renderStrip",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail",
+    "LootHistory"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Charts|instance|sectionDivider",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Charts|instance|sectionHeader",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Charts|instance|setCard",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail",
+    "LootHistory"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Charts|instance|showTip",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|instance|strip",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Charts|descriptor|barFill",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|descriptor|colors",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|descriptor|fill",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|descriptor|fonts",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|descriptor|group",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "CombatTrail",
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|descriptor|hideTip",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|descriptor|onReskin",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|descriptor|owner",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|descriptor|paint",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|descriptor|palette",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|descriptor|panel",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|descriptor|pool",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|descriptor|text",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher",
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Charts|descriptor|tip",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "DropWatcher"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Skin|lib|Escape",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "AbsorbTracker",
+    "AuraMaster",
+    "BankLedger",
+    "ConsumableMaster",
+    "DropWatcher",
+    "ItemSearch",
+    "KickCD",
+    "LootHistory",
+    "MultiMeters",
+    "PremadeGroupsFilterExtension",
+    "PrettyChat",
+    "QuickComms",
+    "TradeCraft"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Widgets|lib|AnchorSide",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|lib|ApplyDropRecord",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|lib|DRAG_PLACE",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|lib|DropRecord",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|lib|SelectedColor",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|lib|SnapNearest",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|lib|SnapRect",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|instance|ApplyStyle",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "ConsumableMaster"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|instance|Close",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "AuraMaster",
+    "CombatTrail",
+    "ConsumableMaster",
+    "DropWatcher",
+    "ItemSearch",
+    "OutfitterReborn",
+    "QuickComms",
+    "TradeCraft",
+    "WhatGroup"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|instance|IsShown",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "AbsorbTracker",
+    "AuraMaster",
+    "BankLedger",
+    "CharacterLedger",
+    "CombatTrail",
+    "ConsumableMaster",
+    "DropWatcher",
+    "ItemSearch",
+    "KickCD",
+    "LibKa0sSkinTester",
+    "LootHistory",
+    "MultiMeters",
+    "OutfitterReborn",
+    "PremadeGroupsFilterExtension",
+    "QuickComms",
+    "RangeMaster",
+    "TradeCraft",
+    "WhatGroup"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|instance|Layout",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "AuraMaster",
+    "BankLedger",
+    "CharacterLedger",
+    "CombatTrail",
+    "ConsumableMaster",
+    "DropWatcher",
+    "ItemSearch",
+    "KickCD",
+    "LootHistory",
+    "MultiMeters",
+    "OutfitterReborn",
+    "QuickComms",
+    "RangeMaster",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|instance|LayoutMarks",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|instance|LayoutSegments",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|instance|PaintMarks",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "CharacterLedger"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|instance|Park",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "AuraMaster",
+    "CharacterLedger",
+    "ItemSearch",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|instance|RedrawTimer",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|instance|Refresh",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "AuraMaster",
+    "BankLedger",
+    "CharacterLedger",
+    "CombatTrail",
+    "ConsumableMaster",
+    "DropWatcher",
+    "ItemSearch",
+    "KickCD",
+    "LibKa0sSkinTester",
+    "LootHistory",
+    "MultiMeters",
+    "OutfitterReborn",
+    "PremadeGroupsFilterExtension",
+    "QuickComms",
+    "RangeMaster",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|instance|Release",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "AbsorbTracker",
+    "CharacterLedger",
+    "CombatTrail",
+    "DropWatcher",
+    "ItemSearch",
+    "KickCD",
+    "LibKa0sSkinTester",
+    "LootHistory",
+    "MultiMeters",
+    "OutfitterReborn",
+    "PremadeGroupsFilterExtension",
+    "QuickComms",
+    "RangeMaster",
+    "TradeCraft",
+    "WhatGroup"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|instance|Repaint",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "AbsorbTracker",
+    "CharacterLedger",
+    "CombatTrail",
+    "ItemSearch",
+    "LootHistory",
+    "RangeMaster",
+    "TradeCraft"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|instance|SetEnabled",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "AbsorbTracker",
+    "AuraMaster",
+    "BankLedger",
+    "CharacterLedger",
+    "CombatTrail",
+    "ConsumableMaster",
+    "DropWatcher",
+    "ItemSearch",
+    "KickCD",
+    "LibKa0sSkinTester",
+    "LootHistory",
+    "MultiMeters",
+    "OutfitterReborn",
+    "PremadeGroupsFilterExtension",
+    "QuickComms",
+    "RangeMaster",
+    "TradeCraft",
+    "WhatGroup"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|instance|SetTimer",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|instance|SetValues",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Widgets|descriptor|handle",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "AbsorbTracker",
+    "BankLedger",
+    "CombatTrail",
+    "ConsumableMaster",
+    "LibKa0sSkinTester",
+    "LootHistory",
+    "PremadeGroupsFilterExtension",
+    "QuickComms",
+    "TradeCraft"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "Export|lib|Cell",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|lib|FORMATS",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|lib|FORMAT_LABEL",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|lib|IsBook",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|lib|Plain",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|lib|Serialize",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|lib|WINDOW",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|lib|WINDOW_STRINGS",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|lib|Window",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|instance|Export",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|instance|GetChoice",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|instance|GetCopyWindow",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|instance|GetFrame",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|instance|Hide",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|instance|Open",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|descriptor|addonName",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|descriptor|anchorTo",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|descriptor|copyName",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|descriptor|copyTitle",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|descriptor|font",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|descriptor|fontSize",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|descriptor|formats",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|descriptor|isLocked",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|descriptor|makeButton",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|descriptor|name",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|descriptor|onExport",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|descriptor|onHide",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|descriptor|onShow",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|descriptor|strata",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Export|descriptor|strings",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "DebugLog|lib|UNCHANGED_SUFFIX_FORMAT",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "DebugLog|descriptor|unchangedSuffix",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Slash|lib|PERF_HELD_LINE",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Slash|instance|PerfHeldLine",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [
+    "KickCD",
+    "MultiMeters",
+    "RangeMaster"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Options|lib|CreateMediaPicker",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Options|instance|IconChooserIsStoodDown",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "AuraMaster",
+    "DropWatcher",
+    "KickCD",
+    "OutfitterReborn",
+    "PremadeGroupsFilterExtension",
+    "QuickComms"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Options|instance|IconChooserLease",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "AuraMaster",
+    "DropWatcher",
+    "KickCD",
+    "OutfitterReborn",
+    "PremadeGroupsFilterExtension",
+    "QuickComms"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Options|instance|IconChooserStandDown",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "AuraMaster",
+    "DropWatcher",
+    "KickCD",
+    "OutfitterReborn",
+    "PremadeGroupsFilterExtension",
+    "QuickComms"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Options|instance|IconChooserStandUp",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "AuraMaster",
+    "DropWatcher",
+    "KickCD",
+    "OutfitterReborn",
+    "PremadeGroupsFilterExtension",
+    "QuickComms"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|lib|FALLBACK_ICON",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|lib|Resolve",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory",
+    "OutfitterReborn",
+    "QuickComms"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|lib|ValidFileId",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|instance|Browser",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory",
+    "QuickComms"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "IconBrowser|instance|Built",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|instance|Choose",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|instance|IsOpen",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|instance|IsStoodDown",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "OutfitterReborn",
+    "QuickComms"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|instance|LinkWindow",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|instance|Open",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "IconBrowser|instance|ProfileChanged",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|instance|Revalidate",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|instance|ScrollTo",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|instance|Select",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory",
+    "OutfitterReborn"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|instance|SetColor",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|instance|SetFilter",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|instance|SetGlyphSet",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|instance|SetSearch",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|instance|SetTab",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|instance|StandDown",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory",
+    "QuickComms"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "IconBrowser|instance|StandUp",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory",
+    "QuickComms"
+   ],
+   "outcome": "changed"
+  },
+  {
+   "row": "IconBrowser|instance|State",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "OutfitterReborn"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|instance|Widgets",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|L",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory",
+    "OutfitterReborn"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|copyWindow",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|db",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "OutfitterReborn",
+    "QuickComms"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|fileIdOnly",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "OutfitterReborn"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|header",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory",
+    "OutfitterReborn",
+    "QuickComms"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|height",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory",
+    "OutfitterReborn",
+    "QuickComms"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|helpers",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|hide",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory",
+    "QuickComms"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|inCombat",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|layers",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|name",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory",
+    "OutfitterReborn"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|onClose",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory",
+    "OutfitterReborn",
+    "QuickComms"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|owner",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|pageName",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "QuickComms"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|print",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|releasePicker",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|schedule",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [
+    "OutfitterReborn"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|settingsFrame",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|tabs",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory",
+    "QuickComms"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|title",
+   "scan_hosts": 2,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|trackPicker",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "IconBrowser|descriptor|width",
+   "scan_hosts": 0,
+   "name_hits_in_unlisted_consumers": [
+    "LootHistory",
+    "OutfitterReborn",
+    "QuickComms"
+   ],
+   "outcome": "unchanged"
+  },
+  {
+   "row": "Sim|lib|Cover",
+   "scan_hosts": 1,
+   "name_hits_in_unlisted_consumers": [
+    "AbsorbTracker",
+    "BankLedger",
+    "CharacterLedger",
+    "CombatTrail",
+    "KickCD",
+    "LootHistory",
+    "MultiMeters",
+    "QuickComms",
+    "RangeMaster",
+    "WhatGroup"
+   ],
+   "outcome": "unchanged"
+  }
+ ],
+ "recheck_2": {
+  "run": "ISS-LK129 second repair, after the independent review failed 4e3d8c6b",
+  "why": "40 zero rows read 'read by another library file: <File.lua:N>', new in this run, and almost every cited line only shared the export's bare name: a recipe string (RecipesForever.lua:779) for Export lib.Plain, Verdict's own C.SLOTS (VerdictConstants.lua:222) for Feed lib.SLOTS, a CalloutSettings string key for Feed lib.HOLD, ExportWindow's lib.WINDOW.GAP for Feed lib.GAP, other majors' frames, globals and string literals for Callout, WaypointArrow, Widgets, Verdict and TooltipBlock instance members. The zero verdicts held; the evidence did not.",
+  "scope": "Every library-internal evidence row this run wrote: the 148 rows of the library_only split (the 40 above and 108 'internal only: read at' rows), Sim lib.SAMPLE (its evidence was rewritten this run), and the seven strip-dock descriptor rows whose evidence cites a LibKa0s line (Widgets.lua:761).",
+  "method": "Each cited line was opened in LibKa0s at v1.129.0 (the payload is unchanged at the branch head). A citation was kept only where the line reads that major's export through that major's own receiver: lib in a file whose lib is that major's LibStub table, self or an instance inside the major's method table, v.R (or an R parameter handed v.R), or a library file's own LibStub lookup of the major. Otherwise the major's files, and the library files that look the major up, were searched for the receiver-qualified name (lib.X, self:X, inst:X, v.R.X, ib.X), and the first real read was cited; where none exists, the suite file that reads it was named and the row reclassified as no reader. Then census-render.lua re-rendered the three outputs from the unpacked hits.tsv.gz.",
+  "changes": [
+   {
+    "row": "TooltipBlock|instance|Color",
+    "evidence_before": "read by another library file: `Callout.lua:445`",
+    "evidence_after": "internal only: read at `TooltipBlock.lua:504`",
+    "kept_because_before": "Callout reaches it (Callout.lua:445), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (TooltipBlock.lua:504); no host names it"
+   },
+   {
+    "row": "Verdict|instance|Debug",
+    "evidence_before": "read by another library file: `DebugLog.lua:123`",
+    "evidence_after": "internal only: read at `Verdict.lua:234`",
+    "kept_because_before": "DebugLog reaches it (DebugLog.lua:123), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (Verdict.lua:234); no host names it"
+   },
+   {
+    "row": "Verdict|instance|GlobalString",
+    "evidence_before": "internal only: read at `VerdictReads.lua:95`",
+    "evidence_after": "internal only: read at `VerdictReads.lua:95`, through `lib.Reads` (the default reads' own `globalString`), not through an instance's `v.R`",
+    "kept_because_before": "the major reads it itself (VerdictReads.lua:95); no host names it",
+    "kept_because_after": "the major reads it itself through `lib.Reads` (VerdictReads.lua:95); no host names it"
+   },
+   {
+    "row": "Verdict|instance|IsSecret",
+    "evidence_before": "read by another library file: `IconBrowserSources.lua:208`",
+    "evidence_after": "internal only: read at `VerdictFacts.lua:223`",
+    "kept_because_before": "IconBrowserSources reaches it (IconBrowserSources.lua:208), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (VerdictFacts.lua:223); no host names it"
+   },
+   {
+    "row": "Verdict|instance|LoadItem",
+    "evidence_before": "read by another library file: `OptionsIdList.lua:369`",
+    "evidence_after": "internal only: read at `VerdictFacts.lua:419`",
+    "kept_because_before": "OptionsIdList reaches it (OptionsIdList.lua:369), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (VerdictFacts.lua:419); no host names it"
+   },
+   {
+    "row": "Verdict|instance|PawnIsReady",
+    "evidence_before": "internal only: read at `VerdictReads.lua:770`",
+    "evidence_after": "internal only: read at `VerdictScore.lua:355`",
+    "kept_because_before": "the major reads it itself (VerdictReads.lua:770); no host names it",
+    "kept_because_after": "the major reads it itself (VerdictScore.lua:355); no host names it"
+   },
+   {
+    "row": "Verdict|instance|PawnItemData",
+    "evidence_before": "internal only: read at `VerdictReads.lua:795`",
+    "evidence_after": "internal only: read at `VerdictScore.lua:264`",
+    "kept_because_before": "the major reads it itself (VerdictReads.lua:795); no host names it",
+    "kept_because_after": "the major reads it itself (VerdictScore.lua:264); no host names it"
+   },
+   {
+    "row": "Verdict|instance|ReadTooltipLine",
+    "evidence_before": "internal only: read at `VerdictReads.lua:227`",
+    "evidence_after": "internal only: read at `VerdictReads.lua:227`, through `lib.Reads` (the default `InventoryItemLevel`), not through an instance's `v.R`",
+    "kept_because_before": "the major reads it itself (VerdictReads.lua:227); no host names it",
+    "kept_because_after": "the major reads it itself through `lib.Reads` (VerdictReads.lua:227); no host names it"
+   },
+   {
+    "row": "Verdict|instance|SpecName",
+    "evidence_before": "internal only: read at `VerdictSettings.lua:437`",
+    "evidence_after": "internal only: read at `VerdictSettings.lua:437`, by name through the strip's `read` (a host's `spec.reads`, else `lib.Reads`), not through an instance's `v.R`",
+    "kept_because_before": "the major reads it itself (VerdictSettings.lua:437); no host names it",
+    "kept_because_after": "the major reads it itself by name (VerdictSettings.lua:437); no host names it"
+   },
+   {
+    "row": "Verdict|instance|TalentTreeNames",
+    "evidence_before": "internal only: read at `VerdictSettings.lua:437`",
+    "evidence_after": "internal only: read at `VerdictSettings.lua:437`, by name through the strip's `read` (a host's `spec.reads`, else `lib.Reads`), not through an instance's `v.R`",
+    "kept_because_before": "the major reads it itself (VerdictSettings.lua:437); no host names it",
+    "kept_because_after": "the major reads it itself by name (VerdictSettings.lua:437); no host names it"
+   },
+   {
+    "row": "Verdict|instance|UnitClass",
+    "evidence_before": "read by another library file: `Core.lua:470`",
+    "evidence_after": "internal only: read at `VerdictGear.lua:151`",
+    "kept_because_before": "Core reaches it (Core.lua:470), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (VerdictGear.lua:151); no host names it"
+   },
+   {
+    "row": "Verdict|instance|UnitLevel",
+    "evidence_before": "read by another library file: `Perf.lua:442`",
+    "evidence_after": "internal only: read at `VerdictGear.lua:162`",
+    "kept_because_before": "Perf reaches it (Perf.lua:442), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (VerdictGear.lua:162); no host names it"
+   },
+   {
+    "row": "Feed|lib|GAP",
+    "evidence_before": "read by another library file: `ExportWindow.lua:54`",
+    "evidence_after": "internal only: read at `FeedModel.lua:180`",
+    "kept_because_before": "ExportWindow reaches it (ExportWindow.lua:54), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (FeedModel.lua:180); no host names it"
+   },
+   {
+    "row": "Feed|lib|HOLD",
+    "evidence_before": "read by another library file: `CalloutSettings.lua:162`",
+    "evidence_after": "internal only: read at `FeedModel.lua:194`",
+    "kept_because_before": "CalloutSettings reaches it (CalloutSettings.lua:162), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (FeedModel.lua:194); no host names it"
+   },
+   {
+    "row": "Feed|lib|MAX_QUEUE",
+    "evidence_before": "read by another library file: `Toast.lua:392`",
+    "evidence_after": "internal only: read at `FeedModel.lua:271`",
+    "kept_because_before": "Toast reaches it (Toast.lua:392), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (FeedModel.lua:271); no host names it"
+   },
+   {
+    "row": "Feed|lib|SLOTS",
+    "evidence_before": "read by another library file: `VerdictConstants.lua:222`",
+    "evidence_after": "internal only: read at `FeedModel.lua:134`",
+    "kept_because_before": "VerdictConstants reaches it (VerdictConstants.lua:222), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (FeedModel.lua:134); no host names it"
+   },
+   {
+    "row": "Feed|lib|STRATA",
+    "evidence_before": "read by another library file: `Callout.lua:739`",
+    "evidence_after": "internal only: read at `Feed.lua:576`",
+    "kept_because_before": "Callout reaches it (Callout.lua:739), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (Feed.lua:576); no host names it"
+   },
+   {
+    "row": "Feed|lib|WIDTH",
+    "evidence_before": "read by another library file: `Callout.lua:648`",
+    "evidence_after": "internal only: read at `FeedModel.lua:177`",
+    "kept_because_before": "Callout reaches it (Callout.lua:648), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (FeedModel.lua:177); no host names it"
+   },
+   {
+    "row": "Feed|instance|Repaint",
+    "evidence_before": "read by another library file: `Skin.lua:480`",
+    "evidence_after": "no host or library file calls it; the library's own suite (`tests/test_feed.lua`) is its only reader",
+    "kept_because_before": "Skin reaches it (Skin.lua:480), so hosts get it without naming it",
+    "kept_because_after": "it is published surface no host calls yet; the library's own suite is its only reader, and -1.0 is additive-only"
+   },
+   {
+    "row": "Callout|instance|Frame",
+    "evidence_before": "read by another library file: `Charts.lua:324`",
+    "evidence_after": "no host or library file calls it; the library's own suite (`tests/fixture_callout.lua`) is its only reader",
+    "kept_because_before": "Charts reaches it (Charts.lua:324), so hosts get it without naming it",
+    "kept_because_after": "it is published surface no host calls yet; the library's own suite is its only reader, and -1.0 is additive-only"
+   },
+   {
+    "row": "Callout|instance|Locked",
+    "evidence_before": "read by another library file: `Launcher.lua:120`",
+    "evidence_after": "internal only: read at `CalloutSettings.lua:610`",
+    "kept_because_before": "Launcher reaches it (Launcher.lua:120), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (CalloutSettings.lua:610); no host names it"
+   },
+   {
+    "row": "Callout|instance|Look",
+    "evidence_before": "read by another library file: `OptionsAppearance.lua:128`",
+    "evidence_after": "internal only: read at `CalloutSettings.lua:563`",
+    "kept_because_before": "OptionsAppearance reaches it (OptionsAppearance.lua:128), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (CalloutSettings.lua:563); no host names it"
+   },
+   {
+    "row": "Callout|instance|Preview",
+    "evidence_before": "read by another library file: `OptionsSkinPicker.lua:183`",
+    "evidence_after": "no host or library file calls it; the library's own suite (`tests/test_callout_settings.lua`) is its only reader",
+    "kept_because_before": "OptionsSkinPicker reaches it (OptionsSkinPicker.lua:183), so hosts get it without naming it",
+    "kept_because_after": "it is published surface no host calls yet; the library's own suite is its only reader, and -1.0 is additive-only"
+   },
+   {
+    "row": "Callout|instance|ResetPosition",
+    "evidence_before": "read by another library file: `WaypointArrow.lua:1002`",
+    "evidence_after": "internal only: read at `CalloutSettings.lua:671`",
+    "kept_because_before": "WaypointArrow reaches it (WaypointArrow.lua:1002), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (CalloutSettings.lua:671); no host names it"
+   },
+   {
+    "row": "Callout|instance|Set",
+    "evidence_before": "read by another library file: `DebugLogDiagnostics.lua:278`",
+    "evidence_after": "internal only: read at `CalloutSettings.lua:330`",
+    "kept_because_before": "DebugLogDiagnostics reaches it (DebugLogDiagnostics.lua:278), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (CalloutSettings.lua:330); no host names it"
+   },
+   {
+    "row": "Callout|instance|SetColor",
+    "evidence_before": "read by another library file: `IconBrowser.lua:448`",
+    "evidence_after": "internal only: read at `CalloutSettings.lua:490`",
+    "kept_because_before": "IconBrowser reaches it (IconBrowser.lua:448), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (CalloutSettings.lua:490); no host names it"
+   },
+   {
+    "row": "Callout|instance|SettingsRows",
+    "evidence_before": "read by another library file: `WaypointArrowSettings.lua:454`",
+    "evidence_after": "internal only: read at `CalloutSettings.lua:905`",
+    "kept_because_before": "WaypointArrowSettings reaches it (WaypointArrowSettings.lua:454), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (CalloutSettings.lua:905); no host names it"
+   },
+   {
+    "row": "Callout|instance|Stats",
+    "evidence_before": "read by another library file: `RecipesForever.lua:288`",
+    "evidence_after": "no host or library file calls it; the library's own suite (`tests/test_callout.lua`) is its only reader",
+    "kept_because_before": "RecipesForever reaches it (RecipesForever.lua:288), so hosts get it without naming it",
+    "kept_because_after": "it is published surface no host calls yet; the library's own suite is its only reader, and -1.0 is additive-only"
+   },
+   {
+    "row": "WaypointArrow|instance|Apply",
+    "evidence_before": "read by another library file: `CalloutRoute.lua:194`",
+    "evidence_after": "internal only: read at `WaypointArrow.lua:1118`",
+    "kept_because_before": "CalloutRoute reaches it (CalloutRoute.lua:194), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (WaypointArrow.lua:1118); no host names it"
+   },
+   {
+    "row": "WaypointArrow|instance|Colors",
+    "evidence_before": "read by another library file: `CalloutSettings.lua:173`",
+    "evidence_after": "no host or library file calls it; the library's own suite (`tests/test_waypoint_arrow.lua`) is its only reader",
+    "kept_because_before": "CalloutSettings reaches it (CalloutSettings.lua:173), so hosts get it without naming it",
+    "kept_because_after": "it is published surface no host calls yet; the library's own suite is its only reader, and -1.0 is additive-only"
+   },
+   {
+    "row": "WaypointArrow|instance|Get",
+    "evidence_before": "read by another library file: `CalloutSettings.lua:329`",
+    "evidence_after": "no host or library file calls it; the library's own suite (`tests/test_waypoint_arrow.lua`) is its only reader",
+    "kept_because_before": "CalloutSettings reaches it (CalloutSettings.lua:329), so hosts get it without naming it",
+    "kept_because_after": "it is published surface no host calls yet; the library's own suite is its only reader, and -1.0 is additive-only"
+   },
+   {
+    "row": "WaypointArrow|instance|SetLocked",
+    "evidence_before": "read by another library file: `Callout.lua:967`",
+    "evidence_after": "internal only: read at `WaypointArrow.lua:1001`",
+    "kept_because_before": "Callout reaches it (Callout.lua:967), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (WaypointArrow.lua:1001); no host names it"
+   },
+   {
+    "row": "WaypointArrow|instance|SetProvider",
+    "evidence_before": "read by another library file: `Sim.lua:229`",
+    "evidence_after": "no host or library file calls it; the library's own suite (`tests/test_waypoint_arrow.lua`) is its only reader",
+    "kept_because_before": "Sim reaches it (Sim.lua:229), so hosts get it without naming it",
+    "kept_because_after": "it is published surface no host calls yet; the library's own suite is its only reader, and -1.0 is additive-only"
+   },
+   {
+    "row": "WaypointArrow|instance|Stats",
+    "evidence_before": "read by another library file: `RecipesForever.lua:288`",
+    "evidence_after": "no host or library file calls it; the library's own suite (`tests/test_waypoint_arrow.lua`) is its only reader",
+    "kept_because_before": "RecipesForever reaches it (RecipesForever.lua:288), so hosts get it without naming it",
+    "kept_because_after": "it is published surface no host calls yet; the library's own suite is its only reader, and -1.0 is additive-only"
+   },
+   {
+    "row": "Widgets|instance|IsShown",
+    "evidence_before": "read by another library file: `Callout.lua:1046`",
+    "evidence_after": "no host or library file calls it; the library's own suite (`tests/test_widgets_autocomplete.lua`) is its only reader",
+    "kept_because_before": "Callout reaches it (Callout.lua:1046), so hosts get it without naming it",
+    "kept_because_after": "it is published surface no host calls yet; the library's own suite is its only reader, and -1.0 is additive-only"
+   },
+   {
+    "row": "Widgets|instance|Layout",
+    "evidence_before": "read by another library file: `Feed.lua:313`",
+    "evidence_after": "internal only: read at `WidgetsBar.lua:477`",
+    "kept_because_before": "Feed reaches it (Feed.lua:313), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (WidgetsBar.lua:477); no host names it"
+   },
+   {
+    "row": "Widgets|instance|Refresh",
+    "evidence_before": "read by another library file: `SimPanel.lua:719`",
+    "evidence_after": "internal only: read at `WidgetsAutocomplete.lua:395`",
+    "kept_because_before": "SimPanel reaches it (SimPanel.lua:719), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (WidgetsAutocomplete.lua:395); no host names it"
+   },
+   {
+    "row": "Widgets|instance|Release",
+    "evidence_before": "read by another library file: `Lifecycle.lua:178`",
+    "evidence_after": "internal only: read at `WidgetsAutocomplete.lua:486`",
+    "kept_because_before": "Lifecycle reaches it (Lifecycle.lua:178), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (WidgetsAutocomplete.lua:486); no host names it"
+   },
+   {
+    "row": "Widgets|instance|Repaint",
+    "evidence_before": "read by another library file: `Skin.lua:480`",
+    "evidence_after": "internal only: read at `WidgetsBar.lua:524`",
+    "kept_because_before": "Skin reaches it (Skin.lua:480), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (WidgetsBar.lua:524); no host names it"
+   },
+   {
+    "row": "Widgets|instance|SetEnabled",
+    "evidence_before": "read by another library file: `DebugLogDiagnostics.lua:642`",
+    "evidence_after": "no host or library file calls it; the library's own suite (`tests/test_widgets_autocomplete.lua`) is its only reader",
+    "kept_because_before": "DebugLogDiagnostics reaches it (DebugLogDiagnostics.lua:642), so hosts get it without naming it",
+    "kept_because_after": "it is published surface no host calls yet; the library's own suite is its only reader, and -1.0 is additive-only"
+   },
+   {
+    "row": "Widgets|descriptor|dock",
+    "evidence_before": "a field of `TestStrip`'s options or `DockTestStrip`'s spec (Widgets.lua:761), passed literally or set on a host wrapper's `opts` (`opts.dock, opts.titleBar, ... = \"title\", ...`), neither of which the scan treats as a descriptor literal; re-read site by site at the ISS-LK129 repair",
+    "evidence_after": "a field of `TestStrip`'s options or `DockTestStrip`'s spec (read by `dockOf`, Widgets.lua:753-761), passed literally or set on a host wrapper's `opts` (`opts.dock, opts.titleBar, ... = \"title\", ...`), neither of which the scan treats as a descriptor literal; re-read site by site at the ISS-LK129 repair"
+   },
+   {
+    "row": "Widgets|descriptor|gap",
+    "evidence_before": "a field of `TestStrip`'s options or `DockTestStrip`'s spec (Widgets.lua:761), passed literally or set on a host wrapper's `opts` (`opts.dock, opts.titleBar, ... = \"title\", ...`), neither of which the scan treats as a descriptor literal; re-read site by site at the ISS-LK129 repair",
+    "evidence_after": "a field of `TestStrip`'s options or `DockTestStrip`'s spec (read by `dockOf`, Widgets.lua:753-761), passed literally or set on a host wrapper's `opts` (`opts.dock, opts.titleBar, ... = \"title\", ...`), neither of which the scan treats as a descriptor literal; re-read site by site at the ISS-LK129 repair"
+   },
+   {
+    "row": "Widgets|descriptor|handle",
+    "evidence_before": "a field of `TestStrip`'s options or `DockTestStrip`'s spec (Widgets.lua:761), passed literally or set on a host wrapper's `opts` (`opts.dock, opts.titleBar, ... = \"title\", ...`), neither of which the scan treats as a descriptor literal; re-read site by site at the ISS-LK129 repair",
+    "evidence_after": "a field of `TestStrip`'s options or `DockTestStrip`'s spec (read by `dockOf`, Widgets.lua:753-761), passed literally or set on a host wrapper's `opts` (`opts.dock, opts.titleBar, ... = \"title\", ...`), neither of which the scan treats as a descriptor literal; re-read site by site at the ISS-LK129 repair"
+   },
+   {
+    "row": "Widgets|descriptor|onOffset",
+    "evidence_before": "a field of `TestStrip`'s options or `DockTestStrip`'s spec (Widgets.lua:761), passed literally or set on a host wrapper's `opts` (`opts.dock, opts.titleBar, ... = \"title\", ...`), neither of which the scan treats as a descriptor literal; re-read site by site at the ISS-LK129 repair",
+    "evidence_after": "a field of `TestStrip`'s options or `DockTestStrip`'s spec (read by `dockOf`, Widgets.lua:753-761), passed literally or set on a host wrapper's `opts` (`opts.dock, opts.titleBar, ... = \"title\", ...`), neither of which the scan treats as a descriptor literal; re-read site by site at the ISS-LK129 repair"
+   },
+   {
+    "row": "Widgets|descriptor|target",
+    "evidence_before": "a field of `TestStrip`'s options or `DockTestStrip`'s spec (Widgets.lua:761), passed literally or set on a host wrapper's `opts` (`opts.dock, opts.titleBar, ... = \"title\", ...`), neither of which the scan treats as a descriptor literal; re-read site by site at the ISS-LK129 repair",
+    "evidence_after": "a field of `TestStrip`'s options or `DockTestStrip`'s spec (read by `dockOf`, Widgets.lua:753-761), passed literally or set on a host wrapper's `opts` (`opts.dock, opts.titleBar, ... = \"title\", ...`), neither of which the scan treats as a descriptor literal; re-read site by site at the ISS-LK129 repair"
+   },
+   {
+    "row": "Widgets|descriptor|titleBar",
+    "evidence_before": "a field of `TestStrip`'s options or `DockTestStrip`'s spec (Widgets.lua:761), passed literally or set on a host wrapper's `opts` (`opts.dock, opts.titleBar, ... = \"title\", ...`), neither of which the scan treats as a descriptor literal; re-read site by site at the ISS-LK129 repair",
+    "evidence_after": "a field of `TestStrip`'s options or `DockTestStrip`'s spec (read by `dockOf`, Widgets.lua:753-761), passed literally or set on a host wrapper's `opts` (`opts.dock, opts.titleBar, ... = \"title\", ...`), neither of which the scan treats as a descriptor literal; re-read site by site at the ISS-LK129 repair"
+   },
+   {
+    "row": "Widgets|descriptor|window",
+    "evidence_before": "a field of `TestStrip`'s options or `DockTestStrip`'s spec (Widgets.lua:761), passed literally or set on a host wrapper's `opts` (`opts.dock, opts.titleBar, ... = \"title\", ...`), neither of which the scan treats as a descriptor literal; re-read site by site at the ISS-LK129 repair",
+    "evidence_after": "a field of `TestStrip`'s options or `DockTestStrip`'s spec (read by `dockOf`, Widgets.lua:753-761), passed literally or set on a host wrapper's `opts` (`opts.dock, opts.titleBar, ... = \"title\", ...`), neither of which the scan treats as a descriptor literal; re-read site by site at the ISS-LK129 repair"
+   },
+   {
+    "row": "Export|lib|Plain",
+    "evidence_before": "read by another library file: `RecipesForever.lua:779`",
+    "evidence_after": "internal only: read at `Export.lua:111`",
+    "kept_because_before": "RecipesForever reaches it (RecipesForever.lua:779), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (Export.lua:111); no host names it"
+   },
+   {
+    "row": "Export|lib|WINDOW",
+    "evidence_before": "read by another library file: `IconBrowserWindow.lua:107`",
+    "evidence_after": "internal only: read at `ExportWindow.lua:56`",
+    "kept_because_before": "IconBrowserWindow reaches it (IconBrowserWindow.lua:107), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (ExportWindow.lua:56); no host names it"
+   },
+   {
+    "row": "Export|instance|Export",
+    "evidence_before": "read by another library file: `DebugLogDiagnostics.lua:104`",
+    "evidence_after": "internal only: read at `ExportWindow.lua:350`",
+    "kept_because_before": "DebugLogDiagnostics reaches it (DebugLogDiagnostics.lua:104), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (ExportWindow.lua:350); no host names it"
+   },
+   {
+    "row": "Export|instance|GetChoice",
+    "evidence_before": "read by another library file: `OptionsAppearance.lua:354`",
+    "evidence_after": "no host or library file calls it; the library's own suite (`tests/test_export_window.lua`) is its only reader",
+    "kept_because_before": "OptionsAppearance reaches it (OptionsAppearance.lua:354), so hosts get it without naming it",
+    "kept_because_after": "it is published surface no host calls yet; the library's own suite is its only reader, and -1.0 is additive-only"
+   },
+   {
+    "row": "Options|instance|IconChooserLease",
+    "evidence_before": "internal only: read at `OptionsIconChooser.lua:234`",
+    "evidence_after": "no host or library file calls it (`OptionsIconChooser.lua:234` only aliases it as `O.__iconChooserLease`, the suite's name); the library's own suite (`tests/test_options_icon_chooser.lua`) is its only reader",
+    "kept_because_before": "the major reads it itself (OptionsIconChooser.lua:234); no host names it",
+    "kept_because_after": "it is published surface no host calls yet; the library's own suite is its only reader, and -1.0 is additive-only"
+   },
+   {
+    "row": "IconBrowser|lib|FALLBACK_ICON",
+    "evidence_before": "read by another library file: `OptionsIconChooser.lua:94`",
+    "evidence_after": "internal only: read at `IconBrowserLease.lua:67`",
+    "kept_because_before": "OptionsIconChooser reaches it (OptionsIconChooser.lua:94), so hosts get it without naming it",
+    "kept_because_after": "the major reads it itself (IconBrowserLease.lua:67); no host names it"
+   },
+   {
+    "row": "IconBrowser|lib|Resolve",
+    "evidence_before": "read by another library file: `FeedRow.lua:642`",
+    "evidence_after": "internal only: read at `OptionsIconChooser.lua:115`, Options' icon chooser, through `LibStub(\"LibKa0s-IconBrowser-1.0\")` (`OptionsIconChooser.lua:96`)",
+    "kept_because_before": "FeedRow reaches it (FeedRow.lua:642), so hosts get it without naming it",
+    "kept_because_after": "Options' icon chooser reads it through the IconBrowser major (OptionsIconChooser.lua:115); no host names it"
+   },
+   {
+    "row": "Sim|lib|SAMPLE",
+    "evidence_before": "internal only; read by host tests only (BankLedger, DropWatcher, CharacterLedger), which hold their library-absent fallbacks to it",
+    "evidence_after": "internal only: read at `Sim.lua:432` (`Sample` copies from it); no host or host test reads it in code (Bank Ledger's and Character Ledger's suites name it in comments only)",
+    "kept_because_before": "`Sample(client)` copies from it (Sim.lua:351); a host takes its copy through `Sample`",
+    "kept_because_after": "`Sample(client)` copies from it (Sim.lua:432); a host takes its copy through `Sample`"
+   }
+  ],
+  "counts": {
+   "rows_rechecked": 156,
+   "evidence_rows_changed": 55,
+   "zero_rows_changed": 48,
+   "of_the_40": {
+    "real_internal_reader": 29,
+    "no_reader": 11
+   },
+   "of_the_108_internal_only": {
+    "kept_unchanged": 101,
+    "kept_line_wording_says_lib_Reads_or_by_name": 4,
+    "recited_to_a_v_R_read": 2,
+    "reclassified_no_reader": 1
+   },
+   "host_sets_moved": 0,
+   "zero_read_split_after": {
+    "library_only": 136,
+    "no_reader": 41,
+    "descriptor_unpassed": 11,
+    "scan_artifact": 2,
+    "host_duplicate": 1
+   },
+   "consumers_table": "byte-identical to the previous render",
+   "zero_table_rows_changed": 48
+  },
+  "notes": [
+   "Four Verdict instance reads (GlobalString, ReadTooltipLine, SpecName, TalentTreeNames) have no v.R reader; their one internal read goes through lib.Reads, which the instance's v.R forwards to, and the evidence says so.",
+   "Options IconChooserLease's cited line (OptionsIconChooser.lua:234) only aliases it as O.__iconChooserLease for the suite, so it is reclassified as no reader.",
+   "Sim lib.SAMPLE: the kept_because cited Sim.lua:351 (now a STRINGS line); Sample copies from it at Sim.lua:432. Its evidence claimed host-test readers (BankLedger, DropWatcher, CharacterLedger); at the snapshots no host test reads Sim.SAMPLE in code, BankLedger's and CharacterLedger's suites name it in comments only.",
+   "LootHistory's head is now 9361b814 (5f9d949d and 9361b814 past the 8ec2a0c1 snapshot), touching README.md, docs/browser.md and docs/module-map.md only; no measured file changed, so the census was not re-run for it. CONSUMERS.md's stamp says so."
+  ]
+ },
+ "recheck_3": {
+  "run": "ISS-LK129 third repair, after the independent review failed bb0e0b6c",
+  "why": "Cited LibKa0s lines in the zero table did not read the export. Eight of the eleven 'descriptor fields no host passes' rows this run wrote: IconBrowser width, height, header, pageName and onClose cited the table IconBrowser fills for its private lib.__window Build (IconBrowser.lua:793-795; IconBrowser.lua:424 for width, an unrelated local), which are not fields of lib.New's spec; releasePicker and trackPicker cited the local functions' definitions (:235/:243), not the b.spec reads (:236/:244); Export strings cited `local strings = {}` (ExportWindow.lua:87), not the d.strings read (:89). Rows carried from v1.109.0 had drifted line numbers (Callout lib.* constants, Tooltip CLOSE_STRINGS, Widgets OwnerWarnings and onSettings, and Sim's six step-panel rows still citing SimPanel.lua:827 after the renderer moved to SimPanelRender.lua at Sim minor 9). Nit: Export lib.Window's LootHistory site cited the type guard (core/WidgetsSetup.lua:256), not the call (:258).",
+  "scope": "Every `<File>.lua:<line>` (or range, or `, N` list, or bare `:N` continuing a file) naming a LibKa0s library file (LibKa0s/<File>.lua at HEAD) in the zero table's evidence cells, the every-export table's consumer cells (none there name a library file) and, because doclines.tsv renders it, verdicts.tsv's kept_because column.",
+  "method": "check-evidence.py (this folder; its final output is check-evidence.out) opens each cited line at LibKa0s HEAD, strips its `--` comment, and passes it only where the code names the export through a qualifying receiver: lib-level, `lib`/`self` in a file whose own lib is the row's major, a local bound to that major's LibStub table (directly or through a no-argument getter), or a bare read of a local the major's own file aliases to the export; instance, any receiver but a local bound to another major, or the quoted name as a call argument (a by-name forwarder, printed [by name]); descriptor, any receiver but another major's local, or a table-key fill not in a local/for name list. A range passes when one of its lines does. Every failure was re-pinned in verdicts.tsv to the real read (found by grepping the major's files for the receiver-qualified name and reading it), carried rows marked 'line re-pinned at v1.129.0'; the five IconBrowser Build-spec fields were reclassified as library-internal descriptor fields (their evidence now cites the fill in IconBrowser.lua and the read in IconBrowserWindow.lua); Export lib.Window gained a by-hand row (hand_hosts LootHistory core/WidgetsSetup.lua:258). census-render.lua then re-rendered the three outputs from the unpacked hits.tsv.gz, and both tables were spliced into docs/api/CONSUMERS.md (CRLF kept).",
+  "changes": [
+   {
+    "row": "Core|descriptor|Hide",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "it is no descriptor field: the scan's `d.Hide` is `hideHeaderRule`'s local `d`, a window's divider texture (Core.lua:131), which the rule hides on every skin pass",
+    "kept_because_after": "it is no descriptor field: the scan's `d.Hide` is `hideHeaderRule`'s local `d`, a window's divider texture (Core.lua:127, line re-pinned at v1.129.0), which the rule hides on every skin pass"
+   },
+   {
+    "row": "Tooltip|lib|CLOSE_STRINGS",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "internal only: read by `lib.CloseTip` (Tooltip.lua:464)",
+    "evidence_after": "internal only: read by `lib.CloseTip` (Tooltip.lua:686, line re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Tooltip|lib|GroupOf",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "`PlaceBeside` resolves a group through it whenever a host passes none (Tooltip.lua:290)",
+    "kept_because_after": "`PlaceBeside` resolves a group through it whenever a host passes none (Tooltip.lua:315, line re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Callout|lib|ANIMS",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "internal only (Callout.lua:307, 835)",
+    "evidence_after": "internal only (Callout.lua:313, 841; lines re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Callout|lib|CHANNELS",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "internal only (Callout.lua:308); the name hits are Combat Trail's own `Share.CHANNELS` and other addons' locals",
+    "evidence_after": "internal only (Callout.lua:314, line re-pinned at v1.129.0); the name hits are Combat Trail's own `Share.CHANNELS` and other addons' locals"
+   },
+   {
+    "row": "Callout|lib|FOLLOW_FROM",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "`FollowKeys` compares against it (Callout.lua:1071); Combat Trail reaches it through `MoveToSkin`",
+    "kept_because_after": "`FollowKeys` compares against it (Callout.lua:1077, line re-pinned at v1.129.0); Combat Trail reaches it through `MoveToSkin`"
+   },
+   {
+    "row": "Callout|lib|FONT_DEFAULT",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "internal only (Callout.lua:480, CalloutSettings.lua:250)",
+    "evidence_after": "internal only (Callout.lua:486, CalloutSettings.lua:253; lines re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Callout|lib|FONT_FACES",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "the settings section's font row leads with it (CalloutSettings.lua:281)",
+    "kept_because_after": "the settings section's font row leads with it (CalloutSettings.lua:284, line re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Callout|lib|FONT_GAME",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "internal only (Callout.lua:479, CalloutSettings.lua:279)",
+    "evidence_after": "internal only (Callout.lua:485, CalloutSettings.lua:282; lines re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Callout|lib|FollowKeys",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "`MoveToSkin` runs on it (Callout.lua:1082), and Combat Trail calls `MoveToSkin` (core/Database.lua:104)",
+    "kept_because_after": "`MoveToSkin` runs on it (Callout.lua:1088, line re-pinned at v1.129.0), and Combat Trail calls `MoveToSkin` (core/Database.lua:104)"
+   },
+   {
+    "row": "Callout|lib|KINDS",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "internal only (Callout.lua:128, CalloutSettings.lua:481); read by Combat Trail's tests (tests/test_callout_settings.lua:55) to count the rows",
+    "evidence_after": "internal only (Callout.lua:128, CalloutSettings.lua:484; line re-pinned at v1.129.0); read by Combat Trail's tests (tests/test_callout_settings.lua:55) to count the rows"
+   },
+   {
+    "row": "Callout|lib|MEANING",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "a meaning kind at its default draws its owner's token through it (Callout.lua:439)",
+    "kept_because_after": "a meaning kind at its default draws its owner's token through it (Callout.lua:445, line re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Callout|lib|OUTLINES",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "internal only (Callout.lua:302)",
+    "evidence_after": "internal only (Callout.lua:308, line re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Callout|lib|PLAY_COUNTDOWN",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "internal only (CalloutSettings.lua:295); read by Combat Trail's tests (tests/test_countdown.lua:176)",
+    "evidence_after": "internal only (CalloutSettings.lua:298, line re-pinned at v1.129.0); read by Combat Trail's tests (tests/test_countdown.lua:176)"
+   },
+   {
+    "row": "Callout|lib|SETTINGS",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "no reader outside its own definition (Callout.lua:314); the name hits are other majors' `SETTINGS`",
+    "evidence_after": "no reader outside its own definition (Callout.lua:320, line re-pinned at v1.129.0); the name hits are other majors' `SETTINGS`"
+   },
+   {
+    "row": "Callout|lib|SETTINGS_SIDE_TABS",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "the one-tab layout draws its side tabs from it (CalloutSettings.lua:674)",
+    "kept_because_after": "the one-tab layout draws its side tabs from it (CalloutSettings.lua:677, line re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Callout|lib|SETTINGS_STRINGS",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "internal only (CalloutSettings.lua:203)",
+    "evidence_after": "internal only (CalloutSettings.lua:206, line re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Callout|lib|SETTINGS_TABS",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "the three-tab layout draws its tabs from it (CalloutSettings.lua:737)",
+    "kept_because_after": "the three-tab layout draws its tabs from it (CalloutSettings.lua:740, line re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Callout|lib|SIZE_MAX",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "internal only (Callout.lua:302, CalloutSettings.lua:398)",
+    "evidence_after": "internal only (Callout.lua:308, CalloutSettings.lua:401; lines re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Callout|lib|SIZE_MIN",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "internal only (Callout.lua:302, CalloutSettings.lua:398)",
+    "evidence_after": "internal only (Callout.lua:308, CalloutSettings.lua:401; lines re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Callout|lib|STOCK",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "internal only (CalloutRoute.lua:73, CalloutSettings.lua:296)",
+    "evidence_after": "internal only (CalloutRoute.lua:73, CalloutSettings.lua:299; line re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Callout|lib|STRATA",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "the frame takes it (Callout.lua:733); Combat Trail cites the tier in a comment (core/Constants.lua:41) rather than reading it",
+    "kept_because_after": "the frame takes it (Callout.lua:739, line re-pinned at v1.129.0); Combat Trail cites the tier in a comment (core/Constants.lua:41) rather than reading it"
+   },
+   {
+    "row": "Callout|lib|TTS",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "internal only (Callout.lua:282, CalloutSettings.lua:446)",
+    "evidence_after": "internal only (Callout.lua:288, CalloutSettings.lua:449; lines re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Callout|lib|WIDTH",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "the frame's width (Callout.lua:642)",
+    "kept_because_after": "the frame's width (Callout.lua:648, line re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Media|lib|ICONS",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "it is the icon catalog `Icon` resolves against (Media.lua:374, 388)",
+    "kept_because_after": "it is the icon catalog `Icon` resolves against (Media.lua:385, 398; lines re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Media|lib|ICON_SETS",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "it is the icon sets' credits table, from which the catalog's set membership is built (Media.lua:367)",
+    "kept_because_after": "it is the icon sets' credits table, from which the catalog's set membership is built (Media.lua:377, line re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Skin|lib|CLIENT_DEFAULTS",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "the per-client default skin is read from it (Skin.lua:316)",
+    "kept_because_after": "the per-client default skin is read from it (Skin.lua:319, line re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Skin|lib|RETIRED_FONTS",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "the font resolver reads it to draw a retired face's successor (Skin.lua:336); a host's migration that rewrites a stored face holds its own one-row copy, frozen with the migration step, rather than reading the live table",
+    "kept_because_after": "the font resolver reads it to draw a retired face's successor (Skin.lua:339, line re-pinned at v1.129.0); a host's migration that rewrites a stored face holds its own one-row copy, frozen with the migration step, rather than reading the live table"
+   },
+   {
+    "row": "Widgets|lib|HEADER_STRINGS",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "it is the English fallback for the header bar's settings mark (WidgetsHeader.lua:81)",
+    "kept_because_after": "it is the English fallback for the header bar's settings mark (WidgetsHeader.lua:119, line re-pinned at v1.129.0)"
+   },
+   {
+    "row": "Widgets|lib|HeaderButton",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "the header bar builds every mark through it (WidgetsHeader.lua:242, 298); hosts take the marks through the header bar",
+    "kept_because_after": "the header bar builds every mark through it (WidgetsHeader.lua:429, 526; lines re-pinned at v1.129.0); hosts take the marks through the header bar"
+   },
+   {
+    "row": "Widgets|lib|OwnerWarnings",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "no reader at all, inside the library or out (Widgets.lua:231; Charts.lua:420 cites it in a comment): kept for the published surface",
+    "evidence_after": "no reader at all, inside the library or out (defined at Widgets.lua:219, line re-pinned at v1.129.0; Charts.lua names it only in a comment): kept for the published surface"
+   },
+   {
+    "row": "Widgets|descriptor|onSettings",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "no `CopyWindow` passes it; AbsorbTracker's `onSettings` (modules/Bar.lua:149) goes to `DragHandle`'s options table, an alias of its `settings` (WidgetsDragHandle.lua:576), outside this definition",
+    "evidence_after": "no `CopyWindow` passes it; AbsorbTracker's `onSettings` (modules/Bar.lua:149) goes to `DragHandle`'s options table, an alias of its `settings` (WidgetsDragHandle.lua:559, line re-pinned at v1.129.0), outside this definition"
+   },
+   {
+    "row": "Export|descriptor|strings",
+    "carried_from_v1.109.0": false,
+    "evidence_before": "no host passes it; every host keeps the default (`ExportWindow.lua:87`)",
+    "evidence_after": "no host passes it; every host keeps the default (`ExportWindow.lua:89`)",
+    "kept_because_before": "no host passes it, and every host keeps the library default (read at ExportWindow.lua:87)",
+    "kept_because_after": "no host passes it, and every host keeps the library default (read at ExportWindow.lua:89)"
+   },
+   {
+    "row": "IconBrowser|lib|Resolve",
+    "carried_from_v1.109.0": false,
+    "evidence_before": "internal only: read at `OptionsIconChooser.lua:115`, Options' icon chooser, through `LibStub(\"LibKa0s-IconBrowser-1.0\")` (`OptionsIconChooser.lua:96`)",
+    "evidence_after": "internal only: read at `OptionsIconChooser.lua:115`, Options' icon chooser, through `LibStub(\"LibKa0s-IconBrowser-1.0\")`, the file's `IB()` lookup"
+   },
+   {
+    "row": "IconBrowser|lib|SKIN_TOKENS",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "the browser registers its own skin tokens from it (IconBrowserWindow.lua:134)",
+    "kept_because_after": "the browser registers its own skin tokens from it (IconBrowserWindow.lua:138, line re-pinned at v1.129.0)"
+   },
+   {
+    "row": "IconBrowser|lib|WOWHEAD_ICONS",
+    "carried_from_v1.109.0": true,
+    "kept_because_before": "the browser's Wowhead link opens it (IconBrowser.lua:702)",
+    "kept_because_after": "the browser's Wowhead link opens it (IconBrowser.lua:738, line re-pinned at v1.129.0)"
+   },
+   {
+    "row": "IconBrowser|descriptor|header",
+    "carried_from_v1.109.0": false,
+    "evidence_before": "no host passes it; every host keeps the default (`IconBrowser.lua:794`)",
+    "evidence_after": "library-internal: a field of IconBrowser's private `lib.__window` Build spec, which `build` fills itself (`IconBrowser.lua:794`) and IconBrowserWindow's `Build` reads (`IconBrowserWindow.lua:375`); `lib.New`'s documented spec has no such field, so there is nothing for a host to pass",
+    "kept_because_before": "no host passes it, and every host keeps the library default (read at IconBrowser.lua:794)",
+    "kept_because_after": "it is a field of the IconBrowser-private window builder (`lib.__window`, IconBrowserWindow.lua:375), which IconBrowser.lua's own `build` fills; no host descriptor carries it"
+   },
+   {
+    "row": "IconBrowser|descriptor|height",
+    "carried_from_v1.109.0": false,
+    "evidence_before": "no host passes it; every host keeps the default (`IconBrowser.lua:794`)",
+    "evidence_after": "library-internal: a field of IconBrowser's private `lib.__window` Build spec, which `build` fills itself (`IconBrowser.lua:794`) and IconBrowserWindow's `Build` reads (`IconBrowserWindow.lua:369`); `lib.New`'s documented spec has no such field, so there is nothing for a host to pass",
+    "kept_because_before": "no host passes it, and every host keeps the library default (read at IconBrowser.lua:794)",
+    "kept_because_after": "it is a field of the IconBrowser-private window builder (`lib.__window`, IconBrowserWindow.lua:369), which IconBrowser.lua's own `build` fills; no host descriptor carries it"
+   },
+   {
+    "row": "IconBrowser|descriptor|onClose",
+    "carried_from_v1.109.0": false,
+    "evidence_before": "no host passes it; every host keeps the default (`IconBrowser.lua:795`)",
+    "evidence_after": "library-internal: a field of IconBrowser's private `lib.__window` Build spec, which `build` fills itself (`IconBrowser.lua:795`) and IconBrowserWindow's `Build` reads (`IconBrowserWindow.lua:381`); `lib.New`'s documented spec has no such field, so there is nothing for a host to pass",
+    "kept_because_before": "no host passes it, and every host keeps the library default (read at IconBrowser.lua:795)",
+    "kept_because_after": "it is a field of the IconBrowser-private window builder (`lib.__window`, IconBrowserWindow.lua:381), which IconBrowser.lua's own `build` fills; no host descriptor carries it"
+   },
+   {
+    "row": "IconBrowser|descriptor|pageName",
+    "carried_from_v1.109.0": false,
+    "evidence_before": "no host passes it; every host keeps the default (`IconBrowser.lua:793`)",
+    "evidence_after": "library-internal: a field of IconBrowser's private `lib.__window` Build spec, which `build` fills itself (`IconBrowser.lua:793`) and IconBrowserWindow's `Build` reads (`IconBrowserWindow.lua:375`); `lib.New`'s documented spec has no such field, so there is nothing for a host to pass",
+    "kept_because_before": "no host passes it, and every host keeps the library default (read at IconBrowser.lua:793)",
+    "kept_because_after": "it is a field of the IconBrowser-private window builder (`lib.__window`, IconBrowserWindow.lua:375), which IconBrowser.lua's own `build` fills; no host descriptor carries it"
+   },
+   {
+    "row": "IconBrowser|descriptor|releasePicker",
+    "carried_from_v1.109.0": false,
+    "evidence_before": "no host passes it; every host keeps the default (`IconBrowser.lua:235`)",
+    "evidence_after": "no host passes it; every host keeps the default (`IconBrowser.lua:236`)",
+    "kept_because_before": "no host passes it, and every host keeps the library default (read at IconBrowser.lua:235)",
+    "kept_because_after": "no host passes it, and every host keeps the library default (read at IconBrowser.lua:236)"
+   },
+   {
+    "row": "IconBrowser|descriptor|trackPicker",
+    "carried_from_v1.109.0": false,
+    "evidence_before": "no host passes it; every host keeps the default (`IconBrowser.lua:243`)",
+    "evidence_after": "no host passes it; every host keeps the default (`IconBrowser.lua:244`)",
+    "kept_because_before": "no host passes it, and every host keeps the library default (read at IconBrowser.lua:243)",
+    "kept_because_after": "no host passes it, and every host keeps the library default (read at IconBrowser.lua:244)"
+   },
+   {
+    "row": "IconBrowser|descriptor|width",
+    "carried_from_v1.109.0": false,
+    "evidence_before": "no host passes it; every host keeps the default (`IconBrowser.lua:424`)",
+    "evidence_after": "library-internal: a field of IconBrowser's private `lib.__window` Build spec, which `build` fills itself (`IconBrowser.lua:794`) and IconBrowserWindow's `Build` reads (`IconBrowserWindow.lua:369`); `lib.New`'s documented spec has no such field, so there is nothing for a host to pass",
+    "kept_because_before": "no host passes it, and every host keeps the library default (read at IconBrowser.lua:424)",
+    "kept_because_after": "it is a field of the IconBrowser-private window builder (`lib.__window`, IconBrowserWindow.lua:369), which IconBrowser.lua's own `build` fills; no host descriptor carries it"
+   },
+   {
+    "row": "Sim|descriptor|addonName",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "library-internal: SimPanel.lua's renderer reads `d.addonName` off the table its adapter builds (`renderer`, SimPanel.lua:827), not off the host's descriptor",
+    "evidence_after": "library-internal: SimPanelRender.lua's renderer (`StepPanel`, moved out of SimPanel.lua at Sim minor 9) reads `d.addonName` off the table SimPanel.lua's adapter builds (`SimPanelRender.lua:183`, line re-pinned at v1.129.0), not off the host's descriptor"
+   },
+   {
+    "row": "Sim|descriptor|close",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "library-internal: SimPanel.lua's renderer reads `d.close` off the table its adapter builds (`renderer`, SimPanel.lua:827), not off the host's descriptor",
+    "evidence_after": "library-internal: SimPanelRender.lua's renderer (`StepPanel`, moved out of SimPanel.lua at Sim minor 9) reads `d.close` off the table SimPanel.lua's adapter builds (`SimPanelRender.lua:202`, line re-pinned at v1.129.0), not off the host's descriptor"
+   },
+   {
+    "row": "Sim|descriptor|footer",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "library-internal: SimPanel.lua's renderer reads `d.footer` off the table its adapter builds (`renderer`, SimPanel.lua:827), not off the host's descriptor",
+    "evidence_after": "library-internal: SimPanelRender.lua's renderer (`StepPanel`, moved out of SimPanel.lua at Sim minor 9) reads `d.footer` off the table SimPanel.lua's adapter builds (`SimPanelRender.lua:136`, line re-pinned at v1.129.0), not off the host's descriptor"
+   },
+   {
+    "row": "Sim|descriptor|onClick",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "library-internal: SimPanel.lua's renderer reads `d.onClick` off the table its adapter builds (`renderer`, SimPanel.lua:827), not off the host's descriptor",
+    "evidence_after": "library-internal: SimPanelRender.lua's renderer (`StepPanel`, moved out of SimPanel.lua at Sim minor 9) reads `d.onClick` off the table SimPanel.lua's adapter builds (`SimPanelRender.lua:251`, line re-pinned at v1.129.0), not off the host's descriptor"
+   },
+   {
+    "row": "Sim|descriptor|rows",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "library-internal: SimPanel.lua's renderer reads `d.rows` off the table its adapter builds (`renderer`, SimPanel.lua:827), not off the host's descriptor",
+    "evidence_after": "library-internal: SimPanelRender.lua's renderer (`StepPanel`, moved out of SimPanel.lua at Sim minor 9) reads `d.rows` off the table SimPanel.lua's adapter builds (`SimPanelRender.lua:123`, line re-pinned at v1.129.0), not off the host's descriptor"
+   },
+   {
+    "row": "Sim|descriptor|tooltip",
+    "carried_from_v1.109.0": true,
+    "evidence_before": "library-internal: SimPanel.lua's renderer reads `d.tooltip` off the table its adapter builds (`renderer`, SimPanel.lua:827), not off the host's descriptor",
+    "evidence_after": "library-internal: SimPanelRender.lua's renderer (`StepPanel`, moved out of SimPanel.lua at Sim minor 9) reads `d.tooltip` off the table SimPanel.lua's adapter builds (`SimPanelRender.lua:234`, line re-pinned at v1.129.0), not off the host's descriptor"
+   },
+   {
+    "row": "Export|lib|Window",
+    "carried_from_v1.109.0": false,
+    "added": true,
+    "verdict": "by-hand",
+    "evidence_after": "Loot History's `NS.ExportWindow()` calls `X.Window({...})` at core/WidgetsSetup.lua:258; the scan's first call site, core/WidgetsSetup.lua:256, is the `type(X.Window) == \"function\"` guard on the line above (ISS-LK129 third repair)",
+    "hand_hosts": "LootHistory core/WidgetsSetup.lua:258",
+    "consumers_before": "LootHistory `core/WidgetsSetup.lua:256` (the scan's first call site, the type guard)",
+    "consumers_after": "LootHistory `core/WidgetsSetup.lua:258` (the call)"
+   }
+  ],
+  "counts": {
+   "checker_control_on_second_repair_data": {
+    "citations": 445,
+    "failures": 58,
+    "zero_table": {
+     "citations": 217,
+     "failures": 34
+    },
+    "kept_because": {
+     "citations": 228,
+     "failures": 24
+    }
+   },
+   "checker_final": {
+    "citations": 448,
+    "failures": 0,
+    "zero_table": {
+     "citations": 220,
+     "failures": 0
+    },
+    "consumers_table": {
+     "citations": 0,
+     "failures": 0
+    },
+    "kept_because": {
+     "citations": 228,
+     "failures": 0
+    },
+    "by_name_passes": [
+     "Verdict|instance|SpecName",
+     "Verdict|instance|TalentTreeNames"
+    ]
+   },
+   "verdict_rows_changed": 49,
+   "of_them_carried_from_v1.109.0": 40,
+   "of_them_written_this_run": 9,
+   "evidence_cells_changed": 31,
+   "kept_because_cells_changed": 26,
+   "verdict_rows_added": 1,
+   "verdicts_changed": 0,
+   "host_sets_moved": 0,
+   "zero_table_rows_changed": 31,
+   "consumers_table_rows_changed": 1,
+   "table_after": {
+    "consumed": 438,
+    "consumed_read_by_hand": 52,
+    "thin": 390,
+    "thin_read_by_hand": 104,
+    "zero_carried": 293,
+    "zero_read_at_v1.129.0": 191,
+    "zero_read_split": {
+     "library_only": 136,
+     "no_reader": 41,
+     "descriptor_unpassed": 6,
+     "library_internal_descriptor": 5,
+     "scan_artifact": 2,
+     "host_duplicate": 1
+    },
+    "total": 1312
+   }
+  },
+  "notes": [
+   "The six descriptor fields no host passes, after the split: Widgets clear, Export formats and strings, IconBrowser fileIdOnly, releasePicker and trackPicker.",
+   "IconBrowser lib.Resolve passed the review, but its second citation, OptionsIconChooser.lua:96, is the IB() getter's definition and names no Resolve; the evidence now names the getter without a line, and the :115 read stands.",
+   "Widgets lib.OwnerWarnings now cites its definition (Widgets.lua:219); Charts.lua's mention is a comment, so the evidence names the file without a line.",
+   "Carried kept_because cells re-pinned beyond the reviewer's list, found by the checker: Callout FOLLOW_FROM, FONT_FACES, FollowKeys, MEANING, SETTINGS_SIDE_TABS, SETTINGS_TABS, STRATA, WIDTH; Tooltip GroupOf; Core Hide; Media ICONS, ICON_SETS; Skin CLIENT_DEFAULTS, RETIRED_FONTS; Widgets HEADER_STRINGS, HeaderButton; IconBrowser SKIN_TOKENS, WOWHEAD_ICONS. The doclines.tsv lines rendered from them changed with them; the live API documents were not edited (the carried 'no consumer' lines there carry no LibKa0s line numbers).",
+   "Export lib.Window's every-export verdict reads 'thin (1, read by hand)' where it read 'thin (1)': the hand_hosts override is the renderer's only way to move a site without editing hits.tsv; the scan's class counts are unchanged."
+  ]
+ }
+}

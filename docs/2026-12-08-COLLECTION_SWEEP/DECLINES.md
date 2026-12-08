@@ -10,7 +10,7 @@ later. Re-opening one means adopting it in that addon (the evidence column says 
 
 ## M6 re-vendor declines (LibKa0s v1.129.0)
 
-The M6 executors weighed every new or changed v1.129.0 surface against each addon (`wow-revendor-libka0s` Steps 5-7, with the lead's standing rules in place of the interview), and the independent M6 reviewers checked each decline. In all, 271 rows across 21 addons. Most are **no site here**: the addon has no caller the surface could serve. These are kept because the command records every candidate. The ones worth your time are those that cite a different contract, a scope ruling, or a cost (for example, the Export declines in BankLedger and MultiMeters). Each addon's `docs/revendor/2026-12-08-v1.129.0/` bundle carries the full candidate analysis.
+The M6 executors weighed every new or changed v1.129.0 surface against each addon (`wow-revendor-libka0s` Steps 5-7, with the lead's standing rules in place of the interview), and the independent M6 reviewers checked each decline. In all, 273 rows across 21 addons. Most are **no site here**: the addon has no caller the surface could serve. These are kept because the command records every candidate. The ones worth your time are those that cite a different contract, a scope ruling, or a cost (for example, the Export declines in BankLedger and MultiMeters). Each addon's `docs/revendor/2026-12-08-v1.129.0/` bundle carries the full candidate analysis.
 
 | Library surface | Declines |
 |---|---|
@@ -27,6 +27,7 @@ The M6 executors weighed every new or changed v1.129.0 surface against each addo
 | `LibKa0s-Slash-1.0` | 13 |
 | `LibKa0s-Feed-1.0` | 2 |
 | `LibKa0s-ForeverDB-1.0` | 2 |
+| `LibKa0s-Charts-1.0` | 2 |
 
 ### AbsorbTracker (14)
 
@@ -214,7 +215,7 @@ The M6 executors weighed every new or changed v1.129.0 surface against each addo
 | LibKa0sSkinTester | `LibKa0s-Recipes-1.0` (minor 2) and `LibKa0s-ForeverDB-1.0` minor 6 (`Available() -> false, "combat"`) | Neither major is looked up by any addon file (3e); the addon has no profession or item-source data | `docs/revendor/2026-12-08-v1.129.0/01_DELTA.md` 3e; LibKa0s@v1.129.0 `CHANGELOG.md:158-168` | RV-LibKa0sSkinTester |
 | LibKa0sSkinTester | test kit revision 72: `M.__hooks()` / `M.__fireHooks(filter, ...)` | Test-only and additive: the four showroom `HookScript` sites are already exercised by showing and hiding the real frames in the mock, so the recorder retires no test helper | `modules/ShowroomWidgets.lua:167`, `:277`, `:354-355`; LibKa0s@v1.129.0 `CHANGELOG.md:65-70` | RV-LibKa0sSkinTester |
 
-### LootHistory (12)
+### LootHistory (14)
 
 | Addon | Library surface (major, member) | Why declined | Evidence (file:line) | Run item |
 |---|---|---|---|---|
@@ -230,6 +231,8 @@ The M6 executors weighed every new or changed v1.129.0 surface against each addo
 | LootHistory | testkit revision 72: `M.__hooks()` / `M.__fireHooks(...)` | Test-only and nothing to retire: the suites that need a hook spy stub `hooksecurefunc` per case and assert what they hooked, which the kit's recorded hooks would only restate | `tests/test_compat.lua:909`, `tests/test_attribution.lua:767` | RV-LootHistory |
 | LootHistory | `LibKa0s-ForeverDB-1.0` ForeverDB minor 6: `Available()` answering `false, "combat"` | Not consumed: no lookup of the major in the addon's code (settled in earlier bundles) | `docs/revendor/2026-12-08-v1.129.0/01_DELTA.md` (3e) | RV-LootHistory |
 | LootHistory | `LibKa0s-Recipes-1.0` Recipes minor 2: empty answers as fresh tables | Not consumed: no lookup of the major in the addon's code (settled in earlier bundles) | `docs/revendor/2026-12-08-v1.129.0/01_DELTA.md` (3e) | RV-LootHistory |
+| LootHistory | `LibKa0s-Charts-1.0` Ctx:paletteMap | Host duplicate found by the v1.129.0 consumer census: `modules/AnalyticsFormat.lua` runs the same loop as Charts.lua:537 over `Analytics.paletteColor`; adopting it means routing the analytics palette through a Charts context the format layer does not hold, for a six-line loop | LootHistory `modules/AnalyticsFormat.lua:146-150`; LibKa0s `LibKa0s/Charts.lua:537` (v1.129.0) | ISS-LK129 |
+| LootHistory | `LibKa0s-Charts-1.0` Ctx:paletteColor | Host duplicate found by the v1.129.0 census repair, the sibling of the paletteMap row above: `Analytics.paletteColor` is the analytics format layer's own copy of the Charts context member, kept for the same reason (the format layer holds no Charts context) | LootHistory `modules/AnalyticsFormat.lua:140`; LibKa0s `LibKa0s/Charts.lua` Ctx:paletteColor (v1.129.0) | ISS-LK129 |
 
 ### MultiMeters (13)
 

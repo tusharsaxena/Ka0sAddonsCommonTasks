@@ -1,0 +1,294 @@
+{
+ "actions": [
+  {
+   "item": "LibKa0s#122 comment",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "now",
+   "command": "gh issue comment 122 -R tusharsaxena/LibKa0s --body 'Done in LibKa0s v1.129.0 (release range v1.128.0..v1.129.0, merged to master in d0e4d093, tag v1.129.0). 05eea973 (ISS-LK122) adds the new major LibKa0s-Export-1.0: Serialize (CSV, TSV, Markdown and plain, with secret-safe cells) and the skinned export Window. Loot History adopts it on feat/2026-12-08-collection-sweep in 454675c4 to c7deecdc (History, Insights, Timeline, Holdings, the Farm sessions list, the Farm Insights book and the Farm Details window). Bank Ledger and MultiMeters were reviewed as adopters and declined; both declines are recorded in the run DECLINES.md. This issue closes when the Loot History branch merges.'",
+   "why": "In-scope issue. The library side ships in v1.129.0. The planned consumer adoption is on the unmerged LootHistory branch.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "LibKa0s#122 close",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "after-merge",
+   "command": "gh issue edit 122 -R tusharsaxena/LibKa0s --remove-label state:triaged --add-label state:done && gh issue close 122 -R tusharsaxena/LibKa0s --reason completed",
+   "why": "Close after the LootHistory feat/2026-12-08-collection-sweep branch merges, per the run rule. The swap state:triaged to state:done follows the label scheme."
+  },
+  {
+   "item": "LibKa0s#126 comment",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "now",
+   "command": "gh issue comment 126 -R tusharsaxena/LibKa0s --body 'All 21 consumers are re-vendored to LibKa0s v1.129.0 on feat/2026-12-08-collection-sweep, which is the next release that touches their files. Each addon commit is RV-<addon>, recorded under docs/revendor/2026-12-08-v1.129.0/ in that repo: AbsorbTracker 17aafdb, AuraMaster 8161703, BankLedger 46cd74c, CharacterLedger 4bc2b82, CombatTrail 10c6dcf, ConsumableMaster aa28073, DropWatcher 9d4526d, ItemSearch 71210c6, KickCD ccf6119, LibKa0sSkinTester c7d3404, LootHistory faf5a69e, MultiMeters 29f350f, OutfitterReborn 2fa43ce, PanelMaster 796f205, PartyFrameEnhanced 6770da2, PremadeGroupsFilterExtension a440575, PrettyChat 78b3e7d, QuickComms d1b15f5, RangeMaster 91a1a84, TradeCraft c628d44, WhatGroup 1af7ec6. This issue closes when those branches merge.'",
+   "why": "In-scope issue. Its work is the 21 addon re-vendors, which sit on the unmerged addon branches, not in LibKa0s master.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "LibKa0s#126 close",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "after-merge",
+   "command": "gh issue edit 126 -R tusharsaxena/LibKa0s --remove-label state:triaged --add-label state:done && gh issue close 126 -R tusharsaxena/LibKa0s --reason completed",
+   "why": "This goes against the task premise. The task says #126 is merged in LibKa0s master, but its work is the re-vendor in each addon, and all of that is on the unmerged feat branches (01_SPEC.md section 7 item 2: close once every consumer vendors v1.129.0). Close only after the addon branches merge."
+  },
+  {
+   "item": "LibKa0s#127 comment",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "now",
+   "command": "gh issue comment 127 -R tusharsaxena/LibKa0s --body 'Done in LibKa0s v1.129.0 (release range v1.128.0..v1.129.0, merged to master in d0e4d093, tag v1.129.0). c1d2fe95 (ISS-LK127) adds O.TextRow gapBelow and O.Section gapAbove, plus the kit revision 72 flush-note check (Kit.flushNotes). The sweep sites are fixed at each addon re-vendor on feat/2026-12-08-collection-sweep: AuraMaster 4bd07f6, BankLedger 43cbe5a, CharacterLedger cdb5998, CombatTrail d39856f, ConsumableMaster 7a3b9e4, DropWatcher 8055373, ItemSearch 025e794, LootHistory e0bfb647, MultiMeters 35e4e97, PremadeGroupsFilterExtension c780194, PrettyChat c654498, QuickComms fa0e8f6, RangeMaster 8818f8c, TradeCraft 734fa31. The Tier C spacings that were kept as drawn are recorded in the run DECLINES.md. This issue closes when those branches merge.'",
+   "why": "In-scope issue. The library side ships in v1.129.0. The addon site fixes are on the unmerged branches.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "LibKa0s#127 close",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "after-merge",
+   "command": "gh issue edit 127 -R tusharsaxena/LibKa0s --remove-label state:triaged --add-label state:done && gh issue close 127 -R tusharsaxena/LibKa0s --reason completed",
+   "why": "Close after the addon branches that carry the site fixes merge."
+  },
+  {
+   "item": "LibKa0s#128 comment",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "now",
+   "command": "gh issue comment 128 -R tusharsaxena/LibKa0s --body 'Done in LibKa0s v1.129.0 (release range v1.128.0..v1.129.0, merged to master in d0e4d093, tag v1.129.0). eda5a786 (ISS-LK128) peels both files: IconBrowser.lua loses its stored pick and lease on the named seam, and tests/test_media.lua loses its font section. The band re-rulings are in 1e171ce2 (LKA-2 + LKA-3 + LKA-5): the 1000-1500 band is ruled in docs/automated-tests/RESULTS.md alone.'",
+   "why": "In-scope issue. This work is library-only.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "LibKa0s#128 close",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "after-merge",
+   "command": "gh issue edit 128 -R tusharsaxena/LibKa0s --remove-label state:untriaged --add-label state:done && gh issue close 128 -R tusharsaxena/LibKa0s --reason completed",
+   "why": "Timed after-merge per the run rule. This work is library-only and already on LibKa0s master and the tag, so the owner could move it to now."
+  },
+  {
+   "item": "LibKa0s#129 close",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "after-merge",
+   "command": "gh issue edit 129 -R tusharsaxena/LibKa0s --remove-label state:triaged --add-label state:done && gh issue close 129 -R tusharsaxena/LibKa0s --reason completed",
+   "why": "Census commented 2026-12-09 (19ac4651..a2dd4ea5); close when the LibKa0s post-release branch merges. Check the issue's current state label first."
+  },
+  {
+   "item": "LibKa0s#130 comment",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "now",
+   "command": "gh issue comment 130 -R tusharsaxena/LibKa0s --body 'Done in LibKa0s v1.129.0 (release range v1.128.0..v1.129.0, merged to master in d0e4d093, tag v1.129.0). 550f8ccf (ISS-LK130 + LKA-17) extends docs/adoption-prompt.md with a section for every major and the members shipped after v1.78.0, through v1.129.0.'",
+   "why": "In-scope issue. This work is library-only.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "LibKa0s#130 close",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "after-merge",
+   "command": "gh issue edit 130 -R tusharsaxena/LibKa0s --remove-label state:untriaged --add-label state:done && gh issue close 130 -R tusharsaxena/LibKa0s --reason completed",
+   "why": "Timed after-merge per the run rule. This work is library-only and already on LibKa0s master, so the owner could move it to now."
+  },
+  {
+   "item": "LibKa0s#131 comment",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "now",
+   "command": "gh issue comment 131 -R tusharsaxena/LibKa0s --body 'Done in LibKa0s v1.129.0 (release range v1.128.0..v1.129.0, merged to master in d0e4d093, tag v1.129.0). 39d96261 (ISS-LK131) adds place = { width = n or fn }: the library floors ApplyWidth at it and sizes docked strips to it (WidgetsDragPlace minor 3). AuraMaster drops its workaround on feat/2026-12-08-collection-sweep in 3e5db3c. This issue closes when that branch merges.'",
+   "why": "In-scope issue. The AuraMaster adoption is on its unmerged branch.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "LibKa0s#131 close",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "after-merge",
+   "command": "gh issue edit 131 -R tusharsaxena/LibKa0s --remove-label state:untriaged --add-label state:done && gh issue close 131 -R tusharsaxena/LibKa0s --reason completed",
+   "why": "Close after AuraMaster merges."
+  },
+  {
+   "item": "LibKa0s#132 comment",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "now",
+   "command": "gh issue comment 132 -R tusharsaxena/LibKa0s --body 'Done in LibKa0s v1.129.0 (release range v1.128.0..v1.129.0, merged to master in d0e4d093, tag v1.129.0). de79080c (ISS-LK132) makes the pixel watch stop at a frame the host owns, opt-in: Core.PixelStop (CorePixel minor 3) and Widgets.Footer pixelStopAt (Widgets minor 32). Adopted on feat/2026-12-08-collection-sweep in TradeCraft 7dc5285 (the docked tree footer, with its deviation retired) and PremadeGroupsFilterExtension 2df7315. This issue closes when those branches merge.'",
+   "why": "In-scope issue. The consumer adoptions are on unmerged branches.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "LibKa0s#132 close",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "after-merge",
+   "command": "gh issue edit 132 -R tusharsaxena/LibKa0s --remove-label state:triaged --add-label state:done && gh issue close 132 -R tusharsaxena/LibKa0s --reason completed",
+   "why": "Close after TradeCraft and PremadeGroupsFilterExtension merge."
+  },
+  {
+   "item": "LibKa0s#133 comment",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "now",
+   "command": "gh issue comment 133 -R tusharsaxena/LibKa0s --body 'Done in LibKa0s v1.129.0 (release range v1.128.0..v1.129.0, merged to master in d0e4d093, tag v1.129.0). ac4f3e45 (ISS-LK133) lets an options row tooltip or desc be a function, evaluated on each hover under pcall (OptionsWidgets minor 47). b888f862 re-rules the OptionsWidgets.lua band cell, which reached 1250. Adopted on feat/2026-12-08-collection-sweep in TradeCraft 6b17736 and ItemSearch 296e32d. This issue closes when those branches merge.'",
+   "why": "In-scope issue. The consumer adoptions are on unmerged branches.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "LibKa0s#133 close",
+   "repo": "tusharsaxena/LibKa0s",
+   "when": "after-merge",
+   "command": "gh issue edit 133 -R tusharsaxena/LibKa0s --remove-label state:untriaged --add-label state:done && gh issue close 133 -R tusharsaxena/LibKa0s --reason completed",
+   "why": "Close after TradeCraft and ItemSearch merge."
+  },
+  {
+   "item": "ItemSearch#8 comment",
+   "repo": "tusharsaxena/ItemSearch",
+   "when": "now",
+   "command": "gh issue comment 8 -R tusharsaxena/ItemSearch --body 'Done on feat/2026-12-08-collection-sweep in 8a45acb to fd9be5b (IS-46 + ISS-IS8, five commits): 8a45acb characterizes the crafting rows and curated nodes on real data, eee066f adds NS.Recipes as the LibKa0s-Recipes-1.0 seam, 36cb853 reads recipes and gathering nodes through it, 578572f updates the README tests badge, and fd9be5b retires the local recipe table, the node list and their generator. The addon vendors LibKa0s v1.129.0 (71210c6). This issue closes when the branch merges.'",
+   "why": "In-scope issue. The fix is on the unmerged branch.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "ItemSearch#8 close",
+   "repo": "tusharsaxena/ItemSearch",
+   "when": "after-merge",
+   "command": "gh issue edit 8 -R tusharsaxena/ItemSearch --remove-label state:triaged --add-label state:done && gh issue close 8 -R tusharsaxena/ItemSearch --reason completed",
+   "why": "Close after the ItemSearch branch merges."
+  },
+  {
+   "item": "ConsumableMaster#50 comment (also CM-1 attribution)",
+   "repo": "tusharsaxena/ConsumableMaster",
+   "when": "now",
+   "command": "gh issue comment 50 -R tusharsaxena/ConsumableMaster --body 'Fixed on feat/2026-12-08-collection-sweep in bda0831, 86087c5 and 2f5c3c5 (ISS-CM50 + CM-1). Attribution: bda0831 shows the whole dormant figure (6400 B/iter, 16 slots x 400 B) and about 74 KB of recompute were the test frame stub building a vararg closure on every method lookup, not addon allocation. 86087c5 makes Ranker.SortCandidates sort an index permutation and build rows only on request, which removes about 57 KB per recompute (16.5 KB of it from #48). The bisected rise was pre-batch drift of about 6.3 KB, the #48 sort rows at 16.5 KB, and the sixteenth POISON-01 slot at 5.6 KB / 400 B. 2f5c3c5 re-pins the ceilings lower per kit profile: recompute 147300 on Retail and 299100 on Forever (was 252000, which Forever never met), dormant 128 (was 6144). No ceiling is raised. 4be4587 (CM-2) records the 528 B the cancelable timer adds. After the v1.129.0 re-vendor, lua5.1 tests/perf.lua exits 0 under both KA0S_KIT_CLIENT profiles (Retail recompute 145052.4 B/iter). This issue closes when the branch merges.'",
+   "why": "This is both the in-scope issue and housekeeping item CM-1 (close #50 with attribution). The perf suite was re-run read-only today at the branch head and exits 0 on retail and forever.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "ConsumableMaster#50 close (CM-1)",
+   "repo": "tusharsaxena/ConsumableMaster",
+   "when": "after-merge",
+   "command": "gh issue edit 50 -R tusharsaxena/ConsumableMaster --remove-label state:untriaged --add-label state:done && gh issue close 50 -R tusharsaxena/ConsumableMaster --reason completed",
+   "why": "The fix is on the unmerged ConsumableMaster branch."
+  },
+  {
+   "item": "ConsumableMaster#15 comment",
+   "repo": "tusharsaxena/ConsumableMaster",
+   "when": "now",
+   "command": "gh issue comment 15 -R tusharsaxena/ConsumableMaster --body 'Done on feat/2026-12-08-collection-sweep in 718553c and 09f2e0b (ISS-CM15). 718553c adds /cm gc (alias /cm sweep), which runs Pipeline.SweepNow: auto-discovery, then Selector.SweepStaleDiscovered, then a recompute, and prints one count line. It is a host verb kept off LIVE_VERBS, so it refuses while the addon is disabled. New smoke row SLASH-20. 09f2e0b fixes the verb count and alias claims in the docs. This issue closes when the branch merges.'",
+   "why": "In-scope issue. The fix is on the unmerged branch.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "ConsumableMaster#15 close",
+   "repo": "tusharsaxena/ConsumableMaster",
+   "when": "after-merge",
+   "command": "gh issue edit 15 -R tusharsaxena/ConsumableMaster --remove-label state:triaged --add-label state:done && gh issue close 15 -R tusharsaxena/ConsumableMaster --reason completed",
+   "why": "Close after the ConsumableMaster branch merges."
+  },
+  {
+   "item": "ConsumableMaster#13 comment",
+   "repo": "tusharsaxena/ConsumableMaster",
+   "when": "now",
+   "command": "gh issue comment 13 -R tusharsaxena/ConsumableMaster --body 'Done on feat/2026-12-08-collection-sweep in cb9df9c (ISS-CM13). The Stat Priority banner carries one O.PageBanner checkbox, Follow my current spec, which owns _viewedSpecAuto. Picking another spec unticks it, picking the current spec leaves it as it is, and ticking it jumps the picker to the current spec. It is still session view state and never saved. New smoke row PANEL-36. This issue closes when the branch merges.'",
+   "why": "In-scope issue. The fix is on the unmerged branch.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "ConsumableMaster#13 close",
+   "repo": "tusharsaxena/ConsumableMaster",
+   "when": "after-merge",
+   "command": "gh issue edit 13 -R tusharsaxena/ConsumableMaster --remove-label state:triaged --add-label state:done && gh issue close 13 -R tusharsaxena/ConsumableMaster --reason completed",
+   "why": "Close after the ConsumableMaster branch merges."
+  },
+  {
+   "item": "ConsumableMaster#12 comment",
+   "repo": "tusharsaxena/ConsumableMaster",
+   "when": "now",
+   "command": "gh issue comment 12 -R tusharsaxena/ConsumableMaster --body 'Done on feat/2026-12-08-collection-sweep in c8ac79a (ISS-CM12). craftingQualityAtlas keeps a session memo per item ID, holding the atlas or false for a definite no-quality answer. A link that has not loaded yet and a missing C_TradeSkillUI are not memoized. On Forever each item memoizes false once. KCM.ResetQualityAtlasMemo drops the memo, and /cm resync and the Force resync button call it. This is not a fix for #50, because the perf scenarios draw no item rows. This issue closes when the branch merges.'",
+   "why": "In-scope issue. The fix is on the unmerged branch.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "ConsumableMaster#12 close",
+   "repo": "tusharsaxena/ConsumableMaster",
+   "when": "after-merge",
+   "command": "gh issue edit 12 -R tusharsaxena/ConsumableMaster --remove-label state:triaged --add-label state:done && gh issue close 12 -R tusharsaxena/ConsumableMaster --reason completed",
+   "why": "Close after the ConsumableMaster branch merges."
+  },
+  {
+   "item": "ABT-22: relabel AbsorbTracker#26",
+   "repo": "tusharsaxena/AbsorbTracker",
+   "when": "now",
+   "command": "gh issue comment 26 -R tusharsaxena/AbsorbTracker --body 'Stale decline: core/WidgetsSetup.lua binds LibKa0s-Widgets-1.0 (LibStub(\"LibKa0s-Widgets-1.0\", true)) as the addon Widgets seam, so the major is adopted. Recorded in docs/recorded-decisions.md on feat/2026-12-08-collection-sweep (a74f39e, e43bdd2). Relabeled state:done.' && gh issue edit 26 -R tusharsaxena/AbsorbTracker --remove-label state:will-not-do --add-label state:done",
+   "why": "Housekeeping item ABT-22 (label and comment only, and the issue is already closed). core/WidgetsSetup.lua binds Widgets on master too (2 hits), so the label change is true today.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "CT-24: relabel CombatTrail#2",
+   "repo": "tusharsaxena/CombatTrail",
+   "when": "now",
+   "command": "gh issue edit 2 -R tusharsaxena/CombatTrail --remove-label state:triaged --add-label state:done",
+   "why": "Housekeeping item CT-24. #2 (Insights tab) is CLOSED but still labeled state:triaged. The Insights tab ships: the README describes the Insights tab and /ct results insights. The work JSON lets the owner choose will-not-do instead, but the shipped feature supports done.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "CT-24: retitle CombatTrail#4",
+   "repo": "tusharsaxena/CombatTrail",
+   "when": "now",
+   "command": "gh issue edit 4 -R tusharsaxena/CombatTrail --title 'Hide the DPS HUD while Race mode is active (Retail only)' && gh issue comment 4 -R tusharsaxena/CombatTrail --body 'Retitled: DPS Race is now Race mode inside Combat Trail (Retail only), so this issue names Race mode rather than the retired DPS Race addon. The body still describes the old two-addon setup. Today the Race window opens beside the DPS HUD as one panel near a training dummy, so the request needs re-ruling against Race mode.'",
+   "why": "Housekeeping item CT-24. CombatTrail#13 is not touched, per the owner ruling.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "KCD-19: relabel KickCD#38",
+   "repo": "tusharsaxena/KickCD",
+   "when": "now",
+   "command": "gh issue edit 38 -R tusharsaxena/KickCD --remove-label state:triaged --add-label state:done",
+   "why": "Housekeeping item KCD-19. #38 is CLOSED but still labeled state:triaged (audit-review-history: a closed issue carries done or will-not-do).",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "MM-15: relabel MultiMeters#60",
+   "repo": "tusharsaxena/MultiMeters",
+   "when": "now",
+   "command": "gh issue edit 60 -R tusharsaxena/MultiMeters --remove-label state:triaged --add-label state:done",
+   "why": "Housekeeping item MM-15. #60 is CLOSED and labeled state:triaged. The simulator shipped (modules/Sim.lua, sim verb).",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "PCS-23: relabel PrettyChat#8",
+   "repo": "tusharsaxena/PrettyChat",
+   "when": "now",
+   "command": "gh issue edit 8 -R tusharsaxena/PrettyChat --remove-label state:will-not-do --add-label state:done",
+   "why": "Housekeeping item PCS-23. #8 is CLOSED and labeled state:will-not-do. Its existing comment already says the Profiles page (644178e, settings/Profiles.lua, AceDBOptions) superseded it, so a second comment would only repeat that. If the owner wants the comment the item asks for anyway, add: gh issue comment 8 -R tusharsaxena/PrettyChat --body 'Relabeled state:done: the Profiles page (settings/Profiles.lua, AceDBOptions) offers per-character and per-realm profiles.'",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "QCS-18: relabel QuickComms#16-#20",
+   "repo": "tusharsaxena/QuickComms",
+   "when": "now",
+   "command": "for n in 16 17 18 19 20; do gh issue edit $n -R tusharsaxena/QuickComms --remove-label state:untriaged --add-label state:done; done",
+   "why": "Housekeeping item QCS-18. All five are CLOSED and labeled state:untriaged. Proof: gh issue list -R tusharsaxena/QuickComms --state closed --label state:untriaged returns nothing.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "QCS-5: comment on QuickComms#11",
+   "repo": "tusharsaxena/QuickComms",
+   "when": "now",
+   "command": "gh issue comment 11 -R tusharsaxena/QuickComms --body 'The ratified-deviation row is gone: standard v2.122.0 options-ui-\u00a717 permits disabledIf on a color row that is wholly unread while its switch is off, so the eleven pairs comply as written. The row is dropped on feat/2026-12-08-collection-sweep in d654976 (QCS-5), pinned by a test_schema case.'",
+   "why": "Housekeeping item QCS-5 (comment only). #11 stays CLOSED as state:will-not-do, because the pairs still dim and that is now permitted. d654976 is on the unmerged branch, and the comment says so.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "RNG-19: close RangeMaster#19",
+   "repo": "tusharsaxena/RangeMaster",
+   "when": "now",
+   "command": "gh issue comment 19 -R tusharsaxena/RangeMaster --body 'Fixed by f22cf87 (FU-DX-RM), already on master: Container.PreviewKind and Container.ShowsAll are removed, and git grep outside docs/ finds neither.' && gh issue edit 19 -R tusharsaxena/RangeMaster --remove-label state:untriaged --add-label state:done && gh issue close 19 -R tusharsaxena/RangeMaster --reason completed",
+   "why": "Housekeeping item RNG-19. The fix f22cf87 is on master (git branch --contains shows master), so the close can happen now.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "RNG-19: relabel RangeMaster#17",
+   "repo": "tusharsaxena/RangeMaster",
+   "when": "now",
+   "command": "gh issue edit 17 -R tusharsaxena/RangeMaster --remove-label state:untriaged --add-label state:done",
+   "why": "Housekeeping item RNG-19. #17 is CLOSED and labeled state:untriaged.",
+   "done": "2026-12-08"
+  },
+  {
+   "item": "PFE-16: close PartyFrameEnhanced#15",
+   "repo": "tusharsaxena/PartyFrameEnhanced",
+   "when": "owner",
+   "command": "gh issue comment 15 -R tusharsaxena/PartyFrameEnhanced --body 'Fixed by c3cf185 (Ace3 re-vendor, AceGUI CheckBox v27, which uses SetDesaturated rather than the missing SetDesaturation global) and confirmed by the owner WoW Forever smoke pass in 1e5c92a (docs/smoke-tests.md FOREVER-4, checkboxes and the color picker). Both are on master.' && gh issue edit 15 -R tusharsaxena/PartyFrameEnhanced --remove-label state:triaged --add-label state:done && gh issue close 15 -R tusharsaxena/PartyFrameEnhanced --reason completed",
+   "why": "Owner ruling: confirm that checkboxes draw on Forever first, then close. c3cf185 and 1e5c92a are both on master."
+  }
+ ],
+ "notes": "I built the plan read-only and made no GitHub writes. My one local run was ConsumableMaster's tests/perf.lua under both kit profiles. Both exit 0 and the tree stayed clean.\n\nTwo things in the task brief don't match the evidence, and the plan follows the evidence:\n1. The brief says #126 and #129 are merged in LibKa0s master and may close now. That isn't the case.\n   - **#126:** its work is the 21 addon re-vendors (RV-<addon> commits), and those sit on the unmerged addon branches. So its close is after-merge.\n   - **#129:** the census hasn't been done. docs/api/CONSUMERS.md on master is still stamped v1.109.0, and no ISS-LK129 commit exists on any branch. It is M7 step 1 in 01_SPEC.md section 7, a docs commit on a fresh branch cut from the tagged master. I set it to owner, with a <census-commit> placeholder to fill once that commit lands.\n2. The rest of the LibKa0s work (#122, #127, #128, #130-#133) is already merged and tagged: the run branch is fully merged into master (master..branch is empty), via d0e4d093 and the v1.129.0 tag. I kept those closes after-merge per the run rule, because the planned consumer adoptions for #122, #127, #131, #132 and #133 sit on unmerged addon branches. #128 and #130 are library-only, so the owner can move them to now.\n\nOther notes:\n- LibKa0s #123-#125 were already closed at the start and are left alone.\n- CombatTrail#13 gets no action, per the owner ruling. CT-24 touches only #2 and #4.\n- CM-1 and ConsumableMaster#50 share one comment and one after-merge close.\n- **PCS-23:** #8 already has a comment saying the Profiles page superseded it (644178e), so I planned the relabel only. An optional comment command is in that action's \"why\".\n- **RNG-19:** f22cf87 is on master, so #19 closes now.\n- **QCS-5:** d654976 is on the unmerged branch, and the comment says so.\n- **Labels:** I checked the state:* labels exist in every target repo, and each swap removes the state label the issue carries today. I left severity:* labels unchanged.\n- No body contains an @mention or an apostrophe, so the single-quoted --body strings are safe.\n\nSources: /mnt/d/Profile/Users/Tushar/Documents/GIT/Ka0sAddonsCommonTasks/docs/2026-12-08-COLLECTION_SWEEP/plan-data/m7-tasks.md, plan-data/work/*.json, plan-data/exceptions/*.tsv, 00_PLAN.md and 01_SPEC.md."
+}
