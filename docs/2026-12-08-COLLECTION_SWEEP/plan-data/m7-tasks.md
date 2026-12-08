@@ -14,3 +14,10 @@ Each is done in M7, either by the lead inline or by an M7 agent.
   confirm on Forever first).
 - **dev-copilot plugin.** `wow-revendor-libka0s` says declines are filed as issues. Owed upstream, and
   reported to the owner, not changed here.
+- **LibKa0s M3 review nits** (verdict pass; not applied at the release). Fix them on the ISS-LK129 census branch:
+  NIT-1 is the `docs/automated-tests/RESULTS.md` IconBrowser Disposition cell. Make it read 1205 -> 1052 at the #128
+  peel, and 1104 after LIB-ORB-17/LIB-QCS-15, both in minor 4. Its trigger counts from minor 5.
+  NIT-2 is CLAUDE.md's "Out of the band" sizes. Slash.lua is 958, not 922. DebugLog.lua is 732, not 727. Or point the
+  paragraph at RESULTS.md instead.
+- **LibKa0s README names standard v2.128.0.** That version is on master only after the WowAddonStandards branch merges,
+  so merge WowAddonStandards first at finalize.
