@@ -9,8 +9,8 @@ The owner asked for this, run under ultracode as a checkpointed, resumable run:
 
 Branch in every touched repo: `feat/2026-12-08-collection-sweep`.
 
-**Status: M1 (discovery) in progress.** The spec and the item list are written after M1 and replace this
-section.
+**Status:** M0, M1 and M2 are done. The spec is [`01_SPEC.md`](01_SPEC.md); the items are
+`plan-data/items.tsv` (483). Progress: `bash plan-data/resume-state.sh`.
 
 ## Scope
 
@@ -54,13 +54,15 @@ section.
 
 ## Milestones
 
-| ID | What | Checkpoint |
-|---|---|---|
-| M0 | Branches, `CS-00` | done (see `checkpoints.tsv`) |
-| M1 | Discovery: an audit and a review per repo (22), each collated and verified; one analysis per issue | Bundles committed per repo; `inputs/` written |
-| M2 | Spec and plan: `01_SPEC.md`, `plan-data/items.tsv` | Committed here |
-| M3 | LibKa0s: the issues, its own audit and review fixes, release v1.129.0 (merge and tag pre-authorized) | Tag pushed |
-| M4 | WowAddonStandards v2.128.0, if any finding routes to it | Pushed (branch) |
-| M5 | Re-vendor LibKa0s v1.129.0 into all 21 addons, with adoptions | Pushed (branches) |
-| M6 | Addon findings and addon issues, per repo | Pushed (branches) |
-| M7 | Final gate, smoke list, report | Owner go-ahead, then finalize and clean up |
+| ID | What | Runs | Checkpoint |
+|---|---|---|---|
+| M0 | Branches, `CS-00` | done | `checkpoints.tsv` |
+| M1 | Discovery: an audit and a review per repo (22), collated and verified; 12 issue analyses | done | `CS-D-<repo>` commits; `inputs/` |
+| M2 | Spec and plan: `01_SPEC.md`, `plan-data/items.tsv` | done | Committed here |
+| M3 | LibKa0s v1.129.0: the issues, the `LIB-*` items, its own findings, then the release (merge and tag pre-authorized) | serial, alongside M4 and M5 | Tag pushed |
+| M4 | WowAddonStandards v2.128.0 (STD-128) | alongside M3 and M5 | Branch pushed |
+| M5 | Addon findings and addon issues that do not need the library (398) | one executor per repo, alongside M3 | Branches pushed |
+| M6 | Re-vendor v1.129.0 into all 21 addons, the mandated and lead-decided adoptions, the library-dependent items | after the tag | Branches pushed |
+| M7 | Census (#129), #126, final gates, smoke list, report; then the owner's go-ahead, finalize and clean-up | last | Owner |
+
+The second batch of owner rulings (CL-2, DW-5/DW-17, CombatTrail#13) is in `01_SPEC.md` §2.

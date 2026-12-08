@@ -1,0 +1,263 @@
+{
+  "repo": "PartyFrameEnhanced",
+  "auditDir": "/mnt/d/Profile/Users/Tushar/Documents/GIT/PartyFrameEnhanced/docs/audits/2026-12-08",
+  "reviewDir": "/mnt/d/Profile/Users/Tushar/Documents/GIT/PartyFrameEnhanced/docs/reviews/2026-12-08",
+  "gate": "HEAD e5d77c5, standard v2.127.0. luacheck: 0 warnings / 0 errors in 94 files. Headless suite Retail: 687 passed / 0 failed / 1 skipped (688). Forever (KA0S_KIT_CLIENT=forever): 687 / 0 / 1 (688). Inventory total 687 on both, matching docs/test-cases.md and the README badge. Offline perf (tests/perf.lua) exit 0 on both clients, every ceiling held. Complexity (kit rev 68): 0 warnings, max CCN 14, 2278 functions. Vendor sync for libs/LibKa0s and tests/_kit is clean against v1.124.1. The collator re-read the review's scratch outputs (run_retail.txt, run_forever.txt, luacheck.txt, perf_*.txt), and they agree.",
+  "findings": [
+    {
+      "id": "PFE-1",
+      "origin": "both (audit:PFE-32, review:F-007 part 2)",
+      "severity": "medium",
+      "kind": "must",
+      "route": "addon",
+      "title": "Four uncancelable C_Timer.After one-shots can fire after stand-down (skin-notice combat retry plus three Providers follow-ups)",
+      "evidence": "core/SkinSetup.lua:404-408: `_G.C_Timer.After(NOTICE_RETRY, function() noticeWaiting = false; NS.MaybeShowSkinNotice() end)` returns no handle. Its re-entry hits the stood-down branch at :397-399, `O.SkinNotice(nil, noticeStore, true)`, and noticeStore.set (:391) writes `db.global.skinNotice`. NS.HideSkinPicker (:338-353), the stand-down entry called from core/PartyFrameEnhanced.lua:195, never touches the retry. modules/Providers.lua:60 `C_Timer.After(0, runScheduled)`, plus :71 and :72, the 0.1 s and 0.5 s burst follow-ups. Providers:Suspend (:398-404) only flips flags. slash-commands-§7 (v2.127.0) names this exact SkinSetup retry as the measured case and requires that the timer be cancelable and canceled at stand-down.",
+      "fix": "core/SkinSetup.lua: arm the retry with `NS.addon:ScheduleTimer` (AceTimer), falling back to `C_Timer.NewTimer`, and keep the handle in a local. Add `dropNoticeTimer()`, which cancels the handle and resets `noticeWaiting`, and call it from NS.HideSkinPicker beside dropPickerTimer(). modules/Providers.lua: replace the three `C_Timer.After` calls with `C_Timer.NewTimer` handles kept in locals, cancel all three in Providers:Suspend, and keep `scheduled` meaning 'queued'. Test (write it first, red on today's code): in tests/test_disabled.lua, arm Providers.Request, a burst and the combat notice retry (mock InCombatLockdown true), then disable WITHOUT settle() and assert `#mocks.__timers() == 0`. Add a sibling case that asserts `db.global.skinNotice` is unchanged after a full settle. Then add one line to docs/ARCHITECTURE.md 'The disabled state is total' and to docs/data-flow.md.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-2",
+      "origin": "audit:PFE-32a",
+      "severity": "low",
+      "kind": "test",
+      "route": "addon",
+      "title": "Disabled-state step 4 cannot go red for a C_Timer.After armed before the disable",
+      "evidence": "tests/test_disabled.lua:26 `local function settle() while mocks.__fireTimers() > 0 do end end`. :70 `local function enable(on) NS.SetByPath(\"enabled\", on) settle() end` drains every pending one-shot straight after the disable. The step-4 case at :121-128 then asserts `#mocks.__timers() == 0` on an already-empty queue. No case drives the combat notice path.",
+      "fix": "Add a disable helper that skips settle(), or one case that arms the timers and asserts before settling (the case in PFE-1). Record its red-under line: a C_Timer.After armed before the disable. Regenerate docs/test-cases.md and the README badge for the new count.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-3",
+      "origin": "review:F-001",
+      "severity": "medium",
+      "kind": "should",
+      "route": "addon",
+      "title": "Truth tests on possibly secret cast, name, health and marker values where the vendored catalog says to compare with nil",
+      "evidence": "core/Compat.lua:98 `if name then` and :100 `if not cname then` (UnitCastingInfo/UnitChannelInfo name, documented at :92-93 as possibly secret). core/Compat.lua:210 `if ok and index and ...` (GetRaidTargetIndex, 'may be secret' per :205). modules/CastBars.lua:179 `cfg.showName and name or \"\"`, :181 `texture or FALLBACK_ICON`, :229 `not UnitCastingInfo(el.unit) and not UnitChannelInfo(el.unit)`. modules/UnitButtons.lua:112-113 `local pct = showPercent and Compat.HealthPercent(token); if pct then`, where HealthPercent (core/Compat.lua:174-180) returns the raw UnitHealthPercent value. modules/UnitButtons.lua:137 `name or \"\"`. The vendored catalog, docs/midnight-quirks.md:97-98, calls a truth test on a non-boolean secret contested and says to compare with nil until it is probed. :323-325 names this addon as one of the two relying on it. Corrected: the review's modules/UnitButtons.lua:152 citation is RenderPreview, fed the placeholder L[\"Preview target\"] / L[\"Preview pet\"] (modules/TargetFrames.lua:113, modules/PetFrames.lua:55), which is never secret, so it is dropped.",
+      "fix": "Rewrite each site as a nil comparison: `if name ~= nil then`, `if cname == nil then return nil end`, `index ~= nil`, `(cfg.showName and name ~= nil) and name or \"\"`, `texture == nil and FALLBACK_ICON or texture`, `UnitCastingInfo(u) == nil and UnitChannelInfo(u) == nil`, `if pct ~= nil then`, `name == nil and \"\" or name`. Also fix the comment at core/Compat.lua:90 ('A truthiness test on the name is the one thing that is safe'). Test: add tests/test_compat.lua cases that pass `false`-free sentinel tables for the returns and assert the nil-comparison branches. A mock cannot trap a real truth test, so the closing proof is the owner's in-dungeon probe (03_SMOKE_TESTS.md, CAST-5 and UNIT-2 on 12.1.5) with zero Lua errors.",
+      "effort": "S",
+      "verdict": "corrected"
+    },
+    {
+      "id": "PFE-4",
+      "origin": "review:F-002",
+      "severity": "medium",
+      "kind": "bug",
+      "route": "addon",
+      "title": "TargetFrames and PetFrames read the outgoing profile's stripped cfg during adoptProfile's skin step and enable latch",
+      "evidence": "core/PartyFrameEnhanced.lua:330 `NS.ApplySkinChoice()` (fires OnLooksChanged) and :334 `NS.ReevaluateEnabled()` both run before :335 `publishProfile()`. modules/TargetFrames.lua:366-367 re-binds `cfg` only in the PROFILE receiver. The OnLooksChanged receiver at :383-387 runs reskinAll/recolor on the stale cfg. The same holds in modules/PetFrames.lua:225-226 and :242-246. CastBars already fixes this class with rebind() at every bulk entry (modules/CastBars.lua:60-71, R6-PF1). Line numbers are corrected by one: the review cited :331/:335/:336.",
+      "fix": "Port CastBars' rebind() into modules/TargetFrames.lua and modules/PetFrames.lua (`if cfg then cfg, gen = NS.db.profile.target, NS.db.profile.general end`) and call it at the top of reskinAll, refreshAll, syncEvents and the OnLooksChanged receiver. Test: add tests/test_profile_switch.lua cases that switch to a profile with a different skin and a non-default target/pet value (for example clickToTarget false), then assert the first reskin and refresh pass after the switch reads the NEW profile's value. Spy on ApplyClicks so no stale write is queued.",
+      "effort": "S",
+      "verdict": "corrected"
+    },
+    {
+      "id": "PFE-5",
+      "origin": "review:F-003",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "docs/midnight-quirks.md addon section says `if name then` is safe, contradicting its own vendored §2",
+      "evidence": "docs/midnight-quirks.md:349-350: 'Nil-ness of a return is never secret either, which is what makes `if name then` and the stale-bar check safe.' The vendored block at :97-98 says a truth test is contested and to compare with nil. The same claim appears in a code comment at core/Compat.lua:90.",
+      "fix": "Edit only the addon's own section, outside the vendored markers: nil-ness is never secret, so `name ~= nil` is safe, but a truth test is not (link the vendored §2 and the open probe at :323). Land it with PFE-3 so the code and the doc agree. Check: grep -n 'if name then' docs/midnight-quirks.md returns only the vendored probe text.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-6",
+      "origin": "audit:PFE-33",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "Picker close writes `owed.locked = nil` into a profile table, bypassing the single write seam",
+      "evidence": "core/SkinSetup.lua:350 `if owed and NS.db and owed ~= NS.db.profile and owed.locked == false then owed.locked = nil end`. `locked` is a schema row (settings/Schema.lua:298 writeThrough { \"enabled\", \"locked\" }; settings/Slash.lua:128 writes it through NS.SetByPath). architecture-§5 class (a).",
+      "fix": "Read the LibKa0s-Schema-1.0 API doc at v1.124.1. If it offers a write or reset against a given profile root, route :350 through it. Otherwise add a docs/ARCHITECTURE.md '## Documented deviations' row (architecture-§5; why: the seam addresses only the active profile; trigger: Schema gains a root-taking reset). Test: in tests/test_skin_picker.lua, switch profile while the picker's eye has unlocked the old one, then assert the old profile's `locked` is nil afterward and, if routed, that the seam's debug line fired.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-7",
+      "origin": "audit:PFE-34",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "`global.skinNotice` is written but named in no doc (schema.md Global block omits it)",
+      "evidence": "core/SkinSetup.lua:389-392 noticeStore.set writes `g.skinNotice`. docs/schema.md:127-131 '## Global' lists only schemaVersion and minimap. `grep -rln skinNotice docs README.md CLAUDE.md`, excluding the frozen audits/reviews/revendor folders, returns nothing. architecture-§5 class (e).",
+      "fix": "docs/schema.md: add `global.skinNotice = nil  -- number: the LibKa0s skin-notice version seen (account-wide)` to the Global block, and a bullet under '## Named non-setting state' naming the owner (core/SkinSetup.lua), the writer (noticeStore.set via O.SkinNotice) and the reader. Check: the grep above then returns docs/schema.md.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-8",
+      "origin": "audit:PFE-35",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "Documentation map Conditional table lacks Not applicable rows for known-limitations, taint and forever-probes; midnight-quirks trigger stale",
+      "evidence": "docs/ARCHITECTURE.md:628-639 (### Conditional) has no rows for known-limitations.md, taint.md or forever-probes.md, and none of the three files exists. :635 gives the midnight-quirks.md trigger as 'Always (documentation-§3)', but since v2.117.0 it is triggered when Clients includes Retail. documentation-§3 says Not applicable MUST be stated.",
+      "fix": "Add three Not applicable rows with the measured state: Known Limitations is 41 lines (trigger roughly 60), Taint Notes is 56 lines (trigger roughly 60), and Clients includes Forever but no unanswered Forever probe is recorded. Restate the midnight row's trigger as 'Clients `Retail · Forever` includes Retail (client-quirks-§1)'. Check: run the documentation-map check of the next /dev-copilot:wow-standards-audit, or confirm every Tier 2 name appears in the table.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-9",
+      "origin": "audit:PFE-36",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "Per-client features statement sits under Overview instead of Module Map",
+      "evidence": "docs/ARCHITECTURE.md:59-64 '### Per-client features' is inside '## Overview' (:8). '## Module Map' starts at :93. clients-§4 places the per-client statement in the Module Map section.",
+      "fix": "Move the subsection under '## Module Map' (15 lines, so it has room), and keep the port notes in Overview or in docs/module-map.md. Check: `grep -n '^## \\|^### Per-client' docs/ARCHITECTURE.md` shows it after Module Map.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-10",
+      "origin": "audit:PFE-37",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "Smoke INSTALL-4 still lists LibKa0s v1.91.0 minors and five of the twelve declared icons (issue #17)",
+      "evidence": "docs/smoke-tests.md:62-66 says 'v1.91.0: Core 17, ...' and lists the icons as 'clear, close, copy, eye, settings'. CLAUDE.md:43 declares twelve icons (chevron-down ... volume-high), and the vendored tag is v1.124.1. Issue #17 is OPEN. documentation-§5.",
+      "fix": "Restate INSTALL-4 against the provenance line: name the tag only, or regenerate the minors from the v1.124.1 payload. Cover all twelve declared icons and where each draws, reset its Result to pending for the owner's smoke, and close #17 in the same change.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-11",
+      "origin": "review:F-004",
+      "severity": "low",
+      "kind": "perf",
+      "route": "addon",
+      "title": "In a raid, CastBars recolors and Providers bursts on every GROUP_ROSTER_UPDATE; Units comment claims nothing is registered",
+      "evidence": "core/Units.lua:46-47: 'Solo or in a raid of any size the addon shows nothing and registers nothing.' modules/CastBars.lua:455 registers GROUP_ROSTER_UPDATE unconditionally (`if cfg then recolorAll() end`, with no InParty gate). modules/Providers.lua:353 puts GROUP_ROSTER_UPDATE in BURST_EVENTS, so each one runs burst() (:66-72): three timers and two closures, each resolve finding asleep() true (:190-192).",
+      "fix": "Gate CastBars' roster handler and burst() on Units.InParty(), or register them through the module's party-gated syncEvents. Correct the Units.lua comment to say what is still registered. Test: in tests/test_providers.lua, with IsInRaid mocked true, fire GROUP_ROSTER_UPDATE and assert no timer is armed and recolorAll does not run.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-12",
+      "origin": "audit:PFE-27",
+      "severity": "low",
+      "kind": "should",
+      "route": "addon",
+      "title": "docs/ARCHITECTURE.md hub is 675 lines against the roughly 400-line SHOULD",
+      "evidence": "`wc -l docs/ARCHITECTURE.md` = 675 (435 at the 2026-10-07 audit). Big sections: '## Skins' :430-572 (143 lines), '## The disabled state is total' :266-351 (86 lines), and Overview :8-92 with its release narrative. documentation-§3.",
+      "fix": "Cut Overview's build-status narrative to a pointer at the README Version History and docs/revendor/. Spill '## Skins' into a Tier 3 docs/skins.md registered under Addon-specific, and the disabled-state detail into docs/data-flow.md, leaving a summary and a link for each. Re-measure: under about 400 lines. Do this after PFE-1/PFE-8 land, then re-check PFE-8's line counts.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-13",
+      "origin": "review:F-006",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "docs/performance.md says castStartStop and probe overhead read 0 bytes/iter; today's run reads 0.6/0.6/1.2",
+      "evidence": "docs/performance.md:89 castStartStop '| 55 | 0 |', :94 probeOverheadOff/On '0 / 0.5', and :133 'castStartStop reads 0'. Today's tests/perf.lua (scratch perf_retail.txt and perf_forever.txt) reads castStartStop 0.6, probeOverheadOff 0.6 and probeOverheadOn 1.2 bytes/iter on both clients. All are under the 24-byte ceilings.",
+      "fix": "Refresh the table rows and the prose at :133 from a fresh `lua tests/perf.lua` run under both profiles, and state the sub-byte residue honestly rather than 'exactly 0'. If the residue is worth chasing, find the per-cycle allocation in castCycle. Check: the doc figures equal that run's output.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-14",
+      "origin": "review:F-005",
+      "severity": "low",
+      "kind": "perf",
+      "route": "addon",
+      "title": "RangeFade restack recursively walks the party frame subtree, allocating a closure and a table per descendant, unmeasured",
+      "evidence": "modules/RangeFade.lua:232-249 topLevel(): `seen = seen or {}` and `pcall(function() return { frame:GetChildren() } end)` per frame, recursively. It is called from StackFor (:281) for each of five units in restack (:307-325), which runs on LAYOUT, VISIBILITY, PROFILE and general/master CONFIG (:408-413), through syncStrata (:328-330). No tests/perf.lua scenario covers it.",
+      "fix": "First add a `restackUnchanged` scenario to tests/perf.lua with a mocked subtree of realistic depth, and record bytes/iter. If it is material, cache each unit's top level per layout generation, or use `pcall(frame.GetChildren, frame)` with select('#') iteration to drop the closure and table. Update docs/performance.md with the figure.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-15",
+      "origin": "review:F-008",
+      "severity": "low",
+      "kind": "should",
+      "route": "addon",
+      "title": "Vendored LibKa0s v1.124.1 is overridden at runtime by LootHistory/TradeCraft's newer minors (DIAG_MINOR 16, Feed 5, ForeverDB 5)",
+      "evidence": "PartyFrameEnhanced/libs/LibKa0s/DebugLogDiagnostics.lua:50 `local DIAG_MINOR = 15` vs LootHistory/libs/LibKa0s/DebugLogDiagnostics.lua:50 `= 16`. The review's class-2 loop shows Feed 4→5, ForeverDB 4→5 and Recipes absent→1 in LootHistory and TradeCraft. LibStub admits the higher minor whatever the load order.",
+      "fix": "As part of the collection sweep, re-vendor libs/LibKa0s and tests/_kit to the sweep's tag with /dev-copilot:wow-revendor-libka0s, as its own commit with the CLAUDE.md provenance line rolled. Never hand-edit libs/. Check: test_vendor_sync green, and the class-2 loop shows one line across the roster.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-16",
+      "origin": "audit:PFE-38",
+      "severity": "low",
+      "kind": "nit",
+      "route": "owner-decision",
+      "title": "Issue #15 (Forever settings Lua errors) is still open though its cause was fixed in c3cf185",
+      "evidence": "`gh issue view 15` returns OPEN. libs/AceGUI-3.0/widgets/AceGUIWidget-CheckBox.lua:4 is `\"CheckBox\", 27`, with 0 `SetDesaturation` calls (it uses SetDesaturated), arrived with c3cf185. The owner's Forever smoke passed in 1e5c92a.",
+      "fix": "Owner confirms checkboxes draw on Forever, then closes #15 as state:done citing c3cf185 and 1e5c92a.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-17",
+      "origin": "audit:PFE-28",
+      "severity": "low",
+      "kind": "nit",
+      "route": "owner-decision",
+      "title": "Deviation register row 1 still reads 'pending the owner's ratification', and its cited rule changed in v2.127.0",
+      "evidence": "docs/ARCHITECTURE.md:667: the Decided cell reads '... D9 in the 2026-10-01 GitHub issue pass, pending the owner's ratification'. slash-commands-§7 widened its one-way carve-out in v2.127.0, and the row's trigger has not fired.",
+      "fix": "Owner drops 'pending the owner's ratification' (the row is the ratification) and may note the v2.127.0 widening in the row's Why. The trigger is unchanged.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-18",
+      "origin": "audit:PFE-31",
+      "severity": "low",
+      "kind": "nit",
+      "route": "addon",
+      "title": "runDebug hand-routes diagnostics/on/off instead of NS.DebugLog:DebugVerb",
+      "evidence": "settings/Slash.lua:258-270 tests `diagnostics`, then `on`/`off`, then calls Toggle. This duplicates what the library's DebugVerb answers (core/DebugLogSetup.lua stub at :90-93).",
+      "fix": "Replace the body with `if NS.DebugLog:DebugVerb(rest) then return end; NS.DebugLog:Toggle()`. Test: the existing slash tests for `/pfe debug diagnostics`, `on`, `off` and a bare `debug` stay green.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-19",
+      "origin": "audit:PFE-09",
+      "severity": "low",
+      "kind": "nit",
+      "route": "addon",
+      "title": "Newest automated-test record is 68 commits behind HEAD; next release owes the first Preview and simulation data section",
+      "evidence": "docs/automated-tests/RESULTS.md: newest bundle 20261104-042115 at a9b2e43, 68 commits behind e5d77c5 (the runner output confirms it). The last release bundle is 1.2.0 (20261009-191745). Not a defect today: the release is the checkpoint (automated-tests-§3).",
+      "fix": "Cut the next tag only from `bash tests/_kit/run-automated-tests.sh --release <v>`. Its ANALYSIS.md must include the first '## Preview and simulation data' section (preview-mode).",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "PFE-20",
+      "origin": "audit:PFE-39",
+      "severity": "low",
+      "kind": "doc",
+      "route": "standard",
+      "title": "Standard is silent on whether a hand-built unlock strip owes the settings mark (or a waiver row) a DragHandle strip owes",
+      "evidence": "modules/Anchor.lua:291-300 builds a pf.mover plate plus caption, with no settings mark and no right-click. standalone-windows ('The drag strip's marks') names Ka0s Party Frame Enhanced's holders as hand-built and binds the right-click rule only 'while it carries a settings mark'. No addon rule is broken.",
+      "fix": "Next harvest: add a sentence to standalone-windows ('The drag strip's marks') saying whether a hand-built unlock strip owes a gear or a waiver row, and ripple it to NEW_ADDON_CONTEXT.md. No addon change until then.",
+      "effort": "S",
+      "verdict": "confirmed"
+    }
+  ],
+  "refuted": [
+    {
+      "origin": "review:F-007 part 1",
+      "reason": "The claim that every combat-held picker start leaves a dead target in the bus record is wrong. libs/LibKa0s/Bus.lua:92-98 says a target is held strongly only while its record has an entry and is 'Released the moment the record empties, so a receiver its owner retires by unregistering everything leaves the bus with no Retire member needed'. The `created` table (:99-103) is weak-keyed. dropPickerDeferral's UnregisterAllEvents (core/SkinSetup.lua:322) is therefore the release. Also, MaybeShowSkinPicker reuses a live pickerTarget (:364) and only creates a new one after the old one is dropped. What remains is AceEvent's own `embeds` set, a few bytes per session: library-internal, not a defect. Part 2 of F-007 (the notice retry) is merged into PFE-1."
+    },
+    {
+      "origin": "review:F-001 (modules/UnitButtons.lua:152 citation)",
+      "reason": "UnitButtons.RenderPreview receives the localized placeholder (L[\"Preview target\"] at modules/TargetFrames.lua:113, L[\"Preview pet\"] at modules/PetFrames.lua:55), which is never secret. That one site is dropped, and the rest of F-001 survives as PFE-3."
+    },
+    {
+      "origin": "audit:PFE-08",
+      "reason": "Observation, not a defect. All 17 `§N.M` matches cite the addon's own design spec, not the standard, and the filename-§N range check finds 0 out of range. The audit itself says no fix is required."
+    }
+  ],
+  "notes": "Deduplication: audit PFE-32 and review F-007 part 2 (the same SkinSetup.lua:406 retry) are merged as PFE-1 (origin both). Everything else came from only one bundle. The review's F-001 overlaps PFE-5 (F-003) in subject, but one is code and the other is doc, so they stay separate entries meant to land together. Citation corrections: F-002's core/PartyFrameEnhanced.lua lines are :330/:334/:335, not :331/:335/:336; F-001 loses UnitButtons.lua:152. Suggested order: PFE-2 test first, then PFE-1, PFE-3 with PFE-5, PFE-4, PFE-11, PFE-6/PFE-7, then the docs pass (PFE-8, PFE-9, PFE-10, PFE-13, PFE-12 last, since it re-measures), and PFE-15 with the sweep's re-vendor commit. PFE-1, PFE-2, PFE-4 and PFE-11 each add test cases, so docs/test-cases.md and the README badge must move with them. Adoption declines: per the owner's request, none is filed as an issue or listed as a finding. The audit collated them in docs/audits/2026-12-08/02_DEVIATIONS.md, 'Owed-at-adoption and adoption-decline ledger': the W.DropRecord/ApplyDropRecord decline (2026-12-01) stands, and the v1.92.0 Forever-port deferral was resolved by W2-PF-01. That ledger sits in a frozen bundle, so if the owner wants a living list to review later, the sweep orchestrator should copy it into a living collection doc, and the reminder memory note is that orchestrator's job, not this collator's. Nothing was committed, no branch was switched, and only the output JSON was written outside this repo."
+}

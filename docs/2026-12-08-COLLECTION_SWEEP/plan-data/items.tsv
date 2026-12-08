@@ -1,0 +1,484 @@
+id	milestone	repo	severity	route	title	deps
+ABT-1	M5	AbsorbTracker	medium	addon	Skin-notice combat retry is an uncancelable C_Timer.After that survives stand-down and can write db.global.skinNotice while disabled (slash-commands-§7)	-
+ABT-2	M5	AbsorbTracker	medium	addon	Simulator does not refuse to start in combat, in an instance, or in a group; README says it 'won't start in combat' (preview-mode)	-
+ABT-3	M5	AbsorbTracker	medium	addon	Hot repaint path truth-tests absorb/max-health returns the addon's own docs call secret in combat ('x or 0'), contrary to the client-quirks-§2 interim rule	-
+ABT-4	M5	AbsorbTracker	medium	addon	tests/test_surface_parity.lua Widgets parity case is CCN 18, which blocks the release gate (automated-tests-§3, warnings == 0)	-
+ABT-5	M5	AbsorbTracker	low	addon	Perf-hold refusals are re-spelled at two sites with no shared helper; the collection line 'Not available during a performance capture.' appears nowhere (slash-commands-§7, Which refusal, by hold)	-
+ABT-6	M6	AbsorbTracker	low	libka0s	Under the perf hold alone the feature verbs lock/unlock/toggle/update run and write, because the LibKa0s-Slash-1.0 dispatcher gate reads only isEnabled	LIB-ABT-6
+ABT-7	M5	AbsorbTracker	low	addon	tests/test_disabled.lua covers conformance steps 6, 7 and 8 only in part (slash-commands-§7, testing-§12)	-
+ABT-8	M5	AbsorbTracker	low	addon	Stale options-ui-§13 register row: Behavior tab now draws two rows, yet the row, the EXEMPT entry and a code comment still claim one (audit-review-history, documentation-§3)	-
+ABT-9	M5	AbsorbTracker	low	addon	Hub Module Map (76 lines) has not spilled to docs/module-map.md, and docs/ARCHITECTURE.md is 631 lines vs the ~400 SHOULD (documentation-§3)	-
+ABT-10	M5	AbsorbTracker	low	addon	Documentation map omits Not applicable rows for known-limitations.md, taint.md and forever-probes.md (documentation-§3)	-
+ABT-11	M5	AbsorbTracker	low	owner-decision	Skin-picker preview writes the stored 'locked' schema row directly into a non-current profile, bypassing NS.SetByPath (architecture-§5)	-
+ABT-12	M5	AbsorbTracker	low	addon	db.global.skinNotice is written by this addon's store but named nowhere in docs (architecture-§5 named non-setting state)	-
+ABT-13	M6	AbsorbTracker	low	libka0s	Sim host overwrites the LibKa0s-Sim-1.0 instance's ShowPanel and finds the library panel by an unpublished global name (preview-mode, host members off the library instance)	LIB-ABT-13
+ABT-14	M5	AbsorbTracker	low	addon	LibKa0s-Sim-1.0 is adopted with a library-absent stub but has no stub-surface parity case (testing-§8)	-
+ABT-15	M5	AbsorbTracker	low	addon	Doc drift rollup: Widgets 'without a seam', undated seam/verb counts, settings-panel and PANEL-3 missing the Simulator row and Sim mode box, register-row count 17 vs 16 (documentation-§3/§5/§6)	-
+ABT-16	M5	AbsorbTracker	low	addon	docs/performance.md quotes the pre-2026-11-01 appearancePass figures (81 calls / 418.0 bytes) vs the runner's 87	-
+ABT-17	M5	AbsorbTracker	low	in-game-only	Known limitation 'Master scale may move a dragged bar' still reads 'Pending smoke check BAR-18', but BAR-18 was marked 'pass', which answers neither 'moved' nor 'stayed'	-
+ABT-18	M5	AbsorbTracker	low	addon	Perf degradation stub keeps an unread 'suspended' field and comment; the parity test still pins it only because its member grep matches a historical comment	-
+ABT-19	M5	AbsorbTracker	low	addon	Class-color background allocates a fresh table on every target/focus swap (memoized only for player)	-
+ABT-20	M5	AbsorbTracker	low	addon	Migration failure line claims 'saved settings were left as they were' though earlier profiles in the failing step were already mutated, and the pre-ladder sweep runs unguarded	-
+ABT-21	M5	AbsorbTracker	low	addon	/at profile new runs the full profile adoption twice (SetProfile then ResetProfileCounted)	-
+ABT-22	M5	AbsorbTracker	low	addon	Issue #26 still declines LibKa0s-Widgets-1.0 although core/WidgetsSetup.lua adopts it; the adoption-decline record contradicts the code	-
+AMS-1	M5	AuraMaster	medium	addon	Two C_Timer.After callbacks survive stand-down; the skin-notice retry can write db.global.skinNotice after the addon is disabled (slash-commands-§7)	-
+AMS-2	M5	AuraMaster	medium	addon	Two test bodies above CCN 15 block the next release tag; complexity record 113 commits stale	-
+AMS-3	M5	AuraMaster	medium	addon	Failed schema step prints 'your settings were left as they were' although profiles before the raise were already mutated and the step re-runs over them next login	-
+AMS-4	M5	AuraMaster	low	addon	NoteView builds the [Filter] debug line's arguments with logging off on view-moving target/focus swaps	-
+AMS-5	M5	AuraMaster	low	addon	matchDispel compares aura.dispelName with "" before checking secrecy (latent; unreachable today)	-
+AMS-6	M5	AuraMaster	low	addon	CM.UniqueName returns a taken name once base..base (999) are all used	-
+AMS-7	M5	AuraMaster	low	addon	CCN-17 test's name says 'color by dispel type' but mostly asserts one-color roles; the role list is kept twice by hand	-
+AMS-8	M5	AuraMaster	low	addon	AuraMaster vendors LibKa0s v1.124.1 while LootHistory (v1.128.0) and TradeCraft (v1.127.0) ship newer minors that win in a shared session	-
+AMS-9	M5	AuraMaster	low	addon	docs/ARCHITECTURE.md is 792 lines; Module Map (232) and Slash Commands (71) exceed the ~60-line spill MUST (documentation-§3)	-
+AMS-10	M5	AuraMaster	low	addon	docs/forever-probes.md missing although Forever probes FOREVER-6..FOREVER-10 are unanswered (documentation-§3 Tier 2, forever-quirks-§1)	-
+AMS-11	M5	AuraMaster	low	addon	Documentation map: known-limitations.md registered as Tier 3 and taint.md has no Not applicable row (documentation-§3)	-
+AMS-12	M5	AuraMaster	low	owner-decision	CLAUDE.md's commit gate requires pytest, which DEPENDENCIES.md and docs/testing.md never name (documentation-§7)	-
+AMS-13	M5	AuraMaster	low	addon	test_disabled step 6 fires through the registry and asserts 0 handlers; it never runs stood-down handler bodies via __fireUnconditional (slash-commands-§7 step 6, testing-§12)	-
+AMS-14	M5	AuraMaster	low	addon	Complexity watch list: all 11 entries read Accepted, eight carried Accepted across three release runs, and the Categories entry cites a register row that does not exist (anti-pattern #53, automated-tests-§4)	-
+AMS-15	M5	AuraMaster	low	addon	Live docs carry undated counts of the repo's own tree (documentation-§6, counting its own tree)	-
+AMS-16	M5	AuraMaster	low	addon	docs/superpowers files added since 2026-10-07 break the spec/plan shape (reported once; history from now)	-
+BLS-1	M5	BankLedger	high	addon	Held-baseline settle is all-or-nothing: one completed movement advances the whole snapshot and wipes another item's lagged half, so overlapping bank/warband moves lose rows permanently	-
+BLS-2	M5	BankLedger	high	addon	General visibility rule reads InCombatLockdown() inside PLAYER_REGEN_DISABLED, so 'Only out of combat' leaves windows up through the fight and 'Only in combat' never shows them at the pull	-
+BLS-3	M5	BankLedger	medium	addon	Combat-edge tests hold InCombatLockdown() true while firing PLAYER_REGEN_DISABLED, a timing the client never produces, so they pass over BLS-2	-
+BLS-4	M5	BankLedger	medium	addon	Skin-notice combat retry is a bare C_Timer.After the stand-down cannot cancel; after a disable it can still write db.global.skinNotice (slash-commands-§7)	-
+BLS-5	M5	BankLedger	medium	addon	Ledger History row context menu is never clamped to the screen while its opener is (frame-layering-§4, anti-pattern #104)	-
+BLS-6	M5	BankLedger	low	addon	Probe ships only as /bl debug probe, not a top-level probe verb, and its read-out is chat lines plus SavedVariables rather than D:Report (slash-commands-§2, v2.127.0); P3's owner result has no client build (documentation-§3)	-
+BLS-7	M5	BankLedger	low	addon	Documentation map files Tier 2 forever-probes.md under Tier 3, and has no Not applicable rows for known-limitations.md and taint.md (documentation-§3)	-
+BLS-8	M5	BankLedger	low	addon	## Event Subscriptions is 72 lines and has not spilled to data-flow.md; ARCHITECTURE.md hub is 903 lines against the ~400 SHOULD (documentation-§3 spill rule)	-
+BLS-9	M5	BankLedger	low	addon	db.global.skinNotice is written but named nowhere in the docs (architecture-§5 named non-setting state)	-
+BLS-10	M5	BankLedger	low	addon	Row menu registers GLOBAL_MOUSE_DOWN with a raw RegisterEvent, bypassing the isolating helper (events-frames-taint-§1)	-
+BLS-11	M5	BankLedger	low	addon	Disabled-conformance step 6 discards __fireUnconditional's delivered count, so it passes against a harness that dispatched nothing (testing-§12, slash-commands-§7)	-
+BLS-12	M5	BankLedger	low	addon	Stale and undated prose: .pkgmeta justifies the .superpowers line with a retired packaging rule; undated hand counts '16 exports' / '16 shims' / 'Fourteen registrations' (documentation-§5/§6)	-
+BLS-13	M5	BankLedger	low	addon	docs/data-flow.md says one link per item id is 'exact for gear', contradicting the Known Limitations entry	-
+BLS-14	M5	BankLedger	low	addon	Deleting a row repaints the History table twice	-
+BLS-15	M5	BankLedger	low	addon	Vendored LibKa0s v1.124.1 is shadowed in shared sessions by LootHistory (v1.128.0) and TradeCraft (v1.127.0) newer per-file minors	-
+BLS-16	M5	BankLedger	low	addon	Adoption declines exist only as GitHub issue numbers; no in-repo page collects what was declined and why	-
+BLS-17	M5	BankLedger	low	addon	Two printer calls still pre-format with concatenation (events-frames-taint-§8 SHOULD NOT)	-
+CL-1	M5	CharacterLedger	medium	addon	Reputation/Currency tab OnHide hooks arm timers and run a full header sweep while the addon is stood down, silently moving the Journal baseline	-
+CL-2	M5	CharacterLedger	medium	owner-decision	Insecure addon code drives Blizzard CharacterFrame writers (ToggleCharacter, SetRightPaneCollapsed, EventRegistry trigger, SkillFrame_SetSelection); the plain fallback's show reproduces the recorded tainted-OnShow error	-
+CL-3	M5	CharacterLedger	medium	addon	A /cl sim run before the session's first real Journal write sets the trim floor to 0, so the next real write deletes stored rows above journal.keep	-
+CL-4	M5	CharacterLedger	medium	addon	Release gate red: one test function at CCN 16 (tests/test_surface_options.lua:356), and the committed automated-test record is 49 commits stale with two undispositioned new band files	-
+CL-5	M5	CharacterLedger	low	addon	.luacheckrc carries the top-level ignore v2.127.0 forbids, hiding 137 unused-self warnings in 32 files	-
+CL-6	M5	CharacterLedger	low	addon	.pkgmeta does not ignore CLAUDE.md or DEPENDENCIES.md	-
+CL-7	M5	CharacterLedger	low	addon	docs/forever-probes.md missing although Forever probes are unanswered; open probes sit inline in forever-quirks.md and the Documentation map has no row	-
+CL-8	M5	CharacterLedger	low	addon	localization-§4 register row's re-check trigger has fired (probe shows the skill record carries skillID) but the row and known-limitations still describe the positional 1.12 path	-
+CL-9	M6	CharacterLedger	low	owner-decision	Library-minor guards (WidgetsHeader<3, OptionsSwitch<2) guard a state LibStub cannot produce, and a suite case pins it by hand-stubbing the library field	RV-CharacterLedger
+CL-10	M5	CharacterLedger	low	addon	Three boolean pending flags guard 0-delay timers that a stand-down's CancelAllTimers can drop, latching the repaint path off for the session	-
+CL-11	M5	CharacterLedger	low	addon	README and docs/performance.md 'nothing ticks/polls' claims omit the title-band hover OnUpdate, the trainer popup ticker and (README) the speed read	-
+CL-12	M5	CharacterLedger	low	addon	README has no ## Screenshots and there is no media/screenshots/ (MUST at first publish)	-
+CL-13	M5	CharacterLedger	low	addon	SL:ResetFloor comment names 'a profile reload' as a caller; only the suites call it	-
+CL-14	M5	CharacterLedger	low	addon	tests/test_hb_bands.lua has 9 cases and no -- red under: comments; three negative-only assertions cannot fail visibly	-
+CL-15	M5	CharacterLedger	low	addon	DEPENDENCIES.md cites in-repo code by present-tense path:line (tools/seeds/seeds.py:1)	-
+CL-16	M5	CharacterLedger	low	addon	docs/superpowers specs and plans not paired by topic since 2026-11-28	-
+CL-18	M5	CharacterLedger	low	owner-decision	Rename from SkillMasterDB imports nothing; pre-rename installs start on defaults	-
+CT-1	M5	CombatTrail	medium	addon	Skin-notice combat retry is an uncancelable C_Timer.After that survives stand-down and can write db.global.skinNotice	-
+CT-2	M5	CombatTrail	medium	addon	No whole-addon disabled-state conformance suite: tests/test_disabled.lua does not exist	-
+CT-3	M5	CombatTrail	medium	addon	Ten functions above CCN 15 block the release gate; docs/automated-tests/RESULTS.md is 290 commits stale	-
+CT-4	M5	CombatTrail	low	addon	No tests/test_surface_parity.lua: stub-surface parity is checked for one adopted module only	-
+CT-5	M5	CombatTrail	low	addon	Six zero-delay C_Timer.After layout settles cannot be canceled at stand-down	-
+CT-6	M5	CombatTrail	low	addon	Five modules carry non-unit events on private CreateFrame frames outside the unit-filter carve-out	-
+CT-7	M5	CombatTrail	low	owner-decision	Master controls omits General visibility, Master scale and Master opacity in a framed addon	-
+CT-8	M5	CombatTrail	low	addon	Master controls carries three extras, one a developer knob (Debug logging)	-
+CT-9	M5	CombatTrail	low	owner-decision	Skin tab relabeled and re-keyed 'Look and skin' instead of label Skin / key Appearance	-
+CT-10	M5	CombatTrail	low	addon	docs/testing.md puts raw lizard in the commit gate	-
+CT-11	M5	CombatTrail	low	addon	Two literal '+ 10' frame-level offsets bypass the LAYERS.LEVEL table	-
+CT-12	M5	CombatTrail	low	addon	Over-long share line is byte-truncated at 255 instead of refused, and the cut can split a UTF-8 character	-
+CT-13	M5	CombatTrail	low	addon	Share misses chat-send rules: silent send failure, test mode disables instead of printing, conformance cases absent	-
+CT-14	M5	CombatTrail	low	addon	docs/forever-probes.md missing although an unanswered Forever probe is recorded	-
+CT-15	M5	CombatTrail	low	addon	docs/schema.md omits Race.ForgetLength as a writer of race.lastLength	-
+CT-16	M5	CombatTrail	low	addon	modules/Hud.lua is at 1499 of the 1500-line cap	-
+CT-17	M5	CombatTrail	low	addon	Complexity watch-list dispositions cover 2 band files; 14 are now in the band	-
+CT-18	M5	CombatTrail	low	addon	Login and stand-up purge runs in combat, contrary to docs/performance.md	-
+CT-19	M5	CombatTrail	low	addon	Stale logPaint figure and wrong row count in perf comments	-
+CT-20	M5	CombatTrail	low	addon	CLAUDE.md's list of topic docs omits message-bus.md and tooltips.md	-
+CT-21	M5	CombatTrail	low	addon	Vendored LibKa0s v1.124.1 lags the collection (LootHistory v1.128.0, TradeCraft v1.127.0 load newer Feed/ForeverDB minors)	-
+CT-22	M5	CombatTrail	low	addon	README has no ## Screenshots section	-
+CT-23	M5	CombatTrail	low	addon	docs/superpowers plans without a same-topic spec (reported once)	-
+CT-24	M5	CombatTrail	low	addon	Issue-store hygiene: #2 closed but labeled state:triaged; #4 names DPS Race	-
+CM-1	M5	ConsumableMaster	medium	addon	Offline perf runner red under both profiles (recompute 275885.1 > 252000, dormant cooldown 6400.0 > 6144); ceilings never re-attributed, so the perf suite fails and the next release tag is blocked (open issue #50)	-
+CM-2	M5	ConsumableMaster	medium	addon	One-shot C_Timer.After callbacks survive stand-down and cannot be canceled; the skin-notice retry can write db.global.skinNotice while stood down (slash-commands-§7, v2.127.0)	-
+CM-3	M5	ConsumableMaster	low	addon	Conformance suite cannot see an armed timer: the addon's own C_Timer mock runs callbacks inline, so step 4/6 take no timer census	-
+CM-4	M5	ConsumableMaster	low	addon	tests/test_disabled.lua conformance steps 1, 6 and 7 are partial (no T_on/F_on snapshot; per-event reach unproven; NS.COMMANDS not walked)	-
+CM-5	M5	ConsumableMaster	low	addon	Feature verbs ignore the perf hold: no 'Not available during a performance capture.' line exists, so a feature verb acts during a capture's suspended arm (slash-commands-§7 'Which refusal, by hold')	-
+CM-6	M5	ConsumableMaster	medium	addon	Retail registers UNIT_AURA through AceEvent with no unit filter for every class, so every unit's aura change enters Lua and the player's runs Poison.NextCast	-
+CM-7	M5	ConsumableMaster	medium	addon	An effectless consumable stays pending in TooltipCache forever, so every discovery pass re-fetches and re-parses its tooltip ~9 times	-
+CM-8	M5	ConsumableMaster	low	owner-decision	Seed probe records into its own SavedVariables global ConsumableMasterProbeDB; v2.127.0 slash-commands-§2 requires db.global.probe, reopening the 2026-11-08 register row	-
+CM-9	M5	ConsumableMaster	low	addon	ARCHITECTURE.md '## Module Map' is 131 lines (32-162) and has not spilled (documentation-§3 spill MUST, ~60 lines)	-
+CM-10	M5	ConsumableMaster	low	addon	Documentation map's Tier 2 table has no answer for known-limitations.md, taint.md or forever-probes.md; the forever-probes trigger has fired	-
+CM-11	M5	ConsumableMaster	low	addon	Migration target is D.CURRENT_SCHEMA, not NS.SCHEMA_VERSION, and migrateProfile keeps a dead `or 1` floor (savedvariables-§1)	-
+CM-12	M5	ConsumableMaster	low	addon	docs/ARCHITECTURE.md hub is 827 lines, over the ~400-line SHOULD; '## Skins' alone is 208 lines	-
+CM-13	M5	ConsumableMaster	low	addon	Collection split mid-sweep: LootHistory (v1.128.0) and TradeCraft (v1.127.0) vendor newer LibKa0s than this addon's v1.124.1, so it runs their higher-minor files when co-installed	-
+CM-14	M5	ConsumableMaster	low	addon	11 bare chained §N continuations in authored files (documentation-§6), up from 3	-
+CM-15	M5	ConsumableMaster	low	addon	Comments still say 15 categories/slots after POISON made it 16	-
+CM-16	M5	ConsumableMaster	low	addon	TOC comment says 'twenty-five majors' (payload has 29) and CLAUDE.md says 'kit revision 51' (vendored kit is 68)	-
+CM-17	M6	ConsumableMaster	low	libka0s	Host keeps its own debug change gate KCM.DebugQuiet because LibKa0s DebugChanged has no '(after N unchanged passes)' suffix (debug-logging-§9)	LIB-CM-17
+CM-18	M5	ConsumableMaster	low	addon	Automated-test record is 126 commits behind HEAD; four files entered the 1000-1500 line band since	-
+DW-1	M5	DropWatcher	medium	addon	A failed send is never put into words: Ask/Offer/Announce print nothing on `failed`, and the Retry tooltip shows the raw reason key or Lua error	-
+DW-2	M5	DropWatcher	medium	addon	Loot, roster and removal sink fan-outs swallow a raise into a debug line that is off by default	-
+DW-3	M5	DropWatcher	medium	addon	NS.StandDown runs 26 teardown steps with no isolation; one raise leaves the rest standing while the latch records the addon as down	-
+DW-4	M5	DropWatcher	medium	addon	Insights tab re-runs its full ~44 ms / ~5 MB pass on every HistoryChanged while on screen	-
+DW-5	M5	DropWatcher	low	owner-decision	Auto-ask whispers from its own timer with no click (events-frames-taint-§11 player's act), and the "(no rule yet)" chat register row is stale since v2.127.0	-
+DW-6	M5	DropWatcher	low	addon	Post my tradeables sends every line in one frame, prints one identical failure per line, and words a stored-channel mismatch as "not in a group"	-
+DW-7	M5	DropWatcher	low	addon	Disabled conformance step 6 never fires the one-way registrations (NotifyInspect hook, roll-popup OnShow/OnHide) or checks stand-up re-applies what was skipped	-
+DW-8	M5	DropWatcher	low	addon	§11 secret-payload conformance case covers only a secret recipient at A.Request level, with no printed reason	-
+DW-9	M5	DropWatcher	low	addon	Hub docs/ARCHITECTURE.md is 597 lines; Module Map (222 lines) still carries the 147-line per-client feature table and a ~70-line summary	-
+DW-10	M5	DropWatcher	low	addon	Stale register row ratifies the `# Drop Watcher` README H1, compliant since v2.124.0	-
+DW-11	M5	DropWatcher	low	addon	forever-probes.md registered under Tier 3 but is a Tier 2 conditional doc since v2.127.0 (trigger fired: 35 unanswered probes)	-
+DW-12	M5	DropWatcher	low	addon	Chat-sender register row has no re-check note although its third-copy trigger fired at the 2026-12-07 harvest	-
+DW-13	M5	DropWatcher	low	addon	Two undated hand counts of the repo's own tree in the documentation map	-
+DW-14	M5	DropWatcher	low	addon	Inspect queue can stay parked after combat if the Combat restriction outlives PLAYER_REGEN_ENABLED (no RESTRICTION_CHANGED receiver)	-
+DW-15	M5	DropWatcher	low	addon	Inspect broker's `notifying` flag is not restored if NotifyInspect raises	-
+DW-16	M5	DropWatcher	low	addon	Vendored LibKa0s v1.124.1 is behind LootHistory (v1.128.0) and TradeCraft (v1.127.0); shared sessions run newer minors Drop Watcher's suites never tested	-
+DW-18	M6	DropWatcher	low	libka0s	Test kit lacks a helper to fire recorded one-way registrations, so slash-commands-§7 step 6 needs a hand-written fire per hook	LIB-DW-18
+IS-27	M5	ItemSearch	medium	addon	A tooltip hover can load ForeverDB_Full after a test-mode window open (clients-§11)	-
+IS-26	M5	ItemSearch	medium	addon	Seven C_Timer.After one-shots cannot be canceled at stand-down (slash-commands-§7, v2.127.0)	-
+IS-26.1	M5	ItemSearch	low	addon	test_disabled step 4 arms only a synthetic timer, so it cannot catch the IS-26 shape	-
+IS-37	M5	ItemSearch	medium	addon	ForeverDB minor 5 from TradeCraft/LootHistory replaces Item Search's untested minor 4 in shared sessions; re-vendor	-
+IS-38	M5	ItemSearch	medium	addon	ForeverDB_Full loaded by another addon is never noticed until Item Search's own window opens (never with fullDB=never)	-
+IS-39	M5	ItemSearch	medium	addon	Tooltip badge and Auctionator price judge the base item rebuilt from the id, not the hovered link	-
+IS-40	M5	ItemSearch	low	addon	One raising STAND_DOWN step aborts NS.StandDown before events, timers and bus are torn down	-
+IS-28	M5	ItemSearch	low	in-game-only	Row shift-click opens chat through Blizzard's OpenChat from addon code; taint of the edit box unconfirmed (events-frames-taint-§10)	-
+IS-29	M5	ItemSearch	low	addon	.pkgmeta does not ignore CLAUDE.md and DEPENDENCIES.md (packaging, v2.127.0)	-
+IS-30	M5	ItemSearch	low	addon	.luacheckrc carries a top-level ignore (lint, v2.127.0)	-
+IS-31	M5	ItemSearch	low	addon	docs/forever-probes.md missing; probes sit inline in forever-quirks.md and one is answered (documentation-§3, forever-quirks-§1)	-
+IS-32	M5	ItemSearch	low	addon	Register rows R-2 and R-3 are stale: their triggers fired in v2.124.0 (audit-review-history)	-
+IS-41	M5	ItemSearch	low	addon	OnEnable comment says nothing takes the tooltip hook down; the stand-down unhooks it	-
+IS-42	M5	ItemSearch	low	addon	A nil return from TomTom's AddWaypoint is reported as a set waypoint	-
+IS-43	M6	ItemSearch	low	libka0s	Warm tooltip hover cost sits in LibKa0s-TooltipBlock-1.0 block:LineFont's repeated font reads	LIB-IS-43
+IS-44	M5	ItemSearch	low	addon	/is diagnostics omits the price store's size against its cap and the learned-recipes count	-
+IS-45	M5	ItemSearch	low	addon	tests/test_item_search_tip.lua is 1392 lines, 108 under the layout-§1 cap and growing	-
+IS-23	M5	ItemSearch	low	addon	Automated-test record is 73 commits stale; watch list misses the new band file and carries a done 'peel next'	-
+IS-46	M6	ItemSearch	low	owner-decision	Adopt LibKa0s-Recipes-1.0 in place of the addon's own recipe table, gather nodes and generator	RV-ItemSearch
+IS-33	M5	ItemSearch	low	addon	Superpowers plan with no matching spec (documentation-§3 store shape, SHOULD)	-
+IS-34	M5	ItemSearch	low	addon	British spellings in two frozen stores (localization-§5)	-
+KCD-1	M5	KickCD	medium	addon	Skin-notice stand-down guard asks NS.IsStoodDown, which KickCD never defines, so a disabled KickCD can still open the skin picker at login and re-arm the combat retry	-
+KCD-2	M5	KickCD	medium	addon	A running Forever probe survives the stand-down: 12 events, its NewTimer reads and db.global.probe writes (including on PLAYER_REGEN_DISABLED) continue while disabled, and `probe start` works while disabled	-
+KCD-3	M5	KickCD	medium	addon	Two uncancelable one-shot C_Timer.After callbacks can fire after a stand-down: the skin-notice combat retry and the set-log debounce	-
+KCD-4	M5	KickCD	medium	addon	fitBlock is CCN 18, above the release gate's 15, so the next tag is refused; the committed RESULTS.md is 110 commits stale (max 15, 0 warned) and the 1000-1500 line band grew	-
+KCD-5	M5	KickCD	medium	addon	tests/perf.lua never loads the Forever mock world, so it fails on the Forever profile and the Forever rank-resolver hot path is unmeasured	-
+KCD-6	M5	KickCD	low	addon	The probe carries ordinary (non-unit) event traffic on a private CreateFrame, outside both events-frames-taint-§1 carve-outs	-
+KCD-7	M5	KickCD	low	addon	`probe` is only `/kcd debug probe`; slash-commands-§2 (v2.127.0) requires a top-level `probe` verb in NS.COMMANDS	-
+KCD-8	M5	KickCD	low	addon	Documentation map files forever-probes.md under Tier 3, omits Not applicable rows for known-limitations.md and taint.md, and states midnight-quirks.md's trigger as 'Always'	-
+KCD-9	M5	KickCD	low	addon	db.global.probe and db.global.skinNotice are written but not named as non-setting state (key, owner, writers)	-
+KCD-10	M5	KickCD	low	addon	tests/test_disabled.lua covers steps 1, 6 and 8 only in part: step-6 fires never asserted to reach a handler, no Sim mode menu check, no T_on baseline	-
+KCD-11	M5	KickCD	low	addon	Spells page registers 3 events and 2 messages on a stood-down addon when a combat /reload parks the options registration past the disabled hold	-
+KCD-12	M5	KickCD	low	addon	docs/ARCHITECTURE.md is 661 lines (SHOULD stay under ~400); the addon-added ## Skins section is 170 of them	-
+KCD-13	M5	KickCD	low	addon	Probe timer list grows by one handle per player cast and is emptied only on stop	-
+KCD-14	M5	KickCD	low	addon	Probe spellbook signature hard-codes Spell Lock ids 19244/19647 instead of walking P.SPELL_LOCK, and P.Clear does not reset lastBook	-
+KCD-15	M5	KickCD	low	addon	Slash help rows and probe chat lines bypass NS.L although the addon has no English-only register row (localization-§3 state 1 vs 2 unresolved)	-
+KCD-16	M5	KickCD	low	addon	TOC comment and smoke checklist still call the Units page 'Grid'	-
+KCD-17	M5	KickCD	low	addon	One bare §22 remains in a test comment	-
+KCD-18	M5	KickCD	low	addon	Sim refusal dereferences NS.Slash.cli without a guard	-
+KCD-19	M5	KickCD	low	addon	Issue #38 is CLOSED but still labeled state:triaged	-
+KCD-20	M5	KickCD	low	addon	.pkgmeta comment gives the pre-v2.127.0 reason for the .claude/.superpowers ignore lines	-
+LKA-1	M3	LibKa0s	medium	addon	Adoption brief still files every decline as a GitHub issue, and no document collates the declines (against the owner's 2026-12-08 direction)	-
+LKA-2	M3	LibKa0s	medium	owner-decision	Register row FX-LK-SIZE's 1100-line trigger for LibKa0s/Skin.lua fired on 2026-11-08 and the row still reads as a live deviation	-
+LKA-3	M3	LibKa0s	medium	owner-decision	Payload band entries carry 'On notice, unruled' (not a disposition) with fired triggers, and Callout has read 'Accepted' past three release runs with no tracker	-
+LKA-4	M3	LibKa0s	low	addon	Three test suites in the band have fired triggers or spent 'Accepted' shelf lives; suites peel without a release	-
+LKA-5	M3	LibKa0s	low	addon	The 1000-1500 band is ruled in two places (CLAUDE.md's prose census and RESULTS.md's Disposition column) and they disagree	-
+LKA-6	M3	LibKa0s	low	addon	CLAUDE.md is a 114 KB append-only measurement log (one 12,088-character line), loaded into every agent session	-
+LKA-7	M3	LibKa0s	low	addon	Top-level `ignore = { "212/self", "212/event", "432/self" }` in .luacheckrc, banned by lint at v2.127.0; it hides 212 warnings	-
+LKA-8	M3	LibKa0s	low	addon	README's standards pointer reads v2.125.0; v1.128.0 shipped after v2.126.0 merged, and the standard is now v2.127.0	-
+LKA-9	M3	LibKa0s	low	addon	docs/releasing.md says 107 payload files and its step-2 minor list omits the three Recipes-major files; README claims a registry fixup the code says does not exist	-
+LKA-10	M3	LibKa0s	low	addon	Three ratified register rows cite evidence that no longer resolves (moved line numbers, an ambiguous WFP-LK-06)	-
+LKA-11	M3	LibKa0s	low	addon	Bare path:line citations in six live docs, none pinned to a commit; some already point at the wrong line	-
+LKA-12	M3	LibKa0s	low	addon	The live Sim API document cites `compat-§1`, out of range by construction (compat has no numbered subsections)	-
+LKA-13	M3	LibKa0s	low	addon	Two generic uses of British 'licence' in the shipped FONTS.md, which the prose gate does not scan	-
+LKA-14	M3	LibKa0s	low	addon	Seven tags shipped with no release bundle, so the automated-tests-§3 release gate was never evaluated for them	-
+LKA-15	M3	LibKa0s	low	addon	Five merged branches since 2026-10-07 are named outside `feat/<YYYY-MM-DD>-<topic>`	-
+LKA-16	M3	LibKa0s	low	addon	Eight closed issues still carry an open-only status label	-
+LKA-17	M3	LibKa0s	low	addon	docs/api/CONSUMERS.md is stamped v1.109.0 and docs/adoption-prompt.md stops at v1.78.0, against payload v1.128.0 (already tracked by #129 and #130)	-
+LKA-20	M3	LibKa0s	low	addon	Recipes' shared empty answer is only write-protected against `t[k]=v`; table.insert/rawset write straight through it, contradicting its own contract	-
+LKA-21	M3	LibKa0s	low	owner-decision	ForeverDB refuses the ForeverDB_Full load in combat but not the base-addon load, so each host re-implements the combat guard	-
+LKA-22	M3	LibKa0s	low	addon	A Feed instance keeps the closures and STATE of the shell copy that built it, while secondaries and lib.__shell are replaced by a later higher shell	-
+LKA-23	M3	LibKa0s	low	addon	Feed's 'a push allocates nothing once the pools are warm' claim is unmeasured, and a glowing sticky row keeps OnUpdate armed every frame	-
+LKA-24	M3	LibKa0s	low	addon	Feed row glow corners are covered by two ADD-blended edges, doubling their intensity, visible at v1.128.0's thicker glow	-
+LKA-25	M3	LibKa0s	low	addon	Three number readers still compare a possibly-secret number before asking issecretvalue; the v1.124.1 sweep matched readers by name	-
+LKST-1	M5	LibKa0sSkinTester	medium	addon	Launcher's Enabled status/menu tick reads the either-hold latch, so it disagrees with the panel during a /st perf capture	-
+LKST-2	M5	LibKa0sSkinTester	medium	addon	The `repaint` perf bucket brackets only Showroom.lua's own OnLooksChanged listener, not the eight section redraw listeners	-
+LKST-3	M5	LibKa0sSkinTester	medium	addon	Nine one-way OnLooksChanged listeners neither gate on the disabled state nor on the window being shown; they repaint a hidden or stood-down showroom	-
+LKST-4	M5	LibKa0sSkinTester	low	addon	Every skin change re-measures 9 skins x 3 font roles although the result does not depend on the worn skin	-
+LKST-5	M5	LibKa0sSkinTester	medium	addon	The /st collision check skips ACECONSOLE_ST, the exact key another AceConsole addon registering `st` writes, so Ace-on-Ace collisions are silent in both load orders	-
+LKST-6	M5	LibKa0sSkinTester	medium	addon	A section build that raises leaves a half-built showroom cached in `frame` for the rest of the session	-
+LKST-7	M5	LibKa0sSkinTester	medium	addon	No test proves the declared `build` and `repaint` perf buckets are reached by a real bracket	-
+LKST-8	M5	LibKa0sSkinTester	low	addon	tests/test_disabled.lua conformance suite is partial in steps 1, 5 and 7	-
+LKST-9	M5	LibKa0sSkinTester	low	addon	Offline perf runner fails under the Forever kit profile: skinRepaint 1649.5 API calls vs a Retail-only pin of 1624	-
+LKST-10	M5	LibKa0sSkinTester	low	addon	Documentation map misstates two Tier 2 triggers (midnight-quirks 'Always'; taint.md 'well under' at exactly 60 lines)	-
+LKST-11	M5	LibKa0sSkinTester	low	addon	Documentation map has no row for docs/forever-probes.md (Tier 2, new in v2.127.0)	-
+LKST-12	M5	LibKa0sSkinTester	low	addon	docs/settings-panel.md lacks the Tier 1 `Page | Covers` table	-
+LKST-13	M5	LibKa0sSkinTester	low	addon	docs/ARCHITECTURE.md has no pointer to the NS.Constants.LAYERS table, though core/Constants.lua:17 claims it does	-
+LKST-14	M5	LibKa0sSkinTester	low	addon	DEPENDENCIES.md names Pillow without an install or verification command	-
+LKST-15	M5	LibKa0sSkinTester	low	addon	README ## FAQ is bold-question prose, not a Question | Answer table	-
+LKST-16	M5	LibKa0sSkinTester	low	owner-decision	Master opacity 0 leaves the 960x640 showroom invisible but mouse-live	-
+LKST-17	M6	LibKa0sSkinTester	low	libka0s	Showroom calls LibKa0s-Options-1.0's internal `__createLazyMedia` (and the `__`-prefixed `__MediaWidgetType`)	LIB-LKST-17
+LKST-18	M5	LibKa0sSkinTester	low	addon	Brand and folder name retyped as literals where NS.BRAND_NAME / addonName exist; WhatGroup-derived key name	-
+LKST-19	M5	LibKa0sSkinTester	low	addon	Stale and false code comments (reset verbs, enum count, RestoreDefaults seam, locale coverage)	-
+LKST-20	M5	LibKa0sSkinTester	low	addon	Showroom drag uses raw StartMoving with no SetUserPlaced(false), and saved offsets are in frame-scale units so a later Master scale change moves the window	-
+LKST-21	M5	LibKa0sSkinTester	low	addon	Cross-addon minor split: this addon vendors LibKa0s v1.124.1 (Feed:4, ForeverDB:4) while LootHistory/TradeCraft ship Feed:5/ForeverDB:5, so shared sessions run untested library code	-
+LKST-22	M5	LibKa0sSkinTester	low	addon	Collision check walks all of _G at login instead of SlashCmdList's keys	-
+LKST-23	M5	LibKa0sSkinTester	low	addon	A stored skin key no skin carries is never repaired: clicking the default card returns changed=false and writes nothing	-
+LKST-24	M5	LibKa0sSkinTester	low	addon	Comments cite 'issue #10', which is not in this repo's issue store	-
+LKST-25	M5	LibKa0sSkinTester	low	addon	Automated-test record is 92 commits stale (887 cases then, 969 now); not owed until the first release	-
+LH-93	M5	LootHistory	medium	addon	Skin-notice combat retry is a bare C_Timer.After that survives /lh disable (slash-commands-§7)	-
+LH-91	M5	LootHistory	low	addon	probe is not a top-level verb; only /lh debug probe, and its read-out goes to chat, not D:Report (slash-commands-§2)	-
+LH-100	M5	LootHistory	medium	addon	HoldingsTip replay case reads the wall clock; a minute rollover adds a rebuild and flakes the gate	-
+LH-87	M5	LootHistory	medium	addon	Six functions above CCN 15 block the next release tag; complexity record 390 commits stale	-
+LH-101	M5	LootHistory	medium	in-game-only	Forever skill scan expands/collapses headers and may re-trigger itself via SKILL_LINES_CHANGED (unverified)	-
+LH-105	M5	LootHistory	low	addon	Three files 1-20 lines under the 1500-line cap with fired re-check triggers and no new disposition	-
+LH-94	M5	LootHistory	low	addon	Disabled-state step 6 asserts zero writes after zero dispatches; never uses __fireUnconditional	-
+LH-68	M5	LootHistory	low	addon	No stub-surface parity case for five adopted majors: Launcher, Charts, IconBrowser, Tooltip, TooltipBlock (testing-§8)	-
+LH-95	M5	LootHistory	low	addon	Library-absent Compat stub reads WOW_PROJECT_* instead of answering the absent table (clients-§3)	-
+LH-90	M5	LootHistory	low	addon	forever-probes.md registered under Tier 3 instead of Tier 2 Conditional in the Documentation map	-
+LH-92	M5	LootHistory	low	addon	P6 probe Result: line was filled by the implementation commit, not the owner	-
+LH-96	M5	LootHistory	low	addon	No re-vendor bundle for LibKa0s v1.125.0, v1.126.0, v1.128.0	-
+LH-97	M5	LootHistory	low	addon	README description runs four prose paragraphs plus a table (documentation-§1 item 3: 1-2 paragraphs)	-
+LH-102	M5	LootHistory	low	addon	Toast paint allocates ~16-17 KB per gain with no scenario splitting content build from library row layout	-
+LH-60	M5	LootHistory	low	addon	ARCHITECTURE.md hub is 873 lines against the ~400 SHOULD	-
+LH-82	M5	LootHistory	low	addon	Module files reach into sibling tables at file load (architecture-§3)	-
+LH-98	M5	LootHistory	low	addon	Undated hand counts of the repo's own tree in live docs (documentation-§6)	-
+LH-104	M5	LootHistory	low	addon	docs/performance.md quotes farmGain at ~224 B/gain; today measures 271.7	-
+LH-103	M5	LootHistory	low	addon	Restoring Blizzard alert events can undo another addon's suppression; the review's proposed guard does not fix it	-
+LH-99	M5	LootHistory	low	addon	docs/superpowers store shape: five HTML mockups in specs/ and three plans with no matching spec	-
+LH-77	M5	LootHistory	low	addon	Chat lines pre-format addon-owned values before NS.Print (events-frames-taint-§8 SHOULD NOT)	-
+LH-89	M5	LootHistory	low	addon	Logo path hand-types the addon folder name (library-stack-§8)	-
+MM-1	M5	MultiMeters	medium	addon	Two C_Timer.After callbacks outlive the stand-down (skin-notice combat retry, staggered chat export); slash-commands-§7 requires a cancelable timer canceled at stand-down	-
+MM-2	M5	MultiMeters	medium	addon	'Disabled 6' discards __fireUnconditional's per-event count, so 15 of its 37 fired names (all bus messages) reach no handler and the case still passes; its red-under note names a mutation it cannot catch	-
+MM-3	M5	MultiMeters	medium	addon	Six functions are above CCN 15, so the release gate (zero above CCN 15) will refuse the next tag; four crossed after the newest record, two owed peels never landed	-
+MM-4	M5	MultiMeters	low	addon	docs/ARCHITECTURE.md '## Complexity register' says 'None' while six functions are above CCN 15	-
+MM-5	M5	MultiMeters	medium	addon	RESTRICTED_BYTES_CEILING (427000) sits 18.5% above today's restricted-pass measurement against its stated +3.5%, so a ~67 KB/iter regression in identity correlation would pass; docs/performance.md quotes stale figures	-
+MM-6	M5	MultiMeters	low	addon	The host rewrites the label and tooltip words of the rows MasterControls composes (labels table plus dress writing desc and clearing tooltip); owed at the next release	-
+MM-7	M5	MultiMeters	low	owner-decision	The standalone-windows title-bar register row's re-check trigger has half-fired (WidgetsHeader minor 3 ships hb:Relayout and per-mark hiding) and the 2026-12-01 re-vendor declined header-mark-state without opening the row	-
+MM-8	M5	MultiMeters	low	owner-decision	The three client probes (recap, identity, feign) are reachable only as /mm debug <word>; slash-commands-§2 (v2.127.0) wants a top-level probe verb	-
+MM-10	M5	MultiMeters	low	addon	db.global.skinNotice is named non-setting state that no doc names	-
+MM-11	M5	MultiMeters	low	addon	The Documentation map's Conditional table omits Not applicable rows for known-limitations.md, taint.md and forever-probes.md, and states midnight-quirks.md's retired v2.102.0 trigger	-
+MM-12	M5	MultiMeters	low	addon	Doc drift: Compat shim counts disagree (hub says four bound, row and code say eight; compat-layer.md's '47 counted the documentation-§3 way' is really 39), the quirks preamble states a retired trigger, and .pkgmeta comments cite packaging.md:28 for a rule that has changed	-
+MM-13	M5	MultiMeters	low	addon	TOC comment says 'all three' over four file-scope-dependent Diagnostics lines, and the core\Diagnostics.lua note still says 'Last in the block'	-
+MM-14	M5	MultiMeters	low	addon	Malformed standard citation 'pre-§15' in a test comment	-
+MM-15	M5	MultiMeters	low	addon	Issue #60 is closed but still labeled state:triaged	-
+MM-16	M5	MultiMeters	low	addon	docs/ARCHITECTURE.md is 766 lines against the ~400-line hub SHOULD (grown from 578)	-
+MM-17	M5	MultiMeters	low	addon	Brand 'Ka0s Multi Meters' is retyped in eight places with no brand constant; BINDING_HEADER_MULTIMETERS is a separate literal from the launcher label, and the binding test compares against a literal	-
+MM-18	M5	MultiMeters	low	addon	Twenty of the twenty-two slash verb descriptions bypass NS.L while two in the same table are routed	-
+MM-19	M5	MultiMeters	low	addon	Three comments in modules/Row.lua describe behavior the code no longer has, one of which invites passing raw provider rows (secret booleans) to RowProto:Update	-
+ORB-1	M5	OutfitterReborn	medium	addon	Default outfit icon chooser offers the Glyphs tab; a glyph picked there closes the browser and is silently discarded	-
+ORB-2	M5	OutfitterReborn	medium	addon	Default outfit icon written while stood down never reaches the Retail/Chonky sheet button after /or enable; the comment claims it does	-
+ORB-3	M6	OutfitterReborn	medium	libka0s	Test kit's M.__fire materializes the whole registration list on every fired event, so offline perf ceilings track the subscriber count (~896 B per registration per step)	LIB-ORB-3
+ORB-4	M5	OutfitterReborn	low	addon	Tier 2 docs/forever-probes.md missing although its trigger has fired (five unanswered Forever probes); no Conditional row	-
+ORB-6	M5	OutfitterReborn	low	addon	Two AceTimer-less fallbacks still arm a bare C_Timer.After (skin notice retry, outfit title delay); unreachable in the shipped build	-
+ORB-7	M5	OutfitterReborn	low	addon	Register row DEV-TAINT-QS-CLICK still cites skinning-§7; the rule that governs since v2.124.0 is events-frames-taint-§10 (anti-pattern #131)	-
+ORB-8	M5	OutfitterReborn	low	addon	Per-client feature table sits under ## Overview, not in Module Map / docs/module-map.md as clients-§4 requires	-
+ORB-9	M5	OutfitterReborn	low	addon	Hiding the outfit window cancels an icon browser the Settings chooser opened	-
+ORB-10	M5	OutfitterReborn	low	addon	A stand-down in the same frame as a strip re-lay strands replacePending, so the sheet button stops following strip moves for the session	-
+ORB-11	M5	OutfitterReborn	low	addon	Bank move whose body raised still returns success and fires OUTFIT_EDITED	-
+ORB-12	M5	OutfitterReborn	low	addon	'A glyph is never written' case does not prove its Choose reached the write path, and has no red-under	-
+ORB-13	M5	OutfitterReborn	low	addon	Runner's library floor names seventeen majors and omits Tooltip.lua; the addon leases eighteen	-
+ORB-14	M5	OutfitterReborn	low	addon	docs/performance.md's newest equipPlan figure (235856) is stale; today 237647.9 with 2352 B headroom undocumented	-
+ORB-15	M5	OutfitterReborn	low	addon	Comments cite unnumbered standard sections by line number (standalone-windows :52, compat.md :7/:11); one has already rotted	-
+ORB-16	M5	OutfitterReborn	low	addon	The FileDataID test is written three times (two host copies plus the library's IB.ValidFileId)	-
+ORB-17	M6	OutfitterReborn	low	libka0s	LibKa0s-IconBrowser has no per-request fileIdOnly, so one shared browser cannot be FileDataID-only for one opener (ORB-1's root)	LIB-ORB-17
+PM-056	M5	PanelMaster	medium	addon	Skin notice ignores the stand-down: undefined NS.IsStoodDown guard plus an uncancelable C_Timer.After retry let a disabled addon raise the skin picker	-
+PM-056a	M5	PanelMaster	low	addon	Conformance suite cannot catch the skin-notice survivor: no test arms the notice or drives a profile switch with it due	-
+PM-063	M5	PanelMaster	low	owner-decision	An unlock made before a pull stays draggable and mouse-enabled through combat, contrary to the stated reason for queuing combat unlocks	-
+PM-044	M5	PanelMaster	low	addon	Doc drift: docs/performance.md says C_Timer 0 hits and one scheduling seam; midnight-quirks map row states the retired v2.102.0 trigger	-
+PM-057	M5	PanelMaster	low	addon	Persisted db.global.skinNotice is not named in docs/schema.md (architecture-§5 doc-only MUST) or anywhere else in the docs	-
+PM-058	M5	PanelMaster	low	addon	Documentation map lacks Not applicable rows for known-limitations.md, taint.md and forever-probes.md	-
+PM-061	M5	PanelMaster	low	addon	README Credits names LibKa0s twice in the icon-set credit (documentation-§1 item 12)	-
+PM-067	M5	PanelMaster	low	addon	DEPENDENCIES.md calls a two-command commit gate and omits the Forever-profile run	-
+PM-068	M5	PanelMaster	low	addon	Adoption declines are scattered across closed issues and 43 revendor bundles with no single register; CLAUDE.md still points at issues	-
+PM-059	M5	PanelMaster	low	addon	Undated counts of the repo's own tree in live docs (documentation-§6 SHOULD)	-
+PM-060	M5	PanelMaster	low	addon	Four source files added after 2026-09-23 lack the self-naming header (documentation-§9)	-
+PM-042	M5	PanelMaster	low	addon	docs/ARCHITECTURE.md is 525 lines against the ~400-line hub SHOULD (recurring)	-
+PM-064	M5	PanelMaster	low	addon	/pm rename and /pm panel take the first word as the name and /pm panels prints no ids, so a shared first word hits the wrong panel with no CLI workaround	-
+PM-066	M5	PanelMaster	low	addon	.luacheckrc justification comments cite moved line numbers and misdescribe ForgetSelection as a delete path	-
+PM-065	M5	PanelMaster	low	addon	core/Namespace.lua claims SCHEMA_VERSION is the single source of the shipped default, which defaults/Global.lua deliberately is not	-
+PM-062	M5	PanelMaster	low	addon	events-frames-taint-§8 register row's cited rule changed in v2.127.0; its re-check trigger does not name the localization path	-
+PM-033	M5	PanelMaster	low	addon	Newest automated-test record is 66 commits behind HEAD (stale between releases, as expected)	-
+PFE-1	M5	PartyFrameEnhanced	medium	addon	Four uncancelable C_Timer.After one-shots can fire after stand-down (skin-notice combat retry plus three Providers follow-ups)	-
+PFE-2	M5	PartyFrameEnhanced	low	addon	Disabled-state step 4 cannot go red for a C_Timer.After armed before the disable	-
+PFE-3	M5	PartyFrameEnhanced	medium	addon	Truth tests on possibly secret cast, name, health and marker values where the vendored catalog says to compare with nil	-
+PFE-4	M5	PartyFrameEnhanced	medium	addon	TargetFrames and PetFrames read the outgoing profile's stripped cfg during adoptProfile's skin step and enable latch	-
+PFE-5	M5	PartyFrameEnhanced	low	addon	docs/midnight-quirks.md addon section says `if name then` is safe, contradicting its own vendored §2	-
+PFE-6	M5	PartyFrameEnhanced	low	addon	Picker close writes `owed.locked = nil` into a profile table, bypassing the single write seam	-
+PFE-7	M5	PartyFrameEnhanced	low	addon	`global.skinNotice` is written but named in no doc (schema.md Global block omits it)	-
+PFE-8	M5	PartyFrameEnhanced	low	addon	Documentation map Conditional table lacks Not applicable rows for known-limitations, taint and forever-probes; midnight-quirks trigger stale	-
+PFE-9	M5	PartyFrameEnhanced	low	addon	Per-client features statement sits under Overview instead of Module Map	-
+PFE-10	M5	PartyFrameEnhanced	low	addon	Smoke INSTALL-4 still lists LibKa0s v1.91.0 minors and five of the twelve declared icons (issue #17)	-
+PFE-11	M5	PartyFrameEnhanced	low	addon	In a raid, CastBars recolors and Providers bursts on every GROUP_ROSTER_UPDATE; Units comment claims nothing is registered	-
+PFE-12	M5	PartyFrameEnhanced	low	addon	docs/ARCHITECTURE.md hub is 675 lines against the roughly 400-line SHOULD	-
+PFE-13	M5	PartyFrameEnhanced	low	addon	docs/performance.md says castStartStop and probe overhead read 0 bytes/iter; today's run reads 0.6/0.6/1.2	-
+PFE-14	M5	PartyFrameEnhanced	low	addon	RangeFade restack recursively walks the party frame subtree, allocating a closure and a table per descendant, unmeasured	-
+PFE-15	M5	PartyFrameEnhanced	low	addon	Vendored LibKa0s v1.124.1 is overridden at runtime by LootHistory/TradeCraft's newer minors (DIAG_MINOR 16, Feed 5, ForeverDB 5)	-
+PFE-16	M5	PartyFrameEnhanced	low	owner-decision	Issue #15 (Forever settings Lua errors) is still open though its cause was fixed in c3cf185	-
+PFE-17	M5	PartyFrameEnhanced	low	owner-decision	Deviation register row 1 still reads 'pending the owner's ratification', and its cited rule changed in v2.127.0	-
+PFE-18	M5	PartyFrameEnhanced	low	addon	runDebug hand-routes diagnostics/on/off instead of NS.DebugLog:DebugVerb	-
+PFE-19	M5	PartyFrameEnhanced	low	addon	Newest automated-test record is 68 commits behind HEAD; next release owes the first Preview and simulation data section	-
+PGE-40	M5	PremadeGroupsFilterExtension	high	addon	A trailing inline -- comment in the player's own PGF expression swallows the wrapper's closing ')' after Apply	-
+PGE-30	M5	PremadeGroupsFilterExtension	medium	addon	Skin notice combat retry is an uncancelable C_Timer.After that outlives the stand-down and can write db.global.skinNotice	-
+PGE-33	M5	PremadeGroupsFilterExtension	medium	addon	Three functions above CCN 15 fail the release gate, and the automated-test record is 73 commits stale	-
+PGE-41	M5	PremadeGroupsFilterExtension	medium	addon	Host helper copy loop silently replaces LibKa0s-Options' O.RestoreAllDefaults with a hand-rolled reset	-
+PGE-32	M5	PremadeGroupsFilterExtension	low	addon	Two private combat-edge event frames in an addon that embeds AceEvent	-
+PGE-05	M5	PremadeGroupsFilterExtension	low	addon	Disabled conformance suite: step 6's combat-entry fire reaches no handler, step 7 lacks the perf-hold-alone dispatch	-
+PGE-12	M5	PremadeGroupsFilterExtension	low	addon	Slash refusal picks the disabled line from the bare stood-down latch, not the disabled hold	-
+PGE-31	M5	PremadeGroupsFilterExtension	low	addon	Options color-drag throttle uses uncancelable C_Timer.After (derived from PGE-30)	-
+PGE-34	M5	PremadeGroupsFilterExtension	low	addon	Single-client (Retail-only) reason missing from README and ARCHITECTURE	-
+PGE-35	M5	PremadeGroupsFilterExtension	low	addon	Documentation map lacks Not applicable rows for known-limitations.md, taint.md, forever-probes.md; stale midnight-quirks trigger	-
+PGE-38	M5	PremadeGroupsFilterExtension	low	addon	performance-§12 register row's Why says 'no timer of any kind', contradicting the tree and docs/performance.md	-
+PGE-39	M5	PremadeGroupsFilterExtension	low	addon	Panel label 'Max group age' must read 'Maximum group age'	-
+PGE-36	M5	PremadeGroupsFilterExtension	low	addon	docs/ARCHITECTURE.md hub is 585 lines (SHOULD stay around 400)	-
+PGE-37	M5	PremadeGroupsFilterExtension	low	addon	Drifted path:line citation in a register row and undated own-tree counts	-
+PGE-43	M5	PremadeGroupsFilterExtension	low	addon	modules/Panel.lua (1359 lines) keeps growing in layout-§1's on-notice band	-
+PGE-44	M5	PremadeGroupsFilterExtension	low	addon	A Clear refused in combat prints 'Cannot apply in combat.'	-
+PGE-45	M5	PremadeGroupsFilterExtension	low	addon	[Init] debug summary reports the in-code NS.version literal instead of NS.Version() (TOC first)	-
+PGE-46	M5	PremadeGroupsFilterExtension	low	addon	Library-absent degraded dispatcher runs feature verbs (apply/clear/test) while disabled	-
+PGE-47	M5	PremadeGroupsFilterExtension	low	addon	Season events read the season twice and rebuild a hidden panel's readout	-
+PGE-48	M5	PremadeGroupsFilterExtension	low	addon	Two '-- red under:' comments cite moved lines	-
+PGE-49	M5	PremadeGroupsFilterExtension	low	addon	Presets.GetSelected() writes SavedVariables from a getter	-
+PGE-50	M5	PremadeGroupsFilterExtension	low	owner-decision	Clear restores the player's expression but not the dungeon ticks Apply replaced	-
+PGE-51	M5	PremadeGroupsFilterExtension	low	addon	Each region-tag row paint probes the name twice	-
+PGE-52	M5	PremadeGroupsFilterExtension	low	addon	Brand string typed in ten places	-
+PCS-1	M5	PrettyChat	medium	addon	Skin-notice combat retry is an uncancelable C_Timer.After that survives stand-down and can write db.global.skinNotice while disabled; four comments and the hub deny any timer (slash-commands-§7)	-
+PCS-2	M5	PrettyChat	high	addon	Format-signature write gate stores formats with a bare % ("100%", "%s %", "a %! b %s") that string.format raises on	-
+PCS-3	M5	PrettyChat	medium	addon	The signature-gate tests use the gate's own parser as oracle, so PCS-2 ships green	-
+PCS-4	M5	PrettyChat	medium	addon	Two StaticPopupDialogs entries are written at file load, the boot-time shape the vendored client-quirks catalog says can taint the game menu's Logout	-
+PCS-5	M5	PrettyChat	low	addon	Orphan prune runs after a failed migration step and deletes the source keys the documented next-load retry would move	-
+PCS-6	M5	PrettyChat	low	addon	db.global.skinNotice is persisted but never named; the hub says 'Named non-setting state: none' and schema.md omits the key (architecture-§5, documentation-§3)	-
+PCS-7	M5	PrettyChat	low	addon	Documentation map's Conditional table lacks Not-applicable rows for known-limitations.md, taint.md and forever-probes.md, and gives midnight-quirks.md the retired 'Always' trigger (documentation-§3)	-
+PCS-8	M5	PrettyChat	low	addon	The options-ui-§15 register row's re-check trigger has fired (leadButton is now the named home for a one-shot act), so the row must be retired (audit-review-history)	-
+PCS-9	M5	PrettyChat	low	addon	Conformance suite step 7 never dispatches the reserved skin verb while disabled; the assertion lives in another file (slash-commands-§7)	-
+PCS-10	M6	PrettyChat	low	libka0s	No perf-hold-alone refusal exists to test: the Slash-1.0 gate reads only isEnabled, so step 7's 'Not available during a performance capture.' assertion cannot be written green	LIB-PCS-10
+PCS-11	M5	PrettyChat	low	addon	HookScript('OnSizeChanged') on the pooled AceGUI page ScrollFrame is never undone (options-ui-§19, anti-pattern #93)	-
+PCS-12	M5	PrettyChat	low	addon	Five doc/comment drift items: tests/run.lua kit-revision and 'third of three' comments (issue #25), media/sounds prune unstated, CRLF claim ignores *.sh/*.py, perf row names a non-existent tests/perf.lua, '26 chunks' where there are 27 (documentation-§5)	-
+PCS-13	M5	PrettyChat	low	addon	Three places say test is the only gated verb, but skin is refused too	-
+PCS-14	M5	PrettyChat	low	addon	Stale and misplaced comments in the launcher and reset paths	-
+PCS-15	M5	PrettyChat	low	addon	docs/ARCHITECTURE.md hub is 522 lines (SHOULD stay under ~400, documentation-§3)	-
+PCS-16	M5	PrettyChat	low	addon	Live docs carry undated present-tense counts of the repo's own tree (documentation-§6)	-
+PCS-17	M5	PrettyChat	low	addon	Launcher skin entry is covered only by a source-text grep	-
+PCS-18	M5	PrettyChat	low	addon	Some user-facing /pc test report labels and slash usage lines bypass NS.L (localization-§1)	-
+PCS-19	M5	PrettyChat	low	addon	Brand literal 'Ka0s Pretty Chat' typed in five files; schema passes a hand-typed addonName	-
+PCS-20	M5	PrettyChat	low	addon	NS.addon is read but never assigned (dead fallback)	-
+PCS-21	M5	PrettyChat	low	addon	/pc resetall prints 'all settings reset to defaults' for an active-profile reset, and prints it even when ResetAll returned early	-
+PCS-22	M5	PrettyChat	low	addon	Complexity record is 71 commits stale and tests/test_override.lua (1003 lines) has entered the 1000-1500 band, which the hub's band note does not list	-
+PCS-23	M5	PrettyChat	low	addon	Issue #8 (state:will-not-do, per-character/realm profile scoping) is superseded by the shipped Profiles page	-
+PCS-25	M6	PrettyChat	low	libka0s	Optional: a library-owned skin-notice combat retry in LibKa0s-Options-1.0 would replace the hand-rolled NOTICE_RETRY block copied into 16 addons	LIB-PCS-25
+QCS-1	M5	QuickComms	medium	addon	Offline perf runner fails under the Forever profile: dialOpenClose 193289.7 B/iter against a 53248 B ceiling, and the scenario only ever bounds a ring-of-groups open	-
+QCS-2	M5	QuickComms	medium	addon	AT.Macro is CCN 16, blocking the next release tag; the test record is 213 commits stale and five files newly in the 1000-1500 band have no disposition	-
+QCS-3	M5	QuickComms	low	addon	Skin-notice combat retry is armed with C_Timer.After, so stand-down cannot cancel it and the stood-down branch can still write db.global.skinNotice	-
+QCS-4	M5	QuickComms	low	addon	/qc probe stores under db.global.probes; slash-commands-§2 and debug-logging-§15 name db.global.probe	-
+QCS-5	M5	QuickComms	low	addon	Register row for options-ui-§17 (eleven dimmed color pairs) asserts a deviation that ended: its trigger fired when WowAddonStandards#13 closed and v2.122.0 permits the gate	-
+QCS-6	M5	QuickComms	low	addon	Four unanswered WoW Forever probes (PING-3, MARK-6, THANK-2, THANK-7) but no docs/forever-probes.md and no Conditional row	-
+QCS-7	M5	QuickComms	low	addon	README `## Reporting a bug` adds two Forever probe bullets and a paragraph to the fixed body	-
+QCS-8	M5	QuickComms	low	addon	Angle-bracket placeholder `/qc check <id>` in shipped README (derived from QCS-7)	-
+QCS-9	M5	QuickComms	low	addon	Module Map spilled but its per-client feature table stayed in the hub; hub is 630 lines with three non-mandated sections	-
+QCS-10	M5	QuickComms	low	addon	Load-bearing TOC line defaults\GameIds_Clients.lua carries no comment	-
+QCS-11	M5	QuickComms	low	addon	Secure-macro sender lacks the events-frames-taint-§11 comment beside the button	-
+QCS-12	M5	QuickComms	low	addon	Anim_Ghost resetSub allocates an empty table per captured texture on every dial open and close	-
+QCS-13	M5	QuickComms	low	addon	docs/performance.md figures are stale, omit Forever, and padRebuild12 has 0.4% headroom	-
+QCS-14	M5	QuickComms	low	addon	Debug-line arguments are built with logging off on the press, Thank-click and caster paths	-
+QCS-15	M6	QuickComms	low	libka0s	HookScript("OnClick") on a pooled AceGUI ColorPicker owned by LibKa0s-IconBrowser-1.0, never undone; the library's own default trackPicker does the same, ungated	LIB-QCS-15
+QCS-16	M5	QuickComms	low	addon	Doc drift: hub's midnight-quirks.md trigger cell predates v2.117.0; .pkgmeta .claude comment says the repo has none	-
+QCS-17	M5	QuickComms	low	addon	.luacheckrc keeps a stanza for the deleted core/EUIBridge.lua	-
+QCS-18	M5	QuickComms	low	addon	Closed issues #16-#20 still labeled state:untriaged	-
+RNG-1	M5	RangeMaster	high	addon	Combat flag in Visibility survives a stand-down taken in combat; after a post-combat stand-up the addon still behaves as in combat	-
+RNG-2	M5	RangeMaster	medium	addon	Six functions above CCN 15; the 0.1.0 release gate (complexity warnings == 0) would refuse the tag, and RESULTS.md is 176 commits stale	-
+RNG-3	M6	RangeMaster	medium	libka0s	Sim mode pins its step panel by reaching into LibKa0s-Sim's private closeButton and editing UISpecialFrames, because Sim refuses descriptor.panel.close	LIB-RNG-3
+RNG-4	M5	RangeMaster	low	addon	Conformance walk in tests/test_disabled.lua misses the LibRangeCheck callback, the one-way HookScripts, and `/rm debug diagnostics` while disabled	-
+RNG-5	M5	RangeMaster	low	addon	ARCHITECTURE.md hub has not spilled: Known Limitations is 106 lines (map row falsely says under ~60), Settings Schema 80 lines, hub 441 lines	-
+RNG-6	M5	RangeMaster	low	addon	Known Limitations (and midnight-quirks.md) still claim three checks are open that the 2026-11-24 smoke record shows passed	-
+RNG-7	M5	RangeMaster	low	addon	Quirks own sections restate four entries the v2.127.0 Forever catalog now carries; two Forever measurements are filed in the Retail file	-
+RNG-8	M5	RangeMaster	low	owner-decision	Documentation map has no forever-probes.md row; which Forever probes are still open needs an owner ruling	-
+RNG-9	M5	RangeMaster	low	addon	Drag-stop and Reset position write container.anchor.point/relPoint/x/y outside the rows' write seam, skipping the ±2000 validation; the hub's writer list omits both functions	-
+RNG-10	M5	RangeMaster	low	addon	FramePicker arms a handle-less one-shot C_Timer.After that the stand-down cannot cancel	-
+RNG-11	M5	RangeMaster	low	owner-decision	Containers > Display rail entry draws seven tabs, over the six-tab SHOULD for a page with a nav rail	-
+RNG-12	M5	RangeMaster	low	addon	tests/test_container_render.lua is 1495 lines, five under the 1500-line cap; Container.lua and BandSets.lua sit in the on-notice band	-
+RNG-13	M5	RangeMaster	low	addon	docs/performance.md's rule-path ratios disagree with the measured run	-
+RNG-14	M5	RangeMaster	low	addon	`/rm pick` help text and README say 'click', but the picker picks with Enter	-
+RNG-15	M5	RangeMaster	low	addon	Steady-read path reports the unlocked placeholder's band to the band-sound state, without the render path's stand guard	-
+RNG-16	M5	RangeMaster	low	addon	Migration-failure chat line promises saved settings were left untouched, but earlier profiles may already be rewritten	-
+RNG-17	M5	RangeMaster	low	addon	RangeMaster still vendors LibKa0s v1.124.1 while LootHistory (v1.128.0) and TradeCraft (v1.127.0) carry newer Feed/ForeverDB minors	-
+RNG-18	M5	RangeMaster	low	addon	Two 2026-11-19 superpowers plans have no matching -design spec	-
+RNG-19	M5	RangeMaster	low	addon	Issue-store strays: #19 still open though fixed by f22cf87; #17 closed but labeled state:untriaged	-
+RNG-20	M5	RangeMaster	low	addon	FramePicker.Stop leaves the last pick's onPick/onCancel closures attached	-
+RNG-21	M5	RangeMaster	low	addon	.luacheckrc allows two globals that no authored file reads	-
+RNG-22	M5	RangeMaster	low	addon	options-ui-§14 register row's rule changed in v2.127.0; the four-act half is now compliant and the row could be narrowed	-
+TC-23	M5	TradeCraft	medium	addon	Two Blizzard CallbackRegistry registrations stay registered while stood down (slash-commands-§7)	-
+TC-23a	M5	TradeCraft	low	addon	Disabled-conformance test cannot go red on the Blizzard callback survivors (testing-§12, derived from TC-23)	-
+TC-24	M5	TradeCraft	low	addon	docs/forever-probes.md required but missing; 14 unanswered probes carried inline (documentation-§3)	-
+TC-25	M5	TradeCraft	low	addon	Top-level luacheck ignore hides 88 W212 warnings (lint)	-
+TC-26	M5	TradeCraft	low	addon	.pkgmeta does not ignore CLAUDE.md or DEPENDENCIES.md (packaging)	-
+TC-27	M5	TradeCraft	low	addon	TOC labels two load-bearing NS.Compat readers (and Compat itself) as Conventional (toc-file-§5)	-
+TC-28	M5	TradeCraft	medium	addon	Recipe-list row paint re-prices every reagent from ForeverDB and re-ranks vendors with no memo; unmeasured	-
+TC-29	M5	TradeCraft	medium	addon	Shopping list silently drops vendor mats below the Recipe tree's Sub-recipe depth display setting	-
+TC-30	M5	TradeCraft	low	addon	/tc diagnostics claims read-only but reconciles the shopping list and can hook Holdings sources and arm a timer	-
+TC-31	M5	TradeCraft	low	addon	Shopping window '-' removes an entry when bank/alts cover it, contrary to the bags-only removal rule; stale bank count makes it wrong	-
+TC-32	M5	TradeCraft	low	addon	Card-list scroll-bar drag repaints the whole card every frame even when the offset is unchanged	-
+TC-33	M5	TradeCraft	low	addon	Five perf bracket call sites allocate a closure per call with capture off (performance-§2)	-
+TC-34	M5	TradeCraft	low	addon	Recipe-row re-hook test uses GetScript identity, so another addon's later HookScript makes TradeCraft hooks stack	-
+TC-35	M6	TradeCraft	low	libka0s	LibKa0s-Skin-1.0 has no token color-escape member; TradeCraft hand-builds NS.SkinEscape	LIB-TC-35
+WHG-1	M5	WhatGroup	high	in-game-only	Popup title-bar drag calls f:StartMoving() in combat with no InCombatLockdown guard, although f parents a SecureActionButtonTemplate button	-
+WHG-2	M5	WhatGroup	medium	addon	Skin-notice combat retry is a raw C_Timer.After the stand-down cannot cancel; when it fires after a stand-down its record-only branch can write db.global.skinNotice	-
+WHG-3	M5	WhatGroup	medium	addon	Any GROUP_ROSTER_UPDATE while ungrouped wipes every outstanding application capture, not only on the group-leave edge	-
+WHG-4	M5	WhatGroup	medium	addon	The addon's own mock records only Show/Hide as blocked on a protected subtree in combat, not StartMoving/SetPoint/SetSize/SetScale, so the suite cannot see WHG-1 or pin the existing geometry refusals	-
+WHG-5	M5	WhatGroup	low	addon	Conformance step 4 never arms the skin-notice retry, so it stays green against WHG-2's surviving timer	-
+WHG-6	M5	WhatGroup	low	addon	Conformance step 6 discards __fireUnconditional's reach count, so its zero-write assertions pass against a harness that dispatched nothing	-
+WHG-7	M5	WhatGroup	low	addon	The reason WhatGroup is Retail-only is in neither the README's supported-clients sentence nor docs/ARCHITECTURE.md	-
+WHG-8	M5	WhatGroup	low	addon	db.global.skinNotice is named non-setting state no doc names, and the hub's list of global keys is now incomplete	-
+WHG-9	M5	WhatGroup	low	addon	Three angle-bracket placeholders in the README that CurseForge strips (the audit found two)	-
+WHG-10	M5	WhatGroup	low	addon	Documentation map lacks Not applicable rows for three Tier 2 docs whose triggers have not fired	-
+WHG-11	M5	WhatGroup	low	addon	Doc/comment drift: DEPENDENCIES.md says no script or test is Python, and Bindings.xml points at the wrong file for the toggle button	-
+WHG-12	M5	WhatGroup	low	addon	docs/frame.md says the soft-hidden title bar still drags; code and COMBAT-13 make it mouse-dead	-
+WHG-13	M5	WhatGroup	low	addon	NS.Windows.Restore trusts the saved point's shape; a malformed SavedVariables point raises inside buildFrame after f is assigned, stranding a half-built popup for the session	-
+WHG-14	M5	WhatGroup	low	addon	docs/ARCHITECTURE.md hub has grown to 615 lines against the ~400-line SHOULD	-
+WHG-15	M5	WhatGroup	low	addon	Automated-test record is 73 commits behind HEAD; its watch-list line counts are stale	-
+WHG-16	M5	WhatGroup	low	addon	Closed issue #12 declines LibKa0s-Widgets-1.0, but the addon has since adopted it; adoption declines have no collated documentation home	-
+WHG-17	M5	WhatGroup	low	addon	Comment claims LFG_LIST_APPLICATION_STATUS_UPDATED sits at the CCN 15 ceiling; it measures CCN 13	-
+WHG-18	M5	WhatGroup	low	addon	The /wg debug help row does not mention the mandated `/wg debug diagnostics` sub-word	-
+LIB-ABT-6	M3	LibKa0s	low	libka0s	Under the perf hold alone the feature verbs lock/unlock/toggle/update run and write, because the LibKa0s-Slash-1.0 dispatcher gate reads only isEnabled	-
+LIB-ABT-13	M3	LibKa0s	low	libka0s	Sim host overwrites the LibKa0s-Sim-1.0 instance's ShowPanel and finds the library panel by an unpublished global name (preview-mode, host members off the library instance)	-
+LIB-CM-17	M3	LibKa0s	low	libka0s	Host keeps its own debug change gate KCM.DebugQuiet because LibKa0s DebugChanged has no '(after N unchanged passes)' suffix (debug-logging-§9)	-
+LIB-DW-18	M3	LibKa0s	low	libka0s	Test kit lacks a helper to fire recorded one-way registrations, so slash-commands-§7 step 6 needs a hand-written fire per hook	-
+LIB-IS-43	M3	LibKa0s	low	libka0s	Warm tooltip hover cost sits in LibKa0s-TooltipBlock-1.0 block:LineFont's repeated font reads	-
+LIB-LKST-17	M3	LibKa0s	low	libka0s	Showroom calls LibKa0s-Options-1.0's internal `__createLazyMedia` (and the `__`-prefixed `__MediaWidgetType`)	-
+LIB-ORB-3	M3	LibKa0s	medium	libka0s	Test kit's M.__fire materializes the whole registration list on every fired event, so offline perf ceilings track the subscriber count (~896 B per registration per step)	-
+LIB-ORB-17	M3	LibKa0s	low	libka0s	LibKa0s-IconBrowser has no per-request fileIdOnly, so one shared browser cannot be FileDataID-only for one opener (ORB-1's root)	-
+LIB-PCS-10	M3	LibKa0s	low	libka0s	No perf-hold-alone refusal exists to test: the Slash-1.0 gate reads only isEnabled, so step 7's 'Not available during a performance capture.' assertion cannot be written green	-
+LIB-PCS-25	M3	LibKa0s	low	libka0s	Optional: a library-owned skin-notice combat retry in LibKa0s-Options-1.0 would replace the hand-rolled NOTICE_RETRY block copied into 16 addons	-
+LIB-QCS-15	M3	LibKa0s	low	libka0s	HookScript("OnClick") on a pooled AceGUI ColorPicker owned by LibKa0s-IconBrowser-1.0, never undone; the library's own default trackPicker does the same, ungated	-
+LIB-RNG-3	M3	LibKa0s	medium	libka0s	Sim mode pins its step panel by reaching into LibKa0s-Sim's private closeButton and editing UISpecialFrames, because Sim refuses descriptor.panel.close	-
+LIB-TC-35	M3	LibKa0s	low	libka0s	LibKa0s-Skin-1.0 has no token color-escape member; TradeCraft hand-builds NS.SkinEscape	-
+ISS-LK122	M3	LibKa0s	medium	issue	LibKa0s#122: LibKa0s-Export-1.0 (design, build, docs, tests)	-
+ISS-LK127	M3	LibKa0s	medium	issue	LibKa0s#127: TextRow gapBelow (the library guarantees the gap)	-
+ISS-LK128	M3	LibKa0s	medium	issue	LibKa0s#128: peel or re-rule IconBrowser.lua and tests/test_media.lua	-
+ISS-LK130	M3	LibKa0s	medium	issue	LibKa0s#130: adoption-prompt sections through v1.129.0	-
+ISS-LK131	M3	LibKa0s	medium	issue	LibKa0s#131: place spec width	-
+ISS-LK132	M3	LibKa0s	medium	issue	LibKa0s#132: pixel watch stopAt (option 1)	-
+ISS-LK133	M3	LibKa0s	medium	issue	LibKa0s#133: function tooltips on options rows	-
+LK-REL-129	M3	LibKa0s	medium	issue	Release v1.129.0: release gate, merge to master, tag, push (pre-authorized)	-
+ISS-LK129	M7	LibKa0s	medium	issue	LibKa0s#129: re-run the consumer census after every addon is on v1.129.0	LK-REL-129
+ISS-LK126	M7	LibKa0s	medium	issue	LibKa0s#126: superseded by the v1.129.0 re-vendor of every consumer; close	LK-REL-129
+ISS-CM50	M5	ConsumableMaster	medium	issue	ConsumableMaster#50: recompute and dormant allocation under their ceilings	-
+ISS-CM15	M5	ConsumableMaster	medium	issue	ConsumableMaster#15: /cm gc verb	-
+ISS-CM13	M5	ConsumableMaster	medium	issue	ConsumableMaster#13: _viewedSpecAuto as a checkbox	-
+ISS-CM12	M5	ConsumableMaster	medium	issue	ConsumableMaster#12: craftingQualityAtlas session memo	-
+ISS-IS8	M6	ItemSearch	medium	issue	ItemSearch#8: adopt LibKa0s-Recipes-1.0 (same work as IS-46)	LK-REL-129
+RV-AbsorbTracker	M6	AbsorbTracker	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-AuraMaster	M6	AuraMaster	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-BankLedger	M6	BankLedger	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-CombatTrail	M6	CombatTrail	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-ConsumableMaster	M6	ConsumableMaster	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-DropWatcher	M6	DropWatcher	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-ItemSearch	M6	ItemSearch	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-KickCD	M6	KickCD	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-LibKa0sSkinTester	M6	LibKa0sSkinTester	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-LootHistory	M6	LootHistory	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-MultiMeters	M6	MultiMeters	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-OutfitterReborn	M6	OutfitterReborn	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-PanelMaster	M6	PanelMaster	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-PartyFrameEnhanced	M6	PartyFrameEnhanced	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-PremadeGroupsFilterExtension	M6	PremadeGroupsFilterExtension	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-PrettyChat	M6	PrettyChat	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-QuickComms	M6	QuickComms	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-RangeMaster	M6	RangeMaster	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-CharacterLedger	M6	CharacterLedger	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-TradeCraft	M6	TradeCraft	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+RV-WhatGroup	M6	WhatGroup	medium	revendor	Re-vendor LibKa0s v1.129.0, the mandated adoptions, lead-decided candidates (declines to DECLINES.md)	LK-REL-129
+STD-128	M4	WowAddonStandards	medium	standard	Standard v2.128.0: every standard-route finding (see 01_SPEC.md, M4)	-
+ISS-CT13	M7	CombatTrail	low	issue	CombatTrail#13: OWNER: left untouched this run (record only in the report)	-

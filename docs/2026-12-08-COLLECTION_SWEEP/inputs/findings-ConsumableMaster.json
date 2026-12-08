@@ -1,0 +1,235 @@
+{
+  "repo": "ConsumableMaster",
+  "auditDir": "/mnt/d/Profile/Users/Tushar/Documents/GIT/ConsumableMaster/docs/audits/2026-12-08",
+  "reviewDir": "/mnt/d/Profile/Users/Tushar/Documents/GIT/ConsumableMaster/docs/reviews/2026-12-08",
+  "gate": "As measured by today's review at 6bc3058: luacheck 0 warnings / 0 errors in 168 files; headless Retail 1627 passed / 0 failed / 1 skipped (1628); Forever the same; --list matches docs/test-cases.md and the README badge (1627); pytest tools/seeds 34/34; complexity (kit rev 68) 0 warnings, max CCN 15, no blind files; vendor sync clean at LibKa0s v1.124.1; offline perf FAIL under both profiles (2 assertions each) and automated-tests perf suite 'perf fail'. Collator re-ran `lua5.1 tests/perf.lua` (Retail) and reproduced the same 2 failures (275885.1 > 252000; 6400.0 > 6144).",
+  "findings": [
+    {
+      "id": "CM-1",
+      "origin": "both: audit:CM-109 + review:F-003",
+      "severity": "medium",
+      "kind": "perf",
+      "route": "addon",
+      "title": "Offline perf runner red under both profiles (recompute 275885.1 > 252000, dormant cooldown 6400.0 > 6144); ceilings never re-attributed, so the perf suite fails and the next release tag is blocked (open issue #50)",
+      "evidence": "tests/perf.lua:144 (RECOMPUTE_BYTES_CEILING = 252000), tests/perf.lua:195 (PROBE_OFF_BYTES_CEILING = 6144), tests/perf.lua:185 reasons from 'fifteen slots, one duration object each' (POISON made it sixteen: +400 B = one slot). Re-run by the collator today: `lua5.1 tests/perf.lua` -> '2 assertions FAILED: recompute 275885.1 bytes/iter ... dormant pass 6400.0 bytes/iter'. Stale write-up docs/performance.md:138 and :160 (247385.5). Issue #50 OPEN, state:untriaged, severity:medium. Review bisect: 974ca61 (+6336 B recompute, unexplained) and 8d63fe2 (+22162 B recompute, +400 B cooldown).",
+      "fix": "After the F-002 TooltipCache change lands (it may move recompute), attribute both steps (bisect 974ca61's second parent for the unexplained +6336 B), get the owner's accept/recover call, then refill the three-line measured/ceiling/margin records at tests/perf.lua:136-144 and :183-195 (sixteen slots: 6400 + 144 headroom), update docs/performance.md:138/:160, and close #50 with the attribution. Proof: `lua5.1 tests/perf.lua` exits 0 under both KA0S_KIT_CLIENT profiles and `bash tests/_kit/run-automated-tests.sh --suite perf --no-bundle` reports pass.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "CM-2",
+      "origin": "audit:CM-102",
+      "severity": "medium",
+      "kind": "must",
+      "route": "addon",
+      "title": "One-shot C_Timer.After callbacks survive stand-down and cannot be canceled; the skin-notice retry can write db.global.skinNotice while stood down (slash-commands-§7, v2.127.0)",
+      "evidence": "core/SkinSetup.lua:644 (_G.C_Timer.After(NOTICE_RETRY, ...) re-calls KCM.MaybeShowSkinNotice; its stood-down branch :636-638 calls H.SkinNotice(nil, noticeStore, true), whose store.set writes db.global.skinNotice at :629); core/ConsumableMaster.lua:793 (C_Timer.After(2, MaybeShowSkinPicker)); core/ConsumableMaster.lua:363 (recompute coalescer C_Timer.After(0, ...)); core/SeedProbe.lua:67 (generation-guarded after()). The stand-down's own rationale core/LifecycleSetup.lua:92-96 ('an at-most-one-frame-old closure that finds nothing pending is not a survivor') is what v2.127.0 rules against ('whatever its body checks', WowAddonStandards standards/standards/slash-commands.md:216). Collator addition: settings/OptionsShim.lua:171 (C_Timer.After(want, onRefreshDue), the 1.0-3.0 s panel-refresh debounce armed from the PANEL_REFRESH bus path) is a fifth arm that can fire after a stand-down; the audit's census missed it.",
+      "fix": "Add one host helper (e.g. KCM.After(delay, fn) on C_Timer.NewTimer, handles kept in a set) and move all five sites onto it; cancel every live handle from standDown in core/LifecycleSetup.lua (the panel debounce may re-arm afterwards for a panel opened while disabled, which is fine). For the skin notice, either cancel the handle or track the PLAYER_REGEN_ENABLED edge as the three fixed siblings did. Rewrite the :92-96 comment. Proof: the CM-3 census in tests/test_disabled.lua goes red on today's code and green after.",
+      "effort": "M",
+      "verdict": "corrected"
+    },
+    {
+      "id": "CM-3",
+      "origin": "audit:CM-102.1",
+      "severity": "low",
+      "kind": "test",
+      "route": "addon",
+      "title": "Conformance suite cannot see an armed timer: the addon's own C_Timer mock runs callbacks inline, so step 4/6 take no timer census",
+      "evidence": "tests/test_disabled.lua:224-249 (Disabled 4 checks OnUpdate and attribute drivers only); tests/test_disabled.lua:300-301 calls mock.base.__fireTimers() but discards its return (ran counts only __fire, :296-304); tests/wow_mock.lua:907 `_G.C_Timer = { After = function(_, fn) if fn then fn() end end }` runs every callback inline, so no arm is ever queued for a census to count. The kit already has a recording C_Timer (tests/_kit/mock_record.lua:118 __fireTimers, :130 M.C_Timer). Audit said only 'no census'; corrected to name the inline mock as the root.",
+      "fix": "Switch test_disabled (or the whole harness) to the kit's recording C_Timer (tests/_kit/mock_record.lua M.C_Timer / __timers), arm each CM-2 site while enabled (a combat skin notice, a pending recompute, a probe walk, a panel refresh), disable, and assert __fireTimers() returns 0 / no live NewTimer handle, with a `-- red under:` comment naming the NOTICE_RETRY retry. Regenerate docs/test-cases.md and the README badge.",
+      "effort": "M",
+      "verdict": "corrected"
+    },
+    {
+      "id": "CM-4",
+      "origin": "audit:CM-104",
+      "severity": "low",
+      "kind": "test",
+      "route": "addon",
+      "title": "tests/test_disabled.lua conformance steps 1, 6 and 7 are partial (no T_on/F_on snapshot; per-event reach unproven; NS.COMMANDS not walked)",
+      "evidence": "Step 1: tests/test_disabled.lua:148-158 takes R_on only. Step 6: :280-307 sums __fire returns to 0 (passes against a harness that dispatches nothing); reach is proven only for PLAYER_ENTERING_WORLD in 6b (:309-337). Step 7: :351-354 RESERVED list plus a sample feature verb (:405-417); no walk of NS.COMMANDS (settings/Slash.lua). Corrected: the audit's 'skin refusal not pinned' does not hold for the suite as a whole: tests/test_skin_verb.lua:95-97 asserts the disabled line for `skin` while disabled. The perf-hold line gap is a missing implementation, split out as CM-5.",
+      "fix": "In tests/test_disabled.lua: snapshot timers and frames (T_on/F_on) in step 1; in step 6 add a per-event __fireUnconditional reach assertion (>=1 for every event in R_on) beside the zero-writes/prints/shows check; in step 7 iterate every NS.COMMANDS row while disabled, asserting normal output for live verbs and exactly one refusal line for feature verbs (fold the skin refusal in, or cite test_skin_verb.lua). Each new assertion carries a `-- red under:` comment and is seen red once.",
+      "effort": "M",
+      "verdict": "corrected"
+    },
+    {
+      "id": "CM-5",
+      "origin": "audit:CM-104 (step 7, split by collator)",
+      "severity": "low",
+      "kind": "should",
+      "route": "addon",
+      "title": "Feature verbs ignore the perf hold: no 'Not available during a performance capture.' line exists, so a feature verb acts during a capture's suspended arm (slash-commands-§7 'Which refusal, by hold')",
+      "evidence": "settings/Slash.lua:380-383 addonEnabled() reads only the stored enabled path and is the dispatcher's isEnabled (:588); core/LifecycleSetup.lua:184 is the only IsHeld reader (disabled hold). `grep -rn 'during a performance capture'` over the repo (excluding docs/) returns nothing, in authored code or libs/LibKa0s. The addon implements slash-commands-§2's feature-verb SHOULD (Disabled 7c, tests/test_disabled.lua:405-417), so the same SHOULD binds the perf-hold line (WowAddonStandards standards/standards/slash-commands.md:290-299).",
+      "fix": "Add one host refusal helper that reads the holds in order (disabled -> the library DisabledLine; perf alone -> L['Not available during a performance capture.'] through KCM.Say), and route the feature-verb gate through it (a feature-verb wrapper in settings/Slash.lua, since the library's isEnabled gate only knows the disabled line). Add the enUS locale key. Pin it in tests/test_disabled.lua step 7: enable, take the perf hold alone, dispatch `bar on`, assert exactly that one line and no refusal-line match.",
+      "effort": "M",
+      "verdict": "corrected"
+    },
+    {
+      "id": "CM-6",
+      "origin": "review:F-001",
+      "severity": "medium",
+      "kind": "perf",
+      "route": "addon",
+      "title": "Retail registers UNIT_AURA through AceEvent with no unit filter for every class, so every unit's aura change enters Lua and the player's runs Poison.NextCast",
+      "evidence": "core/ConsumableMaster.lua:991 `{ \"UNIT_AURA\", \"OnUnitAura\", { \"retail\" } }`, registered by KCM:OnEnable via SafeRegisterEvent (:1024-1028); handler :940-941 discards unit ~= 'player'; for the player modules/Poison.lua:224-229 P.AuraChanged runs P.NextCast() out of combat (spellOf pairs scan :144-149). events-frames-taint-§1 'The unit-filter frame' carve-out (WowAddonStandards standards/standards/events-frames-taint.md:11-18) is the sanctioned shape. Cost figure unmeasured in client.",
+      "fix": "Move UNIT_AURA off KCM.EVENTS onto a private unit-filter frame (CreateFrame('Frame') + RegisterUnitEvent('UNIT_AURA','player') + one OnEvent dispatching to KCM:OnUnitAura), registered only on Retail and only for rogues (UnitClassBase('player') == 'ROGUE'), torn down in standDown and rebuilt in standUp; show it in /cm dump events. Tests: tests/test_poison.lua asserts the recorded registration is UNIT_AURA@player (the kit records RegisterUnitEvent units) and absent for a non-rogue; tests/test_disabled.lua step 3 asserts it leaves the registration set. Verify cost with an in-client /cm perf capture (smoke row).",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "CM-7",
+      "origin": "review:F-002",
+      "severity": "medium",
+      "kind": "perf",
+      "route": "addon",
+      "title": "An effectless consumable stays pending in TooltipCache forever, so every discovery pass re-fetches and re-parses its tooltip ~9 times",
+      "evidence": "core/TooltipCache.lua:714-715 (a pending hit is never served), :753-757 (no parsed effect + consumable -> new pending stub, every call); caller core/Classifier.lua:361-362 (pending -> false), reached per category from C.MatchAny (core/Classifier.lua:389-392). Nothing ends the pending state: no attempt cap, no time bound. Review's scratch repro: 10 Get -> 10 C_TooltipInfo.GetItemByID; one RunAutoDiscovery -> 9 Get for one item.",
+      "fix": "Bound the pending state for a complete body: count attempts per itemID (or memoize per discovery pass) and finalize the parse as 'no effect' after N re-fetches where the tooltip carried more than the name line (data.lines > 1 or a Use: line present), keeping name-only tooltips pending; add no new English-text read beyond the localization-§4 register row. Test in tests/test_tooltipcache.lua: a classID-0 item with an unrecognized 'Use:' line is fetched at most N times across repeated Get calls (red under: remove the cap), and a name-only tooltip that later gains its body still resolves. Add a perf scenario if it moves recompute, before CM-1 re-pins.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "CM-8",
+      "origin": "audit:CM-103",
+      "severity": "low",
+      "kind": "must",
+      "route": "owner-decision",
+      "title": "Seed probe records into its own SavedVariables global ConsumableMasterProbeDB; v2.127.0 slash-commands-§2 requires db.global.probe, reopening the 2026-11-08 register row",
+      "evidence": "ConsumableMaster.toc:14 `## SavedVariables: ConsumableMasterDB, ConsumableMasterPerfDB, ConsumableMasterProbeDB`; core/SeedProbeStore.lua:46-49 owns the global; settings/Slash.lua:318-319 registers the reserved top-level `probe` verb onto it; register row docs/ARCHITECTURE.md:770 cites toc-file-§2 and savedvariables-§4 only, reasons about profile copy/reset/switch (true of db.profile, not db.global), and names 'the standard sanctioning a per-addon data store' as its re-check trigger. Rule: WowAddonStandards standards/standards/slash-commands.md:40 ('stores under db.global.probe, never in a SavedVariables global of its own').",
+      "fix": "Owner chooses: (a) move the store to db.global.probe with a one-time load-pass migration copying ConsumableMasterProbeDB then nil-ing it, drop the TOC entry after a one-release overlap, and test the migration in tests/test_seedprobe*.lua; or (b) re-ratify docs/ARCHITECTURE.md:770 citing slash-commands-§2 with fresh reasoning and a new decision date. Do not edit the row's citation without the ruling.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "CM-9",
+      "origin": "audit:CM-105",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "ARCHITECTURE.md '## Module Map' is 131 lines (32-162) and has not spilled (documentation-§3 spill MUST, ~60 lines)",
+      "evidence": "docs/ARCHITECTURE.md:32 '## Module Map' through :162 (next heading '## Settings Schema' at :163); the bulk is '### Per-client features' at :81-162. docs/module-map.md already exists, so the spill target is in place.",
+      "fix": "Move the '### Per-client features' subsection (and the diagram if it pushes over) into docs/module-map.md (or a Tier 3 doc registered in the map), update the anchors that point at ARCHITECTURE.md#per-client-features (docs/scope.md:7 among them), leave a short summary plus one link. Proof: `awk` line count of the section <= ~60; link check clean.",
+      "effort": "S",
+      "verdict": "corrected"
+    },
+    {
+      "id": "CM-10",
+      "origin": "audit:CM-107",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "Documentation map's Tier 2 table has no answer for known-limitations.md, taint.md or forever-probes.md; the forever-probes trigger has fired",
+      "evidence": "docs/ARCHITECTURE.md:725-736 Conditional table rows: slash-dispatch, midnight-quirks, forever-quirks, debug, message-bus, compat-layer, profiles, perf-analysis/README only. Hub sections '## Known Limitations' :677-694 (18 lines) and '## Taint Notes' :312-320 (9 lines). Unanswered Forever probe: docs/forever-quirks.md:323 ('Which items carry which subclass on Forever is unconfirmed in game; the owner's `/cm dump bags` settles it.'). Trigger: WowAddonStandards standards/standards/documentation.md:299.",
+      "fix": "Add Not applicable rows for known-limitations.md and taint.md citing the section lengths; write docs/forever-probes.md with one entry for the subclass probe (verb `/cm dump bags`, what to read, the safe default, an empty owner-only Result: line), cite it from forever-quirks.md's own section instead of the inline sentence, and register it as Present. Or, if the owner has measured it, record the answer.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "CM-11",
+      "origin": "audit:CM-108",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "Migration target is D.CURRENT_SCHEMA, not NS.SCHEMA_VERSION, and migrateProfile keeps a dead `or 1` floor (savedvariables-§1)",
+      "evidence": "core/Database.lua:40 `D.CURRENT_SCHEMA = 7`; core/Database.lua:282 `p.schemaVersion = p.schemaVersion or 1` against the declared default defaults/Profile.lua:136 `schemaVersion = 0`; `grep -rn SCHEMA_VERSION core` hits only SeedProbeStore's own SP.SCHEMA_VERSION. Rule: WowAddonStandards standards/standards/savedvariables.md:57.",
+      "fix": "Publish KCM.SCHEMA_VERSION = 7 (the addon namespace) and make D.CURRENT_SCHEMA an alias or retire it; drop the `or 1` floor (or comment why a raw, defaults-less profile needs it). Optionally fold the inline `if p.schemaVersion < N` blocks into a STEPS table. Test: tests/test_database.lua asserts KCM.SCHEMA_VERSION equals the highest step's target and that a schemaVersion = 0 profile runs every step.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "CM-12",
+      "origin": "audit:CM-106",
+      "severity": "low",
+      "kind": "should",
+      "route": "addon",
+      "title": "docs/ARCHITECTURE.md hub is 827 lines, over the ~400-line SHOULD; '## Skins' alone is 208 lines",
+      "evidence": "`wc -l docs/ARCHITECTURE.md` = 827; '## Skins' :469-676, '## Tooltip placement' :333-396.",
+      "fix": "After CM-9, move '## Skins' into a Tier 3 docs/skins.md registered in the Addon-specific table (:749-756), leaving a summary and one link; consider Tooltip placement too. Done when the hub is under ~400 lines.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "CM-13",
+      "origin": "review:F-004",
+      "severity": "low",
+      "kind": "should",
+      "route": "addon",
+      "title": "Collection split mid-sweep: LootHistory (v1.128.0) and TradeCraft (v1.127.0) vendor newer LibKa0s than this addon's v1.124.1, so it runs their higher-minor files when co-installed",
+      "evidence": "ConsumableMaster CLAUDE.md provenance 'LibKa0s ... v1.124.1'; libs/LibKa0s/ForeverDB.lua MINOR 4 here vs 5 in ../LootHistory and ../TradeCraft (collator-checked). Per-file minors were bumped, so the hazard is latent.",
+      "fix": "Re-vendor the whole folder to the sweep's LibKa0s tag via /dev-copilot:wow-revendor-libka0s as its own commit (libs/LibKa0s/, tests/_kit/, CLAUDE.md provenance line). Proof: tests/test_vendor_sync.lua green under both profiles; the cross-addon minors loop prints one line.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "CM-14",
+      "origin": "audit:CM-75",
+      "severity": "low",
+      "kind": "nit",
+      "route": "addon",
+      "title": "11 bare chained §N continuations in authored files (documentation-§6), up from 3",
+      "evidence": "docs/ARCHITECTURE.md:472 (skinning-§1 to §7), docs/common-tasks.md:67, docs/module-map.md:882 (skinning-§1, §3), modules/MacroManager.lua:755, modules/Poison.lua:5 (clients-§3, §5), tests/run.lua:529 and :586, tests/test_debugcoverage.lua:2, tests/test_macrobar_layers.lua:3, tests/test_schema.lua:765, tests/test_skin.lua:1. Collator re-ran the audit's grep (03_EVIDENCE.md:186-190); quirks vendored blocks excluded.",
+      "fix": "Spell each continuation out in full (skinning-§1, skinning-§3; debug-logging-§8, debug-logging-§9; frame-layering-§1 ... frame-layering-§5). Proof: the 03_EVIDENCE.md grep returns 0 outside the vendored quirks blocks; luacheck and both suites stay green (comment-only).",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "CM-15",
+      "origin": "review:F-005",
+      "severity": "low",
+      "kind": "nit",
+      "route": "addon",
+      "title": "Comments still say 15 categories/slots after POISON made it 16",
+      "evidence": "modules/MacroManager.lua:10-11 ('one set of 15 macros', while docs/scope.md:7 says fourteen singles plus two composites); core/ConsumableMaster.lua:316 ('the 15-category walk'); tests/perf.lua:127 ('the 15-category walk') and :185 ('fifteen slots').",
+      "fix": "Reword to sixteen (14 per-client singles + 2 composites) or to a count-free phrase; tests/perf.lua:185 is rewritten as part of CM-1's re-pin. Comment-only; luacheck green.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "CM-16",
+      "origin": "review:F-006",
+      "severity": "low",
+      "kind": "nit",
+      "route": "addon",
+      "title": "TOC comment says 'twenty-five majors' (payload has 29) and CLAUDE.md says 'kit revision 51' (vendored kit is 68)",
+      "evidence": "ConsumableMaster.toc:50 '# LibKa0s — ... twenty-five majors'; 29 distinct LibKa0s-*-1.0 majors in libs/LibKa0s/*.lua (collator count). CLAUDE.md:117 'kit revision 51' vs tests/_kit/framework.lua:20 `Kit.VERSION = 68`.",
+      "fix": "After the CM-13 re-vendor, re-derive the major count at the new tag and drop or update the kit-revision clause (better: drop it, since the kit revision moves every re-vendor). Doc/comment-only.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "CM-17",
+      "origin": "audit:CM-101",
+      "severity": "low",
+      "kind": "should",
+      "route": "libka0s",
+      "title": "Host keeps its own debug change gate KCM.DebugQuiet because LibKa0s DebugChanged has no '(after N unchanged passes)' suffix (debug-logging-§9)",
+      "evidence": "core/ConsumableMaster.lua:142-162 (KCM.DebugQuiet, lastLogged/quietPasses counters); libs/LibKa0s/DebugLogGates.lua:138-147 D.DebugChanged writes on change only and carries no suppressed-pass count.",
+      "fix": "LibKa0s-DebugLog-1.0 (DebugLogGates.lua): add an optional suppressed-count suffix to D.DebugChanged (or a sibling gate), with a library test; then the addon re-vendors and replaces KCM.DebugQuiet with it, keeping its debug-coverage tests (tests/test_debugcoverage.lua) green.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "CM-18",
+      "origin": "audit:CM-95",
+      "severity": "low",
+      "kind": "test",
+      "route": "addon",
+      "title": "Automated-test record is 126 commits behind HEAD; four files entered the 1000-1500 line band since",
+      "evidence": "docs/automated-tests/RESULTS.md newest row 20261104-042111 at 4c3280a (1403/1/1404, perf pass) vs today 1627/1/1628, perf fail. Band entrants: tests/test_macrobar_chrome.lua 1147, core/SlashCommands.lua 1056, core/ConsumableMaster.lua 1029, tests/test_slash.lua 1002.",
+      "fix": "At the next release (after CM-1 turns perf green), record a full run with tests/_kit/run-automated-tests.sh (all four suites), give dispositions for the four new band rows, and let /dev-copilot:bump-version evaluate the release gate. Release checkpoint, not a commit gate.",
+      "effort": "S",
+      "verdict": "confirmed"
+    }
+  ],
+  "refuted": [
+    {
+      "origin": "audit:CM-104 (step 7, skin refusal)",
+      "reason": "The skin refusal while disabled is pinned: tests/test_skin_verb.lua:95-97 sets enabled=false, dispatches skin and asserts the library DisabledLine. Only its absence from tests/test_disabled.lua stands, folded into CM-4."
+    },
+    {
+      "origin": "audit:CM-109",
+      "reason": "Not a separate defect: issue #50 is the tracking record of review F-003; merged into CM-1 (origin both)."
+    }
+  ],
+  "notes": "18 entries: 4 medium (CM-1 perf ceilings, CM-2 timer survivors, CM-6 UNIT_AURA firehose, CM-7 TooltipCache pending loop), 14 low. CM-5 was split out of audit CM-104: the perf-hold refusal line is not merely unpinned, it is not implemented anywhere (addonEnabled reads only the stored path). CM-2 adds a fifth uncancelable arm the audit missed (settings/OptionsShim.lua:171). CM-1 is blocked on CM-7 (re-pin once, against final code) and has an owner checkpoint (accept or recover each perf step). CM-8 is the only owner-decision. ADOPTION DECLINES (owner ruling 2026-12-08: no GitHub issue; collate for later review): the audit's 02_DEVIATIONS.md 'Adoption declines' table lists live declines to add as rows to Ka0sAddonsCommonTasks/docs/2026-12-08-COLLECTION_SWEEP/DECLINES.md, not as findings or issues: D-1 LibKa0s-Options-1.0 O.RenderTabbedSchema on Stat Priority / Category / Macro Bar pages, hand-drawn H.TabStrip because the library tab switch has no pre-clear hook (settings/StatPriority.lua:820, settings/Category.lua:1065, settings/MacroBar.lua:844; issue #41 will-not-do); D-2 LibKa0s-Pool-1.0, widget sets are keyed and secure (issue #31 will-not-do); D-3 hoisting the GCD-suppress curve into LibKa0s instead of duplicating KickCD's copy (issue #26) - the audit flags this one for the owner's second look. D-4 (Item, #30) and D-5 (Widgets, #28) are superseded (both now consumed); D-6 lists shipped-but-unwired majors, not declines. The collator did not write DECLINES.md and filed nothing. Bundles under docs/audits/2026-12-08 and docs/reviews/2026-12-08 are untracked and CRLF; no repo files were modified."
+}
