@@ -2,3 +2,4 @@ milestone	date	evidence	pushed_heads
 M0	2026-12-08	Branch feat/2026-12-08-collection-sweep cut from origin/master in 21 addons + LibKa0s + WowAddonStandards + Ka0sAddonsCommonTasks; CS-00 (quirks catalogs v2.127.0, left uncommitted by the 2026-12-07 harvest) committed in all 21 addons	-
 M1	2026-12-08	22 audits + 22 reviews committed (CS-D-<repo>); 444 verified findings (6 high, 75 medium, 363 low), 31 refuted; 12 issue designs in inputs/	-
 M2	2026-12-08	01_SPEC.md, plan-data/items.tsv (483 items), work/<repo>.json, resume-state.sh scoped by base.tsv; owner rulings CL-2 ratify, DW-5 require click, CT#13 untouched	-
+M4	2026-12-08	STD-128: standard v2.128.0 (8c1f236 + review fixes df3839f); check-standard.sh exit 0 (2727 citations); 12 standard-route findings; DW-17 per owner (opt-in automatic send is not a player act)	WowAddonStandards@df3839f

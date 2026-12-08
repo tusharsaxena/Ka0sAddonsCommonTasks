@@ -103,12 +103,14 @@ If problems exist, FIX them yourself in a follow-up commit "STD-128: review fixe
   return { s, r }
 }
 
+const isBlocked = (b) => !!b && !/^\s*(none|n\/a|no|-)?\.?\s*$/i.test(b)
+
 const library = async () => {
   const pk = []
   for (const p of PKGS) {
     const r = await lkPkg(p)
     pk.push(r)
-    if (!r || r.blocked) { log(`LibKa0s ${p.pkg} blocked: ${r ? r.blocked : 'agent died'}`); return { pk, stopped: p.pkg } }
+    if (!r || isBlocked(r.blocked)) { log(`LibKa0s ${p.pkg} blocked: ${r ? r.blocked : 'agent died'}`); return { pk, stopped: p.pkg } }
   }
   let rev = await lkReview(1)
   let round = 1
