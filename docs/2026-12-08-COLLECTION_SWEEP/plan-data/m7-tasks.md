@@ -21,3 +21,5 @@ Each is done in M7, either by the lead inline or by an M7 agent.
   paragraph at RESULTS.md instead.
 - **LibKa0s README names standard v2.128.0.** That version is on master only after the WowAddonStandards branch merges,
   so merge WowAddonStandards first at finalize.
+- **LootHistory M6 review NIT-1.** README `## Credits` still calls the Open Iconic mark "the Export to CSV icon". The button
+  is now "Export to %s", and its spreadsheet mark shows for CSV and TSV.
