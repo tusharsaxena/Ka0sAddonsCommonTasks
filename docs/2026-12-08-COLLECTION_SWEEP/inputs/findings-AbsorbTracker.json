@@ -1,0 +1,311 @@
+{
+  "repo": "AbsorbTracker",
+  "auditDir": "/mnt/d/Profile/Users/Tushar/Documents/GIT/AbsorbTracker/docs/audits/2026-12-08",
+  "reviewDir": "/mnt/d/Profile/Users/Tushar/Documents/GIT/AbsorbTracker/docs/reviews/2026-12-08",
+  "gate": "As measured by today's audit and review at d5538e0 (not re-run by the collator): luacheck 0 warnings / 0 errors over 92 files; Retail 1150 passed, 0 failed, 1 skipped (1151); Forever 1150 passed, 0 failed, 1 skipped (1151); --list matches docs/test-cases.md and the README badge (1150); offline perf both profiles, all assertions held (appearancePass 87.0 calls / 424.4 bytes); complexity (kit rev 68) 1 warning, max CCN 18 (tests/test_surface_parity.lua:302), 0 blind files - blocks the release gate; vendor sync clean at LibKa0s v1.124.1 (only pruned media differs); line endings 0/934 mismatches; cross-addon 4/4 no collision.",
+  "findings": [
+    {
+      "id": "ABT-1",
+      "origin": "both: audit:AT-89, review:F-002",
+      "severity": "medium",
+      "kind": "must",
+      "route": "addon",
+      "title": "Skin-notice combat retry is an uncancelable C_Timer.After that survives stand-down and can write db.global.skinNotice while disabled (slash-commands-§7)",
+      "evidence": "core/SkinSetup.lua:344-345 (NOTICE_RETRY=5, noticeWaiting), :367-372 (_G.C_Timer.After(NOTICE_RETRY, function() noticeWaiting=false; NS.MaybeShowSkinNotice() end)); stood-down branch :358-362 calls O.SkinNotice(nil, noticeStore, true), which runs store.set(v) when another addon already claimed the notice (libs/LibKa0s/OptionsSkinPicker.lua:1341-1343); noticeStore.set writes g.skinNotice at core/SkinSetup.lua:354. StandDown (core/Lifecycle.lua:87-119) reaches only NS.HideSkinPicker -> dropPickerDeferral (core/SkinSetup.lua:307-308, :293-295), which drops pickerTarget but not this timer. Rule: WowAddonStandards standards/standards/slash-commands.md:216 names this exact site as the measured case. No test references MaybeShowSkinNotice/SkinNotice under tests/.",
+      "fix": "Replace the C_Timer.After poll with a tracked one-shot PLAYER_REGEN_ENABLED bus target (the shape the picker beside it uses at core/SkinSetup.lua:327-333): a file-local noticeTarget created via NS.NewBusTarget + NS.SafeRegisterEvent, unregistered when it fires, and dropped in dropPickerDeferral (so StandDown already reaches it via NS.HideSkinPicker). Remove NOTICE_RETRY and noticeWaiting and fix the header comment at :343. Proof: new tests (tests/test_skin_notice.lua or a tests/test_disabled.lua step-4 case): (1) notice refused for combat registers one PLAYER_REGEN_ENABLED target and arms no C_Timer (red under: restore C_Timer.After); (2) disable() in combat leaves the target unregistered and an unconditional PLAYER_REGEN_ENABLED fire writes nothing to db.global.skinNotice (assert reach >=1 before stand-down so the 0 is earned); (3) out of combat the notice is claimed once. Update docs/test-cases.md and the README badge with the new count.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-2",
+      "origin": "both: audit:AT-90 + AT-90a (review did not file it)",
+      "severity": "medium",
+      "kind": "must",
+      "route": "addon",
+      "title": "Simulator does not refuse to start in combat, in an instance, or in a group; README says it 'won't start in combat' (preview-mode)",
+      "evidence": "modules/Sim.lua:84-92 Host.Refusal refuses only on NS.Perf.on and all-bars-disabled; wired as the descriptor refusal at modules/Sim.lua:177. grep -nE 'Lockdown|AffectingCombat|IsInInstance|IsInGroup' libs/LibKa0s/Sim*.lua returns nothing, matching the rule 'The major adds no world rule and relaxes none' (WowAddonStandards standards/standards/preview-mode.md:52-57). README.md:68 'It won't start in combat.' is false for /at sim and the launcher entry (dependent AT-90a).",
+      "fix": "Add three rungs to Host.Refusal (read inside seam:Live): UnitAffectingCombat('player') (or InCombatLockdown()), select(1, IsInInstance()), IsInGroup(), each returning one plain line, ordered after the stood-down/perf rung (ABT-5's helper). Proof: three tests/test_sim.lua cases stubbing each condition, asserting the start is refused, no session is active and the Sim mode box stays unticked (red under: drop the rung). README.md:68 then becomes true; if the owner instead declines the instance/group rungs for a solo-practice simulator, record a preview-mode row under docs/ARCHITECTURE.md ## Documented deviations and reword README.md:68 accurately.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-3",
+      "origin": "review:F-001",
+      "severity": "medium",
+      "kind": "bug",
+      "route": "addon",
+      "title": "Hot repaint path truth-tests absorb/max-health returns the addon's own docs call secret in combat ('x or 0'), contrary to the client-quirks-§2 interim rule",
+      "evidence": "modules/Display.lua:478 'local totalAbsorb = UnitGetTotalAbsorbs(unit) or 0', :479 'local maxHealth = UnitHealthMax(unit) or 1'; debug-gated reads core/AbsorbTracker.lua:260 and :372 'UnitGetTotalAbsorbs(\"player\") or 0'. Vendored catalog docs/midnight-quirks.md:95-96: 'A truth test on one (if s then, s or 0) is contested (§6); until it is probed, compare with nil.' Whether it raises is unmeasured (owner-marked combat smoke BAR-* suggests not).",
+      "fix": "Replace each 'x or default' with an explicit nil comparison (local v = UnitGetTotalAbsorbs(unit); if v == nil then v = 0 end), at all four sites. Proof: tests/test_display.lua case stubbing UnitGetTotalAbsorbs to return a kit secret whose truth test raises (if tests/_kit secrets offers one) and asserting the bar paints (red under: restore 'or 0'); tests/perf.lua paintBars/repaintPass stay at 12 API calls. Separately run review smoke S-01 in combat and feed its result to client-quirks-§6 as a probe (standards-process input).",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-4",
+      "origin": "both: audit:AT-Info-1, review:F-004",
+      "severity": "medium",
+      "kind": "test",
+      "route": "addon",
+      "title": "tests/test_surface_parity.lua Widgets parity case is CCN 18, which blocks the release gate (automated-tests-§3, warnings == 0)",
+      "evidence": "tests/test_surface_parity.lua:302 'parity: the Widgets stub carries every Widgets member the addon reaches' (through :361) measured by both agents with the kit runner (rev 68) at 46 NLOC / CCN 18, the only warning in scope; 23 branch tokens (if/for/and/or) in that body by grep today. Committed docs/automated-tests/RESULTS.md newest row 20261104-042117 (6529089) records max CCN 14, 0 warnings, 99 commits behind (stale, release work).",
+      "fix": "Split the body into descriptively named file-level helpers (e.g. widgetsReachedMembers() for the grep derivation, assertArmCarries(arm, name, members) for the per-arm checks), keeping the case count unchanged; reuse them for the Sim parity case (ABT-14). Proof: bash tests/_kit/run-automated-tests.sh --suite complexity --no-bundle via ka0s-bounded reports 0 warnings, max CCN <= 15; suite count unchanged. Then produce the release bundle with /dev-copilot:wow-automated-tests so RESULTS.md is current.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-5",
+      "origin": "both: audit:AT-91, review:F-007",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "Perf-hold refusals are re-spelled at two sites with no shared helper; the collection line 'Not available during a performance capture.' appears nowhere (slash-commands-§7, Which refusal, by hold)",
+      "evidence": "settings/Slash.lua:339-342 (debug hold under NS.IsStoodDown(): 'Bars are suspended for a perf capture; run /at perf finish (or /at perf measure a) first'); modules/Sim.lua:85-86 ('A performance capture is running: finish it first (/at perf finish).'). grep -rn 'Not available during a performance capture' over loaded source outside libs/ and tests/_kit returns nothing. Rule: WowAddonStandards standards/standards/slash-commands.md:286-299. CORRECTION to AT-91: the claim that the debug-hold branch prints the perf wording under the disabled hold is wrong - settings/Slash.lua:330-333 returns Sl:DisabledLine() first whenever enabled == false, so the perf line is reached only under the perf hold alone.",
+      "fix": "Add one host helper (NS.FeatureRefusal or NS.RefusalLine) that returns Sl:DisabledLine() while NS.lifecycle:IsHeld('disabled'), else L['Not available during a performance capture.'] while IsHeld('perf'), else nil; add the enUS locale key verbatim; route settings/Slash.lua runHold's two branches and Host.Refusal's capture rung through it. Proof: grep for 'perf capture' in settings/ modules/ finds only the locale key; a tests/test_disabled.lua step-7 case takes the perf hold alone, runs /at debug hold and asserts exactly one line equal to the collection string and no match on the disabled line (with ABT-7).",
+      "effort": "S",
+      "verdict": "corrected"
+    },
+    {
+      "id": "ABT-6",
+      "origin": "both: review:F-007 (U-2), audit:AT-91 (feature verbs)",
+      "severity": "low",
+      "kind": "must",
+      "route": "libka0s",
+      "title": "Under the perf hold alone the feature verbs lock/unlock/toggle/update run and write, because the LibKa0s-Slash-1.0 dispatcher gate reads only isEnabled",
+      "evidence": "settings/Slash.lua:770 'isEnabled = function() return NS.GetSetting(\"enabled\") ~= false end' (comment :765-769 explains why it reads the store, not the latch); libs/LibKa0s/Slash.lua has no perf-hold gate, and ../LibKa0s at v1.128.0-1 still has none (grep isPerf/performance capture in LibKa0s/Slash.lua empty). Rule: slash-commands.md:290-296 - an addon implementing the feature-verb SHOULD answers exactly 'Not available during a performance capture.' under the perf hold alone.",
+      "fix": "LibKa0s-Slash-1.0 (LibKa0s/Slash.lua): additive descriptor field, e.g. isPerfHeld = function() end, under which a host feature verb prints the collection perf line and reaches no handler, the disabled line still winning when both holds are taken; add a library constant so Kit.assertLibraryConstant can pin it. Then re-vendor here, pass isPerfHeld = function() return NS.lifecycle:IsHeld('perf') end in settings/Slash.lua's descriptor, and extend tests/test_disabled.lua step 7: enable, take the perf hold alone, dispatch /at lock and assert one perf line, no SavedVariables write.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-7",
+      "origin": "audit:AT-92",
+      "severity": "low",
+      "kind": "test",
+      "route": "addon",
+      "title": "tests/test_disabled.lua covers conformance steps 6, 7 and 8 only in part (slash-commands-§7, testing-§12)",
+      "evidence": "tests/test_disabled.lua:199 fires baseline events through M.__fire (live set only); the reach assertion M.__fireUnconditional is made for one event only (:215-217, UNIT_ABSORB_AMOUNT_CHANGED) plus a by-hand OnEnterCombat (:224); one-way OnLooksChanged (core/SkinSetup.lua listener) and the sim window HookScript pair (modules/Sim.lua:158-159) are never fired while down. Step 7: no perf-hold-alone pass and no pin of the collection perf string anywhere in tests/. Step 8: right-click menu asserts only Locked grayed (:411); no 'Sim mode' assertion (grep 'Sim mode' tests/test_disabled.lua empty).",
+      "fix": "Step 6: loop the baseline events through M.__fireUnconditional and assert >=1 reach per event with '-- red under:' comments; fire the OnLooksChanged listeners and the sim panel OnShow while down, assert zero writes/prints/shows, then assert the APPEARANCE replay after enable(). Step 7: add the perf-hold-alone pass (after ABT-5/ABT-6). Step 8: assert menu:Find('Sim mode').enabled == false. Proof: each new assertion shown red by temporarily reverting its fix; update docs/test-cases.md and README badge.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-8",
+      "origin": "audit:AT-93",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "Stale options-ui-§13 register row: Behavior tab now draws two rows, yet the row, the EXEMPT entry and a code comment still claim one (audit-review-history, documentation-§3)",
+      "evidence": "docs/ARCHITECTURE.md:601 row says Behavior 'draws one line, Update throttle (seconds)'; its trigger 'A second Behavior row arriving' fired at dcd01cb (2026-11-02): settings/General.lua:370-388 adds sim.stepDelay with group 'Behavior', subgroup 'Simulator'. tests/test_schema.lua:134-135 EXEMPT still lists Behavior; settings/General.lua:345 comment 'The one row the Behavior tab draws' is stale.",
+      "fix": "Move the row to docs/recorded-decisions.md -> Retired register rows with date and 'trigger fired at dcd01cb: sim.stepDelay is Behavior's second row'; remove Behavior from EXEMPT in tests/test_schema.lua and update the header comment (:119-131); fix the settings/General.lua:345 comment. Proof: 'no tab holds fewer than two visible controls' stays green with Behavior un-exempted.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-9",
+      "origin": "audit:AT-94",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "Hub Module Map (76 lines) has not spilled to docs/module-map.md, and docs/ARCHITECTURE.md is 631 lines vs the ~400 SHOULD (documentation-§3)",
+      "evidence": "docs/ARCHITECTURE.md:35-110 '## Module Map' (76 lines incl. ### Per-client features); wc -l docs/ARCHITECTURE.md = 631; non-mandated '## Skins' runs :379-505 (127 lines). docs/module-map.md exists as the spill target.",
+      "fix": "Replace the hub Module Map with a short summary plus one link to docs/module-map.md (the clients-§4 per-client table moves with it); move ## Skins into a Tier 3 doc (e.g. docs/skins.md) registered in the Documentation map, or fold into settings-panel.md/data-flow.md where duplicated. Proof: no mandated hub section exceeds ~60 lines; tests/test_docs.lua and the map-coverage/link check stay green; every hub link resolves.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-10",
+      "origin": "audit:AT-95",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "Documentation map omits Not applicable rows for known-limitations.md, taint.md and forever-probes.md (documentation-§3)",
+      "evidence": "docs/ARCHITECTURE.md:557-568 Conditional table has 8 rows and none for known-limitations.md (Known Limitations is :506-531), taint.md (Taint Notes :311-330) or forever-probes.md (no unanswered probe: docs/forever-quirks.md:317 'None yet'); none of the three files exists under docs/.",
+      "fix": "Add three 'Not applicable' rows to the Conditional table, each naming its trigger and the measured figure dated 2026-12-08. Proof: map coverage re-run (every docs/*.md appears once, every Tier 2 name has a row); tests/test_docs.lua green.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-11",
+      "origin": "audit:AT-96",
+      "severity": "low",
+      "kind": "must",
+      "route": "owner-decision",
+      "title": "Skin-picker preview writes the stored 'locked' schema row directly into a non-current profile, bypassing NS.SetByPath (architecture-§5)",
+      "evidence": "core/SkinSetup.lua:265-271 move(lock): 'local p = away(); if p then p.locked = lock; return end', where away() returns NS.db.sv.profiles[home] (:255). 'locked' is a schema row written through NS.SetByPath elsewhere (settings/General.lua:209, settings/Schema.lua:353 WRITE_THROUGH).",
+      "fix": "Owner chooses: (a) route the restore through a write seam that can address a named non-current profile, if LibKa0s-Schema offers one, with a test that opens the picker, switches profile, closes, and asserts the home profile's locked restored via the seam (one [Set] line); or (b) record an architecture-§5 row under docs/ARCHITECTURE.md ## Documented deviations naming the write, why the seam cannot reach a non-active profile, and a re-check trigger, plus a note in docs/schema.md.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-12",
+      "origin": "audit:AT-97",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "db.global.skinNotice is written by this addon's store but named nowhere in docs (architecture-§5 named non-setting state)",
+      "evidence": "core/SkinSetup.lua:352-355 noticeStore.set (:354) writes g.skinNotice; grep -rn skinNotice docs/*.md returns nothing; docs/schema.md:355 '## Named non-setting state' lists only units.<unit>.position (:357) and AbsorbTrackerPerfDB (:398).",
+      "fix": "Add '### db.global.skinNotice' under docs/schema.md Named non-setting state: storage key, owner core/SkinSetup.lua, writer noticeStore.set reached from NS.MaybeShowSkinNotice (live and stood-down), the act (first login on a new SKIN_NOTICE_VERSION), and that no reset clears it. Proof: grep -n skinNotice docs/schema.md >= 1; tests/test_docs.lua green.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-13",
+      "origin": "both: audit:AT-98, review:F-011",
+      "severity": "low",
+      "kind": "must",
+      "route": "libka0s",
+      "title": "Sim host overwrites the LibKa0s-Sim-1.0 instance's ShowPanel and finds the library panel by an unpublished global name (preview-mode, host members off the library instance)",
+      "evidence": "modules/Sim.lua:193-201 captures NS.Sim.ShowPanel and assigns a wrapper back onto NS.Sim (the library instance); modules/Sim.lua:141 Host.PANEL_NAME = addonName .. 'SimPanel' and :155 '_G[Host.PANEL_NAME]'. Comment :151-152 (HookPanel at :153) explains the session listener does not fire for a window-only show, so no local hook point exists. Rule: preview-mode.md:69. ../LibKa0s Sim.lua/SimPanel.lua (v1.128.0-1) expose AddListener for session changes only.",
+      "fix": "LibKa0s-Sim-1.0 (LibKa0s/Sim.lua + SimPanel.lua): additive panel show/hide notification (notify AddListener listeners on panel show/hide, or a panel.onShown(shown) descriptor callback), Sim minor bump. Then re-vendor and delete modules/Sim.lua:141, :150-160 (HookPanel) and :190-201, driving Host.RefreshPage from the new hook. Proof: a tests/test_sim.lua case asserting NS.Sim.ShowPanel is the library's own function (rawequal to the instance's original) and that showing/hiding the panel refreshes the page once each.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-14",
+      "origin": "audit:AT-99",
+      "severity": "low",
+      "kind": "test",
+      "route": "addon",
+      "title": "LibKa0s-Sim-1.0 is adopted with a library-absent stub but has no stub-surface parity case (testing-§8)",
+      "evidence": "modules/Sim.lua:210-219 stub answers IsActive, Stop, ShowPanel, HidePanel, IsPanelShown, RunVerb. tests/test_surface_parity.lua has 13 parity cases (:48 ... :375) and none for Sim. grep -rhoE 'NS\\.Sim[:.][A-Za-z_]+' core modules settings reaches ShowPanel, HidePanel, IsActive, IsPanelShown, RunVerb (plus AddListener/OnStop inside the live branch only).",
+      "fix": "Add 'parity: the Sim stub carries every Sim member the addon reaches' to tests/test_surface_parity.lua, with the reached list derived by that grep (named in the comment, live-branch-only members excluded with a reason), checked on the live NS.Sim and on loadDegraded()'s NS.Sim with the kit's function-ness rule, reusing ABT-4's helpers. Proof: red under removing IsPanelShown from the stub.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-15",
+      "origin": "audit:AT-80 (recurs)",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "Doc drift rollup: Widgets 'without a seam', undated seam/verb counts, settings-panel and PANEL-3 missing the Simulator row and Sim mode box, register-row count 17 vs 16 (documentation-§3/§5/§6)",
+      "evidence": "(1) docs/module-map.md:1075 'Widgets is bound by name without a seam' while core/WidgetsSetup.lua exists; (2) docs/ARCHITECTURE.md:128 'The ten seams listed under Module Map' (undated count; Module Map names more seam files); (3) docs/settings-panel.md:72 'Behavior: the repaint throttle' and :220 'Behavior [Update throttle (seconds)]' omit Simulator / Simulation step delay (settings/General.lua:370-388) and the Master controls Sim mode box; (4) docs/smoke-tests.md:70 PANEL-3 says Behavior -> [Update throttle (seconds)] alone, which fails on correct code; (5) docs/ARCHITECTURE.md:599 register row says '17 chat lines', its own grep (grep -nE 'print\\((\\(|\"[^\"]*\" *\\.\\.|.*\\):format)' settings/Slash.lua settings/Schema.lua | wc -l) returns 16 today; (6) docs/ARCHITECTURE.md:200 'Twenty-one verbs' undated (SHOULD).",
+      "fix": "One /dev-copilot:sync-docs pass after ABT-8/ABT-9: rewrite module-map.md:1075 around core/WidgetsSetup.lua; name the seams instead of counting (or date the count); add the Simulator subgroup row and Sim mode box to settings-panel.md (:72, :220 layout) and PANEL-3, re-marking PANEL-3 as owed; set the register count to 16 or restate as a rule; date the verb count. Proof: tests/test_docs.lua green; live-doc citation sweep 0; PANEL-3 owner-marked in game.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-16",
+      "origin": "review:F-005",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "docs/performance.md quotes the pre-2026-11-01 appearancePass figures (81 calls / 418.0 bytes) vs the runner's 87",
+      "evidence": "docs/performance.md:89-90 'appearancePass asserts 81 API calls per pass ... 418.0 measurement plus 24'; tests/perf.lua:271 'local APPEARANCE_API_CALLS, APPEARANCE_BYTES_CEILING = 87, 442' with the reason at :265-268; review measured 87.0 calls / 424.4 bytes on both profiles today.",
+      "fix": "Update docs/performance.md:89-90 to 87 calls and the current byte measurement, citing the 2026-11-01 re-derivation (S.BarGloss/S.HudFont GetObjectType, 2 x 3 bars). Proof: re-run lua tests/perf.lua (bounded) and confirm the doc matches its output.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-17",
+      "origin": "review:F-006",
+      "severity": "low",
+      "kind": "doc",
+      "route": "in-game-only",
+      "title": "Known limitation 'Master scale may move a dragged bar' still reads 'Pending smoke check BAR-18', but BAR-18 was marked 'pass', which answers neither 'moved' nor 'stayed'",
+      "evidence": "docs/ARCHITECTURE.md:526-530 ('unverified in a client' ... 'Pending smoke check BAR-18 (review S-05)'); docs/smoke-tests.md:147 BAR-18 asks to 'Record moved or stayed for each change' and reads 'Result: pass (owner-marked 2026-10-10)'.",
+      "fix": "Owner re-runs BAR-18 in a client and records moved/stayed per change in docs/smoke-tests.md:147; then either delete the limitation (stayed) or design the fix (moved: store positions unscaled or compensate in NS.RestoreBarPosition) and update docs/ARCHITECTURE.md:526-530 to match.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-18",
+      "origin": "review:F-008",
+      "severity": "low",
+      "kind": "nit",
+      "route": "addon",
+      "title": "Perf degradation stub keeps an unread 'suspended' field and comment; the parity test still pins it only because its member grep matches a historical comment",
+      "evidence": "core/PerfSetup.lua:26 'suspended = false,' and :20-21 comment ('the show-decision ladder (suspended)'). No code reads Perf.suspended: grep -rohE '\\bPerf[.:][A-Za-z_]+' core modules settings matches 'Perf.suspended' only in the comment at modules/Display.lua:344. CORRECTION to F-008: the field is still pinned by tests/test_surface_parity.lua:265 (reached = { 'on', 'suspended', 'Note', 'OnCommand' }) and its derivation comment :260-261, not unpinned as the review says.",
+      "fix": "Remove 'suspended' from the stub (core/PerfSetup.lua:26) and its comment mention; drop it from the reached list and comment in tests/test_surface_parity.lua:260-265; reword the modules/Display.lua:344 comment so the grep no longer matches (e.g. 'the old Perf suspended flag'). Proof: the Perf parity case stays green with the reached list equal to the grep output (on, Note, OnCommand).",
+      "effort": "S",
+      "verdict": "corrected"
+    },
+    {
+      "id": "ABT-19",
+      "origin": "review:F-009",
+      "severity": "low",
+      "kind": "perf",
+      "route": "addon",
+      "title": "Class-color background allocates a fresh table on every target/focus swap (memoized only for player)",
+      "evidence": "core/Data.lua:295-299 'local c = { r = ..., g = ..., b = ... }', cached only when unit == 'player' (:290, :300); reached from NS.ApplyBarColors on every PLAYER_TARGET_CHANGED / PLAYER_FOCUS_CHANGED via addon:OnUnitSwap (core/AbsorbTracker.lua:311-313). Only with useClassColorBg on (default false).",
+      "fix": "Memoize per classFilename (a file-local cache keyed by class, invalidated when backgroundMultiplier changes), so no table is created per swap. Proof: a tests/perf.lua scenario that drives 1000 target swaps with class-color background on and asserts bytes/iter under a small ceiling; tests/test_color_ladder.lua or test_data.lua asserting the returned color values are unchanged.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-20",
+      "origin": "review:F-010",
+      "severity": "low",
+      "kind": "bug",
+      "route": "addon",
+      "title": "Migration failure line claims 'saved settings were left as they were' though earlier profiles in the failing step were already mutated, and the pre-ladder sweep runs unguarded",
+      "evidence": "core/Database.lua:476-477 NS.Format('Settings upgrade stopped at v%s -> v%s; saved settings were left as they were', ...) after pcall(step.apply, profile) fails (:473); steps iterate profiles via forEachProfile (:149, :272-437), so a raise mid-iteration leaves earlier profiles changed; pre-ladder migrateAllProfiles() (:506, -> NS.MigrateProfileToV3 :101) runs outside any pcall in OnInitialize.",
+      "fix": "Reword the line to the truth (e.g. 'Settings upgrade stopped at v%s -> v%s; it will retry on next login') and wrap the pre-ladder sweep and backfills in the same pcall/one-line-report shape. Proof: tests/test_database.lua cases with a malformed profile (units as a string, schemaVersion as a string) asserting OnInitialize completes, one failure line is printed, and the stamp is not advanced.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-21",
+      "origin": "review:F-012",
+      "severity": "low",
+      "kind": "perf",
+      "route": "addon",
+      "title": "/at profile new runs the full profile adoption twice (SetProfile then ResetProfileCounted)",
+      "evidence": "settings/Slash.lua:594 db:SetProfile(name) fires OnProfileChanged -> NS.OnProfileChanged (core/AbsorbTracker.lua:446); :595 NS.ResetProfileCounted(db) -> db:ResetProfile() (settings/Schema.lua:448-449) fires OnProfileReset -> NS.OnProfileReset (core/AbsorbTracker.lua:455); both run adoptProfile.",
+      "fix": "Suppress the first adoption (a file-local 'adopting' guard set around SetProfile) or obtain the counted reset line without a second adoption, so one adoption runs per command. Proof: tests/test_profilepanel.lua (or a new slash test) counting adoptProfile/ApplySkinChoice calls for '/at profile new X' == 1 and asserting the counted reset line still prints.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-22",
+      "origin": "audit:AT-Info-2",
+      "severity": "low",
+      "kind": "nit",
+      "route": "addon",
+      "title": "Issue #26 still declines LibKa0s-Widgets-1.0 although core/WidgetsSetup.lua adopts it; the adoption-decline record contradicts the code",
+      "evidence": "core/WidgetsSetup.lua binds LibKa0s-Widgets-1.0; issue #26 is state:will-not-do 'LibKa0s-Widgets-1.0: declined - no control in this addon wants it' (audit 02_DEVIATIONS.md, Adoption declines table and Info-2; carried since 2026-10-07 AT-Info-3).",
+      "fix": "Per the owner's standing instruction (adoption declines are collated in documentation for later review, not filed as issues): record Widgets as adopted in the collated adoption-decline list the owner reviews, and relabel issue #26 state:done with a pointer to core/WidgetsSetup.lua. No new issue. Proof: the collated list and the issue store agree with grep -n 'LibKa0s-Widgets-1.0' core/WidgetsSetup.lua.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "ABT-23",
+      "origin": "review:F-003 (re-routed)",
+      "severity": "low",
+      "kind": "doc",
+      "route": "standard",
+      "title": "slash-commands-§7's v2.127.0 callback bullet has no pointer to the AceDB profile-callback exemption, so it reads as requiring their unregister",
+      "evidence": "WowAddonStandards standards/standards/slash-commands.md:215 'Every callback registration on a registry that offers an unregister is UNREGISTERED too' (CallbackHandler registries named) with no carve-out reference, while :226 (What MUST survive) keeps 'AceDB's OnProfileChanged / OnProfileCopied / OnProfileReset callbacks' and MUSTs their re-evaluation while disabled. The review read :215 alone and filed core/Database.lua:17-19 as a defect (F-003).",
+      "fix": "In slash-commands.md:215 add one sentence: 'AceDB's profile callbacks are setup and survive (What MUST survive, below)'; consider naming conformance step 1's R_on as excluding them. Ripple per the standard's change process (version bump, changelog). Proof: bash scripts/check-standard.sh exits 0.",
+      "effort": "S",
+      "verdict": "confirmed"
+    }
+  ],
+  "refuted": [
+    {
+      "origin": "review:F-003",
+      "reason": "Not a defect. slash-commands.md:226 (What MUST survive, because it is SETUP) explicitly keeps 'AceDB's OnProfileChanged / OnProfileCopied / OnProfileReset callbacks' and says the addon MUST re-evaluate the switch on them while disabled, so core/Database.lua:17-19 staying registered is compliant. The wording gap that misled the reviewer is filed against the standard as ABT-23; no owner decision or deviation row is owed."
+    },
+    {
+      "origin": "audit:AT-91 (sub-claim)",
+      "reason": "The claim that settings/Slash.lua:339-342 prints the perf wording under the disabled hold too is false: settings/Slash.lua:330-333 returns Sl:DisabledLine() first whenever enabled == false, so the perf branch is reached only under the perf hold alone. The rest of AT-91 survives as ABT-5 (corrected)."
+    },
+    {
+      "origin": "audit:AT-Info-5",
+      "reason": "AUDIT.md:216-222's positional $1/set -- form is verbatim the standard's own check (WowAddonStandards standards/standards/line-endings.md:485-491); the playbook and the standard agree, so there is no standard-side drift to harvest."
+    },
+    {
+      "origin": "review:F-008 (sub-claim)",
+      "reason": "The review says the 2026-10-07 review removed the test that pinned Perf.suspended; tests/test_surface_parity.lua:265 still lists 'suspended' in the Perf parity case's reached set (derived from a grep that matches a comment at modules/Display.lua:344). The finding survives as ABT-18 with the test edit added."
+    },
+    {
+      "origin": "review: stale docs/automated-tests/RESULTS.md (observation)",
+      "reason": "Not a defect: RESULTS.md is regenerated at release (automated-tests-§4/§6), never a commit gate. Its regeneration is folded into ABT-4's release step."
+    },
+    {
+      "origin": "audit:AT-Info-3, AT-Info-4, AT-Info-6",
+      "reason": "Recorded by the audit as compliant (one-way OnLooksChanged listener and sim HookScript pair under the v2.127.0 carve-out) or as non-standards backlog; nothing to fix. Their test coverage is ABT-7."
+    }
+  ],
+  "notes": "23 surviving entries: 4 medium (ABT-1 skin-notice timer, ABT-2 sim world refusals, ABT-3 secret truth test, ABT-4 CCN 18 release blocker), 17 low, 2 nit-kind. Routes: addon 18, libka0s 2 (ABT-6 LibKa0s-Slash-1.0 perf-hold descriptor field; ABT-13 LibKa0s-Sim-1.0 panel show/hide notification), standard 1 (ABT-23 slash-commands-§7 cross-reference), owner-decision 1 (ABT-11), in-game-only 1 (ABT-17). Review F-003 was refuted: the standard explicitly keeps AceDB profile callbacks alive while disabled (slash-commands.md:226). Adoption declines: per the owner's instruction, none is filed as an issue. The audit collated them in docs/audits/2026-12-08/02_DEVIATIONS.md, under 'Adoption declines, collated', for the owner to review, and ABT-22 is the one housekeeping item there. The complexity figure was taken from both agents' kit-runner runs; a standalone bounded lizard call by the collator printed nothing (the runner's shadow step was not repeated), so CCN 18 rests on their evidence plus a 23-branch-token count by grep. ABT-1 and ABT-2 should land before ABT-5/ABT-7 (helper and conformance steps depend on them)."
+}

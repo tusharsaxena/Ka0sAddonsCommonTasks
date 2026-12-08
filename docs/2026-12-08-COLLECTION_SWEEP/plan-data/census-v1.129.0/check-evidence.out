@@ -1,0 +1,457 @@
+check-evidence.py: LibKa0s HEAD bb0e0b6c, census census-v1.129.0
+
+== zero-table.md: 220 citations, 220 pass, 0 fail
+PASS  Tooltip|lib|CLOSE_STRINGS  Tooltip.lua:686  return lib.CLOSE_STRINGS.CLOSE_TIP
+PASS  TooltipBlock|lib|RULE_INSET  TooltipBlock.lua:648  local inset = opts and tonumber(opts.inset) or lib.RULE_INSET
+PASS  TooltipBlock|lib|RULE_TEXTURE  TooltipBlock.lua:640  local texture = opts and opts.texture or lib.RULE_TEXTURE
+PASS  TooltipBlock|lib|RULE_TOKEN  TooltipBlock.lua:646  local token = opts and opts.token or lib.RULE_TOKEN
+PASS  TooltipBlock|instance|Color  TooltipBlock.lua:504  return b:Color(row.lt or "gtip.body")
+PASS  ForeverDB|lib|WorldToMap  ForeverDB.lua:747  local mapID, x, y = lib.WorldToMap(list[1], list[i], list[i + 1])
+PASS  Verdict|lib|CLIENTS  Verdict.lua:181  if not lib.CLIENTS[host.client] then
+PASS  Verdict|lib|Reads  Verdict.lua:149  return lib.Reads and lib.Reads[name]
+PASS  Verdict|lib|VerdictModeFor  Verdict.lua:219  if out.verdictMode == nil then out.verdictMode = lib.VerdictModeFor(self.client) end
+PASS  Verdict|instance|BagItemLevelQuality  VerdictFacts.lua:173  local level = self.R.BagItemLevelQuality(bag, slot)
+PASS  Verdict|instance|BagItemLink  VerdictGear.lua:189  local link = R.BagItemLink(bag, bagSlot)
+PASS  Verdict|instance|BagSlotCount  VerdictGear.lua:188  for bagSlot = 1, R.BagSlotCount(bag) do
+PASS  Verdict|instance|CanRequestItemLoad  VerdictFacts.lua:436  if self.down or not (facts or self.R.CanRequestItemLoad()) then return nil, "unavailable" end
+PASS  Verdict|instance|CanRequestSpellLoad  VerdictFacts.lua:339  return facts.useSpellLoading ~= nil and v.R.CanRequestSpellLoad()
+PASS  Verdict|instance|Changed  VerdictCollect.lua:270  self:Changed("collection")
+PASS  Verdict|instance|CollectionsChanged  VerdictCollect.lua:276  lib.__events["collect:" .. event] = { event = event, fn = function(v) v:CollectionsChanged() end }
+PASS  Verdict|instance|Config  VerdictGear.lua:447  local cfg = self:Config()
+PASS  Verdict|instance|Debug  Verdict.lua:234  self:Debug(tag, fmt, ...)
+PASS  Verdict|instance|DebugOnce  VerdictScore.lua:346  v:DebugOnce(key, "SCORE", "%s is not a stat the verdict scores; it counts 0", tostring(name))
+PASS  Verdict|instance|GetDetailedItemLevel  VerdictFacts.lua:193  local detailed = self.R.GetDetailedItemLevel(where)
+PASS  Verdict|instance|GetItemInfo  VerdictFacts.lua:191  local info = self.R.GetItemInfo(where)
+PASS  Verdict|instance|GetItemSpecs  VerdictFacts.lua:279  facts.specs = R.GetItemSpecs(facts.link)
+PASS  Verdict|instance|GetItemStats  VerdictFacts.lua:273  local stats = R.GetItemStats(link)
+PASS  Verdict|instance|GetItemUniqueness  VerdictFacts.lua:238  local cat, max = R.GetItemUniqueness(link)
+PASS  Verdict|instance|GetItemUpgradeInfo  VerdictFacts.lua:228  local info = R.GetItemUpgradeInfo(link)
+PASS  Verdict|instance|GlobalString  VerdictReads.lua:95  local s = plainString(R.GlobalString(name))
+PASS  Verdict|instance|InventoryItemLevel  VerdictGear.lua:136  e.ilvl = v.R.InventoryItemLevel("player", slot) or facts.ilvl
+PASS  Verdict|instance|InventoryItemLink  VerdictGear.lua:129  local link = v.R.InventoryItemLink("player", slot)
+PASS  Verdict|instance|IsCosmeticItem  VerdictCollect.lua:203  probe.cosmetic = R.IsCosmeticItem(facts.link)
+PASS  Verdict|instance|IsItemBindToAccount  VerdictFacts.lua:288  facts.warbound = untilEquip or R.IsItemBindToAccount(facts.link)
+PASS  Verdict|instance|IsItemBindToAccountUntilEquip  VerdictFacts.lua:286  local untilEquip = R.IsItemBindToAccountUntilEquip(facts.link)
+PASS  Verdict|instance|IsSecret  VerdictFacts.lua:223  if v.R.IsSecret(link) or type(link) ~= "string" then return nil end
+PASS  Verdict|instance|IsToy  VerdictCollect.lua:210  probe.toy = R.IsToy(facts.itemID)
+PASS  Verdict|instance|ItemClassRestriction  VerdictFacts.lua:258  facts.classes = v.R.ItemClassRestriction(facts.link)
+PASS  Verdict|instance|ItemEquipLoc  VerdictGear.lua:181  local equipLoc = v.R.ItemEquipLoc(link)
+PASS  Verdict|instance|ItemIDFromLink  VerdictFacts.lua:224  return v.R.ItemIDFromLink(link)
+PASS  Verdict|instance|ItemOpens  VerdictCollect.lua:211  if not probe.toy and isMisc(facts, MS.JUNK) then probe.opens = R.ItemOpens(facts.link) end
+PASS  Verdict|instance|ItemPrimaryStats  VerdictFacts.lua:274  for key, value in pairs(R.ItemPrimaryStats(link) or {}) do stats[key] = value end
+PASS  Verdict|instance|ItemUseText  VerdictFacts.lua:253  if notGear(v, facts) then facts.useText, facts.useSpellLoading = v.R.ItemUseText(facts.link) end
+PASS  Verdict|instance|JudgeFacts  VerdictGear.lua:476  local me = facts and v:JudgeFacts(facts)
+PASS  Verdict|instance|LoadItem  VerdictFacts.lua:419  v.R.LoadItem(job.itemID, done)
+PASS  Verdict|instance|MountCollected  VerdictCollect.lua:227  if probe.mountID then collect.known = R.MountCollected(probe.mountID) end
+PASS  Verdict|instance|MountFromItem  VerdictCollect.lua:206  probe.mountID = R.MountFromItem(facts.itemID)
+PASS  Verdict|instance|OnGearDeferEnd  VerdictGear.lua:532  fn = function(v) v:OnGearDeferEnd() end }
+PASS  Verdict|instance|OnGearEvent  VerdictGear.lua:515  local function onGear(v, event) v:OnGearEvent(event) end
+PASS  Verdict|instance|PawnClassScales  VerdictScore.lua:266  for _, s in ipairs(R.PawnClassScales(classID)) do
+PASS  Verdict|instance|PawnCustomScale  VerdictScore.lua:282  shown = R.PawnCustomScale(classID)
+PASS  Verdict|instance|PawnIsReady  VerdictScore.lua:355  return S.Resolve(cfg.scorer, self.R.PawnIsReady(), S.HasWeights(cfg.weights))
+PASS  Verdict|instance|PawnItemData  VerdictScore.lua:264  if R.PawnItemData(dropLink) == nil then return "pending" end
+PASS  Verdict|instance|PawnItemValue  VerdictScore.lua:267  local val = R.PawnItemValue(dropLink, s.name)
+PASS  Verdict|instance|PawnScaleForSpec  VerdictScore.lua:243  local starter = v.R.PawnScaleForSpec(classID, candidate.specID, nil, nil, v.client)
+PASS  Verdict|instance|PawnUpgradeInfo  VerdictScore.lua:229  local list = R.PawnUpgradeInfo(link)
+PASS  Verdict|instance|PawnVisibleScale  VerdictScore.lua:244  local shown = visibleFirst and v.R.PawnVisibleScale(classID, candidate.specID, nil, nil, v.client) or nil
+PASS  Verdict|instance|PerfNote  VerdictGear.lua:314  self:PerfNote("gear.rebuild", t0)
+PASS  Verdict|instance|PerfStart  VerdictGear.lua:311  local t0 = self:PerfStart()
+PASS  Verdict|instance|PetCollected  VerdictCollect.lua:231  collect.count, collect.limit = R.PetCollected(probe.speciesID)
+PASS  Verdict|instance|PetSpeciesFromItem  VerdictCollect.lua:208  probe.speciesID = R.PetSpeciesFromItem(facts.itemID)
+PASS  Verdict|instance|PlayerHasTransmog  VerdictFacts.lua:246  return v.R.PlayerHasTransmog(link)
+PASS  Verdict|instance|PlayerSpecID  VerdictGear.lua:158  local classFile, specID = classFileOf(R), R.PlayerSpecID()
+PASS  Verdict|instance|PlayerTalentTree  VerdictGear.lua:159  local talents = R.PlayerTalentTree()
+PASS  Verdict|instance|ProfessionSkillLines  VerdictCollect.lua:218  local lines = R.ProfessionSkillLines()
+PASS  Verdict|instance|QualityFromLink  VerdictFacts.lua:204  local colored = self.R.QualityFromLink(link)
+PASS  Verdict|instance|ReadGear  VerdictGear.lua:313  local snap = self:ReadGear(bagsOnly and prev and prev.equipped or nil)
+PASS  Verdict|instance|ReadTooltipLine  VerdictReads.lua:227  return R.ReadTooltipLine(tooltipData("GetInventoryItem", unit, slot), "ItemLevel", parseItemLevel)
+PASS  Verdict|instance|RecipeKnown  VerdictCollect.lua:239  collect.known = R.RecipeKnown(facts.link)
+PASS  Verdict|instance|RequestSpellLoad  VerdictFacts.lua:416  if cached and spellLoading(v, cached) and v.R.RequestSpellLoad(cached.useSpellLoading) then
+PASS  Verdict|instance|ScheduleGear  VerdictGear.lua:123  local facts, status = v:Request(link, function(f) if f then v:ScheduleGear("itemLoaded") end end)
+PASS  Verdict|instance|SpecName  VerdictSettings.lua:437  [by name] return St.SpecNamer(function(id) return read(spec, "SpecName", id) end, read(spec, "TalentTreeNames"), spec.L)
+PASS  Verdict|instance|TalentTreeNames  VerdictSettings.lua:437  [by name] return St.SpecNamer(function(id) return read(spec, "SpecName", id) end, read(spec, "TalentTreeNames"), spec.L)
+PASS  Verdict|instance|TierTokenSlot  VerdictFacts.lua:267  local slot, source = lib.TierTokens.SlotOf(facts, function() return v.R.TierTokenSlot(facts.link) end, v.host.L)
+PASS  Verdict|instance|ToyCollected  VerdictCollect.lua:235  collect.known = R.ToyCollected(facts.itemID)
+PASS  Verdict|instance|UnitClass  VerdictGear.lua:151  local _, classFile = R.UnitClass("player")
+PASS  Verdict|instance|UnitLevel  VerdictGear.lua:162  classFile = classFile, specID = specID, tree = tree, level = R.UnitLevel("player"),
+PASS  Feed|lib|DROP_FADE  FeedModel.lua:414  local D, exit = lib.DROP_FADE, m.exit
+PASS  Feed|lib|ENTER_TIME  FeedModel.lua:193  m.enterTime = m.enter == "none" and 0 or nonNegative(rawget(raw, "enterTime"), lib.ENTER_TIME)
+PASS  Feed|lib|FADE_TIME  FeedModel.lua:195  m.fadeTime = nonNegative(rawget(raw, "fadeTime"), lib.FADE_TIME)
+PASS  Feed|lib|GAP  FeedModel.lua:180  L.gap = nonNegative(rawget(raw, "gap"), lib.GAP)
+PASS  Feed|lib|HOLD  FeedModel.lua:194  m.hold = nonNegative(rawget(raw, "hold"), lib.HOLD)
+PASS  Feed|lib|ICON_SIZE  FeedModel.lua:182  L.iconSize = min(positive(rawget(raw, "iconSize"), lib.ICON_SIZE), inner)
+PASS  Feed|lib|MAX_DT  Feed.lua:587  local dt = min(max(0, t - (S.lastTick or t)), lib.MAX_DT)
+PASS  Feed|lib|MAX_QUEUE  FeedModel.lua:271  maxQueue = finite(q) and q >= 1 and floor(q) or lib.MAX_QUEUE,
+PASS  Feed|lib|MERGE_WINDOW  FeedModel.lua:198  m.mergeWindow = nonNegative(rawget(raw, "mergeWindow"), lib.MERGE_WINDOW)
+PASS  Feed|lib|NUDGE_LIMIT  FeedModel.lua:171  local N = lib.NUDGE_LIMIT or lib.NUDGE_MAX   -- minor 4: a drop's nudge, not the sliders' range
+PASS  Feed|lib|NUDGE_MAX  FeedModel.lua:171  local N = lib.NUDGE_LIMIT or lib.NUDGE_MAX   -- minor 4: a drop's nudge, not the sliders' range
+PASS  Feed|lib|PADDING  FeedModel.lua:179  L.padding = nonNegative(rawget(raw, "padding"), lib.PADDING)
+PASS  Feed|lib|PULSE_TIME  FeedModel.lua:493  if m.pulse then e.pulse = lib.PULSE_TIME end
+PASS  Feed|lib|ROW_HEIGHT  FeedModel.lua:178  L.rowHeight = positive(rawget(raw, "rowHeight"), lib.ROW_HEIGHT)
+PASS  Feed|lib|SHOWN  FeedModel.lua:176  L.shown = finite(shown) and clamp(floor(shown), 1, lib.SHOWN_MAX) or lib.SHOWN
+PASS  Feed|lib|SHOWN_MAX  FeedModel.lua:176  L.shown = finite(shown) and clamp(floor(shown), 1, lib.SHOWN_MAX) or lib.SHOWN
+PASS  Feed|lib|SLIDE_TIME  Feed.lua:318  e.vy = abs(e.targetY - e.y) / lib.SLIDE_TIME
+PASS  Feed|lib|SLOTS  FeedModel.lua:134  local SLOT_SET = setOf(lib.SLOTS)
+PASS  Feed|lib|SLOT_INSET  FeedModel.lua:292  local I, h, v = lib.SLOT_INSET, hpart(slot), vrow(slot)
+PASS  Feed|lib|STRATA  Feed.lua:576  c:SetFrameStrata(S.strata or lib.STRATA)
+PASS  Feed|lib|WIDTH  FeedModel.lua:177  L.width = positive(rawget(raw, "width"), lib.WIDTH)
+PASS  Callout|lib|ANIMS  Callout.lua:313  anim = oneOf(lib.ANIMS), hold = between(0.2, 10),
+PASS  Callout|lib|ANIMS  Callout.lua:841  local anim = inList(lib.ANIMS, entry.anim) and entry.anim or get(S, "anim")
+PASS  Callout|lib|CHANNELS  Callout.lua:314  point = validPoint, voice = validVoice, channel = oneOf(lib.CHANNELS),
+PASS  Callout|lib|FONT_DEFAULT  Callout.lua:486  if isSkinFace(name) then return skinFont(S) or namedFont(S, lib.FONT_DEFAULT) or gameFont() end
+PASS  Callout|lib|FONT_DEFAULT  CalloutSettings.lua:253  lib.FONT_FACES = { lib.FONT_DEFAULT, "Ka0s Oxanium Bold", "Ka0s Bebas Neue", "Ka0s Russo One" }
+PASS  Callout|lib|FONT_GAME  Callout.lua:485  if name == lib.FONT_GAME then return gameFont() end
+PASS  Callout|lib|FONT_GAME  CalloutSettings.lua:282  local out = { { value = lib.FONT_SKIN, text = lib.FONT_SKIN }, { value = lib.FONT_GAME, text = lib.FONT_GAME } }
+PASS  Callout|lib|KINDS  Callout.lua:128  for _, k in ipairs(lib.KINDS) do KIND[k] = true end
+PASS  Callout|lib|KINDS  CalloutSettings.lua:484  for i, kind in ipairs(lib.KINDS) do
+PASS  Callout|lib|OUTLINES  Callout.lua:308  font = nonEmpty, size = between(lib.SIZE_MIN, lib.SIZE_MAX), outline = oneOf(lib.OUTLINES),
+PASS  Callout|lib|PLAY_COUNTDOWN  CalloutSettings.lua:298  local out = { { value = lib.PLAY_COUNTDOWN, text = word(L, "PLAY_COUNTDOWN") } }
+PASS  Callout|lib|SETTINGS  Callout.lua:320  lib.SETTINGS = {}
+PASS  Callout|lib|SETTINGS_STRINGS  CalloutSettings.lua:206  return lib.SETTINGS_STRINGS[key]
+PASS  Callout|lib|SIZE_MAX  Callout.lua:308  font = nonEmpty, size = between(lib.SIZE_MIN, lib.SIZE_MAX), outline = oneOf(lib.OUTLINES),
+PASS  Callout|lib|SIZE_MAX  CalloutSettings.lua:401  row(out, "look", g, nil, slider(B, word(L, "SIZE"), word(L, "SIZE_TIP"), "size", lib.SIZE_MIN, lib.SIZE_MAX, 1))
+PASS  Callout|lib|SIZE_MIN  Callout.lua:308  font = nonEmpty, size = between(lib.SIZE_MIN, lib.SIZE_MAX), outline = oneOf(lib.OUTLINES),
+PASS  Callout|lib|SIZE_MIN  CalloutSettings.lua:401  row(out, "look", g, nil, slider(B, word(L, "SIZE"), word(L, "SIZE_TIP"), "size", lib.SIZE_MIN, lib.SIZE_MAX, 1))
+PASS  Callout|lib|STOCK  CalloutRoute.lua:73  texts = function(sub) return lib.STOCK[sub] ~= nil end,
+PASS  Callout|lib|STOCK  CalloutSettings.lua:299  for _, key in ipairs(lib.STOCK_ORDER) do out[#out + 1] = { value = key, text = lib.STOCK[key].text } end
+PASS  Callout|lib|STOCK_ORDER  Callout.lua:166  for _, key in ipairs(lib.STOCK_ORDER) do lib.LINES[#lib.LINES + 1] = key:lower() end
+PASS  Callout|lib|STOCK_ORDER  CalloutRoute.lua:130  for _, k in ipairs(lib.STOCK_ORDER) do
+PASS  Callout|lib|TTS  Callout.lua:288  local function validVoice(v) return PACK[v] ~= nil or v == lib.TTS or v == lib.OFF end
+PASS  Callout|lib|TTS  CalloutSettings.lua:449  local notTts = function() return inst:Get("voice") ~= lib.TTS end
+PASS  Callout|instance|BuildSettings  CalloutSettings.lua:744  self:BuildSettings(ctx, { options = opts.options, tab = tab, L = opts.L, prefix = opts.prefix })
+PASS  Callout|instance|GetColor  CalloutSettings.lua:556  parts[i] = "|cff" .. hex(inst:GetColor(s[2])) .. text .. "|r"
+PASS  Callout|instance|Locked  CalloutSettings.lua:610  get = function() return inst:Locked() == false end, set = function(on) inst:SetLocked(not on) end }
+PASS  Callout|instance|Look  CalloutSettings.lua:563  local look = inst:Look()
+PASS  Callout|instance|ResetPosition  CalloutSettings.lua:671  onClick = function() inst:ResetPosition() end })
+PASS  Callout|instance|Set  CalloutSettings.lua:330  t.set = less and less.set or function(v) inst:Set(key, v) end
+PASS  Callout|instance|SetColor  CalloutSettings.lua:490  if r then inst:SetColor(kind, r, gg, b) end
+PASS  Callout|instance|SettingsRows  CalloutSettings.lua:905  view.rows = inst:SettingsRows({ tab = tab, L = L, plain = true, texts = not side })
+PASS  Callout|instance|TestCountdown  CalloutSettings.lua:667  onClick = function() inst:TestCountdown() end },
+PASS  Callout|instance|TtsVoices  CalloutSettings.lua:428  for i, v in ipairs(inst:TtsVoices()) do out[i] = { value = v.voiceID, text = v.name } end
+PASS  Callout|instance|Voices  CalloutSettings.lua:421  for i, v in ipairs(inst:Voices()) do out[i] = { value = v.key, text = v.name } end
+PASS  WaypointArrow|lib|DISTANCE_UNITS  WaypointArrow.lua:201  distanceUnits = oneOf(lib.DISTANCE_UNITS),
+PASS  WaypointArrow|lib|DISTANCE_UNITS  WaypointArrowSettings.lua:137  function lib.DistanceUnitsValues(L) return choices(L, lib.DISTANCE_UNITS, UNITS_WORD) end
+PASS  WaypointArrow|lib|FAR  WaypointArrow.lua:237  near, far = near or lib.NEAR, far or lib.FAR
+PASS  WaypointArrow|lib|FAR  WaypointArrow.lua:1264  near = plainNumber(d.near) and d.near or lib.NEAR, far = plainNumber(d.far) and d.far or lib.FAR }
+PASS  WaypointArrow|lib|FLAGS_FROM_SKIN  WaypointArrow.lua:129  useClassColorFont = false, fontFlags = lib.FLAGS_FROM_SKIN, fontShadow = true,
+PASS  WaypointArrow|lib|FLAGS_FROM_SKIN  WaypointArrow.lua:663  if flags == lib.FLAGS_FROM_SKIN then flags = "OUTLINE" end
+PASS  WaypointArrow|lib|FONT_DEFAULT  WaypointArrow.lua:128  font = lib.FONT_DEFAULT, fontFromSkin = true, fontSize = 12, fontColor = { 1, 1, 1, 1 },
+PASS  WaypointArrow|lib|FONT_DEFAULT  WaypointArrowSettings.lua:200  if not any then out[lib.FONT_DEFAULT] = lib.FONT_DEFAULT end
+PASS  WaypointArrow|lib|FONT_FLAGS  WaypointArrow.lua:195  fontFlags = oneOf(lib.FONT_FLAGS),
+PASS  WaypointArrow|lib|FONT_SIZE_MAX  WaypointArrow.lua:192  fontSize = function(v) return plainNumber(v) and v >= lib.FONT_SIZE_MIN and v <= lib.FONT_SIZE_MAX end,
+PASS  WaypointArrow|lib|FONT_SIZE_MAX  WaypointArrowSettings.lua:220  fontSize = { type = "number", min = lib.FONT_SIZE_MIN, max = lib.FONT_SIZE_MAX, step = 1 },
+PASS  WaypointArrow|lib|FONT_SIZE_MIN  WaypointArrow.lua:192  fontSize = function(v) return plainNumber(v) and v >= lib.FONT_SIZE_MIN and v <= lib.FONT_SIZE_MAX end,
+PASS  WaypointArrow|lib|FONT_SIZE_MIN  WaypointArrowSettings.lua:220  fontSize = { type = "number", min = lib.FONT_SIZE_MIN, max = lib.FONT_SIZE_MAX, step = 1 },
+PASS  WaypointArrow|lib|GROUND  WaypointArrow.lua:257  local G = lib.GROUND
+PASS  WaypointArrow|lib|GROUND  WaypointArrow.lua:263  local G = lib.GROUND
+PASS  WaypointArrow|lib|IsStyle  WaypointArrow.lua:1269  function lib.IsStyle(style) return inList(lib.STYLES, style) end
+PASS  WaypointArrow|lib|MENU_ITEMS  WaypointArrow.lua:154  lib.MENU_ITEMS = { "clear", "share", "map", "lock", "reset" }   -- the stock items' ids, in order
+PASS  WaypointArrow|lib|NEAR  WaypointArrow.lua:237  near, far = near or lib.NEAR, far or lib.FAR
+PASS  WaypointArrow|lib|NEAR  WaypointArrow.lua:1264  near = plainNumber(d.near) and d.near or lib.NEAR, far = plainNumber(d.far) and d.far or lib.FAR }
+PASS  WaypointArrow|lib|POSITION_MAX  WaypointArrow.lua:202  x = function(v) return plainNumber(v) and v >= lib.POSITION_MIN and v <= lib.POSITION_MAX end,
+PASS  WaypointArrow|lib|POSITION_MIN  WaypointArrow.lua:202  x = function(v) return plainNumber(v) and v >= lib.POSITION_MIN and v <= lib.POSITION_MAX end,
+PASS  WaypointArrow|lib|SCALE_MAX  WaypointArrow.lua:189  scale = function(v) return plainNumber(v) and v >= lib.SCALE_MIN and v <= lib.SCALE_MAX end,
+PASS  WaypointArrow|lib|SCALE_MAX  WaypointArrowSettings.lua:172  min = lib.SCALE_MIN, max = lib.SCALE_MAX, step = lib.SCALE_STEP, commitOn = "change",
+PASS  WaypointArrow|lib|SCALE_MIN  WaypointArrow.lua:189  scale = function(v) return plainNumber(v) and v >= lib.SCALE_MIN and v <= lib.SCALE_MAX end,
+PASS  WaypointArrow|lib|SCALE_MIN  WaypointArrowSettings.lua:172  min = lib.SCALE_MIN, max = lib.SCALE_MAX, step = lib.SCALE_STEP, commitOn = "change",
+PASS  WaypointArrow|lib|SETTINGS_STRINGS  WaypointArrowSettings.lua:115  return lib.SETTINGS_STRINGS[key]
+PASS  WaypointArrow|lib|STRATA  WaypointArrow.lua:539  f:SetFrameStrata(type(S.d.strata) == "string" and S.d.strata or lib.STRATA)
+PASS  WaypointArrow|lib|STRINGS  WaypointArrow.lua:277  return type(v) == "string" and v or lib.STRINGS[key]
+PASS  WaypointArrow|lib|STRINGS  WaypointArrow.lua:897  return type(own) == "string" and own or lib.STRINGS[key]
+PASS  WaypointArrow|lib|STYLES  WaypointArrow.lua:1269  function lib.IsStyle(style) return inList(lib.STYLES, style) end
+PASS  WaypointArrow|lib|STYLES  WaypointArrowSettings.lua:126  function lib.StyleValues(L) return choices(L, lib.STYLES, STYLE_WORD) end
+PASS  WaypointArrow|lib|TEXT_POSITIONS  WaypointArrow.lua:199  textPosition = oneOf(lib.TEXT_POSITIONS),
+PASS  WaypointArrow|lib|TEXT_POSITIONS  WaypointArrowSettings.lua:136  function lib.TextPositionValues(L) return choices(L, lib.TEXT_POSITIONS, POSITION_WORD) end
+PASS  WaypointArrow|instance|Apply  WaypointArrow.lua:1118  self:Apply()
+PASS  WaypointArrow|instance|Configure  WaypointArrow.lua:1130  self:Configure(t)
+PASS  WaypointArrow|instance|SetLocked  WaypointArrow.lua:1001  onClick = function() inst:SetLocked(not locked) end },
+PASS  Charts|instance|Reskin  Charts.lua:456  ctx.skin.OnLooksChanged(function() ctx:Reskin() end)
+PASS  Charts|instance|bindBarText  ChartsRender.lua:357  self:bindBarText(bar, row, row.labelColor or color)
+PASS  Charts|instance|paletteMap  Charts.lua:537  function Ctx:paletteMap(orderedKeys)
+PASS  Charts|instance|placeAxisLine  ChartsRender.lua:554  self:placeAxisLine(strip, slot * #buckets)
+PASS  Charts|instance|placeScale  ChartsRender.lua:461  if scalePool and fmt then y = self:placeScale(scalePool, y, w, pad, lo0, hi0, fmt) end
+PASS  Widgets|lib|ApplyDropRecord  WidgetsDragPlace.lua:488  lib.ApplyDropRecord(mf, rec)
+PASS  Widgets|lib|DRAG_PLACE  WidgetsDragPlace.lua:214  radius = finite(radius) and radius or lib.DRAG_PLACE.SNAP_RADIUS
+PASS  Widgets|lib|DropRecord  WidgetsDragPlace.lua:486  local rec = lib.DropRecord(r.left, r.bottom, r.right, r.top, W, H, p.grow)
+PASS  Widgets|lib|OwnerWarnings  Widgets.lua:219  function lib.OwnerWarnings(owner, sink)
+PASS  Widgets|lib|SnapNearest  WidgetsDragPlace.lua:406  return lib.SnapNearest(r, snapTargets(snap), snap.radius, snap.exclude)
+PASS  Widgets|lib|SnapRect  WidgetsDragPlace.lua:480  local to = er and lib.SnapRect(er, hit)
+PASS  Widgets|instance|Layout  WidgetsBar.lua:477  self:Layout()
+PASS  Widgets|instance|LayoutMarks  WidgetsBar.lua:410  self:LayoutMarks(g.markers, w)
+PASS  Widgets|instance|LayoutSegments  WidgetsBar.lua:402  self:LayoutSegments(g.segments, w)
+PASS  Widgets|instance|PaintMarks  WidgetsBar.lua:476  self:PaintMarks()
+PASS  Widgets|instance|Park  WidgetsBar.lua:630  local function park(bar) bar:Park() end
+PASS  Widgets|instance|RedrawTimer  WidgetsBar.lua:484  self:RedrawTimer()
+PASS  Widgets|instance|Refresh  WidgetsAutocomplete.lua:395  if h.__seq == seq then h:Refresh() end
+PASS  Widgets|instance|Release  WidgetsAutocomplete.lua:486  if previous then previous:Release() end
+PASS  Widgets|instance|Repaint  WidgetsBar.lua:524  self:Repaint()
+PASS  Widgets|descriptor|clear  Widgets.lua:663  if not shown(d.clear) then return 0 end
+PASS  Widgets|descriptor|onSettings  WidgetsDragHandle.lua:559  local fn = one or type(spec.settings) == "function" and spec.settings or spec.onSettings
+PASS  Export|lib|Cell  Export.lua:156  for _, c in ipairs(cols) do header[#header + 1] = (lib.Cell(c.label)) end
+PASS  Export|lib|FORMATS  ExportWindow.lua:104  formats    = knownFormats(d.formats) or lib.FORMATS,
+PASS  Export|lib|FORMAT_LABEL  ExportWindow.lua:81  if lib.FORMAT_LABEL[f] then out[#out + 1] = f end
+PASS  Export|lib|IsBook  Export.lua:387  if lib.IsBook(data) then
+PASS  Export|lib|Plain  Export.lua:111  if t == "string" then return lib.Plain(v), false end
+PASS  Export|lib|WINDOW  ExportWindow.lua:56  local G = lib.WINDOW
+PASS  Export|lib|WINDOW_STRINGS  ExportWindow.lua:88  for k, v in pairs(lib.WINDOW_STRINGS) do strings[k] = v end
+PASS  Export|instance|Export  ExportWindow.lua:350  state.export = function() return win:Export(state.dataset, state.format) end
+PASS  Export|descriptor|formats  ExportWindow.lua:104  formats    = knownFormats(d.formats) or lib.FORMATS,
+PASS  Export|descriptor|strings  ExportWindow.lua:89  for k, v in pairs(type(d.strings) == "table" and d.strings or {}) do strings[k] = v end
+PASS  DebugLog|lib|UNCHANGED_SUFFIX_FORMAT  DebugLogGates.lua:172  msg = tostring(msg) .. lib.UNCHANGED_SUFFIX_FORMAT:format(held, held == 1 and "" or "es")
+PASS  Options|instance|IconChooserLease  OptionsIconChooser.lua:234  O.__iconChooserLease = O.IconChooserLease   -- the tests' name, kept
+PASS  IconBrowser|lib|FALLBACK_ICON  IconBrowserLease.lua:67  texture = usable(default) and default or lib.FALLBACK_ICON
+PASS  IconBrowser|lib|Resolve  OptionsIconChooser.lua:115  if ib and type(ib.Resolve) == "function" then return ib.Resolve(stored, default, color) end
+PASS  IconBrowser|descriptor|fileIdOnly  IconBrowser.lua:838  if b.fileIdOnly or not idOnly then return b.fullTabs end
+PASS  IconBrowser|descriptor|header  IconBrowser.lua:794  title = spec.title, header = text(b, "HEADER"), width = WIDTH, height = HEIGHT,
+PASS  IconBrowser|descriptor|header  IconBrowserWindow.lua:375  local ctx = spec.helpers.CreatePanel(spec.pageName, spec.header, { isMain = true })
+PASS  IconBrowser|descriptor|height  IconBrowser.lua:794  title = spec.title, header = text(b, "HEADER"), width = WIDTH, height = HEIGHT,
+PASS  IconBrowser|descriptor|height  IconBrowserWindow.lua:369  window:SetSize(spec.width, spec.height)
+PASS  IconBrowser|descriptor|onClose  IconBrowser.lua:795  layers = b.layers, helpers = b.helpers, onClose = function() b:Cancel() end })
+PASS  IconBrowser|descriptor|onClose  IconBrowserWindow.lua:381  chrome.close:SetScript("OnClick", function() spec.onClose() end)
+PASS  IconBrowser|descriptor|pageName  IconBrowser.lua:793  local made = W().Build({ owner = b.owner, name = b.name, pageName = b.name .. "Page",
+PASS  IconBrowser|descriptor|pageName  IconBrowserWindow.lua:375  local ctx = spec.helpers.CreatePanel(spec.pageName, spec.header, { isMain = true })
+PASS  IconBrowser|descriptor|releasePicker  IconBrowser.lua:236  if type(b.spec.releasePicker) == "function" then return b.spec.releasePicker(swatch) end
+PASS  IconBrowser|descriptor|trackPicker  IconBrowser.lua:244  if type(b.spec.trackPicker) == "function" then return b.spec.trackPicker(swatch) end
+PASS  IconBrowser|descriptor|width  IconBrowser.lua:794  title = spec.title, header = text(b, "HEADER"), width = WIDTH, height = HEIGHT,
+PASS  IconBrowser|descriptor|width  IconBrowserWindow.lua:369  window:SetSize(spec.width, spec.height)
+PASS  Sim|lib|SAMPLE  Sim.lua:432  for i, row in ipairs(lib.SAMPLE[client]) do
+PASS  Sim|descriptor|addonName  SimPanelRender.lua:183  local hb = W.HeaderButtons(frame, { owner = d.addonName, point = "TOPRIGHT", y = -(1 + (TITLE_H - 18) / 2),
+PASS  Sim|descriptor|close  SimPanelRender.lua:202  local showClose = d.close ~= false
+PASS  Sim|descriptor|footer  SimPanelRender.lua:136  local f = d.footer
+PASS  Sim|descriptor|onClick  SimPanelRender.lua:251  if row and row.actionable then d.onClick(row, index) end
+PASS  Sim|descriptor|rows  SimPanelRender.lua:123  local list = d.rows()
+PASS  Sim|descriptor|tooltip  SimPanelRender.lua:234  if row.tip ~= nil and type(d.tooltip) == "function" then
+
+== consumers-table.md: 0 citations, 0 pass, 0 fail
+
+== verdicts.tsv:kept_because: 228 citations, 228 pass, 0 fail
+PASS  Core|lib|RegisterSettingsOpener  Launcher.lua:308  core1.RegisterSettingsOpener(d.name, open)
+PASS  Core|descriptor|Hide  Core.lua:127  if type(d) == "table" and type(d.Hide) == "function" then d:Hide() end
+PASS  Tooltip|lib|GroupOf  Tooltip.lua:315  local frames, main = lib.GroupOf(element)
+PASS  TooltipBlock|lib|RULE_INSET  TooltipBlock.lua:648  local inset = opts and tonumber(opts.inset) or lib.RULE_INSET
+PASS  TooltipBlock|lib|RULE_TEXTURE  TooltipBlock.lua:640  local texture = opts and opts.texture or lib.RULE_TEXTURE
+PASS  TooltipBlock|lib|RULE_TOKEN  TooltipBlock.lua:646  local token = opts and opts.token or lib.RULE_TOKEN
+PASS  TooltipBlock|instance|Color  TooltipBlock.lua:504  return b:Color(row.lt or "gtip.body")
+PASS  Role|lib|TALENT_GROUP_ROLE  Role.lua:336  local seed = TALENT_GROUP_ROLE[playerClassFile() or ""]
+PASS  ForeverDB|lib|WorldToMap  ForeverDB.lua:747  local mapID, x, y = lib.WorldToMap(list[1], list[i], list[i + 1])
+PASS  Recipes|descriptor|build  Recipes.lua:88-118  return type(d) == "table" and type(d.build) == "string" and d.build or nil
+PASS  Recipes|descriptor|rows  Recipes.lua:88-118  if type(d) ~= "table" or type(d.rows) ~= "function" then return nil end
+PASS  Verdict|lib|CLIENTS  Verdict.lua:181  if not lib.CLIENTS[host.client] then
+PASS  Verdict|lib|Reads  Verdict.lua:149  return lib.Reads and lib.Reads[name]
+PASS  Verdict|lib|VerdictModeFor  Verdict.lua:219  if out.verdictMode == nil then out.verdictMode = lib.VerdictModeFor(self.client) end
+PASS  Verdict|instance|BagItemLevelQuality  VerdictFacts.lua:173  local level = self.R.BagItemLevelQuality(bag, slot)
+PASS  Verdict|instance|BagItemLink  VerdictGear.lua:189  local link = R.BagItemLink(bag, bagSlot)
+PASS  Verdict|instance|BagSlotCount  VerdictGear.lua:188  for bagSlot = 1, R.BagSlotCount(bag) do
+PASS  Verdict|instance|CanRequestItemLoad  VerdictFacts.lua:436  if self.down or not (facts or self.R.CanRequestItemLoad()) then return nil, "unavailable" end
+PASS  Verdict|instance|CanRequestSpellLoad  VerdictFacts.lua:339  return facts.useSpellLoading ~= nil and v.R.CanRequestSpellLoad()
+PASS  Verdict|instance|Changed  VerdictCollect.lua:270  self:Changed("collection")
+PASS  Verdict|instance|CollectionsChanged  VerdictCollect.lua:276  lib.__events["collect:" .. event] = { event = event, fn = function(v) v:CollectionsChanged() end }
+PASS  Verdict|instance|Config  VerdictGear.lua:447  local cfg = self:Config()
+PASS  Verdict|instance|Debug  Verdict.lua:234  self:Debug(tag, fmt, ...)
+PASS  Verdict|instance|DebugOnce  VerdictScore.lua:346  v:DebugOnce(key, "SCORE", "%s is not a stat the verdict scores; it counts 0", tostring(name))
+PASS  Verdict|instance|GetDetailedItemLevel  VerdictFacts.lua:193  local detailed = self.R.GetDetailedItemLevel(where)
+PASS  Verdict|instance|GetItemInfo  VerdictFacts.lua:191  local info = self.R.GetItemInfo(where)
+PASS  Verdict|instance|GetItemSpecs  VerdictFacts.lua:279  facts.specs = R.GetItemSpecs(facts.link)
+PASS  Verdict|instance|GetItemStats  VerdictFacts.lua:273  local stats = R.GetItemStats(link)
+PASS  Verdict|instance|GetItemUniqueness  VerdictFacts.lua:238  local cat, max = R.GetItemUniqueness(link)
+PASS  Verdict|instance|GetItemUpgradeInfo  VerdictFacts.lua:228  local info = R.GetItemUpgradeInfo(link)
+PASS  Verdict|instance|GlobalString  VerdictReads.lua:95  local s = plainString(R.GlobalString(name))
+PASS  Verdict|instance|InventoryItemLevel  VerdictGear.lua:136  e.ilvl = v.R.InventoryItemLevel("player", slot) or facts.ilvl
+PASS  Verdict|instance|InventoryItemLink  VerdictGear.lua:129  local link = v.R.InventoryItemLink("player", slot)
+PASS  Verdict|instance|IsCosmeticItem  VerdictCollect.lua:203  probe.cosmetic = R.IsCosmeticItem(facts.link)
+PASS  Verdict|instance|IsItemBindToAccount  VerdictFacts.lua:288  facts.warbound = untilEquip or R.IsItemBindToAccount(facts.link)
+PASS  Verdict|instance|IsItemBindToAccountUntilEquip  VerdictFacts.lua:286  local untilEquip = R.IsItemBindToAccountUntilEquip(facts.link)
+PASS  Verdict|instance|IsSecret  VerdictFacts.lua:223  if v.R.IsSecret(link) or type(link) ~= "string" then return nil end
+PASS  Verdict|instance|IsToy  VerdictCollect.lua:210  probe.toy = R.IsToy(facts.itemID)
+PASS  Verdict|instance|ItemClassRestriction  VerdictFacts.lua:258  facts.classes = v.R.ItemClassRestriction(facts.link)
+PASS  Verdict|instance|ItemEquipLoc  VerdictGear.lua:181  local equipLoc = v.R.ItemEquipLoc(link)
+PASS  Verdict|instance|ItemIDFromLink  VerdictFacts.lua:224  return v.R.ItemIDFromLink(link)
+PASS  Verdict|instance|ItemOpens  VerdictCollect.lua:211  if not probe.toy and isMisc(facts, MS.JUNK) then probe.opens = R.ItemOpens(facts.link) end
+PASS  Verdict|instance|ItemPrimaryStats  VerdictFacts.lua:274  for key, value in pairs(R.ItemPrimaryStats(link) or {}) do stats[key] = value end
+PASS  Verdict|instance|ItemUseText  VerdictFacts.lua:253  if notGear(v, facts) then facts.useText, facts.useSpellLoading = v.R.ItemUseText(facts.link) end
+PASS  Verdict|instance|JudgeFacts  VerdictGear.lua:476  local me = facts and v:JudgeFacts(facts)
+PASS  Verdict|instance|LoadItem  VerdictFacts.lua:419  v.R.LoadItem(job.itemID, done)
+PASS  Verdict|instance|MountCollected  VerdictCollect.lua:227  if probe.mountID then collect.known = R.MountCollected(probe.mountID) end
+PASS  Verdict|instance|MountFromItem  VerdictCollect.lua:206  probe.mountID = R.MountFromItem(facts.itemID)
+PASS  Verdict|instance|OnGearDeferEnd  VerdictGear.lua:532  fn = function(v) v:OnGearDeferEnd() end }
+PASS  Verdict|instance|OnGearEvent  VerdictGear.lua:515  local function onGear(v, event) v:OnGearEvent(event) end
+PASS  Verdict|instance|PawnClassScales  VerdictScore.lua:266  for _, s in ipairs(R.PawnClassScales(classID)) do
+PASS  Verdict|instance|PawnCustomScale  VerdictScore.lua:282  shown = R.PawnCustomScale(classID)
+PASS  Verdict|instance|PawnIsReady  VerdictScore.lua:355  return S.Resolve(cfg.scorer, self.R.PawnIsReady(), S.HasWeights(cfg.weights))
+PASS  Verdict|instance|PawnItemData  VerdictScore.lua:264  if R.PawnItemData(dropLink) == nil then return "pending" end
+PASS  Verdict|instance|PawnItemValue  VerdictScore.lua:267  local val = R.PawnItemValue(dropLink, s.name)
+PASS  Verdict|instance|PawnScaleForSpec  VerdictScore.lua:243  local starter = v.R.PawnScaleForSpec(classID, candidate.specID, nil, nil, v.client)
+PASS  Verdict|instance|PawnUpgradeInfo  VerdictScore.lua:229  local list = R.PawnUpgradeInfo(link)
+PASS  Verdict|instance|PawnVisibleScale  VerdictScore.lua:244  local shown = visibleFirst and v.R.PawnVisibleScale(classID, candidate.specID, nil, nil, v.client) or nil
+PASS  Verdict|instance|PerfNote  VerdictGear.lua:314  self:PerfNote("gear.rebuild", t0)
+PASS  Verdict|instance|PerfStart  VerdictGear.lua:311  local t0 = self:PerfStart()
+PASS  Verdict|instance|PetCollected  VerdictCollect.lua:231  collect.count, collect.limit = R.PetCollected(probe.speciesID)
+PASS  Verdict|instance|PetSpeciesFromItem  VerdictCollect.lua:208  probe.speciesID = R.PetSpeciesFromItem(facts.itemID)
+PASS  Verdict|instance|PlayerHasTransmog  VerdictFacts.lua:246  return v.R.PlayerHasTransmog(link)
+PASS  Verdict|instance|PlayerSpecID  VerdictGear.lua:158  local classFile, specID = classFileOf(R), R.PlayerSpecID()
+PASS  Verdict|instance|PlayerTalentTree  VerdictGear.lua:159  local talents = R.PlayerTalentTree()
+PASS  Verdict|instance|ProfessionSkillLines  VerdictCollect.lua:218  local lines = R.ProfessionSkillLines()
+PASS  Verdict|instance|QualityFromLink  VerdictFacts.lua:204  local colored = self.R.QualityFromLink(link)
+PASS  Verdict|instance|ReadGear  VerdictGear.lua:313  local snap = self:ReadGear(bagsOnly and prev and prev.equipped or nil)
+PASS  Verdict|instance|ReadTooltipLine  VerdictReads.lua:227  return R.ReadTooltipLine(tooltipData("GetInventoryItem", unit, slot), "ItemLevel", parseItemLevel)
+PASS  Verdict|instance|RecipeKnown  VerdictCollect.lua:239  collect.known = R.RecipeKnown(facts.link)
+PASS  Verdict|instance|RequestSpellLoad  VerdictFacts.lua:416  if cached and spellLoading(v, cached) and v.R.RequestSpellLoad(cached.useSpellLoading) then
+PASS  Verdict|instance|ScheduleGear  VerdictGear.lua:123  local facts, status = v:Request(link, function(f) if f then v:ScheduleGear("itemLoaded") end end)
+PASS  Verdict|instance|SpecName  VerdictSettings.lua:437  [by name] return St.SpecNamer(function(id) return read(spec, "SpecName", id) end, read(spec, "TalentTreeNames"), spec.L)
+PASS  Verdict|instance|TalentTreeNames  VerdictSettings.lua:437  [by name] return St.SpecNamer(function(id) return read(spec, "SpecName", id) end, read(spec, "TalentTreeNames"), spec.L)
+PASS  Verdict|instance|TierTokenSlot  VerdictFacts.lua:267  local slot, source = lib.TierTokens.SlotOf(facts, function() return v.R.TierTokenSlot(facts.link) end, v.host.L)
+PASS  Verdict|instance|ToyCollected  VerdictCollect.lua:235  collect.known = R.ToyCollected(facts.itemID)
+PASS  Verdict|instance|UnitClass  VerdictGear.lua:151  local _, classFile = R.UnitClass("player")
+PASS  Verdict|instance|UnitLevel  VerdictGear.lua:162  classFile = classFile, specID = specID, tree = tree, level = R.UnitLevel("player"),
+PASS  Feed|lib|DROP_FADE  FeedModel.lua:414  local D, exit = lib.DROP_FADE, m.exit
+PASS  Feed|lib|ENTER_TIME  FeedModel.lua:193  m.enterTime = m.enter == "none" and 0 or nonNegative(rawget(raw, "enterTime"), lib.ENTER_TIME)
+PASS  Feed|lib|FADE_TIME  FeedModel.lua:195  m.fadeTime = nonNegative(rawget(raw, "fadeTime"), lib.FADE_TIME)
+PASS  Feed|lib|GAP  FeedModel.lua:180  L.gap = nonNegative(rawget(raw, "gap"), lib.GAP)
+PASS  Feed|lib|HOLD  FeedModel.lua:194  m.hold = nonNegative(rawget(raw, "hold"), lib.HOLD)
+PASS  Feed|lib|ICON_SIZE  FeedModel.lua:182  L.iconSize = min(positive(rawget(raw, "iconSize"), lib.ICON_SIZE), inner)
+PASS  Feed|lib|MAX_DT  Feed.lua:587  local dt = min(max(0, t - (S.lastTick or t)), lib.MAX_DT)
+PASS  Feed|lib|MAX_QUEUE  FeedModel.lua:271  maxQueue = finite(q) and q >= 1 and floor(q) or lib.MAX_QUEUE,
+PASS  Feed|lib|MERGE_WINDOW  FeedModel.lua:198  m.mergeWindow = nonNegative(rawget(raw, "mergeWindow"), lib.MERGE_WINDOW)
+PASS  Feed|lib|NUDGE_LIMIT  FeedModel.lua:171  local N = lib.NUDGE_LIMIT or lib.NUDGE_MAX   -- minor 4: a drop's nudge, not the sliders' range
+PASS  Feed|lib|NUDGE_MAX  FeedModel.lua:171  local N = lib.NUDGE_LIMIT or lib.NUDGE_MAX   -- minor 4: a drop's nudge, not the sliders' range
+PASS  Feed|lib|PADDING  FeedModel.lua:179  L.padding = nonNegative(rawget(raw, "padding"), lib.PADDING)
+PASS  Feed|lib|PULSE_TIME  FeedModel.lua:493  if m.pulse then e.pulse = lib.PULSE_TIME end
+PASS  Feed|lib|ROW_HEIGHT  FeedModel.lua:178  L.rowHeight = positive(rawget(raw, "rowHeight"), lib.ROW_HEIGHT)
+PASS  Feed|lib|SHOWN  FeedModel.lua:176  L.shown = finite(shown) and clamp(floor(shown), 1, lib.SHOWN_MAX) or lib.SHOWN
+PASS  Feed|lib|SHOWN_MAX  FeedModel.lua:176  L.shown = finite(shown) and clamp(floor(shown), 1, lib.SHOWN_MAX) or lib.SHOWN
+PASS  Feed|lib|SLIDE_TIME  Feed.lua:318  e.vy = abs(e.targetY - e.y) / lib.SLIDE_TIME
+PASS  Feed|lib|SLOTS  FeedModel.lua:134  local SLOT_SET = setOf(lib.SLOTS)
+PASS  Feed|lib|SLOT_INSET  FeedModel.lua:292  local I, h, v = lib.SLOT_INSET, hpart(slot), vrow(slot)
+PASS  Feed|lib|STRATA  Feed.lua:576  c:SetFrameStrata(S.strata or lib.STRATA)
+PASS  Feed|lib|WIDTH  FeedModel.lua:177  L.width = positive(rawget(raw, "width"), lib.WIDTH)
+PASS  Callout|lib|FOLLOW_FROM  Callout.lua:1077  if t[key] == lib.FOLLOW_FROM[key] then out[#out + 1] = prefix .. key end
+PASS  Callout|lib|FONT_FACES  CalloutSettings.lua:284  for _, n in ipairs(lib.FONT_FACES) do
+PASS  Callout|lib|FollowKeys  Callout.lua:1088  local keys = self:FollowKeys(t)
+PASS  Callout|lib|MEANING  Callout.lua:445  sr, sg, sb = skinColor(S, "Color", lib.MEANING[kind])
+PASS  Callout|lib|SETTINGS_SIDE_TABS  CalloutSettings.lua:677  for i, tab in ipairs(lib.SETTINGS_SIDE_TABS) do
+PASS  Callout|lib|SETTINGS_TABS  CalloutSettings.lua:740  for i, tab in ipairs(lib.SETTINGS_TABS) do
+PASS  Callout|lib|SOUND_EXT  CalloutSound.lua:66  return playFile(S, base .. "\\" .. PACK[voice].folder .. "\\" .. line .. lib.SOUND_EXT)
+PASS  Callout|lib|STRATA  Callout.lua:739  f:SetFrameStrata(lib.STRATA)
+PASS  Callout|lib|WIDTH  Callout.lua:648  S.frame:SetSize(lib.WIDTH, math.floor(size * HEIGHT_FACTOR + 0.5))
+PASS  Callout|instance|BuildSettings  CalloutSettings.lua:744  self:BuildSettings(ctx, { options = opts.options, tab = tab, L = opts.L, prefix = opts.prefix })
+PASS  Callout|instance|GetColor  CalloutSettings.lua:556  parts[i] = "|cff" .. hex(inst:GetColor(s[2])) .. text .. "|r"
+PASS  Callout|instance|Locked  CalloutSettings.lua:610  get = function() return inst:Locked() == false end, set = function(on) inst:SetLocked(not on) end }
+PASS  Callout|instance|Look  CalloutSettings.lua:563  local look = inst:Look()
+PASS  Callout|instance|ResetPosition  CalloutSettings.lua:671  onClick = function() inst:ResetPosition() end })
+PASS  Callout|instance|Set  CalloutSettings.lua:330  t.set = less and less.set or function(v) inst:Set(key, v) end
+PASS  Callout|instance|SetColor  CalloutSettings.lua:490  if r then inst:SetColor(kind, r, gg, b) end
+PASS  Callout|instance|SettingsRows  CalloutSettings.lua:905  view.rows = inst:SettingsRows({ tab = tab, L = L, plain = true, texts = not side })
+PASS  Callout|instance|TestCountdown  CalloutSettings.lua:667  onClick = function() inst:TestCountdown() end },
+PASS  Callout|instance|TtsVoices  CalloutSettings.lua:428  for i, v in ipairs(inst:TtsVoices()) do out[i] = { value = v.voiceID, text = v.name } end
+PASS  Callout|instance|Voices  CalloutSettings.lua:421  for i, v in ipairs(inst:Voices()) do out[i] = { value = v.key, text = v.name } end
+PASS  WaypointArrow|lib|ARRIVE  WaypointArrow.lua:833  return yards <= (plainNumber(arrive) and arrive or lib.ARRIVE)
+PASS  WaypointArrow|lib|ART  WaypointArrow.lua:210  local function unitPx() return lib.ART / lib.UNITS end
+PASS  WaypointArrow|lib|ART  WaypointArrow.lua:590  local side = lib.ART + 2 * lib.HIT_PAD * k
+PASS  WaypointArrow|lib|COMPACT_FROM  WaypointArrow.lua:280  if units == "compact" and n >= lib.COMPACT_FROM then return word("DISTANCE_COMPACT"):format(n / 1000) end
+PASS  WaypointArrow|lib|DEFAULT_POINT  WaypointArrow.lua:499  return pointOf(S.point) or lib.DEFAULT_POINT
+PASS  WaypointArrow|lib|DEFAULT_STYLE  WaypointArrow.lua:123  style = lib.DEFAULT_STYLE,
+PASS  WaypointArrow|lib|Distance  WaypointArrow.lua:810  local yards = lib.Distance(px, py, w[2], w[3])
+PASS  WaypointArrow|lib|DistanceUnitsValues  WaypointArrowSettings.lua:302  values = lib.DistanceUnitsValues(L) }
+PASS  WaypointArrow|lib|Fade  WaypointArrow.lua:755  local r, g, b = lib.Mix(far, near, lib.Fade(yards, S.near, S.far))
+PASS  WaypointArrow|lib|FormatDistance  WaypointArrow.lua:766  return lib.FormatDistance(yards, units, S.d.strings)
+PASS  WaypointArrow|lib|GroundFrame  WaypointArrow.lua:732  local k = lib.GroundFrame(rotation)
+PASS  WaypointArrow|lib|GroundTexCoord  WaypointArrow.lua:733  local l, r, t, b = lib.GroundTexCoord(k)
+PASS  WaypointArrow|lib|HIT_PAD  WaypointArrow.lua:575  local gap, pad = lib.TEXT_GAP * k, lib.HIT_PAD * k
+PASS  WaypointArrow|lib|HIT_PAD  WaypointArrow.lua:590  local side = lib.ART + 2 * lib.HIT_PAD * k
+PASS  WaypointArrow|lib|MEDIA_DIR  WaypointArrow.lua:393  return "Interface\\AddOns\\" .. d.addon .. "\\" .. (d.vendorPath or "libs\\LibKa0s") .. "\\" .. lib.MEDIA_DIR .. "\\"
+PASS  WaypointArrow|lib|MapWorldPos  WaypointArrow.lua:329  lib.MapWorldPos, lib.PlayerWorldPos, lib.PlayerFacing = mapWorld, playerWorld, facing
+PASS  WaypointArrow|lib|Mix  WaypointArrow.lua:755  local r, g, b = lib.Mix(far, near, lib.Fade(yards, S.near, S.far))
+PASS  WaypointArrow|lib|PlayerFacing  WaypointArrow.lua:329  lib.MapWorldPos, lib.PlayerWorldPos, lib.PlayerFacing = mapWorld, playerWorld, facing
+PASS  WaypointArrow|lib|PlayerWorldPos  WaypointArrow.lua:329  lib.MapWorldPos, lib.PlayerWorldPos, lib.PlayerFacing = mapWorld, playerWorld, facing
+PASS  WaypointArrow|lib|Rotation  WaypointArrow.lua:811  return yards, yards and lib.Rotation(px, py, w[2], w[3], facing()) or nil
+PASS  WaypointArrow|lib|SAMPLE_ROTATION  WaypointArrow.lua:815  if S.sample then return lib.SAMPLE_YARDS, lib.SAMPLE_ROTATION, S.sample.label end
+PASS  WaypointArrow|lib|SAMPLE_YARDS  WaypointArrow.lua:815  if S.sample then return lib.SAMPLE_YARDS, lib.SAMPLE_ROTATION, S.sample.label end
+PASS  WaypointArrow|lib|SCALE_STEP  WaypointArrowSettings.lua:172  min = lib.SCALE_MIN, max = lib.SCALE_MAX, step = lib.SCALE_STEP, commitOn = "change",
+PASS  WaypointArrow|lib|SETTINGS  WaypointArrow.lua:1115  for _, key in ipairs(lib.SETTINGS) do
+PASS  WaypointArrow|lib|SETTINGS  WaypointArrow.lua:1126  for _, key in ipairs(lib.SETTINGS) do
+PASS  WaypointArrow|lib|SHADOW_BOX  WaypointArrow.lua:710  S.shadow:SetSize(lib.SHADOW_BOX * k, lib.SHADOW_BOX * k)
+PASS  WaypointArrow|lib|SHADOW_OFFSET  WaypointArrow.lua:711  S.shadow:SetPoint("CENTER", S.box, "CENTER", lib.SHADOW_OFFSET[1] * k, lib.SHADOW_OFFSET[2] * k)
+PASS  WaypointArrow|lib|SHARE_LEAD  WaypointArrow.lua:942  return (pcall(fn, lib.SHARE_LEAD .. text))
+PASS  WaypointArrow|lib|SKIN_FAR  WaypointArrow.lua:382  local far, near = skinColor(S, lib.SKIN_FAR), skinColor(S, lib.SKIN_NEAR)
+PASS  WaypointArrow|lib|SKIN_NEAR  WaypointArrow.lua:382  local far, near = skinColor(S, lib.SKIN_FAR), skinColor(S, lib.SKIN_NEAR)
+PASS  WaypointArrow|lib|ShareText  WaypointArrow.lua:982  local line = lib.ShareText(target)
+PASS  WaypointArrow|lib|StyleValues  WaypointArrowSettings.lua:156  values = lib.StyleValues(L), default = lib.DEFAULTS.style }
+PASS  WaypointArrow|lib|TEXT_GAP  WaypointArrow.lua:575  local gap, pad = lib.TEXT_GAP * k, lib.HIT_PAD * k
+PASS  WaypointArrow|lib|TEXT_GAP  WaypointArrow.lua:577  local h = measured(S.text:GetStringHeight()) or (lib.TEXT_ROOM - lib.TEXT_GAP) * k
+PASS  WaypointArrow|lib|TEXT_ROOM  WaypointArrow.lua:577  local h = measured(S.text:GetStringHeight()) or (lib.TEXT_ROOM - lib.TEXT_GAP) * k
+PASS  WaypointArrow|lib|TextPositionValues  WaypointArrowSettings.lua:295  values = lib.TextPositionValues(L), startsLine = true }
+PASS  WaypointArrow|lib|UNITS  WaypointArrow.lua:210  local function unitPx() return lib.ART / lib.UNITS end
+PASS  WaypointArrow|lib|UNITS  WaypointArrow.lua:690  local base, k, half = mediaBase(S), unitPx(), lib.UNITS / 2
+PASS  WaypointArrow|instance|Apply  WaypointArrow.lua:1118  self:Apply()
+PASS  WaypointArrow|instance|Configure  WaypointArrow.lua:1130  self:Configure(t)
+PASS  WaypointArrow|instance|SetLocked  WaypointArrow.lua:1001  onClick = function() inst:SetLocked(not locked) end },
+PASS  Charts|lib|RangeScale  ChartsRender.lua:452  local lo0, hi0 = lib.RangeScale(rows)
+PASS  Charts|lib|StripLabels  ChartsRender.lua:552  local shown = lib.StripLabels(buckets, slot, innerW)
+PASS  Charts|lib|StripSlots  ChartsRender.lua:551  local slot, barW = lib.StripSlots(innerW, #buckets)
+PASS  Charts|lib|tipText  ChartsRender.lua:266  card.frame._tip = tip or lib.tipText(card.caption, value)
+PASS  Charts|lib|tipText  ChartsRender.lua:327  bar._tip = row.tip or lib.tipText(row.label, row.value)
+PASS  Charts|lib|tipText  ChartsRender.lua:481  chip._tip = row.tip or lib.tipText(row.label, row.value)
+PASS  Charts|instance|Reskin  Charts.lua:456  ctx.skin.OnLooksChanged(function() ctx:Reskin() end)
+PASS  Charts|instance|bindBarText  ChartsRender.lua:357  self:bindBarText(bar, row, row.labelColor or color)
+PASS  Charts|instance|placeAxisLine  ChartsRender.lua:554  self:placeAxisLine(strip, slot * #buckets)
+PASS  Charts|instance|placeScale  ChartsRender.lua:461  if scalePool and fmt then y = self:placeScale(scalePool, y, w, pad, lo0, hi0, fmt) end
+PASS  Media|lib|ICONS  Media.lua:385  for i = 1, BASE_ICONS do KNOWN_ICON[lib.ICONS[i]] = true end
+PASS  Media|lib|ICONS  Media.lua:398  local icons = lib.ICONS
+PASS  Media|lib|ICON_SETS  Media.lua:377  for _, set in ipairs(lib.ICON_SETS) do
+PASS  Media|lib|IconAuthor  IconBrowserSources.lua:336  local who = Media.IconAuthor and Media.IconAuthor(name)
+PASS  Skin|lib|CLIENT_DEFAULTS  Skin.lua:319  local skin = key and lib.CLIENT_DEFAULTS[key]
+PASS  Skin|lib|RETIRED_FONTS  Skin.lua:339  return v and lib.RETIRED_FONTS and lib.RETIRED_FONTS[v] or v
+PASS  Widgets|lib|ApplyDropRecord  WidgetsDragPlace.lua:488  lib.ApplyDropRecord(mf, rec)
+PASS  Widgets|lib|BAR  WidgetsBar.lua:82  local BAR = lib.BAR
+PASS  Widgets|lib|BarCompute  WidgetsBar.lua:463  self.geom = lib.BarCompute(v, s.template, s.segmented)
+PASS  Widgets|lib|BarCompute  WidgetsBar.lua:596  bar.geom = lib.BarCompute({ value = 0, max = 0 })
+PASS  Widgets|lib|BarShade  WidgetsBar.lua:446  if seg and base then paintFill(self, t, lib.BarShade(base, seg.tier)) end
+PASS  Widgets|lib|DRAG_HANDLE_STRINGS  WidgetsDragHandleTip.lua:204  return { title = lib.DRAG_HANDLE_STRINGS[key] }
+PASS  Widgets|lib|DRAG_PLACE  WidgetsDragPlace.lua:214  radius = finite(radius) and radius or lib.DRAG_PLACE.SNAP_RADIUS
+PASS  Widgets|lib|DropRecord  WidgetsDragPlace.lua:486  local rec = lib.DropRecord(r.left, r.bottom, r.right, r.top, W, H, p.grow)
+PASS  Widgets|lib|HEADER_STRINGS  WidgetsHeader.lua:119  return lib.HEADER_STRINGS[key]
+PASS  Widgets|lib|HeaderButton  WidgetsHeader.lua:429  return lib.HeaderButton(bar, { owner = spec.owner, icon = "settings", glyph = text(spec, "SETTINGS_GLYPH"),
+PASS  Widgets|lib|HeaderButton  WidgetsHeader.lua:526  local b = lib.HeaderButton(bar, { owner = spec.owner, icon = x.icon, label = x.label, width = x.width,
+PASS  Widgets|lib|SnapNearest  WidgetsDragPlace.lua:406  return lib.SnapNearest(r, snapTargets(snap), snap.radius, snap.exclude)
+PASS  Widgets|lib|SnapRect  WidgetsDragPlace.lua:480  local to = er and lib.SnapRect(er, hit)
+PASS  Widgets|instance|Layout  WidgetsBar.lua:477  self:Layout()
+PASS  Widgets|instance|LayoutMarks  WidgetsBar.lua:410  self:LayoutMarks(g.markers, w)
+PASS  Widgets|instance|LayoutSegments  WidgetsBar.lua:402  self:LayoutSegments(g.segments, w)
+PASS  Widgets|instance|PaintMarks  WidgetsBar.lua:476  self:PaintMarks()
+PASS  Widgets|instance|Park  WidgetsBar.lua:630  local function park(bar) bar:Park() end
+PASS  Widgets|instance|RedrawTimer  WidgetsBar.lua:484  self:RedrawTimer()
+PASS  Widgets|instance|Refresh  WidgetsAutocomplete.lua:395  if h.__seq == seq then h:Refresh() end
+PASS  Widgets|instance|Release  WidgetsAutocomplete.lua:486  if previous then previous:Release() end
+PASS  Widgets|instance|Repaint  WidgetsBar.lua:524  self:Repaint()
+PASS  Widgets|descriptor|clear  Widgets.lua:663  if not shown(d.clear) then return 0 end
+PASS  Export|lib|Cell  Export.lua:156  for _, c in ipairs(cols) do header[#header + 1] = (lib.Cell(c.label)) end
+PASS  Export|lib|FORMATS  ExportWindow.lua:104  formats    = knownFormats(d.formats) or lib.FORMATS,
+PASS  Export|lib|FORMAT_LABEL  ExportWindow.lua:81  if lib.FORMAT_LABEL[f] then out[#out + 1] = f end
+PASS  Export|lib|IsBook  Export.lua:387  if lib.IsBook(data) then
+PASS  Export|lib|Plain  Export.lua:111  if t == "string" then return lib.Plain(v), false end
+PASS  Export|lib|WINDOW  ExportWindow.lua:56  local G = lib.WINDOW
+PASS  Export|lib|WINDOW_STRINGS  ExportWindow.lua:88  for k, v in pairs(lib.WINDOW_STRINGS) do strings[k] = v end
+PASS  Export|instance|Export  ExportWindow.lua:350  state.export = function() return win:Export(state.dataset, state.format) end
+PASS  Export|descriptor|formats  ExportWindow.lua:104  formats    = knownFormats(d.formats) or lib.FORMATS,
+PASS  Export|descriptor|strings  ExportWindow.lua:89  for k, v in pairs(type(d.strings) == "table" and d.strings or {}) do strings[k] = v end
+PASS  DebugLog|lib|UNCHANGED_SUFFIX_FORMAT  DebugLogGates.lua:172  msg = tostring(msg) .. lib.UNCHANGED_SUFFIX_FORMAT:format(held, held == 1 and "" or "es")
+PASS  Options|lib|SKIN_NOTICE_VERSION  OptionsSkinPicker.lua:1332  local v = lib.SKIN_NOTICE_VERSION
+PASS  IconBrowser|lib|BUILTIN_TABS  IconBrowserSources.lua:485  for _, key in ipairs(lib.BUILTIN_TABS) do
+PASS  IconBrowser|lib|FALLBACK_ICON  IconBrowserLease.lua:67  texture = usable(default) and default or lib.FALLBACK_ICON
+PASS  IconBrowser|lib|GLYPH_LABELS  IconBrowserSources.lua:266  local key = lib.GLYPH_LABELS[name]
+PASS  IconBrowser|lib|MacroIcons  IconBrowserSources.lua:348  local list = lib.MacroIcons(kind)
+PASS  IconBrowser|lib|Resolve  OptionsIconChooser.lua:115  if ib and type(ib.Resolve) == "function" then return ib.Resolve(stored, default, color) end
+PASS  IconBrowser|lib|SKIN_TOKENS  IconBrowserWindow.lua:138  Skin:RegisterOwner(owner, { tokens = lib.SKIN_TOKENS })
+PASS  IconBrowser|lib|Sources  IconBrowserSources.lua:121  lib.Sources = lib.Sources or {}
+PASS  IconBrowser|lib|WOWHEAD_ICONS  IconBrowser.lua:738  if win then win:Show(lib.WOWHEAD_ICONS) end
+PASS  IconBrowser|descriptor|fileIdOnly  IconBrowser.lua:838  if b.fileIdOnly or not idOnly then return b.fullTabs end
+PASS  IconBrowser|descriptor|header  IconBrowserWindow.lua:375  local ctx = spec.helpers.CreatePanel(spec.pageName, spec.header, { isMain = true })
+PASS  IconBrowser|descriptor|height  IconBrowserWindow.lua:369  window:SetSize(spec.width, spec.height)
+PASS  IconBrowser|descriptor|onClose  IconBrowserWindow.lua:381  chrome.close:SetScript("OnClick", function() spec.onClose() end)
+PASS  IconBrowser|descriptor|pageName  IconBrowserWindow.lua:375  local ctx = spec.helpers.CreatePanel(spec.pageName, spec.header, { isMain = true })
+PASS  IconBrowser|descriptor|releasePicker  IconBrowser.lua:236  if type(b.spec.releasePicker) == "function" then return b.spec.releasePicker(swatch) end
+PASS  IconBrowser|descriptor|trackPicker  IconBrowser.lua:244  if type(b.spec.trackPicker) == "function" then return b.spec.trackPicker(swatch) end
+PASS  IconBrowser|descriptor|width  IconBrowserWindow.lua:369  window:SetSize(spec.width, spec.height)
+PASS  Sim|lib|SAMPLE  Sim.lua:432  for i, row in ipairs(lib.SAMPLE[client]) do
+
+TOTAL: 448 citations, 0 failures

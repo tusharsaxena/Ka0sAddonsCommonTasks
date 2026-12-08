@@ -1,0 +1,235 @@
+{
+  "repo": "WhatGroup",
+  "auditDir": "/mnt/d/Profile/Users/Tushar/Documents/GIT/WhatGroup/docs/audits/2026-12-08",
+  "reviewDir": "/mnt/d/Profile/Users/Tushar/Documents/GIT/WhatGroup/docs/reviews/2026-12-08",
+  "gate": "As measured by today's review and audit (not fully re-run by the collator): luacheck 0 warnings / 0 errors in 79 files; Retail-only, tests 1149 passed, 0 failed, 1 skipped (1150 total), no Forever pass (Clients retail); --list inventory 1149 identical to docs/test-cases.md and the 1149/1149 README badge; perf.lua ran 8 scenarios (combatGateSteady 0.0/0.0, showFrameRepeat 19 api / 1648.2 B, matching docs/performance.md); complexity (kit rev 68) 0 warnings, max CCN 15 (encode in tests/perf.lua; worst shipped CCN 14), 2388 funcs, 0 blind, 0 crashed; seed unittest 26 OK; no Makefile; vendor sync clean at LibKa0s v1.124.1 (libs/LibKa0s and tests/_kit). Collator re-confirmed core/WhatGroup.lua CCNs with bounded lizard (max 13) and the 73-commit record distance.",
+  "findings": [
+    {
+      "id": "WHG-1",
+      "origin": "review:F-001",
+      "severity": "high",
+      "kind": "bug",
+      "route": "in-game-only",
+      "title": "Popup title-bar drag calls f:StartMoving() in combat with no InCombatLockdown guard, although f parents a SecureActionButtonTemplate button",
+      "evidence": "modules/FrameLayout.lua:122-126 (OnMouseDown checks only profile.locked, then f:StartMoving()); modules/FrameLayout.lua:190 parents the secure teleport button to f. Every other geometry change on f is combat-refused for that reason: ApplyFrameSize modules/Frame.lua:104-111, ApplyFrameScale :160-167, f:Raise() :376, ResetFramePosition :518-528. Show/Hide on f were already shown blocked in-client (Frame.lua comments, docs/frame.md:161). Whether the client blocks StartMoving on an implicitly protected parent is not verified in-client; no smoke step drags a visible popup in combat (COMBAT-13 drags a soft-hidden one, COMBAT-14 drags after combat).",
+      "fix": "First run the review's S-01 in-client (drag the visible popup's title bar mid-combat, watch for ADDON_ACTION_BLOCKED). If blocked: in modules/FrameLayout.lua OnMouseDown add `if InCombatLockdown() then NS.Debug(\"Frame\", \"popup drag refused: in combat\") return end` before f:StartMoving(); keep OnMouseUp's StopMovingOrSizing/Save unconditional. Test: with WHG-4's mock change, a case in tests/test_frame.lua (or test_testmode.lua) that sets mock.combat=true, shows the popup, fires the title bar OnMouseDown and asserts mock.blocked is empty and f:IsMoving() is false, `-- red under: drop the InCombatLockdown guard`. Add a COMBAT-15 smoke row. If the client permits the move, drop to low and record the outcome in docs/frame.md.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "WHG-2",
+      "origin": "both (audit:WG-85, review:F-004)",
+      "severity": "medium",
+      "kind": "bug",
+      "route": "addon",
+      "title": "Skin-notice combat retry is a raw C_Timer.After the stand-down cannot cancel; when it fires after a stand-down its record-only branch can write db.global.skinNotice",
+      "evidence": "core/SkinSetup.lua:400-405 arms `_G.C_Timer.After(NOTICE_RETRY, ...)` (no handle) behind `noticeWaiting`, re-arming every 5 s while O.SkinNotice answers \"combat\"; NS.HideSkinPicker core/SkinSetup.lua:336-345 (called by the stand-down, core/WhatGroup.lua:454) cancels only loginTimer. A late fire reaches the stood-down branch :393-397 -> O.SkinNotice(nil, noticeStore, true), whose \"claimed\" path calls store.set(v) (libs/LibKa0s/OptionsSkinPicker.lua:1341-1342) -> noticeStore.set writes g.skinNotice (core/SkinSetup.lua:387). Correction to F-004: the combat-end queue does NOT always replay the notice -- pickerFirstRun queues \"skinPicker\" (:357-366) only when pickerDue() (:322-327, the profile has not seen the picker), so a profile that has seen the picker but owes a new SKIN_NOTICE_VERSION gets no queue replay. Simply deleting the poll (F-004's C-04) would lose the notice for that case.",
+      "fix": "In core/SkinSetup.lua replace `noticeWaiting` and the C_Timer.After call with an AceTimer handle: `if why == \"combat\" and not noticeTimer and NS.addon and NS.addon.ScheduleTimer then noticeTimer = NS.addon:ScheduleTimer(function() noticeTimer = nil; NS.MaybeShowSkinNotice() end, NOTICE_RETRY) end`, and in NS.HideSkinPicker cancel it next to loginTimer (`if noticeTimer then NS.addon:CancelTimer(noticeTimer) end; noticeTimer = nil`). (Alternative: queue the notice itself on NS.FrameQueueForCombatEnd(\"skinNotice\", ...) with its own held flag cleared by HideSkinPicker -- either removes the raw C_Timer.) Test: WHG-5's step-4 case in tests/test_disabled.lua, red today, green after. Update docs/stand-down.md and the performance.md sweep row for MaybeShowSkinNotice. Done-when: `grep -n 'C_Timer.After(NOTICE_RETRY' core/SkinSetup.lua` is empty.",
+      "effort": "S",
+      "verdict": "corrected"
+    },
+    {
+      "id": "WHG-3",
+      "origin": "review:F-003",
+      "severity": "medium",
+      "kind": "bug",
+      "route": "addon",
+      "title": "Any GROUP_ROSTER_UPDATE while ungrouped wipes every outstanding application capture, not only on the group-leave edge",
+      "evidence": "core/WhatGroup.lua:1093-1095 `if not inGroup then self:WipeCapture() end` (wasInGroup was already overwritten at :1091). WipeCapture core/WhatGroup.lua:1036-1050 wipes capturesByResult and pendingApplications too, which have their own end-of-life arm (APPLICATION_ENDED, :1104-1112). Comments at :1029 and :152 say the wipe is for group leave. The wipe is silent (no reason passed; the [Roster] debug line at :1083 only logs when pendingInfo is set). Whether the client raises GROUP_ROSTER_UPDATE while solo during an outstanding application (zoning, hearth) is unverified in-client; no test covers a solo tick with captures queued (tests/test_lifecycle.lua roster cases cover grouped ticks and in->out transitions).",
+      "fix": "In WhatGroup:GROUP_ROSTER_UPDATE capture the previous value before overwriting: `local wasIn = wasInGroup; wasInGroup = inGroup; if wasIn and not inGroup then self:WipeCapture(\"group left\") end` -- or, if a solo tick must still clear pendingInfo/notify timer, split WipeCapture so the solo-tick path leaves capturesByResult/pendingApplications to APPLICATION_ENDED. Fix the :1029/:152 comments to match. Tests in tests/test_lifecycle.lua: (1) solo, OnApplyToGroup(100) + status \"applied\", fire GROUP_ROSTER_UPDATE with mock.inGroup=false, then \"inviteaccepted\" -> the Role row still shows the applied roles, `-- red under: wipe on every ungrouped tick`; (2) in->out transition still wipes everything. Confirm reachability with the review's S-03 in-client.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "WHG-4",
+      "origin": "review:F-002",
+      "severity": "medium",
+      "kind": "test",
+      "route": "addon",
+      "title": "The addon's own mock records only Show/Hide as blocked on a protected subtree in combat, not StartMoving/SetPoint/SetSize/SetScale, so the suite cannot see WHG-1 or pin the existing geometry refusals",
+      "evidence": "tests/wow_mock.lua:398 `api.StartMoving = function() f.__moving = true; return f end`; SetScale :394, SetPoint :267 likewise have no combat/holdsProtected check, while api.Hide :246-252 records into mock.blocked when `mock.combat and holdsProtected(f)`. tests/wow_mock.lua is addon-owned (not tests/_kit).",
+      "fix": "In tests/wow_mock.lua route StartMoving, SetPoint, ClearAllPoints, SetSize/SetWidth/SetHeight and SetScale through the same `if mock.combat and holdsProtected(f) then mock.blocked[#mock.blocked+1] = name..\":StartMoving()\"; return f end` guard Hide uses. Prove it with a tests/test_frame.lua case that calls WhatGroup:ApplyFrameSize/ApplyFrameScale/ResetFramePosition in combat and asserts mock.blocked stays empty (red if a guard is removed), and run the full suite to catch any existing case that now trips the guard. Regenerate docs/test-cases.md and the README badge.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "WHG-5",
+      "origin": "audit:WG-92",
+      "severity": "low",
+      "kind": "test",
+      "route": "addon",
+      "title": "Conformance step 4 never arms the skin-notice retry, so it stays green against WHG-2's surviving timer",
+      "evidence": "tests/test_disabled.lua:209-233 arms only the notify timer and asserts #mock.__timers() == 0 after switchOff; nothing drives NS.MaybeShowSkinNotice into its \"combat\" answer, although the kit's liveTimers would see a C_Timer entry (tests/_kit/mock_record.lua:95-104). slash-commands-§7 conformance step 4 under testing-§12.",
+      "fix": "Add a step-4 case: stub the Options instance's SkinNotice to answer nil, \"combat\", call NS.MaybeShowSkinNotice(), assert a timer is armed, switchOff(NS), assert #mock.__timers() == 0 and zero mock.__svWrites() after mock timers are run, with `-- red under: arming the notice retry with C_Timer.After`. Confirm red against today's core/SkinSetup.lua:402, green after WHG-2. Land in the same commit as WHG-2.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "WHG-6",
+      "origin": "audit:WG-90",
+      "severity": "low",
+      "kind": "test",
+      "route": "addon",
+      "title": "Conformance step 6 discards __fireUnconditional's reach count, so its zero-write assertions pass against a harness that dispatched nothing",
+      "evidence": "tests/test_disabled.lua:304-306 are bare `mock.__fireUnconditional(NS.addon, ...)` statements for GROUP_ROSTER_UPDATE, PLAYER_REGEN_DISABLED, PLAYER_REGEN_ENABLED; the kit returns 0 when nothing was reached (tests/_kit/mock_record.lua:618-634, its doc comment says \"A suite proves reach by asserting the count\"). The assertions at :314-317 follow. slash-commands-§7 step 6 MUST.",
+      "fix": "Wrap each: `assertTrue(mock.__fireUnconditional(NS.addon, ev, ev) >= 1, ev .. \" reached a handler\")` with `-- red under: rename OnCombatStateChanged (the fire reaches nothing)`. Prove falsifiable by temporarily renaming the handler and watching it go red.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "WHG-7",
+      "origin": "audit:WG-86",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "The reason WhatGroup is Retail-only is in neither the README's supported-clients sentence nor docs/ARCHITECTURE.md",
+      "evidence": "README.md:9 opens \"Retail only.\" and continues straight into the description; docs/ARCHITECTURE.md has no clients passage (its only client mention is the forever-quirks.md Tier 2 row). The reason exists only in docs/scope.md:22 (Premade Group Finder API surface is retail-specific). clients-§2 MUST, documentation-§1 item 2.",
+      "fix": "Add one short README sentence after \"Retail only.\" giving the reason (confirm the wording/fact with the owner; run the README edit through the de-AI pass), and a short clients paragraph in docs/ARCHITECTURE.md in the per-client feature table's place, citing docs/scope.md. Check: grep the README line and the hub paragraph.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "WHG-8",
+      "origin": "audit:WG-87",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "db.global.skinNotice is named non-setting state no doc names, and the hub's list of global keys is now incomplete",
+      "evidence": "core/SkinSetup.lua:380-388 (noticeGlobal/noticeStore, writer noticeStore.set -> g.skinNotice); `grep -rn skinNotice docs/*.md` is empty; docs/ARCHITECTURE.md:109 \"The account-wide `global` table carries `schemaVersion`, `windows` and `minimap`\". architecture-§5 MUST, documentation-§5.",
+      "fix": "Add a Named non-setting state entry in docs/ARCHITECTURE.md (storage key db.global.skinNotice, owner core/SkinSetup.lua noticeStore, writer noticeStore.set called only by LibKa0s O.SkinNotice) and add skinNotice to the :109 sentence (and docs/schema.md if it lists global keys). Check: `grep -rn skinNotice docs/ARCHITECTURE.md` names owner and writer.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "WHG-9",
+      "origin": "audit:WG-88",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "Three angle-bracket placeholders in the README that CurseForge strips (the audit found two)",
+      "evidence": "README.md:36 `<key> +1`; README.md:62 `/wg profile <name>`; README.md:94 (Version History 1.6.0 row) `/wg profile <name>` -- missed by the audit. `<br>` on :94-98 is a real tag and fine. documentation-§1 MUST NOT.",
+      "fix": "README.md:36 -> \"the button reads the key followed by `+1`\"; :62 and :94 -> `/wg profile name` (or `/wg profile Main`). Check: `grep -nE '<[a-z]+>' README.md | grep -v '<br>'` is empty. Same de-AI pass as WHG-7.",
+      "effort": "S",
+      "verdict": "corrected"
+    },
+    {
+      "id": "WHG-10",
+      "origin": "audit:WG-89",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "Documentation map lacks Not applicable rows for three Tier 2 docs whose triggers have not fired",
+      "evidence": "docs/ARCHITECTURE.md:557-568 `### Conditional` has 8 rows; no row for known-limitations.md (Known Limitations is ~11 lines, trigger ~60), taint.md (Taint Notes ~40 lines), forever-probes.md (v2.127.0; Clients is Retail). `grep -n 'known-limitations\\|taint.md\\|forever-probes' docs/ARCHITECTURE.md` returns nothing. documentation-§3 MUST.",
+      "fix": "Add three rows to `### Conditional`, each Status \"Not applicable\" with its trigger (section past ~60 lines; Clients includes Forever with an unanswered probe). Check: the table carries 11 rows.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "WHG-11",
+      "origin": "audit:WG-77",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "Doc/comment drift: DEPENDENCIES.md says no script or test is Python, and Bindings.xml points at the wrong file for the toggle button",
+      "evidence": "DEPENDENCIES.md:139-141 \"no script, test or build step in this repo is written in Python\" vs tools/seeds/teleports.py and tools/seeds/test_teleports.py, in the commit gate per DEPENDENCIES.md:257-258 itself; Bindings.xml:2 says modules/Frame.lua creates WhatGroupTogglePopup and sets NS.BINDINGS -- they are in modules/FrameBinding.lua (:32 NS.TOGGLE_BUTTON, :59 NS.BINDINGS); modules/Frame.lua has no WhatGroupTogglePopup. Weaker sites: DEPENDENCIES.md:40-42 \"Five things\" (the paragraph does then add Python 3, so only the count framing is off) and DEPENDENCIES.md:253 `tools/seeds/teleports.py:1` (resolves today; a documentation-§6 SHOULD about drift-prone path:line form, nit).",
+      "fix": "Rewrite DEPENDENCIES.md:139-141 to say the seed validator and its tests are Python 3; make :40-42 name six things or move Python 3 into the count; change :253 to \"its shebang line\"; change Bindings.xml:2's comment to modules/FrameBinding.lua. Run /dev-copilot:sync-docs afterwards. Check: grep for 'written in Python' and 'modules/Frame.lua creates' returns nothing; tests/test_keybinds.lua still green.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "WHG-12",
+      "origin": "review:F-006",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "docs/frame.md says the soft-hidden title bar still drags; code and COMBAT-13 make it mouse-dead",
+      "evidence": "docs/frame.md:159 \"until the lockdown lifts the title bar still drags and the teleport button still takes a click\" vs modules/Frame.lua:328-339 (title bar is in mouseControls) and :346 setControlsMouse(false) in hidePopup's combat branch (WHA-Z01); docs/frame.md:19 (Mouse row) states it correctly; docs/smoke-tests.md COMBAT-13.",
+      "fix": "Rewrite docs/frame.md:159 to say the title bar, its marks and Close go mouse-dead on the soft hide, and only the body and the secure teleport button still catch clicks (the register's residual). Serialize with WHG-1's frame.md edit.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "WHG-13",
+      "origin": "review:F-009",
+      "severity": "low",
+      "kind": "bug",
+      "route": "addon",
+      "title": "NS.Windows.Restore trusts the saved point's shape; a malformed SavedVariables point raises inside buildFrame after f is assigned, stranding a half-built popup for the session",
+      "evidence": "core/Util.lua:81 `frame:SetPoint(saved.point, UIParent, saved.relPoint, saved.x, saved.y)` with no validation; called from buildFrame modules/Frame.lua:829, after `f = CreateFrame(...)` at :814; buildFrame's one-shot guard `if f then return end` :812 then skips the rest on every later call. Reachable only with a hand-edited or corrupted WhatGroupDB.global.windows.popup (Save writes PointOf's own answer).",
+      "fix": "In NS.Windows.Restore validate before ClearAllPoints: point/relPoint are strings in the nine anchor names, x/y are numbers; otherwise drop db.global.windows[name] and return false (caller keeps the default anchor). Test in tests/test_util.lua: seed windows.popup = {point=\"BOGUS\", x=\"a\"} -> Restore returns false, the stored entry is cleared, no error, `-- red under: no validation`.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "WHG-14",
+      "origin": "audit:WG-76",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "docs/ARCHITECTURE.md hub has grown to 615 lines against the ~400-line SHOULD",
+      "evidence": "`wc -l docs/ARCHITECTURE.md` = 615 (387 when WG-76 closed). Growth is in non-mandated sections: Frame layering, Tooltip placement, Skins (~105 lines), Invariants; External dependencies carries a single very long line (:510). documentation-§3 SHOULD.",
+      "fix": "Spill `## Skins` to docs/skins.md and `## Tooltip placement` to docs/tooltips.md (Tier 3), move title-bar-marks prose into docs/frame.md, leave a summary + link each, split :510 into bullets, register the new docs in `### Addon-specific`. Check: `wc -l docs/ARCHITECTURE.md` about 430 or fewer; documentation-map rows resolve.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "WHG-15",
+      "origin": "both (audit:WG-48, review gate note)",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "Automated-test record is 73 commits behind HEAD; its watch-list line counts are stale",
+      "evidence": "docs/automated-tests/RESULTS.md newest row 20261104-042405 at a76ac32; `git rev-list --count a76ac32..HEAD` = 73. Watch list reads modules/Frame.lua 1256, core/WhatGroup.lua 1233, tests/test_libka0s.lua 1070; today 1299/1235/1117. No threshold crossed, max CCN 15, 0 warnings. automated-tests-§4, anti-pattern #51; the checkpoint is the release, so no non-compliance yet.",
+      "fix": "At the next release run /dev-copilot:wow-automated-tests for a full four-suite bundle at the release commit (via /dev-copilot:bump-version), and record the two band files' carry count against the layout-§1/automated-tests-§4 register row. No code change.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "WHG-16",
+      "origin": "audit:WG-91",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "Closed issue #12 declines LibKa0s-Widgets-1.0, but the addon has since adopted it; adoption declines have no collated documentation home",
+      "evidence": "Issue #12 \"LibKa0s-Widgets-1.0: declined — no control in this addon wants it\" (CLOSED, state:will-not-do) vs modules/FrameLayout.lua:62-64 (`W.HeaderButtons(titleBar, ...)`) and docs/ARCHITECTURE.md:510 naming Widgets W.HeaderButtons. `docs/adoption-declines.md` does not exist. Other closed declines: #9, #10, #11, #13, #14, #21; Perf under the performance-§12 register row; the report seam D:Report (LibKa0s#79) is owed at adoption and undecided.",
+      "fix": "Per the owner's instruction (no issue for an adoption decline): create docs/adoption-declines.md, a Tier 3 doc registered in `### Addon-specific`, with one table `| Module or surface | Status | Reason | Decided | Source | Revisit when |` and rows for Perf (pointer to its register row), Bus #21, Item #13, Pool #14, #9, #10, #11, Widgets #12 marked superseded (adopted), and the report seam (LibKa0s#79) as awaiting the owner's decision. Its top line states that a new decline is a row here, never an issue. Add a pointer in root CLAUDE.md. Do not edit or reopen the closed issues. Check: the doc exists and the map row resolves.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "WHG-17",
+      "origin": "review:F-005",
+      "severity": "low",
+      "kind": "nit",
+      "route": "addon",
+      "title": "Comment claims LFG_LIST_APPLICATION_STATUS_UPDATED sits at the CCN 15 ceiling; it measures CCN 13",
+      "evidence": "core/WhatGroup.lua:1117-1118 \"The handler is the file's most complex function and sits at the CCN 15 ceiling\"; bounded lizard today: WhatGroup@1167-1235 CCN 13, tied with WhatGroup@852-888 (ShowNotification) and reloadProfile@246-292 at 13.",
+      "fix": "Rewrite the comment without a stale number (e.g. \"is among the file's most complex functions, near the CCN 15 ceiling\") or drop the figure. No test; comment only.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "WHG-18",
+      "origin": "review:F-010",
+      "severity": "low",
+      "kind": "nit",
+      "route": "addon",
+      "title": "The /wg debug help row does not mention the mandated `/wg debug diagnostics` sub-word",
+      "evidence": "settings/Slash.lua:89 help row \"Open/close the debug window — `/wg debug on|off` toggles logging\"; the sub-word is handled at :517 and appears only in the usage block (:524-526). Both forms are mandated (debug-logging-§14, anti-pattern #90; Slash.lua:91-92 comment), and `/wg diagnostics` has its own row (:95), so this is discoverability only.",
+      "fix": "Extend the L[] help string at settings/Slash.lua:89 to name `diagnostics` (e.g. \"`/wg debug on|off` toggles logging, `/wg debug diagnostics` writes the report\") and add the key to locales/enUS.lua. Test: a help-output case asserting the line contains \"debug diagnostics\".",
+      "effort": "S",
+      "verdict": "confirmed"
+    }
+  ],
+  "refuted": [
+    {
+      "origin": "review:F-007",
+      "reason": "Not a new finding: the unrouted slash usage/help/diagnostic literals (settings/Slash.lua:379-381, :399, :477-479, :515, :524-526, core/DebugLogSetup.lua:109) are exactly class (1) 'Slash-CLI diagnostics -- \"unknown command\", \"Usage: ...\", \"debug logging ON/OFF\"' of the ratified localization-§1 register row (docs/ARCHITECTURE.md:599), confirmed not fired by today's audit (only locales/enUS.lua ships). Re-filing a ratified deviation is out of bounds."
+    },
+    {
+      "origin": "review:F-008",
+      "reason": "Intended behavior, not a defect: core/TestPreview.lua:67-68 documents it ('A role the leader assigned in a real group still wins, as it does for a live capture'), and core/Labels.lua:67 deliberately prefers Compat.AssignedRole() so the preview exercises the same path as a live capture. Whether the preview should instead show its sample role is a product choice, not a bug."
+    }
+  ],
+  "notes": "18 surviving entries (1 high, 3 medium, 12 low, 2 nit-kind low) from 10 audit roots + 1 dependent and 10 review findings; 2 refuted. Merged: WG-85 + F-004 -> WHG-2 (corrected: the combat-end skin queue only exists when the profile has not seen the picker, so F-004's 'drop the poll, the queue replays it' fix would lose the notice for profiles that have seen the picker; use a cancelable AceTimer handle or a dedicated queue entry). WG-48 and the review's RESULTS.md staleness note -> WHG-15. Corrected: WG-88 missed a third placeholder at README.md:94. WHG-1 (F-001) is code-confirmed but its impact is unverified in-client, hence route in-game-only: run S-01 before fixing; WHG-4 is its test-side prerequisite. WHG-3's reachability (a solo GROUP_ROSTER_UPDATE during an outstanding application) also wants an in-client check (S-03), but the fix is safe either way. Owner instruction for this run: adoption declines are not filed as issues; WHG-16 collates them in docs/adoption-declines.md, including the undecided report seam (LibKa0s#79). No finding routes to libka0s or the standard; nothing under libs/ or tests/_kit/ is implicated (libs/LibKa0s/OptionsSkinPicker.lua's store.set on 'claimed' is correct library behavior; the defect is the host's uncancelable timer)."
+}

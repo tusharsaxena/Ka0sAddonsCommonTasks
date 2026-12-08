@@ -1,0 +1,235 @@
+{
+  "repo": "DropWatcher",
+  "auditDir": "/mnt/d/Profile/Users/Tushar/Documents/GIT/DropWatcher/docs/audits/2026-12-08",
+  "reviewDir": "/mnt/d/Profile/Users/Tushar/Documents/GIT/DropWatcher/docs/reviews/2026-12-08",
+  "gate": "As measured by the review on 2026-12-08 at 868832c (not re-run by the collator): luacheck 0 warnings / 0 errors in 266 files; Retail 2618 passed / 0 failed / 6 skipped (2624); Forever 2506 passed / 0 failed / 113 skipped (2619); complexity pass on both clients, kit 68, 0 warnings, max CCN 15; pytest tools/seeds 14 passed; --list matches docs/test-cases.md.",
+  "findings": [
+    {
+      "id": "DW-1",
+      "origin": "review:F-004",
+      "severity": "medium",
+      "kind": "bug",
+      "route": "addon",
+      "title": "A failed send is never put into words: Ask/Offer/Announce print nothing on `failed`, and the Retry tooltip shows the raw reason key or Lua error",
+      "evidence": "core/DropWatcher.lua:378, :550, :581 print only on `state == \"refused\"`; modules/Asks.lua:303 returns `false, \"noChannel\"`, :307 `errorText(err)` (raw message, :290); modules/Asks.lua:335-340 `fail()` logs to NS.Debug only; modules/WindowCells.lua:921 `row(L[\"Not sent\"], tostring(reason or \"?\"))` reached from modules/MineCells.lua:466; A.AnnounceChannel modules/Asks.lua:153-157 returns nil for a stored RAID/INSTANCE_CHAT in a party; tests/test_asks.lua:311-315 proves that path is `failed`/`noChannel`; tests/test_mine_cells.lua:134-135 and tests/test_window_group.lua:254-256 pin `throttled`, a reason no shipping code produces (grep finds it only in a Messaging.lua comment)",
+      "fix": "Add one localized failure-word table (`A.FailureText(reason)` in modules/Asks.lua): `noChannel` worded per case (not in a group vs. stored channel %s does not match your group), `noApi`, and any other/raw reason mapped to \"The game refused the message.\"; keep the raw reason in the debug log. Use it in modules/WindowCells.lua:921 and add an `elseif state == \"failed\"` branch printing `Not sent: %s` in NS.PressAsk/PressAskML/PressOffer/PressAnnounce. Tests: rewrite test_mine_cells.lua:135 and test_window_group.lua:256 to assert the worded `noChannel` and the raw-error fallback (replacing the invented `throttled`); add a case with announceChannel=RAID in a party asserting one chat line naming the channel, and a raising sender asserting the chat line carries no file path. Regenerate docs/test-cases.md and the README badge in the same commit.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "DW-2",
+      "origin": "review:F-001",
+      "severity": "medium",
+      "kind": "bug",
+      "route": "addon",
+      "title": "Loot, roster and removal sink fan-outs swallow a raise into a debug line that is off by default",
+      "evidence": "modules/LootParser.lua:280-284 (`pcall(fn, loot)` / `NS.Debug(TAG, \"loot sink failed: %s\", err)`); modules/Roster.lua:311-314; modules/LootFeed.lua:295-299; only loot sink modules/LootFeed.lua:683; core/State.lua:9 `State.debug = false`; contrast core/DropWatcher.lua:69-79 which re-raises the first error after the loop",
+      "fix": "Add `NS.RunIsolated(list, tag, label, ...)` beside NS.Rethrowable in core/CoreSetup.lua (call each via NS.Rethrowable, debug-log, `error(first, 0)` after the loop) and use it at the three sink loops. Test: extend tests/test_loot_parser.lua's failing-sink case (:279) to assert the dispatch raises AFTER the later sinks ran, with `-- red under: drop error(first, 0) in NS.RunIsolated`.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "DW-3",
+      "origin": "review:F-003",
+      "severity": "medium",
+      "kind": "should",
+      "route": "addon",
+      "title": "NS.StandDown runs 26 teardown steps with no isolation; one raise leaves the rest standing while the latch records the addon as down",
+      "evidence": "core/DropWatcher.lua:126-128 `runAll` = `for _, fn in ipairs(list) do fn() end`, called at :145 `runAll(NS.STAND_DOWN)`; 26 files append NS.STAND_DOWN steps, 20 append NS.STAND_UP (grep over authored non-test Lua); libs/LibKa0s/Lifecycle.lua:152 calls d.standDown() unprotected (documented contract: only the debug sink is pcall'd, :93-95)",
+      "fix": "Route `runAll` through the same NS.RunIsolated helper as DW-2 so every step runs before the first error is re-raised (host-side; no library change). Test: a tests/test_disabled.lua case that plants a raising first NS.STAND_DOWN step and asserts a later step's effect (timer canceled / frame hidden) still happened, `-- red under:` reverting runAll.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "DW-4",
+      "origin": "review:F-002",
+      "severity": "medium",
+      "kind": "perf",
+      "route": "addon",
+      "title": "Insights tab re-runs its full ~44 ms / ~5 MB pass on every HistoryChanged while on screen",
+      "evidence": "modules/WindowInsights.lua:349-352 (HistoryChanged -> `revision = revision + 1`; ScheduleRepaint); :183-185 dataKey includes `revision`; :309 recompute when key differs; modules/History.lua:783 and :793 send HistoryChanged per recorded drop / moved entry; modules/History.lua:128 H.CEILING = 5000; review's offline tests/perf.lua insightsCompute 44.17 ms, 4957904 B/iter at the ceiling; no docs/perf-analysis capture has an insights.compute bucket",
+      "fix": "Settle the recompute: on HistoryChanged with the tab visible, (re)arm one C_Timer of a new constant `INSIGHTS_SETTLE = 1.5` in core/Constants.lua instead of repainting next frame; in refresh, keep the last pass while only `revision` changed and the timer is armed; filter clicks and `p.keep` still recompute at once; cancel the timer on hide and in the module's NS.STAND_DOWN step. Tests: five HistoryChanged 0.2 s apart -> `WI.Drawn().computes` +1 after the settle (`-- red under:` repaint next frame); a filter click still recomputes at once. Confirm in client with one capture with the tab open during loot.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "DW-5",
+      "origin": "both (audit:DRW-21, review:audit referral)",
+      "severity": "low",
+      "kind": "must",
+      "route": "owner-decision",
+      "title": "Auto-ask whispers from its own timer with no click (events-frames-taint-§11 player's act), and the \"(no rule yet)\" chat register row is stale since v2.127.0",
+      "evidence": "modules/AutoAsk.lua:2-3 (opt-in ask sent on your behalf); AA.Fire modules/AutoAsk.lua:222 calls `NS.Asks.Request(\"ask\", p.target, id)` at :243 from its due timer; defaults/Profile.lua:179-180 `autoAsk.enabled = false`; docs/ARCHITECTURE.md:578 row `(no rule yet) chat sent by an addon`, trigger \"The standard adopts a rule for addon-sent chat\" fired by WowAddonStandards standards/standards/events-frames-taint.md:258-262 (§11, second MUST)",
+      "fix": "Owner chooses: (a) keep auto-ask and replace the :578 row with an `events-frames-taint-§11 (player's act)` row narrowed to auto-ask's opt-in send (off by default, one-ask guard, chat confirmation), with a forward trigger such as a §11 ruling on opt-in automatic sends; or (b) make AA.Fire queue a one-click prompt (toast/button) instead of calling NS.Asks.Request, updating tests/test_auto_ask.lua, locale strings, docs/data-flow.md, docs/settings-panel.md and the README FAQ, and delete the row. Either way drop the \"(no rule yet)\" label and the open-proposal WowAddonStandards#11 wording. Proof: register row re-check or test_auto_ask asserting zero m.chatSent until the prompt is clicked.",
+      "effort": "M",
+      "verdict": "corrected"
+    },
+    {
+      "id": "DW-6",
+      "origin": "both (audit:DRW-23, review:F-007)",
+      "severity": "low",
+      "kind": "should",
+      "route": "addon",
+      "title": "Post my tradeables sends every line in one frame, prints one identical failure per line, and words a stored-channel mismatch as \"not in a group\"",
+      "evidence": "core/DropWatcher.lua:618-625 per-line loop calling `NS.Asks.Request(\"announce\", ...)` and printing `Not announced: %s` on each failure; core/DropWatcher.lua:510 `noChannel = \"You are not in a group, so there is no channel to post in.\"` reached at :623 when announceChannel=RAID in a party (Alone() false at :602, then A.AnnounceChannel nil, modules/Asks.lua:153-157); only queued sends are paced (core/Constants.lua:655 MESSAGE_FLUSH_INTERVAL = 1.5); events-frames-taint-§11 SHOULD pace about one line a second",
+      "fix": "Send line 1 immediately and queue the rest so A.Flush drains them at C.MESSAGE_FLUSH_INTERVAL (reuse the queue, no new timer); collect outcomes and print one summary line (n of m posted plus the first failure's words via DW-1's A.FailureText). Tests: three lines -> one m.chatSent at t=0 and one per 1.5 s step; stand-down mid-drain sends nothing more; three lines with a mismatched stored channel -> exactly one chat line naming the channel.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "DW-7",
+      "origin": "audit:DRW-20",
+      "severity": "low",
+      "kind": "test",
+      "route": "addon",
+      "title": "Disabled conformance step 6 never fires the one-way registrations (NotifyInspect hook, roll-popup OnShow/OnHide) or checks stand-up re-applies what was skipped",
+      "evidence": "core/Compat.lua:414 hooksecurefunc(\"NotifyInspect\", fn); core/CompatLoot.lua:343-344 HookScript OnShow/OnHide; tests/test_disabled.lua:185-202 (case 3) fires feature events only; tests/test_roll_popup.lua:350-365 checks overlay hidden only, and re-shows the popup rather than checking stand-up marks an already-open one; tests/test_inspect.lua:690 checks hook state only; slash-commands-§7 step 6 (slash-commands.md:326)",
+      "fix": "In test_disabled.lua case 3, after the event loop, call m.NotifyInspect(\"party1\") and GroupLootFrame1's OnShow/OnHide with a roll open; assert __svWrites, m.prints and __shownFrames unchanged, `-- red under:` removing the stoodDown() gate in modules/RollPopup.lua's onShow. In case 6 keep a popup shown across disable and assert stand-up marks it; if red, add a re-mark pass to RollPopup's NS.STAND_UP step.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "DW-8",
+      "origin": "audit:DRW-22",
+      "severity": "low",
+      "kind": "test",
+      "route": "addon",
+      "title": "§11 secret-payload conformance case covers only a secret recipient at A.Request level, with no printed reason",
+      "evidence": "tests/test_asks.lua:191 `A.Request(\"ask\", T.secret(\"Brakk\"), id)` -> noTarget, no print asserted; modules/Messaging.lua:187-207 messageText/#text has no secret-text check; events-frames-taint-§11 Conformance (events-frames-taint.md, 'a message built from a value the mock marks secret is refused with a printed reason')",
+      "fix": "Add a tests/test_asks.lua case passing `opts.text = T.secret(\"...\")` (and a secret ctx token) through NS.PressAsk; assert `refused`, zero m.chatSent and one `Not asked:` line, with `-- red under:`. If red today, add a secret-text refusal in M.Request/A.Request (before `#text`) and an ASK_REFUSAL.secret wording first.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "DW-9",
+      "origin": "audit:DRW-03",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "Hub docs/ARCHITECTURE.md is 597 lines; Module Map (222 lines) still carries the 147-line per-client feature table and a ~70-line summary",
+      "evidence": "docs/ARCHITECTURE.md:68-289 (## Module Map), :143-289 (### Per-client features (clients-§4)); wc -l = 597; docs/module-map.md exists (179 lines); documentation-§3 spill MUST (documentation.md:368-388, table spills whole since v2.124.0) and 400-line SHOULD (:389); clients-§4 (clients.md:49)",
+      "fix": "Move the per-client table whole into docs/module-map.md and cut the Module Map hub section to a short summary plus exactly one link (the remaining :70-139 prose summary is itself ~70 lines, over the ~60 threshold, so trim it too). Record the new `wc -l docs/ARCHITECTURE.md`; if still over ~400, spill Taint Notes (60 lines) to taint.md. Proof: section line counts under 60, map covers every .md once.",
+      "effort": "M",
+      "verdict": "corrected"
+    },
+    {
+      "id": "DW-10",
+      "origin": "audit:DRW-13",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "Stale register row ratifies the `# Drop Watcher` README H1, compliant since v2.124.0",
+      "evidence": "docs/ARCHITECTURE.md:586; README.md:1 `# Drop Watcher`; DropWatcher.toc:2 `## Title: Ka0s Drop Watcher`; core/LauncherSetup.lua:87 `label = NS.BRAND`, core/Namespace.lua:13 `NS.BRAND = \"Ka0s Drop Watcher\"`; documentation-§1 item 1 (documentation.md:53) now permits `# <Name>`",
+      "fix": "Delete the documentation-§1 item 1 row; cite v2.124.0 in the commit body. No README change.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "DW-11",
+      "origin": "audit:DRW-24",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "forever-probes.md registered under Tier 3 but is a Tier 2 conditional doc since v2.127.0 (trigger fired: 35 unanswered probes)",
+      "evidence": "docs/ARCHITECTURE.md:567 under `### Addon-specific (documentation-§3, Tier 3)`; documentation.md:299 (Tier 2 trigger); docs/forever-probes.md has 35 `Result:` lines, all empty",
+      "fix": "Move the row to `### Conditional` as `| forever-probes.md | Present | Clients includes Forever and the port carries unanswered probes (grep -c 'Result:$' docs/forever-probes.md answered 35 on <date>) |`.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "DW-12",
+      "origin": "audit:DRW-25",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "Chat-sender register row has no re-check note although its third-copy trigger fired at the 2026-12-07 harvest",
+      "evidence": "docs/ARCHITECTURE.md:577 trigger 'a third roster addon sends chat through the API with the same resolution'; WowAddonStandards standards/standards/open-evolutions.md:15 records the trigger fired (Combat Trail) with no promotion",
+      "fix": "Append to the Decided cell a dated re-check (2026-12-08 against v2.127.0: trigger fired, open-evolutions records no promotion, §11 keeps the seam one host line) and narrow the sender trigger to the send API moving so the second rung becomes reachable; leave the reader/decoder half unchanged.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "DW-13",
+      "origin": "audit:DRW-26",
+      "severity": "low",
+      "kind": "nit",
+      "route": "addon",
+      "title": "Two undated hand counts of the repo's own tree in the documentation map",
+      "evidence": "docs/ARCHITECTURE.md:540 '35 commands in NS.COMMANDS'; :546 '11 messages are defined'; documentation-§6 'Citing the repo's own code, and counting its own tree (SHOULD, v2.102.0)' (documentation.md:769-774)",
+      "fix": "Rewrite both in the dated-command form used by the compat row at :545 (a command that 'answered N on <date>'), or state the trigger as a rule ('more than ten messages').",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "DW-14",
+      "origin": "review:F-005",
+      "severity": "low",
+      "kind": "bug",
+      "route": "addon",
+      "title": "Inspect queue can stay parked after combat if the Combat restriction outlives PLAYER_REGEN_ENABLED (no RESTRICTION_CHANGED receiver)",
+      "evidence": "modules/Inspect.lua:159-161 isParked uses NS.Restrictions.CanInspect(); :411 I.Pump returns without re-arming when parked; :602 the regen edge is the only resume; modules/Restrictions.lua:69-71 counts a type active while hinted or IsRestrictionActive; :103 CanInspect = not combat; Inspect.lua registers no RESTRICTION_CHANGED (Asks.lua:635, AutoAsk.lua:422, Window.lua:932 do; AutoAsk.lua:27-30 notes the client may report a restriction's lift late)",
+      "fix": "Register NS.MSG.RESTRICTION_CHANGED on a tracked bus target in modules/Inspect.lua (stand-down/up pair as modules/Asks.lua:631-659) calling schedulePump(0) and re-labelling waiting jobs. Test (tests/test_inspect.lua): mock keeps Combat active through PLAYER_REGEN_ENABLED, clears it via ADDON_RESTRICTION_STATE_CHANGED, assert the queued job is sent; `-- red under:` drop the receiver. The ordering itself is unmeasured in client; add a smoke row.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "DW-15",
+      "origin": "review:F-006",
+      "severity": "low",
+      "kind": "bug",
+      "route": "addon",
+      "title": "Inspect broker's `notifying` flag is not restored if NotifyInspect raises",
+      "evidence": "modules/Inspect.lua:377-379 `notifying = true` / `NS.Compat.NotifyInspect(unit)` / `notifying = false`",
+      "fix": "`local ok, err = NS.Rethrowable(NS.Compat.NotifyInspect, unit); notifying = false; if not ok then error(err, 0) end`. Test: a raising NotifyInspect mock, then a foreign NotifyInspect still re-queues the broker's flight.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "DW-16",
+      "origin": "review:F-008",
+      "severity": "low",
+      "kind": "should",
+      "route": "addon",
+      "title": "Vendored LibKa0s v1.124.1 is behind LootHistory (v1.128.0) and TradeCraft (v1.127.0); shared sessions run newer minors Drop Watcher's suites never tested",
+      "evidence": "review class-2/class-3 loops: Feed:4/ForeverDB:4 here vs Feed:5/ForeverDB:5/Recipes:1 there; 9 files differ with higher per-file minors (e.g. DIAG_MINOR 15 vs 16, HEADER_MINOR 3 vs 4); CLAUDE.md provenance line v1.124.1",
+      "fix": "Re-vendor LibKa0s at the collection's sweep tag via /dev-copilot:wow-revendor-libka0s as its own commit (no hand edits under libs/ or tests/_kit/); gate both clients' suites and lint. Proof: class-2 loop prints one minor set for the roster.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "DW-17",
+      "origin": "audit:DRW-21 upstream note U-1",
+      "severity": "low",
+      "kind": "doc",
+      "route": "standard",
+      "title": "events-frames-taint-§11 does not say whether an opt-in automatic send (a setting the player turned on) counts as a player's act",
+      "evidence": "WowAddonStandards standards/standards/events-frames-taint.md:263 ('send only on a player's act — a click, a key, or a timer draining what one queued — never unprompted'); the auto-ask case in DW-5",
+      "fix": "At the next harvest, rule in events-frames-taint-§11 whether an off-by-default opt-in automatic send with a one-ask guard and a chat confirmation is a player's act, or requires a register row in each addon that ships one; DW-5's row/route follows the ruling.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "DW-18",
+      "origin": "audit:DRW-20 upstream note U-2",
+      "severity": "low",
+      "kind": "nit",
+      "route": "libka0s",
+      "title": "Test kit lacks a helper to fire recorded one-way registrations, so slash-commands-§7 step 6 needs a hand-written fire per hook",
+      "evidence": "slash-commands.md:326 (step 6, callback half pending a mock that records callbacks); tests/test_disabled.lua:185-202 has no hook fire",
+      "fix": "In the LibKa0s testkit (tests/_kit mock), record hooksecurefunc/HookScript installs and expose a `__fireHooks()` for the disabled suite, alongside open-evolutions' 'a mock that records callbacks'; DW-7 then calls it instead of hand-firing.",
+      "effort": "M",
+      "verdict": "confirmed"
+    }
+  ],
+  "refuted": [
+    {
+      "origin": "audit:DRW-09",
+      "reason": "Informational re-check of the seven accepted register rows; accurate, but not a defect and carries no fix. The three rows needing action are DW-5, DW-10 and DW-12."
+    },
+    {
+      "origin": "review:measurement (stale docs/automated-tests/RESULTS.md)",
+      "reason": "Not a finding: the newest bundle is 16 commits behind HEAD, but a run bundle is owed only at release (automated-tests-§4/§6); the next release run refreshes it."
+    }
+  ],
+  "notes": "Every cited file:line was opened and checked. Merges: DRW-23 + F-007 -> DW-6; DRW-21 + the review's audit referral -> DW-5. Corrections: DW-5 cites AA.Fire at modules/AutoAsk.lua:222 and the Request call at :243 (the audit cited only :222). DW-9's fix is broadened because once the table moves, the Module Map summary left in the hub (:70-139, about 70 lines) is still over documentation-§3's roughly 60-line spill threshold. Gaps neither bundle filed: F-004's silent `failed` path also touches events-frames-taint-§11 ('a refusal is a reported failure... never drop silently'), which the audit's §11 measure missed. Auto-ask failures and refusals go only to NS.Debug (modules/AutoAsk.lua:243-246), which DW-1's wording could cover too. DW-14's trigger condition (Combat type outliving PLAYER_REGEN_ENABLED) is unmeasured in client. The fix is defensive, and a smoke row should confirm it. Nothing under libs/ or tests/_kit/ is defective; DW-18 is a kit enhancement. Owner request for this run: any adoption decline found later in the sweep is collated in documentation rather than filed as an issue. This bundle holds no adoption declines, and DW-5 is an owner product choice, not a decline."
+}

@@ -1,0 +1,112 @@
+{
+ "m6": {
+  "AbsorbTracker": [
+   "ABT-6",
+   "ABT-13",
+   "RV-AbsorbTracker"
+  ],
+  "CharacterLedger": [
+   "CL-9",
+   "RV-CharacterLedger"
+  ],
+  "ConsumableMaster": [
+   "CM-17",
+   "RV-ConsumableMaster"
+  ],
+  "DropWatcher": [
+   "DW-18",
+   "RV-DropWatcher"
+  ],
+  "ItemSearch": [
+   "IS-43",
+   "IS-46",
+   "ISS-IS8",
+   "RV-ItemSearch"
+  ],
+  "LibKa0sSkinTester": [
+   "LKST-17",
+   "RV-LibKa0sSkinTester"
+  ],
+  "OutfitterReborn": [
+   "ORB-3",
+   "ORB-17",
+   "RV-OutfitterReborn"
+  ],
+  "PrettyChat": [
+   "PCS-10",
+   "PCS-25",
+   "RV-PrettyChat"
+  ],
+  "QuickComms": [
+   "QCS-15",
+   "RV-QuickComms"
+  ],
+  "RangeMaster": [
+   "RNG-3",
+   "RV-RangeMaster"
+  ],
+  "TradeCraft": [
+   "TC-35",
+   "RV-TradeCraft"
+  ],
+  "AuraMaster": [
+   "RV-AuraMaster"
+  ],
+  "BankLedger": [
+   "RV-BankLedger"
+  ],
+  "CombatTrail": [
+   "RV-CombatTrail"
+  ],
+  "KickCD": [
+   "RV-KickCD"
+  ],
+  "LootHistory": [
+   "RV-LootHistory"
+  ],
+  "MultiMeters": [
+   "RV-MultiMeters"
+  ],
+  "PanelMaster": [
+   "RV-PanelMaster"
+  ],
+  "PartyFrameEnhanced": [
+   "RV-PartyFrameEnhanced"
+  ],
+  "PremadeGroupsFilterExtension": [
+   "RV-PremadeGroupsFilterExtension"
+  ],
+  "WhatGroup": [
+   "RV-WhatGroup"
+  ]
+ },
+ "defer": {
+  "AuraMaster": [
+   "AMS-8"
+  ],
+  "BankLedger": [
+   "BLS-15"
+  ],
+  "CombatTrail": [
+   "CT-21"
+  ],
+  "ConsumableMaster": [
+   "CM-13"
+  ],
+  "DropWatcher": [
+   "DW-16"
+  ],
+  "ItemSearch": [
+   "IS-37"
+  ],
+  "LibKa0sSkinTester": [
+   "LKST-21"
+  ],
+  "PartyFrameEnhanced": [
+   "PFE-15"
+  ],
+  "RangeMaster": [
+   "RNG-17"
+  ]
+ }
+}

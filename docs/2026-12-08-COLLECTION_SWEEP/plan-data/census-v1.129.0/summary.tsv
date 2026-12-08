@@ -1,0 +1,1313 @@
+major	kind	member	call	namecall	duplicate	stub	other	test	callHosts	namecallHosts
+LibKa0s-Core-1.0	lib	ApplySkin	15	39	9	34	74	117	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup	AuraMaster,BankLedger,CombatTrail,DropWatcher,ItemSearch,LootHistory,MultiMeters,OutfitterReborn,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Core-1.0	lib	ClassColor	7	53	4	8	10	51	AuraMaster,CharacterLedger,CombatTrail,MultiMeters,PartyFrameEnhanced,RangeMaster	AuraMaster,BankLedger,CombatTrail,DropWatcher,LootHistory,MultiMeters,PartyFrameEnhanced
+LibKa0s-Core-1.0	lib	FollowColor	4	3	0	5	3	7	AbsorbTracker,ItemSearch,KickCD,TradeCraft	AbsorbTracker,ItemSearch,KickCD
+LibKa0s-Core-1.0	lib	HasSettings	0	0	0	0	0	0		
+LibKa0s-Core-1.0	lib	IsConcatSafe	20	13	0	41	16	105	AbsorbTracker,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,DropWatcher,LootHistory,MultiMeters,PremadeGroupsFilterExtension
+LibKa0s-Core-1.0	lib	MakeCloseButton	19	32	21	41	77	181	AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Core-1.0	lib	MakeResizable	11	18	2	10	30	55	BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,QuickComms	BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LootHistory,MultiMeters
+LibKa0s-Core-1.0	lib	New	21	281	49	33	640	1240	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Core-1.0	lib	OpenSettings	1	26	11	0	16	65	AuraMaster	CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,PremadeGroupsFilterExtension,QuickComms,WhatGroup
+LibKa0s-Core-1.0	lib	PixelSize	1	2	1	0	8	20	DropWatcher	CombatTrail,TradeCraft
+LibKa0s-Core-1.0	lib	PixelStop	1	1	1	1	0	2	PremadeGroupsFilterExtension	PremadeGroupsFilterExtension
+LibKa0s-Core-1.0	lib	RGBA	4	7	0	2	43	49	ConsumableMaster,MultiMeters,QuickComms	MultiMeters
+LibKa0s-Core-1.0	lib	RaiseStaticPopups	6	4	0	2	3	7	AuraMaster,CombatTrail,LootHistory,OutfitterReborn,RangeMaster	CombatTrail,OutfitterReborn
+LibKa0s-Core-1.0	lib	RefreshPixels	1	1	1	1	0	3	PremadeGroupsFilterExtension	PremadeGroupsFilterExtension
+LibKa0s-Core-1.0	lib	RegisterSettingsOpener	0	0	0	0	0	0		
+LibKa0s-Core-1.0	lib	ResolveColor	11	27	1	9	22	20	AbsorbTracker,AuraMaster,ConsumableMaster,DropWatcher,KickCD,OutfitterReborn,PanelMaster,PartyFrameEnhanced,QuickComms,RangeMaster	AuraMaster,DropWatcher,KickCD,OutfitterReborn,PanelMaster,PartyFrameEnhanced,QuickComms,RangeMaster
+LibKa0s-Core-1.0	lib	SECRET	4	7	0	12	83	351	AbsorbTracker,KickCD,MultiMeters,RangeMaster	AbsorbTracker,KickCD,MultiMeters
+LibKa0s-Core-1.0	lib	SKIN	13	9	0	31	174	76	AuraMaster,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup	BankLedger,DropWatcher,ItemSearch,LootHistory,MultiMeters,QuickComms
+LibKa0s-Core-1.0	lib	SafeRegisterEvent	21	108	1	34	28	74	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Core-1.0	lib	SafeRegisterEvents	16	6	1	17	3	13	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft	CharacterLedger,PartyFrameEnhanced,PrettyChat
+LibKa0s-Core-1.0	lib	SafeRegisterUnitEvent	16	31	1	17	7	18	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,KickCD,LootHistory,OutfitterReborn,PartyFrameEnhanced,QuickComms
+LibKa0s-Core-1.0	lib	SafeToString	21	104	0	110	39	195	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Core-1.0	descriptor	Hide	0	0	0	0	0	0		
+LibKa0s-Core-1.0	descriptor	prefix	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Core-1.0	descriptor	sep	1	0	0	0	0	0	PrettyChat	
+LibKa0s-Core-1.0	descriptor	sink	6	0	0	0	0	0	ConsumableMaster,DropWatcher,LibKa0sSkinTester,PremadeGroupsFilterExtension,QuickComms,WhatGroup	
+LibKa0s-Tooltip-1.0	lib	AttachTitleTip	8	0	0	0	4	6	BankLedger,CharacterLedger,CombatTrail,MultiMeters	
+LibKa0s-Tooltip-1.0	lib	CLOSE_STRINGS	0	0	0	0	0	0		
+LibKa0s-Tooltip-1.0	lib	CloseTip	3	0	0	0	2	0	BankLedger,MultiMeters	
+LibKa0s-Tooltip-1.0	lib	FollowGrowth	10	3	1	0	15	34	BankLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,LootHistory,WhatGroup	DropWatcher,KickCD
+LibKa0s-Tooltip-1.0	lib	GroupOf	0	3	2	0	15	16		DropWatcher,ItemSearch
+LibKa0s-Tooltip-1.0	lib	HideFor	21	14	2	0	20	47	BankLedger,ConsumableMaster,ItemSearch,LootHistory,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup	ItemSearch,KickCD,QuickComms
+LibKa0s-Tooltip-1.0	lib	Own	7	4	3	0	24	24	BankLedger,CombatTrail,ConsumableMaster,MultiMeters,QuickComms,TradeCraft	AuraMaster,DropWatcher,QuickComms
+LibKa0s-Tooltip-1.0	lib	PlaceAttached	5	4	2	0	30	82	BankLedger,CharacterLedger,CombatTrail,DropWatcher	AuraMaster,CharacterLedger,KickCD
+LibKa0s-Tooltip-1.0	lib	PlaceBeside	14	6	1	0	34	109	BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,MultiMeters,TradeCraft	CharacterLedger,KickCD
+LibKa0s-Tooltip-1.0	lib	PlaceLauncher	1	1	1	0	3	5	CharacterLedger	CharacterLedger
+LibKa0s-Tooltip-1.0	lib	PlaceOr	21	2	0	0	32	66	BankLedger,ConsumableMaster,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,TradeCraft,WhatGroup	KickCD
+LibKa0s-Tooltip-1.0	lib	Replace	2	1	1	0	73	40	OutfitterReborn,TradeCraft	TradeCraft
+LibKa0s-Tooltip-1.0	lib	SetCloseTip	0	0	0	0	1	0		
+LibKa0s-Tooltip-1.0	lib	SetGroup	3	5	3	0	7	12	ConsumableMaster,LootHistory	CombatTrail,LootHistory,MultiMeters
+LibKa0s-Tooltip-1.0	lib	ShowLines	33	10	2	0	8	90	MultiMeters,QuickComms,RangeMaster,TradeCraft	QuickComms
+LibKa0s-Tooltip-1.0	lib	TIP_GAP	4	9	0	1	41	55	BankLedger,CombatTrail,MultiMeters,QuickComms	CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,TradeCraft
+LibKa0s-TooltipBlock-1.0	lib	CurrencyID	1	0	0	0	2	1	LootHistory	
+LibKa0s-TooltipBlock-1.0	lib	HookType	5	0	0	0	5	3	ItemSearch,LootHistory,TradeCraft	
+LibKa0s-TooltipBlock-1.0	lib	IsComparison	4	0	0	0	2	1	ItemSearch,LootHistory,TradeCraft	
+LibKa0s-TooltipBlock-1.0	lib	ItemID	4	2	1	0	5	1	ItemSearch,LootHistory,TradeCraft	CombatTrail
+LibKa0s-TooltipBlock-1.0	lib	LeftLine	4	0	0	0	1	1	CharacterLedger,ItemSearch,LootHistory	
+LibKa0s-TooltipBlock-1.0	lib	NewBlock	5	0	0	0	0	1	CharacterLedger,ItemSearch,LootHistory,TradeCraft	
+LibKa0s-TooltipBlock-1.0	lib	NumLines	1	16	0	0	2	58	CharacterLedger	CharacterLedger,CombatTrail,DropWatcher,MultiMeters,OutfitterReborn
+LibKa0s-TooltipBlock-1.0	lib	RULE_INSET	0	1	0	0	4	1		ItemSearch
+LibKa0s-TooltipBlock-1.0	lib	RULE_TEXTURE	0	3	0	0	0	1		ItemSearch
+LibKa0s-TooltipBlock-1.0	lib	RULE_TOKEN	0	0	0	0	0	0		
+LibKa0s-TooltipBlock-1.0	lib	RightLine	2	0	0	0	0	0	CharacterLedger,ItemSearch	
+LibKa0s-TooltipBlock-1.0	lib	ShownItemID	2	0	0	0	2	7	ItemSearch,LootHistory	
+LibKa0s-TooltipBlock-1.0	lib	UnhookType	2	0	0	0	0	0	ItemSearch	
+LibKa0s-TooltipBlock-1.0	lib	Writable	4	0	0	0	3	1	ItemSearch,LootHistory,TradeCraft	
+LibKa0s-TooltipBlock-1.0	instance	AppendRows	4	0	0	0	10	4	ItemSearch,LootHistory,TradeCraft	
+LibKa0s-TooltipBlock-1.0	instance	Color	0	176	7	22	292	487		AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft
+LibKa0s-TooltipBlock-1.0	instance	Guard	4	0	0	0	24	31	ItemSearch,LootHistory,TradeCraft	
+LibKa0s-TooltipBlock-1.0	instance	Hang	2	0	0	0	12	0	ItemSearch	
+LibKa0s-TooltipBlock-1.0	instance	Held	0	3	2	0	45	89		CombatTrail,DropWatcher
+LibKa0s-TooltipBlock-1.0	instance	Hung	0	0	0	0	3	9		
+LibKa0s-TooltipBlock-1.0	instance	LineFont	4	2	0	0	5	4	ItemSearch,LootHistory	CharacterLedger
+LibKa0s-TooltipBlock-1.0	instance	Mark	3	49	5	20	141	155	ItemSearch,LootHistory,TradeCraft	CharacterLedger,ConsumableMaster,DropWatcher,KickCD,MultiMeters,OutfitterReborn,QuickComms,RangeMaster,TradeCraft
+LibKa0s-TooltipBlock-1.0	instance	Marked	5	2	1	0	5	4	ItemSearch,LootHistory,TradeCraft	CharacterLedger
+LibKa0s-TooltipBlock-1.0	instance	MinWidth	0	10	5	0	6	29		BankLedger,CharacterLedger,CombatTrail,LootHistory
+LibKa0s-TooltipBlock-1.0	instance	ReleaseAll	3	82	14	0	18	57	ItemSearch,LootHistory,TradeCraft	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,QuickComms,RangeMaster,TradeCraft
+LibKa0s-TooltipBlock-1.0	instance	Repaint	1	12	6	0	63	17	ItemSearch	LootHistory,RangeMaster,TradeCraft
+LibKa0s-TooltipBlock-1.0	instance	ResetWidth	0	0	0	0	0	0		
+LibKa0s-TooltipBlock-1.0	instance	RestoreFonts	0	2	0	0	0	0		CharacterLedger
+LibKa0s-TooltipBlock-1.0	instance	RuleOf	0	0	0	0	1	20		
+LibKa0s-TooltipBlock-1.0	instance	Separator	3	0	0	0	14	12	ItemSearch,LootHistory	
+LibKa0s-TooltipBlock-1.0	instance	Unmark	0	0	0	0	0	0		
+LibKa0s-TooltipBlock-1.0	descriptor	colorOf	2	0	0	0	0	0	ItemSearch,LootHistory	
+LibKa0s-TooltipBlock-1.0	descriptor	name	4	0	0	0	0	0	CharacterLedger,ItemSearch,LootHistory,TradeCraft	
+LibKa0s-TooltipBlock-1.0	descriptor	onClear	1	0	0	0	0	0	CharacterLedger	
+LibKa0s-TooltipBlock-1.0	descriptor	owner	3	0	0	0	0	0	CharacterLedger,LootHistory,TradeCraft	
+LibKa0s-TooltipBlock-1.0	descriptor	perf	3	0	0	0	0	0	ItemSearch,LootHistory,TradeCraft	
+LibKa0s-TooltipBlock-1.0	descriptor	perfKey	2	0	0	0	0	0	LootHistory,TradeCraft	
+LibKa0s-Env-1.0	lib	GetAddOnMetadata	21	40	1	0	19	144	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Env-1.0	lib	GetPlayerMapID	2	0	0	0	0	3	BankLedger,LootHistory	
+LibKa0s-Env-1.0	lib	GetZone	2	0	0	0	0	3	BankLedger,LootHistory	
+LibKa0s-Env-1.0	lib	Version	21	70	26	33	106	348	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Compat-1.0	lib	BankerKind	2	1	0	0	5	17	LootHistory,OutfitterReborn	LootHistory
+LibKa0s-Compat-1.0	lib	CONTAINER_PATTERNS_BY_CLIENT	2	0	0	0	1	15	BankLedger,LootHistory	
+LibKa0s-Compat-1.0	lib	CanAccess	6	34	0	0	19	75	AuraMaster,CombatTrail,DropWatcher,MultiMeters,OutfitterReborn,RangeMaster	AuraMaster,CombatTrail,MultiMeters,OutfitterReborn
+LibKa0s-Compat-1.0	lib	CanViewCharacterBank	2	3	1	0	4	28	BankLedger,LootHistory	BankLedger,LootHistory
+LibKa0s-Compat-1.0	lib	CharacterKey	11	6	4	0	14	34	BankLedger,DropWatcher,LootHistory,MultiMeters,PremadeGroupsFilterExtension,QuickComms,WhatGroup	BankLedger,DropWatcher,LootHistory,QuickComms
+LibKa0s-Compat-1.0	lib	ClientKey	10	68	4	0	43	179	AuraMaster,BankLedger,CombatTrail,ConsumableMaster,DropWatcher,KickCD,LootHistory,OutfitterReborn,QuickComms,RangeMaster	AuraMaster,BankLedger,CombatTrail,ConsumableMaster,DropWatcher,KickCD,LootHistory,OutfitterReborn,QuickComms,RangeMaster
+LibKa0s-Compat-1.0	lib	ContainerGroups	3	2	0	0	6	20	BankLedger,LootHistory,OutfitterReborn	BankLedger,LootHistory
+LibKa0s-Compat-1.0	lib	ForClient	9	85	3	0	48	104	AuraMaster,BankLedger,CombatTrail,ConsumableMaster,DropWatcher,KickCD,LootHistory,OutfitterReborn,RangeMaster	AuraMaster,BankLedger,CombatTrail,ConsumableMaster,DropWatcher,KickCD,LootHistory,OutfitterReborn
+LibKa0s-Compat-1.0	lib	GetSpecialization	8	17	0	0	15	76	CombatTrail,ConsumableMaster,KickCD,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,RangeMaster	CombatTrail,ConsumableMaster,KickCD,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms
+LibKa0s-Compat-1.0	lib	GetSpecializationInfo	8	14	1	0	18	92	CombatTrail,ConsumableMaster,KickCD,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,RangeMaster	CombatTrail,ConsumableMaster,KickCD,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms
+LibKa0s-Compat-1.0	lib	GetSpellCooldown	2	5	1	0	10	105	KickCD,WhatGroup	ConsumableMaster,KickCD
+LibKa0s-Compat-1.0	lib	GetSpellInfo	4	37	1	0	30	161	AuraMaster,KickCD,MultiMeters,RangeMaster	AuraMaster,CombatTrail,ConsumableMaster,KickCD,MultiMeters,RangeMaster
+LibKa0s-Compat-1.0	lib	GetSpellName	3	22	0	0	8	136	ConsumableMaster,LootHistory,WhatGroup	CharacterLedger,CombatTrail,ConsumableMaster,LootHistory,OutfitterReborn,WhatGroup
+LibKa0s-Compat-1.0	lib	GetSpellTexture	3	16	0	0	11	83	KickCD,MultiMeters,WhatGroup	CharacterLedger,CombatTrail,ConsumableMaster,KickCD,MultiMeters,OutfitterReborn,TradeCraft,WhatGroup
+LibKa0s-Compat-1.0	lib	IsForever	7	20	3	0	12	127	AuraMaster,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,RangeMaster	CombatTrail,DropWatcher,KickCD,LootHistory,RangeMaster
+LibKa0s-Compat-1.0	lib	IsRetail	7	1	2	0	10	59	AuraMaster,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,RangeMaster	CombatTrail
+LibKa0s-Compat-1.0	lib	IsSafeKey	7	74	0	0	14	60	AuraMaster,CombatTrail,DropWatcher,MultiMeters,OutfitterReborn,QuickComms,RangeMaster	AuraMaster,CombatTrail,DropWatcher,MultiMeters,OutfitterReborn,QuickComms,RangeMaster
+LibKa0s-Compat-1.0	lib	IsSecret	16	260	1	0	56	137	AuraMaster,BankLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft,WhatGroup	AuraMaster,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Compat-1.0	lib	NumPurchasedBankTabs	1	1	0	0	2	21	LootHistory	LootHistory
+LibKa0s-Compat-1.0	lib	RealmKey	8	3	2	0	8	22	BankLedger,CombatTrail,LootHistory,MultiMeters,PremadeGroupsFilterExtension,WhatGroup	BankLedger,CombatTrail,LootHistory
+LibKa0s-Compat-1.0	lib	RegionalNames	9	27	1	0	15	45	BankLedger,DropWatcher,KickCD,LootHistory,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,WhatGroup	BankLedger,DropWatcher,KickCD,LootHistory,OutfitterReborn,QuickComms
+LibKa0s-Compat-1.0	lib	UnitCharacterName	12	23	6	0	29	69	BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,WhatGroup	BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,OutfitterReborn,PartyFrameEnhanced
+LibKa0s-Compat-1.0	lib	UnreadyBankContainers	2	3	0	0	7	22	BankLedger,LootHistory	BankLedger,LootHistory
+LibKa0s-Role-1.0	lib	Groups	2	45	5	0	183	255	QuickComms	CharacterLedger,CombatTrail,DropWatcher,QuickComms
+LibKa0s-Role-1.0	lib	Resolve	3	126	22	21	152	409	DropWatcher,QuickComms	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,QuickComms,RangeMaster
+LibKa0s-Role-1.0	lib	SetOverride	4	42	0	0	51	33	DropWatcher,QuickComms	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Role-1.0	lib	Spec	2	15	2	0	87	58	QuickComms	AuraMaster,LootHistory
+LibKa0s-Role-1.0	lib	SpecsForClass	2	1	1	0	2	1	QuickComms	QuickComms
+LibKa0s-Role-1.0	lib	TALENT_GROUP_ROLE	0	0	0	0	0	0		
+LibKa0s-Lifecycle-1.0	lib	HOLD_DISABLED	23	50	0	16	6	37	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Lifecycle-1.0	lib	HOLD_PERF	16	5	0	14	2	150	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,OutfitterReborn,PanelMaster,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,KickCD,PrettyChat,RangeMaster
+LibKa0s-Lifecycle-1.0	lib	New	18	284	49	33	640	1240	AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Lifecycle-1.0	instance	Hold	0	6	6	38	161	180		CombatTrail,DropWatcher,LootHistory,QuickComms
+LibKa0s-Lifecycle-1.0	instance	Holds	32	0	0	23	5	32	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Lifecycle-1.0	instance	IsDown	46	19	1	19	6	78	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	KickCD
+LibKa0s-Lifecycle-1.0	instance	IsHeld	25	0	0	24	1	41	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Lifecycle-1.0	instance	PrintHolds	0	0	0	19	3	6		
+LibKa0s-Lifecycle-1.0	instance	Reevaluate	13	11	2	20	18	23	AuraMaster,BankLedger,ConsumableMaster,DropWatcher,KickCD,LibKa0sSkinTester,MultiMeters,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,WhatGroup	AuraMaster,KickCD
+LibKa0s-Lifecycle-1.0	instance	Release	0	26	11	37	82	240		AbsorbTracker,DropWatcher,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,PartyFrameEnhanced,QuickComms,RangeMaster
+LibKa0s-Lifecycle-1.0	instance	Set	36	317	36	47	901	3824	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Lifecycle-1.0	instance	name	0	1367	10	336	10676	16551		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Lifecycle-1.0	descriptor	debug	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Lifecycle-1.0	descriptor	name	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Lifecycle-1.0	descriptor	print	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Lifecycle-1.0	descriptor	standDown	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Lifecycle-1.0	descriptor	standUp	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Bus-1.0	lib	Catalog	17	6	1	13	45	67	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	PanelMaster
+LibKa0s-Bus-1.0	lib	New	12	290	49	33	640	1240	AbsorbTracker,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Bus-1.0	instance	NewTarget	32	6	0	13	3	51	CombatTrail,ConsumableMaster,DropWatcher,OutfitterReborn,PartyFrameEnhanced,QuickComms	AbsorbTracker,CharacterLedger,ItemSearch,MultiMeters,RangeMaster,TradeCraft
+LibKa0s-Bus-1.0	instance	StandDown	6	56	44	32	115	125	CombatTrail,ConsumableMaster,DropWatcher,OutfitterReborn,PartyFrameEnhanced,QuickComms	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Bus-1.0	instance	StandUp	6	43	29	34	79	96	CombatTrail,ConsumableMaster,DropWatcher,OutfitterReborn,PartyFrameEnhanced,QuickComms	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Bus-1.0	descriptor	isDown	6	0	0	0	0	0	CombatTrail,ConsumableMaster,DropWatcher,OutfitterReborn,PartyFrameEnhanced,QuickComms	
+LibKa0s-Bus-1.0	descriptor	name	6	0	0	0	0	0	CombatTrail,ConsumableMaster,DropWatcher,OutfitterReborn,PartyFrameEnhanced,QuickComms	
+LibKa0s-Schema-1.0	lib	New	22	280	49	33	640	1240	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Schema-1.0	lib	Read	27	41	30	7	433	203	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ItemSearch,KickCD,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,RangeMaster,TradeCraft	AbsorbTracker,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Schema-1.0	lib	STRINGS	0	1	0	5	21	196		LootHistory
+LibKa0s-Schema-1.0	lib	SameValue	2	17	16	4	6	22	AuraMaster,BankLedger	AbsorbTracker,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Schema-1.0	lib	SplitPath	8	54	20	6	3	12	AuraMaster,CharacterLedger,CombatTrail,ItemSearch,KickCD,MultiMeters,OutfitterReborn,TradeCraft	AbsorbTracker,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Schema-1.0	lib	Write	9	36	21	4	159	40	AbsorbTracker,AuraMaster,CombatTrail,KickCD,PanelMaster,PartyFrameEnhanced,RangeMaster	AbsorbTracker,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Schema-1.0	instance	AddRows	22	21	19	2	7	18	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,ItemSearch,KickCD,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat,RangeMaster,TradeCraft	ConsumableMaster,DropWatcher,LibKa0sSkinTester,PanelMaster,PremadeGroupsFilterExtension,QuickComms,WhatGroup
+LibKa0s-Schema-1.0	instance	AllRows	9	9	18	4	4	35	AbsorbTracker,BankLedger,OutfitterReborn,PrettyChat,RangeMaster	ConsumableMaster,KickCD,OutfitterReborn,PanelMaster,PrettyChat
+LibKa0s-Schema-1.0	instance	ApplyDefault	18	58	20	21	52	137	AbsorbTracker,BankLedger,CharacterLedger,CombatTrail,ItemSearch,KickCD,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PrettyChat,RangeMaster,TradeCraft	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Schema-1.0	instance	BulkAdd	2	1	16	2	5	7	AuraMaster,PrettyChat	PanelMaster
+LibKa0s-Schema-1.0	instance	BulkBegin	25	25	18	9	8	37	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ItemSearch,KickCD,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,RangeMaster,TradeCraft	ConsumableMaster,DropWatcher,KickCD,LibKa0sSkinTester,LootHistory,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,WhatGroup
+LibKa0s-Schema-1.0	instance	BulkEnd	25	25	18	9	11	44	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ItemSearch,KickCD,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,RangeMaster,TradeCraft	ConsumableMaster,DropWatcher,KickCD,LibKa0sSkinTester,LootHistory,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,WhatGroup
+LibKa0s-Schema-1.0	instance	BulkRun	15	10	18	9	6	17	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat,RangeMaster	DropWatcher,LibKa0sSkinTester,LootHistory,PanelMaster,PremadeGroupsFilterExtension,PrettyChat,QuickComms,WhatGroup
+LibKa0s-Schema-1.0	instance	ConsumeResetCount	4	15	16	2	9	10	AbsorbTracker,KickCD,PartyFrameEnhanced,RangeMaster	AbsorbTracker,ConsumableMaster,DropWatcher,LibKa0sSkinTester,LootHistory,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,WhatGroup
+LibKa0s-Schema-1.0	instance	CountOffDefault	1	0	16	2	2	6	PrettyChat	
+LibKa0s-Schema-1.0	instance	Default	2	10	18	21	791	2448	BankLedger,PanelMaster	BankLedger,CombatTrail,DropWatcher,LootHistory,OutfitterReborn,QuickComms
+LibKa0s-Schema-1.0	instance	FindRow	48	56	18	12	22	417	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,ItemSearch,KickCD,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat,RangeMaster,TradeCraft	BankLedger,ConsumableMaster,DropWatcher,KickCD,LibKa0sSkinTester,LootHistory,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,WhatGroup
+LibKa0s-Schema-1.0	instance	Get	24	603	62	19	185	2693	AbsorbTracker,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,ItemSearch,KickCD,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat,RangeMaster,TradeCraft	AbsorbTracker,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Schema-1.0	instance	InBulk	5	3	16	2	3	17	AbsorbTracker,AuraMaster,CharacterLedger	LootHistory,PartyFrameEnhanced
+LibKa0s-Schema-1.0	instance	Reindex	1	1	17	2	5	15	AuraMaster	CharacterLedger
+LibKa0s-Schema-1.0	instance	ResetCounted	7	7	16	2	9	6	AbsorbTracker,CharacterLedger,ItemSearch,KickCD,PartyFrameEnhanced,RangeMaster,TradeCraft	ConsumableMaster,DropWatcher,LibKa0sSkinTester,LootHistory,PremadeGroupsFilterExtension,QuickComms,WhatGroup
+LibKa0s-Schema-1.0	instance	Set	36	317	36	47	901	3824	AbsorbTracker,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,ItemSearch,KickCD,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat,RangeMaster,TradeCraft	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Schema-1.0	instance	SetMany	6	16	18	5	46	142	CharacterLedger,ConsumableMaster,MultiMeters,OutfitterReborn,PanelMaster	ConsumableMaster,KickCD,LootHistory,OutfitterReborn,PanelMaster,PrettyChat
+LibKa0s-Schema-1.0	instance	Validate	13	11	21	2	21	33	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ItemSearch,KickCD,OutfitterReborn,PanelMaster,PartyFrameEnhanced,RangeMaster,TradeCraft	AuraMaster,DropWatcher,LibKa0sSkinTester,LootHistory,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,WhatGroup
+LibKa0s-Schema-1.0	descriptor	L	3	0	0	0	0	0	BankLedger,MultiMeters,PanelMaster	
+LibKa0s-Schema-1.0	descriptor	resetExempt	12	0	0	0	0	0	AbsorbTracker,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,ItemSearch,KickCD,MultiMeters,OutfitterReborn,PartyFrameEnhanced,RangeMaster,TradeCraft	
+LibKa0s-Schema-1.0	descriptor	rows	16	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,ItemSearch,KickCD,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat,RangeMaster,TradeCraft	
+LibKa0s-Schema-1.0	descriptor	writeThrough	13	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ItemSearch,KickCD,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,RangeMaster,TradeCraft	
+LibKa0s-Pool-1.0	lib	Acquire	62	29	18	0	34	80	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LootHistory,MultiMeters,OutfitterReborn,QuickComms,RangeMaster,TradeCraft	BankLedger,CharacterLedger,DropWatcher,KickCD,MultiMeters,OutfitterReborn,RangeMaster,TradeCraft
+LibKa0s-Pool-1.0	lib	AcquireKeyed	3	0	4	0	2	8	KickCD,RangeMaster	
+LibKa0s-Pool-1.0	lib	Counts	4	19	17	0	33	110	LootHistory,TradeCraft	CombatTrail,DropWatcher,TradeCraft
+LibKa0s-Pool-1.0	lib	CountsKeyed	3	0	4	0	1	7	KickCD,RangeMaster	
+LibKa0s-Pool-1.0	lib	New	51	251	49	33	640	1240	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LootHistory,MultiMeters,OutfitterReborn,QuickComms,RangeMaster,TradeCraft	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Pool-1.0	lib	NewKeyed	4	0	4	0	1	5	KickCD,RangeMaster	
+LibKa0s-Pool-1.0	lib	ReleaseAll	68	17	14	0	18	57	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LootHistory,MultiMeters,OutfitterReborn,QuickComms,RangeMaster,TradeCraft	BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LootHistory,OutfitterReborn,TradeCraft
+LibKa0s-Pool-1.0	lib	ReleaseAllKeyed	5	0	4	0	4	6	KickCD,RangeMaster	
+LibKa0s-Item-1.0	lib	BonusIDsFromLink	4	1	3	0	7	35	BankLedger,LootHistory,OutfitterReborn	OutfitterReborn
+LibKa0s-Item-1.0	lib	ItemIDFromLink	19	1	5	0	5	36	BankLedger,ConsumableMaster,DropWatcher,LootHistory,OutfitterReborn	OutfitterReborn
+LibKa0s-Item-1.0	lib	LoadItem	7	0	3	0	9	26	BankLedger,ConsumableMaster,DropWatcher,LootHistory	
+LibKa0s-Item-1.0	lib	QualityFromLink	1	0	3	0	7	9	LootHistory	
+LibKa0s-Item-1.0	lib	QualityLabel	23	0	3	0	7	26	BankLedger,DropWatcher,LootHistory	
+LibKa0s-ForeverDB-1.0	lib	Available	3	15	4	0	157	25	ItemSearch,TradeCraft	ItemSearch,MultiMeters
+LibKa0s-ForeverDB-1.0	lib	FullCost	2	0	0	0	2	0	ItemSearch	
+LibKa0s-ForeverDB-1.0	lib	FullStatus	7	0	2	0	2	3	ItemSearch,TradeCraft	
+LibKa0s-ForeverDB-1.0	lib	IsLoaded	6	0	2	0	1	1	TradeCraft	
+LibKa0s-ForeverDB-1.0	lib	Item	1	73	4	0	916	926	TradeCraft	BankLedger,ConsumableMaster,DropWatcher,ItemSearch,LootHistory,OutfitterReborn
+LibKa0s-ForeverDB-1.0	lib	ItemSources	2	1	1	0	7	16	TradeCraft	ItemSearch
+LibKa0s-ForeverDB-1.0	lib	LoadFull	2	0	2	0	4	5	ItemSearch,TradeCraft	
+LibKa0s-ForeverDB-1.0	lib	Meta	0	46	24	0	32	145		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-ForeverDB-1.0	lib	NPC	3	4	1	2	177	129	TradeCraft	ItemSearch
+LibKa0s-ForeverDB-1.0	lib	Object	2	3	3	17	22	168	TradeCraft	ItemSearch
+LibKa0s-ForeverDB-1.0	lib	Quest	0	2	1	0	268	32		ItemSearch
+LibKa0s-ForeverDB-1.0	lib	QuestsForItem	1	1	3	0	1	3	ItemSearch	ItemSearch
+LibKa0s-ForeverDB-1.0	lib	RewardFrom	0	1	3	0	1	3		ItemSearch
+LibKa0s-ForeverDB-1.0	lib	SearchItems	1	2	3	0	4	7	ItemSearch	ItemSearch
+LibKa0s-ForeverDB-1.0	lib	SkinnedFrom	2	1	3	0	1	3	TradeCraft	ItemSearch
+LibKa0s-ForeverDB-1.0	lib	Spots	2	2	1	0	13	7	TradeCraft	ItemSearch
+LibKa0s-ForeverDB-1.0	lib	StartsQuest	0	1	1	0	5	2		ItemSearch
+LibKa0s-ForeverDB-1.0	lib	Status	3	27	18	0	93	221	ItemSearch,TradeCraft	BankLedger,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced
+LibKa0s-ForeverDB-1.0	lib	TrainerSpells	0	0	0	0	2	0		
+LibKa0s-ForeverDB-1.0	lib	VendorPrice	0	0	2	0	0	1		
+LibKa0s-ForeverDB-1.0	lib	VendorPriceAt	0	2	3	0	3	4		ItemSearch
+LibKa0s-ForeverDB-1.0	lib	WorldToMap	0	0	0	0	2	0		
+LibKa0s-Recipes-1.0	lib	Build	2	81	80	0	267	511	ItemSearch,TradeCraft	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Recipes-1.0	lib	ByMade	2	0	0	0	11	11	TradeCraft	
+LibKa0s-Recipes-1.0	lib	ByReagent	3	1	0	0	11	18	TradeCraft	ItemSearch
+LibKa0s-Recipes-1.0	lib	Count	3	38	28	0	62	487	ItemSearch,TradeCraft	AuraMaster,BankLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,LootHistory,PanelMaster,QuickComms,TradeCraft
+LibKa0s-Recipes-1.0	lib	GatherNode	3	0	0	0	9	11	ItemSearch,TradeCraft	
+LibKa0s-Recipes-1.0	lib	Get	5	622	62	19	185	2693	TradeCraft	AbsorbTracker,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Recipes-1.0	descriptor	build	0	0	0	0	0	0		
+LibKa0s-Recipes-1.0	descriptor	rows	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	lib	C	1	50	2	0	3302	3351	ItemSearch	DropWatcher,KickCD,LibKa0sSkinTester,MultiMeters,PremadeGroupsFilterExtension,QuickComms,WhatGroup
+LibKa0s-Verdict-1.0	lib	CLIENTS	0	0	0	0	8	11		
+LibKa0s-Verdict-1.0	lib	ClassData	5	10	0	0	13	12	DropWatcher	DropWatcher
+LibKa0s-Verdict-1.0	lib	Collect	1	8	6	0	30	18	DropWatcher	BankLedger,CombatTrail,DropWatcher,ItemSearch,LootHistory,TradeCraft
+LibKa0s-Verdict-1.0	lib	Equippability	1	0	1	0	2	3	DropWatcher	
+LibKa0s-Verdict-1.0	lib	Evaluate	1	15	4	0	46	155	DropWatcher	CombatTrail,DropWatcher,MultiMeters,RangeMaster,TradeCraft
+LibKa0s-Verdict-1.0	lib	EventsFor	2	0	1	0	4	7	DropWatcher,ItemSearch	
+LibKa0s-Verdict-1.0	lib	Facts	3	6	2	0	9	1	DropWatcher	DropWatcher
+LibKa0s-Verdict-1.0	lib	Gear	2	20	1	0	176	91	DropWatcher	DropWatcher
+LibKa0s-Verdict-1.0	lib	ItemRead	1	13	0	0	12	14	DropWatcher	DropWatcher
+LibKa0s-Verdict-1.0	lib	ItemVerdict	1	1	0	0	4	0	DropWatcher	DropWatcher
+LibKa0s-Verdict-1.0	lib	New	2	300	49	33	640	1240	DropWatcher,ItemSearch	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Verdict-1.0	lib	OffSpec	1	31	0	0	24	27	DropWatcher	DropWatcher
+LibKa0s-Verdict-1.0	lib	Reads	0	0	0	1	67	12		
+LibKa0s-Verdict-1.0	lib	Score	1	14	4	0	74	114	DropWatcher	CombatTrail,ConsumableMaster,ItemSearch,OutfitterReborn
+LibKa0s-Verdict-1.0	lib	Settings	5	435	7	23	904	2000	DropWatcher,ItemSearch	BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,TradeCraft,WhatGroup
+LibKa0s-Verdict-1.0	lib	SubClassKey	1	0	1	0	1	1	DropWatcher	
+LibKa0s-Verdict-1.0	lib	TierTokens	1	2	0	0	8	15	DropWatcher	DropWatcher
+LibKa0s-Verdict-1.0	lib	TrackDelta	1	0	0	0	2	0	DropWatcher	
+LibKa0s-Verdict-1.0	lib	VerdictModeFor	0	0	1	0	0	0		
+LibKa0s-Verdict-1.0	instance	BagItemLevelQuality	0	0	1	0	2	0		
+LibKa0s-Verdict-1.0	instance	BagItemLink	0	4	2	0	0	3		DropWatcher
+LibKa0s-Verdict-1.0	instance	BagSlotCount	0	4	2	0	0	3		DropWatcher
+LibKa0s-Verdict-1.0	instance	CanRequestItemLoad	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	CanRequestSpellLoad	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	Candidate	1	5	3	0	6	33	DropWatcher	DropWatcher
+LibKa0s-Verdict-1.0	instance	Changed	0	59	9	0	44	54		CharacterLedger,CombatTrail,ItemSearch,LootHistory,OutfitterReborn,RangeMaster,TradeCraft
+LibKa0s-Verdict-1.0	instance	ClassData	5	10	0	0	13	12	DropWatcher	DropWatcher
+LibKa0s-Verdict-1.0	instance	Client	0	0	1	0	8	45		
+LibKa0s-Verdict-1.0	instance	CollectionsChanged	0	0	0	0	1	0		
+LibKa0s-Verdict-1.0	instance	Config	0	83	9	0	51	87		AbsorbTracker,CombatTrail,ConsumableMaster,DropWatcher,KickCD,LootHistory,PrettyChat,QuickComms
+LibKa0s-Verdict-1.0	instance	Debug	0	1116	0	82	249	706		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Verdict-1.0	instance	DebugOnce	0	52	3	35	17	46		AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Verdict-1.0	instance	EffectiveItemLevel	1	0	0	0	2	7	DropWatcher	
+LibKa0s-Verdict-1.0	instance	Events	0	5	1	0	70	42		AbsorbTracker,KickCD,OutfitterReborn
+LibKa0s-Verdict-1.0	instance	Facts	3	6	2	0	9	1	DropWatcher	DropWatcher
+LibKa0s-Verdict-1.0	instance	FactsCounts	1	0	0	0	1	0	DropWatcher	
+LibKa0s-Verdict-1.0	instance	GearScheduled	1	0	0	0	1	0	DropWatcher	
+LibKa0s-Verdict-1.0	instance	GetDetailedItemLevel	0	3	1	0	0	3		DropWatcher
+LibKa0s-Verdict-1.0	instance	GetItemInfo	0	47	4	0	41	172		BankLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,LootHistory,TradeCraft
+LibKa0s-Verdict-1.0	instance	GetItemSpecs	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	GetItemStats	0	0	0	0	4	14		
+LibKa0s-Verdict-1.0	instance	GetItemUniqueness	0	0	0	0	0	1		
+LibKa0s-Verdict-1.0	instance	GetItemUpgradeInfo	0	0	1	0	1	6		
+LibKa0s-Verdict-1.0	instance	GlobalString	0	7	1	0	28	16		DropWatcher
+LibKa0s-Verdict-1.0	instance	InventoryItemLevel	0	1	2	0	0	5		DropWatcher
+LibKa0s-Verdict-1.0	instance	InventoryItemLink	0	11	3	0	1	25		DropWatcher,OutfitterReborn
+LibKa0s-Verdict-1.0	instance	IsCosmeticItem	0	3	1	0	1	15		DropWatcher
+LibKa0s-Verdict-1.0	instance	IsItemBindToAccount	0	0	0	0	0	3		
+LibKa0s-Verdict-1.0	instance	IsItemBindToAccountUntilEquip	0	0	0	0	0	2		
+LibKa0s-Verdict-1.0	instance	IsSecret	0	276	1	0	56	137		AuraMaster,BankLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Verdict-1.0	instance	IsStoodDown	0	433	20	2	34	303		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Verdict-1.0	instance	IsToy	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	ItemClassRestriction	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	ItemEquipLoc	0	2	1	0	0	6		DropWatcher
+LibKa0s-Verdict-1.0	instance	ItemIDFromLink	0	20	5	0	5	36		BankLedger,ConsumableMaster,DropWatcher,LootHistory,OutfitterReborn
+LibKa0s-Verdict-1.0	instance	ItemLevelAt	1	1	0	0	3	4	DropWatcher	DropWatcher
+LibKa0s-Verdict-1.0	instance	ItemOpens	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	ItemPrimaryStats	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	ItemUseText	0	0	1	0	1	3		
+LibKa0s-Verdict-1.0	instance	Judge	1	0	1	0	9	11	ItemSearch	
+LibKa0s-Verdict-1.0	instance	JudgeFacts	0	0	0	0	2	1		
+LibKa0s-Verdict-1.0	instance	LoadItem	0	7	3	0	9	26		BankLedger,ConsumableMaster,DropWatcher,LootHistory
+LibKa0s-Verdict-1.0	instance	MountCollected	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	MountFromItem	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	OffSpecGear	1	0	0	0	1	11	DropWatcher	
+LibKa0s-Verdict-1.0	instance	OnGearDeferEnd	0	0	0	0	1	0		
+LibKa0s-Verdict-1.0	instance	OnGearEvent	0	0	0	0	1	0		
+LibKa0s-Verdict-1.0	instance	PawnClassScales	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	PawnCustomScale	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	PawnIsReady	0	3	1	0	3	22		DropWatcher
+LibKa0s-Verdict-1.0	instance	PawnItemData	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	PawnItemValue	0	1	1	0	2	6		OutfitterReborn
+LibKa0s-Verdict-1.0	instance	PawnScale	0	2	0	0	0	0		DropWatcher
+LibKa0s-Verdict-1.0	instance	PawnScaleForSpec	0	1	1	0	1	12		DropWatcher
+LibKa0s-Verdict-1.0	instance	PawnScorer	0	2	0	0	0	0		DropWatcher
+LibKa0s-Verdict-1.0	instance	PawnUpgradeInfo	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	PawnVisibleScale	0	1	1	0	0	11		DropWatcher
+LibKa0s-Verdict-1.0	instance	PerfNote	0	0	0	0	0	2		
+LibKa0s-Verdict-1.0	instance	PerfStart	0	0	0	0	0	2		
+LibKa0s-Verdict-1.0	instance	PetCollected	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	PetSpeciesFromItem	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	PlayerHasTransmog	0	0	0	0	1	9		
+LibKa0s-Verdict-1.0	instance	PlayerRole	0	3	2	0	6	15		DropWatcher,QuickComms
+LibKa0s-Verdict-1.0	instance	PlayerSpecID	0	14	2	0	1	41		KickCD,RangeMaster
+LibKa0s-Verdict-1.0	instance	PlayerTalentTree	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	ProfessionSkillLines	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	QualityAt	1	1	0	0	3	4	DropWatcher	DropWatcher
+LibKa0s-Verdict-1.0	instance	QualityFromLink	0	1	3	0	7	9		LootHistory
+LibKa0s-Verdict-1.0	instance	QualityOf	1	6	0	0	3	6	DropWatcher	DropWatcher
+LibKa0s-Verdict-1.0	instance	ReadFacts	1	0	0	0	1	2	DropWatcher	
+LibKa0s-Verdict-1.0	instance	ReadGear	0	0	0	0	1	0		
+LibKa0s-Verdict-1.0	instance	ReadTooltipLine	0	2	1	0	1	1		DropWatcher
+LibKa0s-Verdict-1.0	instance	RecipeKnown	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	RefreshGear	1	0	0	0	2	2	DropWatcher	
+LibKa0s-Verdict-1.0	instance	Request	1	58	10	0	71	223	DropWatcher	CharacterLedger,DropWatcher,OutfitterReborn,PartyFrameEnhanced,QuickComms,TradeCraft
+LibKa0s-Verdict-1.0	instance	RequestSpellLoad	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	RereadCollections	1	1	0	0	2	5	DropWatcher	DropWatcher
+LibKa0s-Verdict-1.0	instance	ScheduleGear	0	0	0	0	1	1		
+LibKa0s-Verdict-1.0	instance	ScoreFor	1	2	0	0	7	4	DropWatcher	DropWatcher
+LibKa0s-Verdict-1.0	instance	Scorer	1	1	0	0	3	9	DropWatcher	DropWatcher
+LibKa0s-Verdict-1.0	instance	ScorerInUse	2	0	0	0	1	1	DropWatcher,ItemSearch	
+LibKa0s-Verdict-1.0	instance	Signature	1	6	3	0	11	56	ItemSearch	AuraMaster,QuickComms
+LibKa0s-Verdict-1.0	instance	Snapshot	2	59	20	0	36	259	DropWatcher	AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,LibKa0sSkinTester,LootHistory,OutfitterReborn,QuickComms,RangeMaster
+LibKa0s-Verdict-1.0	instance	SpecName	0	9	3	0	1	7		DropWatcher,QuickComms
+LibKa0s-Verdict-1.0	instance	StandDown	2	60	44	32	115	125	DropWatcher,ItemSearch	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Verdict-1.0	instance	StandUp	3	46	29	34	79	96	DropWatcher,ItemSearch	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Verdict-1.0	instance	TalentTreeNames	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	TierTokenSlot	0	0	0	0	0	2		
+LibKa0s-Verdict-1.0	instance	ToyCollected	0	0	0	0	0	0		
+LibKa0s-Verdict-1.0	instance	UnitClass	0	24	5	5	61	110		DropWatcher,ItemSearch,KickCD,MultiMeters,OutfitterReborn
+LibKa0s-Verdict-1.0	instance	UnitLevel	0	6	3	0	27	75		DropWatcher,ItemSearch,KickCD,OutfitterReborn
+LibKa0s-Verdict-1.0	descriptor	L	2	0	0	0	0	0	DropWatcher,ItemSearch	
+LibKa0s-Verdict-1.0	descriptor	client	2	0	0	0	0	0	DropWatcher,ItemSearch	
+LibKa0s-Verdict-1.0	descriptor	config	2	0	0	0	0	0	DropWatcher,ItemSearch	
+LibKa0s-Verdict-1.0	descriptor	debug	2	0	0	0	0	0	DropWatcher,ItemSearch	
+LibKa0s-Verdict-1.0	descriptor	deferWhile	2	0	0	0	0	0	DropWatcher,ItemSearch	
+LibKa0s-Verdict-1.0	descriptor	onChange	2	0	0	0	0	0	DropWatcher,ItemSearch	
+LibKa0s-Verdict-1.0	descriptor	perf	2	0	0	0	0	0	DropWatcher,ItemSearch	
+LibKa0s-Verdict-1.0	descriptor	reads	1	0	0	0	0	0	DropWatcher	
+LibKa0s-Verdict-1.0	descriptor	registerEvent	2	0	0	0	0	0	DropWatcher,ItemSearch	
+LibKa0s-Verdict-1.0	descriptor	unregisterEvent	2	0	0	0	0	0	DropWatcher,ItemSearch	
+LibKa0s-Glow-1.0	lib	Start	4	26	23	0	178	565	DropWatcher,KickCD,QuickComms	AuraMaster,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,OutfitterReborn,RangeMaster
+LibKa0s-Glow-1.0	lib	Stop	4	84	17	1	164	387	DropWatcher,KickCD,QuickComms	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,OutfitterReborn,QuickComms,RangeMaster
+LibKa0s-Toast-1.0	lib	DURATION	0	5	0	0	5	25		ItemSearch,QuickComms
+LibKa0s-Toast-1.0	lib	HEIGHT	0	41	0	0	106	122		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LootHistory,MultiMeters,OutfitterReborn,RangeMaster,TradeCraft
+LibKa0s-Toast-1.0	lib	MAX_QUEUE	0	5	0	0	2	7		DropWatcher,QuickComms
+LibKa0s-Toast-1.0	lib	New	5	297	49	33	640	1240	CharacterLedger,CombatTrail,DropWatcher,QuickComms,TradeCraft	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Toast-1.0	lib	POINT	0	4	0	6	35	101		DropWatcher
+LibKa0s-Toast-1.0	lib	PREVIEW	2	0	0	0	76	21	CombatTrail,QuickComms	
+LibKa0s-Toast-1.0	lib	STACK_GAP	1	0	0	0	3	0	DropWatcher	
+LibKa0s-Toast-1.0	lib	STRATA	0	110	0	0	83	133		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Toast-1.0	lib	WIDTH	0	56	0	0	124	65		CharacterLedger,CombatTrail,DropWatcher,ItemSearch,OutfitterReborn,TradeCraft
+LibKa0s-Toast-1.0	instance	Attach	2	29	21	0	75	87	DropWatcher	BankLedger,CombatTrail,DropWatcher,LootHistory,MultiMeters,OutfitterReborn,QuickComms,TradeCraft,WhatGroup
+LibKa0s-Toast-1.0	instance	Clear	4	63	28	21	299	697	CombatTrail,DropWatcher,TradeCraft	AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft
+LibKa0s-Toast-1.0	instance	Current	2	63	13	0	282	441	CombatTrail,DropWatcher	CombatTrail,DropWatcher,MultiMeters,OutfitterReborn,QuickComms,TradeCraft
+LibKa0s-Toast-1.0	instance	Dismiss	1	4	5	0	12	18	DropWatcher	DropWatcher,LootHistory
+LibKa0s-Toast-1.0	instance	Frame	1	84	38	3	904	1453	DropWatcher	CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,OutfitterReborn,PartyFrameEnhanced,RangeMaster,TradeCraft
+LibKa0s-Toast-1.0	instance	FrameFor	1	13	5	0	4	221	DropWatcher	PanelMaster,PartyFrameEnhanced
+LibKa0s-Toast-1.0	instance	Hold	2	4	6	38	161	180	DropWatcher	CombatTrail,DropWatcher,LootHistory,QuickComms
+LibKa0s-Toast-1.0	instance	Pause	1	7	4	0	19	43	DropWatcher	BankLedger,CharacterLedger,DropWatcher,KickCD,LootHistory,MultiMeters
+LibKa0s-Toast-1.0	instance	Preview	1	177	9	0	478	1114	CombatTrail	AuraMaster,CharacterLedger,CombatTrail,DropWatcher,LootHistory,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster
+LibKa0s-Toast-1.0	instance	Refresh	3	411	85	1	216	1199	CombatTrail,DropWatcher	AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft
+LibKa0s-Toast-1.0	instance	Release	2	24	11	37	82	240	DropWatcher	AbsorbTracker,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,PartyFrameEnhanced,QuickComms,RangeMaster
+LibKa0s-Toast-1.0	instance	Remove	7	25	15	0	231	158	CombatTrail,DropWatcher	CharacterLedger,CombatTrail,LootHistory,OutfitterReborn,QuickComms,TradeCraft
+LibKa0s-Toast-1.0	instance	ResetPosition	2	19	22	0	10	35	CombatTrail,DropWatcher	CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,LibKa0sSkinTester,MultiMeters,RangeMaster,TradeCraft
+LibKa0s-Toast-1.0	instance	Resume	1	29	58	0	93	342	DropWatcher	BankLedger,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,OutfitterReborn,TradeCraft
+LibKa0s-Toast-1.0	instance	SetStack	1	0	4	0	4	0	DropWatcher	
+LibKa0s-Toast-1.0	instance	Show	5	689	31	24	1876	2460	CombatTrail,DropWatcher,TradeCraft	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Toast-1.0	instance	Stats	7	37	17	0	179	539	CombatTrail,DropWatcher	BankLedger,CombatTrail,DropWatcher,LootHistory,OutfitterReborn
+LibKa0s-Toast-1.0	instance	Visible	1	10	13	0	21	116	DropWatcher	CharacterLedger,CombatTrail,ConsumableMaster,LootHistory,TradeCraft
+LibKa0s-Toast-1.0	descriptor	build	4	0	0	0	0	0	CharacterLedger,CombatTrail,DropWatcher,TradeCraft	
+LibKa0s-Toast-1.0	descriptor	debug	2	0	0	0	0	0	CharacterLedger,CombatTrail	
+LibKa0s-Toast-1.0	descriptor	defaultPosition	1	0	0	0	0	0	DropWatcher	
+LibKa0s-Toast-1.0	descriptor	draggable	3	0	0	0	0	0	CharacterLedger,CombatTrail,DropWatcher	
+LibKa0s-Toast-1.0	descriptor	duration	3	0	0	0	0	0	CharacterLedger,CombatTrail,DropWatcher	
+LibKa0s-Toast-1.0	descriptor	getPosition	3	0	0	0	0	0	CharacterLedger,CombatTrail,DropWatcher	
+LibKa0s-Toast-1.0	descriptor	height	2	0	0	0	0	0	CombatTrail,DropWatcher	
+LibKa0s-Toast-1.0	descriptor	maxQueue	1	0	0	0	0	0	DropWatcher	
+LibKa0s-Toast-1.0	descriptor	name	4	0	0	0	0	0	CharacterLedger,CombatTrail,DropWatcher,TradeCraft	
+LibKa0s-Toast-1.0	descriptor	owner	8	0	0	0	0	0	CharacterLedger,CombatTrail,DropWatcher,QuickComms,TradeCraft	
+LibKa0s-Toast-1.0	descriptor	scale	2	0	0	0	0	0	CombatTrail,DropWatcher	
+LibKa0s-Toast-1.0	descriptor	setPosition	3	0	0	0	0	0	CharacterLedger,CombatTrail,DropWatcher	
+LibKa0s-Toast-1.0	descriptor	sound	3	0	0	0	0	0	CharacterLedger,CombatTrail,DropWatcher	
+LibKa0s-Toast-1.0	descriptor	soundFile	1	0	0	0	0	0	CombatTrail	
+LibKa0s-Toast-1.0	descriptor	soundKit	0	0	0	0	0	0		
+LibKa0s-Toast-1.0	descriptor	stack	2	0	0	0	0	0	CharacterLedger,DropWatcher	
+LibKa0s-Toast-1.0	descriptor	stackGap	1	0	0	0	0	0	DropWatcher	
+LibKa0s-Toast-1.0	descriptor	stackGrow	1	0	0	0	0	0	DropWatcher	
+LibKa0s-Toast-1.0	descriptor	width	3	0	0	0	0	0	CharacterLedger,CombatTrail,DropWatcher	
+LibKa0s-Feed-1.0	lib	DROP_FADE	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	lib	ENTER_TIME	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	lib	FADE_TIME	0	0	0	0	4	0		
+LibKa0s-Feed-1.0	lib	GAP	0	97	0	0	213	296		AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft
+LibKa0s-Feed-1.0	lib	HOLD	0	21	0	0	23	54		ItemSearch
+LibKa0s-Feed-1.0	lib	ICON_SIZE	0	2	0	0	6	0		DropWatcher
+LibKa0s-Feed-1.0	lib	MAX_DT	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	lib	MAX_QUEUE	0	5	0	0	2	7		DropWatcher,QuickComms
+LibKa0s-Feed-1.0	lib	MERGE_WINDOW	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	lib	NUDGE_LIMIT	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	lib	NUDGE_MAX	0	0	0	0	3	2		
+LibKa0s-Feed-1.0	lib	New	1	301	49	33	640	1240	LootHistory	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Feed-1.0	lib	PADDING	0	0	0	0	2	1		
+LibKa0s-Feed-1.0	lib	PULSE_TIME	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	lib	PreviewRow	4	1	1	0	10	21	LibKa0sSkinTester,LootHistory	LootHistory
+LibKa0s-Feed-1.0	lib	ROW_HEIGHT	0	2	0	0	15	4		KickCD
+LibKa0s-Feed-1.0	lib	SHOWN	0	0	0	1	97	97		
+LibKa0s-Feed-1.0	lib	SHOWN_MAX	0	0	0	0	4	3		
+LibKa0s-Feed-1.0	lib	SLIDE_TIME	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	lib	SLOTS	0	26	0	0	19	54		CharacterLedger,CombatTrail,DropWatcher,LootHistory,RangeMaster
+LibKa0s-Feed-1.0	lib	SLOT_INSET	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	lib	STRATA	0	110	0	0	83	133		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Feed-1.0	lib	WIDTH	0	56	0	0	124	65		CharacterLedger,CombatTrail,DropWatcher,ItemSearch,OutfitterReborn,TradeCraft
+LibKa0s-Feed-1.0	instance	Clear	0	67	28	21	299	697		AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft
+LibKa0s-Feed-1.0	instance	ClearPreview	0	6	2	0	5	27		AbsorbTracker,LootHistory
+LibKa0s-Feed-1.0	instance	Dismiss	0	5	5	0	12	18		DropWatcher,LootHistory
+LibKa0s-Feed-1.0	instance	Frame	0	85	38	3	904	1453		CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,OutfitterReborn,PartyFrameEnhanced,RangeMaster,TradeCraft
+LibKa0s-Feed-1.0	instance	Get	0	627	62	19	185	2693		AbsorbTracker,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Feed-1.0	instance	Hold	0	6	6	38	161	180		CombatTrail,DropWatcher,LootHistory,QuickComms
+LibKa0s-Feed-1.0	instance	IsLocked	0	26	9	0	6	40		BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LootHistory,MultiMeters
+LibKa0s-Feed-1.0	instance	Paint	0	142	26	0	123	80		CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,QuickComms,RangeMaster,TradeCraft
+LibKa0s-Feed-1.0	instance	Preview	0	178	9	0	478	1114		AuraMaster,CharacterLedger,CombatTrail,DropWatcher,LootHistory,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster
+LibKa0s-Feed-1.0	instance	Push	0	5	2	0	51	66		CombatTrail,LootHistory
+LibKa0s-Feed-1.0	instance	Refresh	0	414	85	1	216	1199		AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft
+LibKa0s-Feed-1.0	instance	Regions	0	16	0	0	28	68		LootHistory,PremadeGroupsFilterExtension
+LibKa0s-Feed-1.0	instance	Release	0	26	11	37	82	240		AbsorbTracker,DropWatcher,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,PartyFrameEnhanced,QuickComms,RangeMaster
+LibKa0s-Feed-1.0	instance	Repaint	0	13	6	0	63	17		ItemSearch,LootHistory,RangeMaster,TradeCraft
+LibKa0s-Feed-1.0	instance	RepaintAll	0	0	1	0	0	0		
+LibKa0s-Feed-1.0	instance	SetClickThrough	0	3	1	0	0	4		LootHistory
+LibKa0s-Feed-1.0	instance	SetLocked	0	21	13	0	13	75		CombatTrail,ConsumableMaster,DropWatcher,KickCD,LootHistory,MultiMeters,OutfitterReborn,QuickComms,TradeCraft
+LibKa0s-Feed-1.0	instance	SetStrip	0	1	1	0	1	2		LootHistory
+LibKa0s-Feed-1.0	instance	Stats	0	44	17	0	179	539		BankLedger,CombatTrail,DropWatcher,LootHistory,OutfitterReborn
+LibKa0s-Feed-1.0	instance	Update	0	46	23	0	117	236		AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,MultiMeters,OutfitterReborn,QuickComms,RangeMaster,TradeCraft
+LibKa0s-Feed-1.0	instance	Visible	0	11	13	0	21	116		CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,LootHistory,TradeCraft
+LibKa0s-Feed-1.0	descriptor	content	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	descriptor	debug	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	descriptor	merge	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	descriptor	name	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	descriptor	onAnchorClick	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	descriptor	onClick	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	descriptor	onClose	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	descriptor	onEnter	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	descriptor	onLeave	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	descriptor	onMoved	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	descriptor	owner	4	0	0	0	0	0	LootHistory	
+LibKa0s-Feed-1.0	descriptor	strata	0	0	0	0	0	0		
+LibKa0s-Feed-1.0	descriptor	strings	0	0	0	0	0	0		
+LibKa0s-Callout-1.0	lib	ANIMS	0	0	0	0	0	0		
+LibKa0s-Callout-1.0	lib	CHANNELS	0	2	0	0	24	2		CombatTrail
+LibKa0s-Callout-1.0	lib	DEFAULTS	0	6	0	1	45	17		DropWatcher
+LibKa0s-Callout-1.0	lib	FOLLOW_FROM	0	0	0	0	0	0		
+LibKa0s-Callout-1.0	lib	FONT_DEFAULT	0	0	0	0	2	0		
+LibKa0s-Callout-1.0	lib	FONT_FACES	0	0	0	0	0	0		
+LibKa0s-Callout-1.0	lib	FONT_GAME	0	0	0	0	0	0		
+LibKa0s-Callout-1.0	lib	FONT_SKIN	0	0	0	0	1	0		
+LibKa0s-Callout-1.0	lib	FROM_SKIN	0	17	0	65	15	64		AuraMaster,CombatTrail,ConsumableMaster,DropWatcher,LibKa0sSkinTester,OutfitterReborn,PartyFrameEnhanced,QuickComms,TradeCraft
+LibKa0s-Callout-1.0	lib	FollowKeys	0	0	0	0	0	0		
+LibKa0s-Callout-1.0	lib	GLOWS	0	0	0	0	7	0		
+LibKa0s-Callout-1.0	lib	GLOW_LEGACY	1	0	0	0	0	0	CombatTrail	
+LibKa0s-Callout-1.0	lib	KINDS	0	14	0	0	24	41		CharacterLedger,CombatTrail,DropWatcher,LootHistory,QuickComms
+LibKa0s-Callout-1.0	lib	LINES	0	2	0	1	30	20		DropWatcher
+LibKa0s-Callout-1.0	lib	MAX_FROM	0	0	0	0	2	1		
+LibKa0s-Callout-1.0	lib	MEANING	0	0	0	0	2	0		
+LibKa0s-Callout-1.0	lib	MigrateGlow	1	0	0	0	3	0	CombatTrail	
+LibKa0s-Callout-1.0	lib	MoveToSkin	0	0	0	0	0	0		
+LibKa0s-Callout-1.0	lib	New	1	301	49	33	640	1240	CombatTrail	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Callout-1.0	lib	OFF	0	10	0	10	80	111		QuickComms
+LibKa0s-Callout-1.0	lib	OUTLINES	0	0	0	0	4	0		
+LibKa0s-Callout-1.0	lib	PACKS	0	0	0	0	1	10		
+LibKa0s-Callout-1.0	lib	PLAY_COUNTDOWN	0	0	0	0	0	2		
+LibKa0s-Callout-1.0	lib	SETTINGS	0	2	0	1	38	17		PanelMaster
+LibKa0s-Callout-1.0	lib	SETTINGS_SIDE_TABS	0	0	0	0	0	0		
+LibKa0s-Callout-1.0	lib	SETTINGS_STRINGS	0	0	0	0	4	0		
+LibKa0s-Callout-1.0	lib	SETTINGS_TABS	0	0	0	0	0	0		
+LibKa0s-Callout-1.0	lib	SIZE_MAX	0	4	0	0	0	0		LootHistory
+LibKa0s-Callout-1.0	lib	SIZE_MIN	0	5	0	0	0	0		LootHistory
+LibKa0s-Callout-1.0	lib	SOUND_EXT	0	0	0	0	0	2		
+LibKa0s-Callout-1.0	lib	STOCK	0	0	0	0	5	1		
+LibKa0s-Callout-1.0	lib	STOCK_ORDER	0	0	0	0	0	0		
+LibKa0s-Callout-1.0	lib	STRATA	0	110	0	0	83	133		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Callout-1.0	lib	TTS	0	0	0	0	4	0		
+LibKa0s-Callout-1.0	lib	WIDTH	0	56	0	0	124	65		CharacterLedger,CombatTrail,DropWatcher,ItemSearch,OutfitterReborn,TradeCraft
+LibKa0s-Callout-1.0	instance	Apply	1	87	39	0	419	983	CombatTrail	AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,KickCD,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster
+LibKa0s-Callout-1.0	instance	BuildSettings	0	0	1	0	1	2		
+LibKa0s-Callout-1.0	instance	Cancel	2	161	14	10	195	177	CombatTrail	AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Callout-1.0	instance	Countdown	1	16	2	0	86	45	CombatTrail	CombatTrail,DropWatcher
+LibKa0s-Callout-1.0	instance	Frame	0	85	38	3	904	1453		CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,OutfitterReborn,PartyFrameEnhanced,RangeMaster,TradeCraft
+LibKa0s-Callout-1.0	instance	Get	1	626	62	19	185	2693	CombatTrail	AbsorbTracker,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Callout-1.0	instance	GetColor	0	0	1	0	0	0		
+LibKa0s-Callout-1.0	instance	GetGlowColor	0	0	1	0	0	2		
+LibKa0s-Callout-1.0	instance	Hide	1	1130	37	26	590	1698	CombatTrail	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Callout-1.0	instance	Locked	0	0	1	0	167	355		
+LibKa0s-Callout-1.0	instance	Look	0	20	5	0	117	107		CharacterLedger,ItemSearch,QuickComms,TradeCraft
+LibKa0s-Callout-1.0	instance	Preview	0	178	9	0	478	1114		AuraMaster,CharacterLedger,CombatTrail,DropWatcher,LootHistory,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster
+LibKa0s-Callout-1.0	instance	ResetPosition	0	21	22	0	10	35		CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,LibKa0sSkinTester,MultiMeters,RangeMaster,TradeCraft
+LibKa0s-Callout-1.0	instance	Resume	1	29	58	0	93	342	CombatTrail	BankLedger,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,OutfitterReborn,TradeCraft
+LibKa0s-Callout-1.0	instance	Running	2	1	3	1	15	25	CombatTrail	LootHistory
+LibKa0s-Callout-1.0	instance	SchemaRows	1	1	2	0	43	13	CombatTrail	OutfitterReborn
+LibKa0s-Callout-1.0	instance	Set	0	353	36	47	901	3824		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Callout-1.0	instance	SetColor	0	8	4	0	6	9		CharacterLedger,LootHistory,PanelMaster,QuickComms
+LibKa0s-Callout-1.0	instance	SetLocked	1	20	13	0	13	75	CombatTrail	CombatTrail,ConsumableMaster,DropWatcher,KickCD,LootHistory,MultiMeters,OutfitterReborn,QuickComms,TradeCraft
+LibKa0s-Callout-1.0	instance	SettingsRows	0	6	3	0	3	1		CharacterLedger,ItemSearch
+LibKa0s-Callout-1.0	instance	SettingsTab	1	0	1	0	1	2	CombatTrail	
+LibKa0s-Callout-1.0	instance	SettingsTabs	0	0	1	0	0	0		
+LibKa0s-Callout-1.0	instance	Show	2	692	31	24	1876	2460	CombatTrail	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Callout-1.0	instance	Stats	0	44	17	0	179	539		BankLedger,CombatTrail,DropWatcher,LootHistory,OutfitterReborn
+LibKa0s-Callout-1.0	instance	Suspend	1	15	64	0	68	250	CombatTrail	CombatTrail,KickCD,MultiMeters,OutfitterReborn,TradeCraft
+LibKa0s-Callout-1.0	instance	Suspended	0	0	1	0	3	6		
+LibKa0s-Callout-1.0	instance	TestCountdown	0	0	1	0	0	0		
+LibKa0s-Callout-1.0	instance	TtsVoices	0	0	1	0	0	0		
+LibKa0s-Callout-1.0	instance	Voices	0	0	1	0	0	1		
+LibKa0s-Callout-1.0	descriptor	addon	2	0	0	0	0	0	CombatTrail	
+LibKa0s-Callout-1.0	descriptor	colorEncode	1	0	0	0	0	0	CombatTrail	
+LibKa0s-Callout-1.0	descriptor	db	1	0	0	0	0	0	CombatTrail	
+LibKa0s-Callout-1.0	descriptor	debug	2	0	0	0	0	0	CombatTrail	
+LibKa0s-Callout-1.0	descriptor	label	0	0	0	0	0	0		
+LibKa0s-Callout-1.0	descriptor	name	1	0	0	0	0	0	CombatTrail	
+LibKa0s-Callout-1.0	descriptor	packs	2	0	0	0	0	0	CombatTrail	
+LibKa0s-Callout-1.0	descriptor	path	1	0	0	0	0	0	CombatTrail	
+LibKa0s-Callout-1.0	descriptor	set	1	0	0	0	0	0	CombatTrail	
+LibKa0s-Callout-1.0	descriptor	skin	2	0	0	0	0	0	CombatTrail	
+LibKa0s-Callout-1.0	descriptor	soundsBase	0	0	0	0	0	0		
+LibKa0s-Callout-1.0	descriptor	vendorPath	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	ARRIVE	0	0	0	0	0	1		
+LibKa0s-WaypointArrow-1.0	lib	ART	0	4	0	0	30	14		CharacterLedger,CombatTrail,OutfitterReborn
+LibKa0s-WaypointArrow-1.0	lib	COMPACT_FROM	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	DEFAULTS	0	6	0	1	45	17		DropWatcher
+LibKa0s-WaypointArrow-1.0	lib	DEFAULT_POINT	0	3	0	0	4	0		QuickComms
+LibKa0s-WaypointArrow-1.0	lib	DEFAULT_STYLE	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	DISTANCE_UNITS	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	Distance	0	5	3	0	17	10		CharacterLedger,CombatTrail
+LibKa0s-WaypointArrow-1.0	lib	DistanceUnitsValues	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	FAR	0	0	0	0	10	11		
+LibKa0s-WaypointArrow-1.0	lib	FLAGS_FROM_SKIN	0	3	0	0	0	0		ConsumableMaster
+LibKa0s-WaypointArrow-1.0	lib	FONT_DEFAULT	0	0	0	0	2	0		
+LibKa0s-WaypointArrow-1.0	lib	FONT_FLAGS	0	1	0	5	4	21		QuickComms
+LibKa0s-WaypointArrow-1.0	lib	FONT_SIZE_MAX	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	FONT_SIZE_MIN	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	Fade	0	0	0	0	47	15		
+LibKa0s-WaypointArrow-1.0	lib	FormatDistance	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	GROUND	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	GroundFrame	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	GroundTexCoord	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	HIT_PAD	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	IsStyle	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	MEDIA_DIR	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	MENU_ITEMS	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	MapWorldPos	1	4	2	0	4	4	TradeCraft	CharacterLedger,TradeCraft
+LibKa0s-WaypointArrow-1.0	lib	Mix	0	0	0	0	1	1		
+LibKa0s-WaypointArrow-1.0	lib	NEAR	0	0	0	0	10	17		
+LibKa0s-WaypointArrow-1.0	lib	New	4	298	49	33	640	1240	CharacterLedger,ItemSearch,TradeCraft	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-WaypointArrow-1.0	lib	POSITION_MAX	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	POSITION_MIN	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	PlayerFacing	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	PlayerWorldPos	1	1	2	0	3	4	TradeCraft	CharacterLedger
+LibKa0s-WaypointArrow-1.0	lib	Rotation	0	0	0	0	10	3		
+LibKa0s-WaypointArrow-1.0	lib	SAMPLE_ROTATION	0	0	0	0	0	1		
+LibKa0s-WaypointArrow-1.0	lib	SAMPLE_YARDS	0	0	0	0	0	1		
+LibKa0s-WaypointArrow-1.0	lib	SCALE_MAX	0	0	0	0	2	0		
+LibKa0s-WaypointArrow-1.0	lib	SCALE_MIN	0	0	0	0	2	0		
+LibKa0s-WaypointArrow-1.0	lib	SCALE_STEP	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	SETTINGS	0	2	0	1	38	17		PanelMaster
+LibKa0s-WaypointArrow-1.0	lib	SETTINGS_STRINGS	0	0	0	0	4	0		
+LibKa0s-WaypointArrow-1.0	lib	SHADOW_BOX	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	SHADOW_OFFSET	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	SHARE_LEAD	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	SKIN_FAR	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	SKIN_NEAR	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	STRATA	0	110	0	0	83	133		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-WaypointArrow-1.0	lib	STRINGS	0	1	0	5	21	196		LootHistory
+LibKa0s-WaypointArrow-1.0	lib	STYLES	0	7	0	0	11	23		AuraMaster,QuickComms
+LibKa0s-WaypointArrow-1.0	lib	SettingsRows	4	2	3	0	3	1	CharacterLedger,ItemSearch	CharacterLedger,ItemSearch
+LibKa0s-WaypointArrow-1.0	lib	ShareText	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	StyleValues	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	TEXT_GAP	0	7	0	0	2	1		CombatTrail,DropWatcher
+LibKa0s-WaypointArrow-1.0	lib	TEXT_POSITIONS	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	TEXT_ROOM	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	THROTTLE	1	9	0	0	10	25	CharacterLedger	CharacterLedger,DropWatcher,ItemSearch
+LibKa0s-WaypointArrow-1.0	lib	TextPositionValues	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	lib	UNITS	0	11	0	0	23	62		AbsorbTracker,AuraMaster,RangeMaster
+LibKa0s-WaypointArrow-1.0	instance	Apply	0	88	39	0	419	983		AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,KickCD,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster
+LibKa0s-WaypointArrow-1.0	instance	Clear	4	63	28	21	299	697	CharacterLedger,ItemSearch,TradeCraft	AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft
+LibKa0s-WaypointArrow-1.0	instance	Colors	0	1	1	0	71	28		ItemSearch
+LibKa0s-WaypointArrow-1.0	instance	Configure	0	0	1	0	16	4		
+LibKa0s-WaypointArrow-1.0	instance	ConfigureFrom	4	1	0	0	0	0	CharacterLedger,ItemSearch	ItemSearch
+LibKa0s-WaypointArrow-1.0	instance	Frame	1	84	38	3	904	1453	CharacterLedger	CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,OutfitterReborn,PartyFrameEnhanced,RangeMaster,TradeCraft
+LibKa0s-WaypointArrow-1.0	instance	Get	0	627	62	19	185	2693		AbsorbTracker,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-WaypointArrow-1.0	instance	GetPosition	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	instance	HideSample	3	0	0	0	0	0	CharacterLedger	
+LibKa0s-WaypointArrow-1.0	instance	IsLocked	2	24	9	0	6	40	CharacterLedger,ItemSearch	BankLedger,CharacterLedger,CombatTrail,DropWatcher,LootHistory,MultiMeters
+LibKa0s-WaypointArrow-1.0	instance	IsShown	1	583	17	43	38	4810	CharacterLedger	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-WaypointArrow-1.0	instance	MenuItems	0	0	0	0	0	3		
+LibKa0s-WaypointArrow-1.0	instance	OpenMenu	0	11	4	0	15	38		CombatTrail,DropWatcher,OutfitterReborn,TradeCraft
+LibKa0s-WaypointArrow-1.0	instance	ResetPosition	1	20	22	0	10	35	CharacterLedger	CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,LibKa0sSkinTester,MultiMeters,RangeMaster,TradeCraft
+LibKa0s-WaypointArrow-1.0	instance	Resume	1	29	58	0	93	342	TradeCraft	BankLedger,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,OutfitterReborn
+LibKa0s-WaypointArrow-1.0	instance	SampleShown	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	instance	SetLocked	0	21	13	0	13	75		CombatTrail,ConsumableMaster,DropWatcher,KickCD,LootHistory,MultiMeters,OutfitterReborn,QuickComms,TradeCraft
+LibKa0s-WaypointArrow-1.0	instance	SetPosition	0	7	3	0	6	27		AbsorbTracker,PanelMaster,RangeMaster
+LibKa0s-WaypointArrow-1.0	instance	SetProvider	0	9	7	0	9	20		BankLedger,CharacterLedger,DropWatcher,KickCD,LootHistory,MultiMeters
+LibKa0s-WaypointArrow-1.0	instance	SetTarget	1	2	0	0	0	0	CharacterLedger	ItemSearch,TradeCraft
+LibKa0s-WaypointArrow-1.0	instance	ShowSample	2	2	1	0	2	7	CharacterLedger	CombatTrail
+LibKa0s-WaypointArrow-1.0	instance	Stats	0	44	17	0	179	539		BankLedger,CombatTrail,DropWatcher,LootHistory,OutfitterReborn
+LibKa0s-WaypointArrow-1.0	instance	Suspend	1	15	64	0	68	250	TradeCraft	CombatTrail,KickCD,MultiMeters,OutfitterReborn
+LibKa0s-WaypointArrow-1.0	instance	Suspended	0	0	1	0	3	6		
+LibKa0s-WaypointArrow-1.0	instance	Target	0	8	5	0	612	328		CharacterLedger,CombatTrail,KickCD,TradeCraft
+LibKa0s-WaypointArrow-1.0	instance	Update	1	45	23	0	117	236	CharacterLedger	AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,MultiMeters,OutfitterReborn,QuickComms,RangeMaster,TradeCraft
+LibKa0s-WaypointArrow-1.0	descriptor	addon	3	0	0	0	0	0	CharacterLedger,ItemSearch,TradeCraft	
+LibKa0s-WaypointArrow-1.0	descriptor	arrive	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	descriptor	canDrag	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	descriptor	debug	3	0	0	0	0	0	CharacterLedger,ItemSearch,TradeCraft	
+LibKa0s-WaypointArrow-1.0	descriptor	far	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	descriptor	format	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	descriptor	mediaBase	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	descriptor	menu	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	descriptor	menuItems	2	0	0	0	0	0	CharacterLedger,ItemSearch	
+LibKa0s-WaypointArrow-1.0	descriptor	name	3	0	0	0	0	0	CharacterLedger,ItemSearch,TradeCraft	
+LibKa0s-WaypointArrow-1.0	descriptor	near	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	descriptor	onArrive	3	0	0	0	0	0	CharacterLedger,ItemSearch,TradeCraft	
+LibKa0s-WaypointArrow-1.0	descriptor	onClear	2	0	0	0	0	0	CharacterLedger,ItemSearch	
+LibKa0s-WaypointArrow-1.0	descriptor	onClick	1	0	0	0	0	0	CharacterLedger	
+LibKa0s-WaypointArrow-1.0	descriptor	onEnter	2	0	0	0	0	0	CharacterLedger,ItemSearch	
+LibKa0s-WaypointArrow-1.0	descriptor	onLeave	2	0	0	0	0	0	CharacterLedger,ItemSearch	
+LibKa0s-WaypointArrow-1.0	descriptor	onMoved	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	descriptor	onSampleClear	1	0	0	0	0	0	CharacterLedger	
+LibKa0s-WaypointArrow-1.0	descriptor	parent	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	descriptor	paths	2	0	0	0	0	0	CharacterLedger,ItemSearch	
+LibKa0s-WaypointArrow-1.0	descriptor	point	0	0	0	0	0	0		
+LibKa0s-WaypointArrow-1.0	descriptor	set	2	0	0	0	0	0	CharacterLedger,ItemSearch	
+LibKa0s-WaypointArrow-1.0	descriptor	skin	3	0	0	0	0	0	CharacterLedger,ItemSearch,TradeCraft	
+LibKa0s-WaypointArrow-1.0	descriptor	strata	1	0	0	0	0	0	CharacterLedger	
+LibKa0s-WaypointArrow-1.0	descriptor	strings	3	0	0	0	0	0	CharacterLedger,ItemSearch,TradeCraft	
+LibKa0s-WaypointArrow-1.0	descriptor	vendorPath	0	0	0	0	0	0		
+LibKa0s-Charts-1.0	lib	K	12	5	0	0	491	746	CombatTrail,DropWatcher,LootHistory	LootHistory
+LibKa0s-Charts-1.0	lib	New	3	299	49	33	640	1240	CombatTrail,DropWatcher,LootHistory	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Charts-1.0	lib	OTHER	1	14	0	1	72	320	LootHistory	CombatTrail,LootHistory
+LibKa0s-Charts-1.0	lib	RangeScale	0	0	0	0	0	0		
+LibKa0s-Charts-1.0	lib	StackSegments	1	2	1	0	2	14	LootHistory	BankLedger
+LibKa0s-Charts-1.0	lib	StripLabels	0	0	0	0	0	0		
+LibKa0s-Charts-1.0	lib	StripSlots	0	1	0	0	0	2		LootHistory
+LibKa0s-Charts-1.0	lib	fitFontSize	1	0	0	0	0	2	LootHistory	
+LibKa0s-Charts-1.0	lib	tipText	0	0	0	0	2	45		
+LibKa0s-Charts-1.0	lib	truncate	1	0	0	0	10	5	CombatTrail	
+LibKa0s-Charts-1.0	instance	PlaceTip	0	3	0	0	3	14		CombatTrail,LootHistory
+LibKa0s-Charts-1.0	instance	Pool	7	200	0	0	119	181	DropWatcher	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,QuickComms,RangeMaster,TradeCraft
+LibKa0s-Charts-1.0	instance	ReleaseAll	1	84	14	0	18	57	DropWatcher	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,QuickComms,RangeMaster,TradeCraft
+LibKa0s-Charts-1.0	instance	Reskin	0	21	14	0	40	138		AuraMaster,BankLedger,KickCD,LootHistory,MultiMeters,PanelMaster,PartyFrameEnhanced
+LibKa0s-Charts-1.0	instance	acquire	1	3	10	0	94	21	DropWatcher	CombatTrail
+LibKa0s-Charts-1.0	instance	bindBarText	0	0	0	0	1	0		
+LibKa0s-Charts-1.0	instance	card	2	43	2	5	1357	1068	CombatTrail,DropWatcher	CombatTrail,DropWatcher,LootHistory
+LibKa0s-Charts-1.0	instance	listPanel	2	3	1	0	3	0	CombatTrail,DropWatcher	LootHistory
+LibKa0s-Charts-1.0	instance	paletteColor	1	2	1	0	2	16	DropWatcher	LootHistory
+LibKa0s-Charts-1.0	instance	paletteMap	0	0	1	0	4	0		
+LibKa0s-Charts-1.0	instance	placeAxisLine	0	0	0	0	0	0		
+LibKa0s-Charts-1.0	instance	placeHeader	1	1	2	1	5	1	DropWatcher	CombatTrail
+LibKa0s-Charts-1.0	instance	placeScale	0	0	0	0	0	0		
+LibKa0s-Charts-1.0	instance	renderBarSection	1	12	0	0	0	1	DropWatcher	CombatTrail,LootHistory
+LibKa0s-Charts-1.0	instance	renderLegend	1	5	0	0	0	0	DropWatcher	CombatTrail,LootHistory
+LibKa0s-Charts-1.0	instance	renderListPanel	1	4	0	0	0	0	DropWatcher	CombatTrail,LootHistory
+LibKa0s-Charts-1.0	instance	renderRangeSection	1	1	0	0	0	0	DropWatcher	CombatTrail
+LibKa0s-Charts-1.0	instance	renderStackedBarSection	1	4	0	0	1	0	DropWatcher	CombatTrail,LootHistory
+LibKa0s-Charts-1.0	instance	renderStrip	1	7	0	0	0	0	DropWatcher	CombatTrail,LootHistory
+LibKa0s-Charts-1.0	instance	sectionDivider	1	1	0	0	0	1	DropWatcher	LootHistory
+LibKa0s-Charts-1.0	instance	sectionHeader	2	7	0	0	19	1	CombatTrail,DropWatcher	LootHistory
+LibKa0s-Charts-1.0	instance	setCard	1	2	0	0	0	0	DropWatcher	CombatTrail,LootHistory
+LibKa0s-Charts-1.0	instance	showTip	1	0	5	0	9	3	CombatTrail	
+LibKa0s-Charts-1.0	instance	strip	2	85	6	14	2151	3326	CombatTrail,DropWatcher	AuraMaster,CharacterLedger,CombatTrail,ItemSearch,LootHistory,OutfitterReborn,TradeCraft
+LibKa0s-Charts-1.0	descriptor	barFill	1	0	0	0	0	0	LootHistory	
+LibKa0s-Charts-1.0	descriptor	colors	0	0	0	0	0	0		
+LibKa0s-Charts-1.0	descriptor	fill	0	0	0	0	0	0		
+LibKa0s-Charts-1.0	descriptor	fonts	1	0	0	0	0	0	LootHistory	
+LibKa0s-Charts-1.0	descriptor	group	0	0	0	0	0	0		
+LibKa0s-Charts-1.0	descriptor	hideTip	1	0	0	0	0	0	LootHistory	
+LibKa0s-Charts-1.0	descriptor	onReskin	1	0	0	0	0	0	LootHistory	
+LibKa0s-Charts-1.0	descriptor	owner	1	0	0	0	0	0	LootHistory	
+LibKa0s-Charts-1.0	descriptor	paint	0	0	0	0	0	0		
+LibKa0s-Charts-1.0	descriptor	palette	0	0	0	0	0	0		
+LibKa0s-Charts-1.0	descriptor	panel	0	0	0	0	0	0		
+LibKa0s-Charts-1.0	descriptor	pool	1	0	0	0	0	0	LootHistory	
+LibKa0s-Charts-1.0	descriptor	text	0	0	0	0	0	0		
+LibKa0s-Charts-1.0	descriptor	tip	1	0	0	0	0	0	LootHistory	
+LibKa0s-Media-1.0	lib	BACKGROUNDS	0	0	0	0	3	0		
+LibKa0s-Media-1.0	lib	BORDERS	0	0	0	0	1	0		
+LibKa0s-Media-1.0	lib	Background	2	5	1	0	202	102	ItemSearch	DropWatcher,PartyFrameEnhanced
+LibKa0s-Media-1.0	lib	Border	0	5	3	0	216	149		CombatTrail,PartyFrameEnhanced,RangeMaster
+LibKa0s-Media-1.0	lib	FONTS	0	0	0	0	15	37		
+LibKa0s-Media-1.0	lib	Font	21	92	3	22	592	336	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AuraMaster,BankLedger,CombatTrail,DropWatcher,ItemSearch,LootHistory,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,RangeMaster
+LibKa0s-Media-1.0	lib	ICONS	0	0	0	0	50	43		
+LibKa0s-Media-1.0	lib	ICON_SETS	0	0	0	0	0	0		
+LibKa0s-Media-1.0	lib	Icon	21	206	24	0	429	822	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Media-1.0	lib	IconAuthor	0	0	0	0	0	0		
+LibKa0s-Media-1.0	lib	RegisterLSM	21	0	0	0	16	14	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Media-1.0	lib	TEXTURES	0	0	0	0	0	5		
+LibKa0s-Media-1.0	lib	Texture	0	12	2	2	95	216		ConsumableMaster,OutfitterReborn,QuickComms
+LibKa0s-Media-1.0	lib	VENDOR_PATH	0	0	0	0	0	2		
+LibKa0s-Skin-1.0	lib	AliasAceType	1	0	0	0	4	5	AuraMaster	
+LibKa0s-Skin-1.0	lib	CLIENT_DEFAULTS	0	0	0	0	0	6		
+LibKa0s-Skin-1.0	lib	Color	2	174	7	22	292	487	LibKa0sSkinTester	AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft
+LibKa0s-Skin-1.0	lib	DEFAULT	2	14	0	21	128	59	CombatTrail,LootHistory	CombatTrail,ItemSearch
+LibKa0s-Skin-1.0	lib	DefaultSkin	21	0	0	0	32	44	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Skin-1.0	lib	DrawsKey	1	0	0	0	1	5	PremadeGroupsFilterExtension	
+LibKa0s-Skin-1.0	lib	Escape	0	10	2	18	229	308		CombatTrail,DropWatcher,ItemSearch,PartyFrameEnhanced,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Skin-1.0	lib	FROM_SKIN	1	16	0	65	15	64	PartyFrameEnhanced	AuraMaster,CombatTrail,ConsumableMaster,DropWatcher,LibKa0sSkinTester,OutfitterReborn,QuickComms,TradeCraft
+LibKa0s-Skin-1.0	lib	FollowOnce	16	0	0	0	22	11	AbsorbTracker,AuraMaster,ConsumableMaster,DropWatcher,KickCD,MultiMeters,PartyFrameEnhanced,QuickComms	
+LibKa0s-Skin-1.0	lib	For	21	26	5	0	271	240	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AuraMaster,CharacterLedger,CombatTrail,ItemSearch,QuickComms
+LibKa0s-Skin-1.0	lib	GetChoice	10	0	0	0	0	147	CharacterLedger,ItemSearch,LibKa0sSkinTester,PremadeGroupsFilterExtension,QuickComms,TradeCraft	
+LibKa0s-Skin-1.0	lib	GetEUIStatus	4	0	0	0	4	6	PremadeGroupsFilterExtension,QuickComms	
+LibKa0s-Skin-1.0	lib	GetIgnore	27	0	0	0	15	57	AuraMaster,BankLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,PanelMaster,PrettyChat,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Skin-1.0	lib	GetOutline	1	0	0	0	0	102	LibKa0sSkinTester	
+LibKa0s-Skin-1.0	lib	GetOverride	0	0	0	0	0	36		
+LibKa0s-Skin-1.0	lib	GetSkin	0	0	0	0	0	14		
+LibKa0s-Skin-1.0	lib	IsFromSkin	0	0	0	0	0	0		
+LibKa0s-Skin-1.0	lib	IsOwner	1	0	0	0	0	25	LibKa0sSkinTester	
+LibKa0s-Skin-1.0	lib	OUTLINE_DEFAULT	0	0	0	0	25	23		
+LibKa0s-Skin-1.0	lib	OUTLINE_MODES	0	0	0	0	20	19		
+LibKa0s-Skin-1.0	lib	OnLooksChanged	0	71	3	21	140	101		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Skin-1.0	lib	OnRelease	22	1	1	0	80	70	AuraMaster,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,PremadeGroupsFilterExtension,QuickComms,TradeCraft	RangeMaster
+LibKa0s-Skin-1.0	lib	OnReloadRequest	0	0	0	0	0	7		
+LibKa0s-Skin-1.0	lib	OwnerLabel	0	0	0	0	0	16		
+LibKa0s-Skin-1.0	lib	Owners	0	0	0	0	2	0		
+LibKa0s-Skin-1.0	lib	PaintAce	30	0	0	0	44	27	AbsorbTracker,AuraMaster,BankLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,PanelMaster,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Skin-1.0	lib	PaintAceTree	42	0	0	0	19	22	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Skin-1.0	lib	PendingReload	3	0	0	0	0	1	LibKa0sSkinTester,PremadeGroupsFilterExtension	
+LibKa0s-Skin-1.0	lib	RETIRED_FONTS	0	12	0	0	33	0		AuraMaster,ConsumableMaster,KickCD,MultiMeters
+LibKa0s-Skin-1.0	lib	RegisterOwner	21	0	0	0	29	47	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Skin-1.0	lib	RegisterSkin	0	0	0	0	1	46		
+LibKa0s-Skin-1.0	lib	Repaint	0	13	6	0	63	17		ItemSearch,LootHistory,RangeMaster,TradeCraft
+LibKa0s-Skin-1.0	lib	ResetToSkin	14	0	0	0	29	22	AbsorbTracker,AuraMaster,BankLedger,ConsumableMaster,DropWatcher,KickCD,MultiMeters,QuickComms	
+LibKa0s-Skin-1.0	lib	Resolve	0	129	22	21	152	409		AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,QuickComms,RangeMaster
+LibKa0s-Skin-1.0	lib	ResolveSkin	12	0	0	0	3	127	AuraMaster,CombatTrail,KickCD,LibKa0sSkinTester,LootHistory	
+LibKa0s-Skin-1.0	lib	SCHEMA	1	0	0	1	34	27	LibKa0sSkinTester	
+LibKa0s-Skin-1.0	lib	SOURCES	0	2	0	0	20	17		DropWatcher
+LibKa0s-Skin-1.0	lib	SetChoice	21	0	0	0	101	458	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Skin-1.0	lib	SetIgnore	42	0	0	0	26	132	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Skin-1.0	lib	SetOutline	42	0	0	0	53	60	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Skin-1.0	lib	SetOverride	42	4	0	0	51	33	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	DropWatcher,QuickComms
+LibKa0s-Skin-1.0	lib	Skins	50	1	0	0	5	83	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	LibKa0sSkinTester
+LibKa0s-Skin-1.0	lib	Token	6	41	0	36	63	249	CombatTrail,OutfitterReborn	AbsorbTracker,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,QuickComms
+LibKa0s-Skin-1.0	lib	Track	0	2	2	0	124	63		QuickComms,RangeMaster
+LibKa0s-Skin-1.0	lib	Untrack	5	1	1	0	15	7	CombatTrail,ConsumableMaster,KickCD,MultiMeters,QuickComms	RangeMaster
+LibKa0s-Skin-1.0	lib	VOCAB	0	0	0	19	2	17		
+LibKa0s-Skin-1.0	lib	WriteChoice	0	0	0	0	0	60		
+LibKa0s-Skin-1.0	lib	byOwner	0	0	0	0	0	2		
+LibKa0s-Skin-1.0	lib	euiFacade	0	0	0	0	0	0		
+LibKa0s-Skin-1.0	lib	euiPainted	0	0	0	0	0	0		
+LibKa0s-Skin-1.0	lib	euiRefused	2	0	0	0	0	0	CombatTrail,OutfitterReborn	
+LibKa0s-Skin-1.0	lib	euiRegistered	0	0	0	0	0	0		
+LibKa0s-Skin-1.0	lib	facades	0	0	0	0	0	1		
+LibKa0s-Skin-1.0	lib	owners	0	0	0	0	16	108		
+LibKa0s-Skin-1.0	lib	painted	0	4	0	1	340	889		CombatTrail,PremadeGroupsFilterExtension,QuickComms
+LibKa0s-Skin-1.0	lib	prim	0	0	0	0	0	13		
+LibKa0s-Skin-1.0	lib	shared	0	4	0	31	928	1048		CombatTrail
+LibKa0s-Skin-1.0	lib	skins	0	0	0	4	182	215		
+LibKa0s-Skin-1.0	descriptor	addonName	0	0	0	0	0	0		
+LibKa0s-Skin-1.0	descriptor	thirdPartySkinAddons	0	0	0	0	0	0		
+LibKa0s-Skin-1.0	descriptor	thirdPartySkinsOff	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	lib	AUTOCOMPLETE	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	lib	AcquireBar	1	0	1	0	2	8	CharacterLedger	
+LibKa0s-Widgets-1.0	lib	AnchorSide	1	0	0	0	0	4	RangeMaster	
+LibKa0s-Widgets-1.0	lib	ApplyDropRecord	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	lib	Autocomplete	6	0	0	0	4	53	BankLedger,LibKa0sSkinTester,LootHistory	
+LibKa0s-Widgets-1.0	lib	BAR	0	5	0	1	118	55		CombatTrail
+LibKa0s-Widgets-1.0	lib	Bar	5	21	5	1	860	731	CharacterLedger,RangeMaster	CombatTrail,OutfitterReborn,PartyFrameEnhanced
+LibKa0s-Widgets-1.0	lib	BarCompute	0	0	0	0	0	6		
+LibKa0s-Widgets-1.0	lib	BarFormatTimer	1	0	1	0	1	6	CharacterLedger	
+LibKa0s-Widgets-1.0	lib	BarShade	1	0	1	0	3	7	CharacterLedger	
+LibKa0s-Widgets-1.0	lib	BarStyle	2	20	1	34	27	55	CharacterLedger,RangeMaster	CharacterLedger,LibKa0sSkinTester
+LibKa0s-Widgets-1.0	lib	BarText	4	0	0	0	3	5	CharacterLedger	
+LibKa0s-Widgets-1.0	lib	ChartMath	0	0	0	0	0	2		
+LibKa0s-Widgets-1.0	lib	CloseMenu	18	27	11	0	38	96	BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,TradeCraft	CombatTrail,DropWatcher,ItemSearch,LootHistory,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,TradeCraft
+LibKa0s-Widgets-1.0	lib	ContextMenu	16	6	6	0	40	118	CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,MultiMeters,OutfitterReborn,QuickComms,TradeCraft	DropWatcher,ItemSearch
+LibKa0s-Widgets-1.0	lib	CopyWindow	8	1	1	0	10	19	BankLedger,LibKa0sSkinTester,LootHistory,MultiMeters,QuickComms	LootHistory
+LibKa0s-Widgets-1.0	lib	DRAG_HANDLE	2	0	0	0	11	49	AbsorbTracker,AuraMaster	
+LibKa0s-Widgets-1.0	lib	DRAG_HANDLE_STRINGS	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	lib	DRAG_PLACE	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	lib	DockTestStrip	4	2	0	0	0	4	AuraMaster,RangeMaster	KickCD
+LibKa0s-Widgets-1.0	lib	DragHandle	15	0	2	0	41	92	AbsorbTracker,AuraMaster,ConsumableMaster,KickCD,LibKa0sSkinTester,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Widgets-1.0	lib	DropRecord	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	lib	Dropdown	18	1	0	20	131	357	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,RangeMaster	AuraMaster
+LibKa0s-Widgets-1.0	lib	FOOTER	15	0	0	0	47	57	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LootHistory,OutfitterReborn,RangeMaster,TradeCraft	
+LibKa0s-Widgets-1.0	lib	Footer	18	2	3	20	84	83	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,OutfitterReborn,RangeMaster,TradeCraft	CharacterLedger
+LibKa0s-Widgets-1.0	lib	HEADER	7	22	0	0	73	68	CharacterLedger,CombatTrail,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,TradeCraft	BankLedger,CombatTrail,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms
+LibKa0s-Widgets-1.0	lib	HEADER_STRINGS	0	0	0	0	1	2		
+LibKa0s-Widgets-1.0	lib	HeaderButton	0	0	0	0	6	3		
+LibKa0s-Widgets-1.0	lib	HeaderButtons	32	8	6	0	119	121	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup	DropWatcher,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms
+LibKa0s-Widgets-1.0	lib	IconText	2	1	1	0	4	5	OutfitterReborn	OutfitterReborn
+LibKa0s-Widgets-1.0	lib	LINE_CHART	1	0	0	0	1	1	LootHistory	
+LibKa0s-Widgets-1.0	lib	LineChart	5	0	0	0	3	7	LibKa0sSkinTester,LootHistory	
+LibKa0s-Widgets-1.0	lib	OwnerWarnings	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	lib	ROW_BOX	8	0	0	0	7	12	CharacterLedger,ConsumableMaster,ItemSearch,KickCD,LootHistory,TradeCraft	
+LibKa0s-Widgets-1.0	lib	ReleaseBars	1	0	1	0	2	5	CharacterLedger	
+LibKa0s-Widgets-1.0	lib	ReorderList	20	2	0	0	31	72	CharacterLedger,ConsumableMaster,ItemSearch,KickCD,LootHistory,MultiMeters,QuickComms,RangeMaster,TradeCraft	ConsumableMaster
+LibKa0s-Widgets-1.0	lib	SearchBox	8	1	0	0	14	43	BankLedger,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory	PremadeGroupsFilterExtension
+LibKa0s-Widgets-1.0	lib	SelectedColor	1	1	1	0	3	43	ItemSearch	ItemSearch
+LibKa0s-Widgets-1.0	lib	SnapNearest	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	lib	SnapRect	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	lib	TEST_STRIP	4	0	0	0	9	31	AbsorbTracker,DropWatcher,MultiMeters,OutfitterReborn	
+LibKa0s-Widgets-1.0	lib	TestStrip	28	2	4	0	33	83	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,RangeMaster,TradeCraft	KickCD
+LibKa0s-Widgets-1.0	instance	ApplyStyle	0	9	3	0	7	66		CharacterLedger,ConsumableMaster
+LibKa0s-Widgets-1.0	instance	Close	0	56	19	4	182	242		AuraMaster,BankLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,LootHistory,OutfitterReborn,PanelMaster,QuickComms,TradeCraft
+LibKa0s-Widgets-1.0	instance	IsShown	0	584	17	43	38	4810		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Widgets-1.0	instance	Layout	0	86	27	1	384	490		BankLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LootHistory,OutfitterReborn,RangeMaster,TradeCraft
+LibKa0s-Widgets-1.0	instance	LayoutMarks	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	instance	LayoutSegments	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	instance	PaintMarks	0	1	1	0	0	0		CharacterLedger
+LibKa0s-Widgets-1.0	instance	Park	0	6	3	0	25	25		AuraMaster,CharacterLedger,ItemSearch,TradeCraft
+LibKa0s-Widgets-1.0	instance	RedrawTimer	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	instance	Refresh	0	414	85	1	216	1199		AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft
+LibKa0s-Widgets-1.0	instance	Release	0	26	11	37	82	240		AbsorbTracker,DropWatcher,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,PartyFrameEnhanced,QuickComms,RangeMaster
+LibKa0s-Widgets-1.0	instance	Repaint	0	13	6	0	63	17		ItemSearch,LootHistory,RangeMaster,TradeCraft
+LibKa0s-Widgets-1.0	instance	SetEnabled	0	84	8	45	54	422		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,KickCD,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,TradeCraft,WhatGroup
+LibKa0s-Widgets-1.0	instance	SetTimer	0	6	1	0	0	8		CharacterLedger
+LibKa0s-Widgets-1.0	instance	SetValues	0	8	1	0	2	26		CharacterLedger,RangeMaster
+LibKa0s-Widgets-1.0	descriptor	addonName	4	0	0	0	0	0	BankLedger,LibKa0sSkinTester,MultiMeters,QuickComms	
+LibKa0s-Widgets-1.0	descriptor	anchorTo	2	0	0	0	0	0	BankLedger,MultiMeters	
+LibKa0s-Widgets-1.0	descriptor	applySkin	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	backdrop	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	clear	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	dock	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	editWidth	1	0	0	0	0	0	MultiMeters	
+LibKa0s-Widgets-1.0	descriptor	font	2	0	0	0	0	0	BankLedger,MultiMeters	
+LibKa0s-Widgets-1.0	descriptor	fontSize	1	0	0	0	0	0	MultiMeters	
+LibKa0s-Widgets-1.0	descriptor	gap	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	handle	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	height	2	0	0	0	0	0	LibKa0sSkinTester,MultiMeters	
+LibKa0s-Widgets-1.0	descriptor	hoverXs	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	inset	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	integer	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	makeCloseButton	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	markers	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	name	3	0	0	0	0	0	BankLedger,LibKa0sSkinTester,MultiMeters	
+LibKa0s-Widgets-1.0	descriptor	onOffset	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	onSettings	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	scrollName	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	series	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	target	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	title	3	0	0	0	0	0	BankLedger,LibKa0sSkinTester,MultiMeters	
+LibKa0s-Widgets-1.0	descriptor	titleBar	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	width	2	0	0	0	0	0	LibKa0sSkinTester,MultiMeters	
+LibKa0s-Widgets-1.0	descriptor	window	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	xMax	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	xMin	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	yMax	0	0	0	0	0	0		
+LibKa0s-Widgets-1.0	descriptor	yMin	0	0	0	0	0	0		
+LibKa0s-Export-1.0	lib	Cell	0	5	2	0	46	24		CombatTrail,MultiMeters,TradeCraft
+LibKa0s-Export-1.0	lib	FORMATS	0	0	0	0	4	1		
+LibKa0s-Export-1.0	lib	FORMAT_LABEL	0	0	0	0	0	0		
+LibKa0s-Export-1.0	lib	IsBook	0	0	0	0	0	0		
+LibKa0s-Export-1.0	lib	Plain	0	3	2	4	71	91		AuraMaster,CombatTrail
+LibKa0s-Export-1.0	lib	Serialize	1	2	0	33	8	23	LootHistory	ConsumableMaster
+LibKa0s-Export-1.0	lib	WINDOW	0	56	0	6	177	121		BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,QuickComms,TradeCraft
+LibKa0s-Export-1.0	lib	WINDOW_STRINGS	0	0	0	0	0	0		
+LibKa0s-Export-1.0	lib	Window	2	210	4	2	552	981	LootHistory	CombatTrail,DropWatcher,ItemSearch,LootHistory,MultiMeters,OutfitterReborn
+LibKa0s-Export-1.0	instance	Export	0	31	2	1	241	686		BankLedger,LootHistory,MultiMeters
+LibKa0s-Export-1.0	instance	GetChoice	0	10	0	0	0	147		CharacterLedger,ItemSearch,LibKa0sSkinTester,PremadeGroupsFilterExtension,QuickComms,TradeCraft
+LibKa0s-Export-1.0	instance	GetCopyWindow	0	1	0	0	0	0		LootHistory
+LibKa0s-Export-1.0	instance	GetFrame	0	1	0	0	0	13		LootHistory
+LibKa0s-Export-1.0	instance	Hide	0	1131	37	26	590	1698		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Export-1.0	instance	Open	0	98	32	5	626	994		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Export-1.0	descriptor	addonName	1	0	0	0	0	0	LootHistory	
+LibKa0s-Export-1.0	descriptor	anchorTo	1	0	0	0	0	0	LootHistory	
+LibKa0s-Export-1.0	descriptor	copyName	1	0	0	0	0	0	LootHistory	
+LibKa0s-Export-1.0	descriptor	copyTitle	1	0	0	0	0	0	LootHistory	
+LibKa0s-Export-1.0	descriptor	font	1	0	0	0	0	0	LootHistory	
+LibKa0s-Export-1.0	descriptor	fontSize	1	0	0	0	0	0	LootHistory	
+LibKa0s-Export-1.0	descriptor	formats	0	0	0	0	0	0		
+LibKa0s-Export-1.0	descriptor	isLocked	1	0	0	0	0	0	LootHistory	
+LibKa0s-Export-1.0	descriptor	makeButton	1	0	0	0	0	0	LootHistory	
+LibKa0s-Export-1.0	descriptor	name	1	0	0	0	0	0	LootHistory	
+LibKa0s-Export-1.0	descriptor	onExport	1	0	0	0	0	0	LootHistory	
+LibKa0s-Export-1.0	descriptor	onHide	1	0	0	0	0	0	LootHistory	
+LibKa0s-Export-1.0	descriptor	onShow	1	0	0	0	0	0	LootHistory	
+LibKa0s-Export-1.0	descriptor	strata	1	0	0	0	0	0	LootHistory	
+LibKa0s-Export-1.0	descriptor	strings	0	0	0	0	0	0		
+LibKa0s-DebugLog-1.0	lib	AT_ENABLE_MAX	0	0	0	0	1	1		
+LibKa0s-DebugLog-1.0	lib	BUFFER_SLACK	0	0	0	0	0	1		
+LibKa0s-DebugLog-1.0	lib	DIAG_MAX_LINES	0	0	0	0	1	1		
+LibKa0s-DebugLog-1.0	lib	DIAG_MAX_PER_LIST	0	0	0	0	0	0		
+LibKa0s-DebugLog-1.0	lib	FormatColored	1	0	0	6	0	64	ConsumableMaster	
+LibKa0s-DebugLog-1.0	lib	FormatPlain	1	0	0	8	0	81	ConsumableMaster	
+LibKa0s-DebugLog-1.0	lib	GATE_MAX_KEYS	0	0	0	0	0	0		
+LibKa0s-DebugLog-1.0	lib	MAX_BUFFER	0	0	0	0	1	8		
+LibKa0s-DebugLog-1.0	lib	MakeCloseButton	0	51	21	41	77	181		AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-DebugLog-1.0	lib	New	21	281	49	33	640	1240	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-DebugLog-1.0	lib	STRINGS	0	1	0	5	21	196		LootHistory
+LibKa0s-DebugLog-1.0	lib	Serialize	1	2	0	33	8	23	ConsumableMaster	ConsumableMaster,LootHistory
+LibKa0s-DebugLog-1.0	lib	TIME_COPY	0	0	0	0	0	0		
+LibKa0s-DebugLog-1.0	lib	UNCHANGED_SUFFIX_FORMAT	0	0	0	0	0	1		
+LibKa0s-DebugLog-1.0	instance	Add	30	99	13	25	491	610	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PrettyChat,QuickComms,RangeMaster,TradeCraft	BankLedger,CharacterLedger,CombatTrail,DropWatcher,LibKa0sSkinTester,LootHistory,TradeCraft
+LibKa0s-DebugLog-1.0	instance	BufferSize	0	0	0	17	1	72		
+LibKa0s-DebugLog-1.0	instance	BuildDiagnostics	0	0	0	23	0	54		
+LibKa0s-DebugLog-1.0	instance	Clear	1	66	28	21	299	697	ConsumableMaster	AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft
+LibKa0s-DebugLog-1.0	instance	ConsoleCheckbox	17	0	0	18	10	43	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-DebugLog-1.0	instance	CopyText	0	0	0	7	1	31		
+LibKa0s-DebugLog-1.0	instance	Debug	21	1095	0	82	249	706	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-DebugLog-1.0	instance	DebugAtEnable	54	34	1	37	11	22	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,TradeCraft
+LibKa0s-DebugLog-1.0	instance	DebugChanged	28	36	1	33	23	40	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	BankLedger,CombatTrail,ConsumableMaster,DropWatcher,LootHistory,PartyFrameEnhanced,PremadeGroupsFilterExtension
+LibKa0s-DebugLog-1.0	instance	DebugForget	11	10	1	22	3	4	AuraMaster,BankLedger,ConsumableMaster,KickCD,LootHistory,PartyFrameEnhanced,PremadeGroupsFilterExtension,WhatGroup	BankLedger,ConsumableMaster,LootHistory,PartyFrameEnhanced
+LibKa0s-DebugLog-1.0	instance	DebugOnce	24	28	3	35	17	46	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AuraMaster,CombatTrail,ConsumableMaster,DropWatcher,LibKa0sSkinTester,LootHistory,PanelMaster,PartyFrameEnhanced,RangeMaster
+LibKa0s-DebugLog-1.0	instance	DebugVerb	12	0	0	26	9	44	CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-DebugLog-1.0	instance	FindLine	0	0	0	17	1	120		
+LibKa0s-DebugLog-1.0	instance	Hide	9	1122	37	26	590	1698	BankLedger,ConsumableMaster,KickCD,LootHistory,MultiMeters,PanelMaster,PrettyChat	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-DebugLog-1.0	instance	IsEnabled	6	42	3	44	21	252	AuraMaster,CombatTrail,ConsumableMaster,PrettyChat,QuickComms	AbsorbTracker,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,PartyFrameEnhanced,QuickComms,TradeCraft
+LibKa0s-DebugLog-1.0	instance	IsShown	27	557	17	43	38	4810	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat,QuickComms,RangeMaster,TradeCraft	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-DebugLog-1.0	instance	LastLine	0	0	0	17	0	53		
+LibKa0s-DebugLog-1.0	instance	MakeCloseButton	0	51	21	41	77	181		AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-DebugLog-1.0	instance	RefreshHeader	1	0	0	19	1	11	ConsumableMaster	
+LibKa0s-DebugLog-1.0	instance	Report	26	12	3	33	206	109	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat,QuickComms,TradeCraft	BankLedger,CombatTrail,ConsumableMaster,KickCD,PremadeGroupsFilterExtension
+LibKa0s-DebugLog-1.0	instance	RunDiagnostics	26	4	0	31	10	90	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	ConsumableMaster,KickCD
+LibKa0s-DebugLog-1.0	instance	Serialize	1	2	0	33	8	23	ConsumableMaster	ConsumableMaster,LootHistory
+LibKa0s-DebugLog-1.0	instance	SetEnabled	14	70	8	45	54	422	AbsorbTracker,AuraMaster,BankLedger,CombatTrail,ConsumableMaster,LootHistory,MultiMeters,PrettyChat,WhatGroup	AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,KickCD,LootHistory,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,TradeCraft
+LibKa0s-DebugLog-1.0	instance	Show	31	663	31	24	1876	2460	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat,QuickComms,RangeMaster,TradeCraft	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-DebugLog-1.0	instance	ShowCopy	1	0	1	19	3	33	ConsumableMaster	
+LibKa0s-DebugLog-1.0	instance	Text	0	353	8	56	615	615		AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-DebugLog-1.0	instance	Toggle	22	71	34	22	374	480	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,QuickComms,TradeCraft
+LibKa0s-DebugLog-1.0	instance	UpdateScrollBar	1	0	0	19	1	23	ConsumableMaster	
+LibKa0s-DebugLog-1.0	instance	UpdateStatus	1	0	0	19	1	18	ConsumableMaster	
+LibKa0s-DebugLog-1.0	instance	buffer	0	0	0	23	43	668		
+LibKa0s-DebugLog-1.0	descriptor	L	12	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,DropWatcher,ItemSearch,LibKa0sSkinTester,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-DebugLog-1.0	descriptor	addonName	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-DebugLog-1.0	descriptor	applySkin	0	0	0	0	0	0		
+LibKa0s-DebugLog-1.0	descriptor	brandName	20	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-DebugLog-1.0	descriptor	diagnostics	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-DebugLog-1.0	descriptor	diagnosticsEnablesLogging	0	0	0	0	0	0		
+LibKa0s-DebugLog-1.0	descriptor	font	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-DebugLog-1.0	descriptor	fontSize	1	0	0	0	0	0	ConsumableMaster	
+LibKa0s-DebugLog-1.0	descriptor	initSummary	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-DebugLog-1.0	descriptor	isEnabled	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-DebugLog-1.0	descriptor	makeCloseButton	0	0	0	0	0	0		
+LibKa0s-DebugLog-1.0	descriptor	name	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-DebugLog-1.0	descriptor	onClear	2	0	0	0	0	0	AuraMaster,MultiMeters	
+LibKa0s-DebugLog-1.0	descriptor	onSettings	0	0	0	0	0	0		
+LibKa0s-DebugLog-1.0	descriptor	onVisibilityChanged	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-DebugLog-1.0	descriptor	print	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-DebugLog-1.0	descriptor	safeToString	18	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-DebugLog-1.0	descriptor	setEnabled	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-DebugLog-1.0	descriptor	skin	0	0	0	0	0	0		
+LibKa0s-DebugLog-1.0	descriptor	slash	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-DebugLog-1.0	descriptor	title	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-DebugLog-1.0	descriptor	unchangedSuffix	1	0	0	0	0	0	ConsumableMaster	
+LibKa0s-Slash-1.0	lib	CommandRows	2	7	0	5	2	13	ConsumableMaster,KickCD	ConsumableMaster,KickCD
+LibKa0s-Slash-1.0	lib	DISABLED_LINE_FORMAT	3	0	0	60	17	74	LootHistory,OutfitterReborn,PanelMaster	
+LibKa0s-Slash-1.0	lib	FindCommand	2	7	0	3	2	12	ConsumableMaster,KickCD	ConsumableMaster,KickCD
+LibKa0s-Slash-1.0	lib	FormatKV	11	6	0	8	1	47	AbsorbTracker,AuraMaster,DropWatcher,LibKa0sSkinTester,LootHistory,PanelMaster,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,WhatGroup	PanelMaster
+LibKa0s-Slash-1.0	lib	FormatRow	2	0	0	8	8	29	AbsorbTracker,PartyFrameEnhanced	
+LibKa0s-Slash-1.0	lib	FormatValue	18	10	4	4	9	27	AbsorbTracker,AuraMaster,BankLedger,CombatTrail,ConsumableMaster,DropWatcher,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,WhatGroup	AuraMaster,LootHistory,PanelMaster,PrettyChat
+LibKa0s-Slash-1.0	lib	LIVE_VERBS	12	2	0	8	59	51	AbsorbTracker,AuraMaster,BankLedger,CombatTrail,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PrettyChat,RangeMaster,WhatGroup	CombatTrail,OutfitterReborn
+LibKa0s-Slash-1.0	lib	New	14	288	49	33	640	1240	AbsorbTracker,AuraMaster,BankLedger,CombatTrail,ConsumableMaster,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat,RangeMaster,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Slash-1.0	lib	PERF_HELD_LINE	0	0	0	4	4	15		
+LibKa0s-Slash-1.0	lib	ParseBool	2	1	1	1	1	12	ConsumableMaster,MultiMeters	PanelMaster
+LibKa0s-Slash-1.0	lib	ParseValue	5	0	0	8	4	7	AuraMaster,BankLedger,ConsumableMaster,KickCD,PanelMaster	
+LibKa0s-Slash-1.0	lib	ProfileNames	2	0	0	0	0	2	AbsorbTracker	
+LibKa0s-Slash-1.0	lib	STRINGS	1	0	0	5	21	196	LootHistory	
+LibKa0s-Slash-1.0	lib	SplitVerb	6	10	0	5	4	16	AbsorbTracker,ConsumableMaster,KickCD	ConsumableMaster,KickCD
+LibKa0s-Slash-1.0	instance	BuildListLines	3	2	1	12	1	50	BankLedger,LootHistory,PanelMaster	MultiMeters
+LibKa0s-Slash-1.0	instance	CliGet	28	3	0	12	9	40	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,RangeMaster,TradeCraft,WhatGroup	BankLedger,LootHistory,PanelMaster
+LibKa0s-Slash-1.0	instance	CliList	21	3	0	12	3	14	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	BankLedger,LootHistory,PanelMaster
+LibKa0s-Slash-1.0	instance	CliProfile	20	3	1	17	16	56	AbsorbTracker,AuraMaster,BankLedger,ConsumableMaster,DropWatcher,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,WhatGroup	BankLedger,LootHistory,PanelMaster
+LibKa0s-Slash-1.0	instance	CliReset	20	3	0	12	11	40	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,RangeMaster,TradeCraft,WhatGroup	BankLedger,LootHistory,PanelMaster
+LibKa0s-Slash-1.0	instance	CliResetAll	0	6	3	13	26	64		BankLedger,LootHistory
+LibKa0s-Slash-1.0	instance	CliSet	26	11	0	18	34	118	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,RangeMaster,TradeCraft,WhatGroup	BankLedger,LootHistory,PanelMaster
+LibKa0s-Slash-1.0	instance	CliVersion	15	3	0	16	0	15	BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PremadeGroupsFilterExtension,PrettyChat,QuickComms,TradeCraft,WhatGroup	BankLedger,LootHistory,PanelMaster
+LibKa0s-Slash-1.0	instance	DisabledLine	21	12	1	37	21	153	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CombatTrail,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced
+LibKa0s-Slash-1.0	instance	HelpHeader	1	0	0	10	0	23	LootHistory	
+LibKa0s-Slash-1.0	instance	HelpRows	3	0	0	21	2	28	LootHistory,MultiMeters,PanelMaster	
+LibKa0s-Slash-1.0	instance	LandingRows	21	12	0	29	11	55	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CombatTrail,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,RangeMaster
+LibKa0s-Slash-1.0	instance	OnSlash	21	20	2	25	11	1109	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CombatTrail,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,RangeMaster
+LibKa0s-Slash-1.0	instance	PerfHeldLine	3	1	1	11	0	26	PartyFrameEnhanced,TradeCraft	PartyFrameEnhanced
+LibKa0s-Slash-1.0	instance	PrintHelp	24	3	0	52	3	34	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	BankLedger,LootHistory,PanelMaster
+LibKa0s-Slash-1.0	instance	ProfileSwitch	6	0	1	22	6	40	AbsorbTracker,BankLedger,ConsumableMaster,LootHistory,PanelMaster,PartyFrameEnhanced	
+LibKa0s-Slash-1.0	instance	SetRowAnnotator	2	0	0	17	0	0	AbsorbTracker,AuraMaster	
+LibKa0s-Slash-1.0	instance	Text	3	350	8	56	615	615	LootHistory,PanelMaster,PrettyChat	AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Slash-1.0	descriptor	L	5	0	0	0	0	0	ConsumableMaster,KickCD,LibKa0sSkinTester,PanelMaster,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	aliases	11	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,ItemSearch,KickCD,MultiMeters,PartyFrameEnhanced,RangeMaster,TradeCraft	
+LibKa0s-Slash-1.0	descriptor	allRows	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	applyDefault	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	brandName	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	bulkBegin	13	0	0	0	0	0	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Slash-1.0	descriptor	bulkEnd	13	0	0	0	0	0	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Slash-1.0	descriptor	colorDecode	2	0	0	0	0	0	AuraMaster,ConsumableMaster	
+LibKa0s-Slash-1.0	descriptor	colorEncode	2	0	0	0	0	0	AuraMaster,ConsumableMaster	
+LibKa0s-Slash-1.0	descriptor	commands	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	debug	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	findRow	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	format	10	0	0	0	0	0	AuraMaster,BankLedger,CombatTrail,ConsumableMaster,DropWatcher,LootHistory,MultiMeters,OutfitterReborn,PrettyChat,QuickComms	
+LibKa0s-Slash-1.0	descriptor	get	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	groupKey	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	isEnabled	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	isPerfHeld	8	0	0	0	0	0	AbsorbTracker,ConsumableMaster,ItemSearch,KickCD,PartyFrameEnhanced,PrettyChat,RangeMaster,TradeCraft	
+LibKa0s-Slash-1.0	descriptor	liveVerbs	18	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CombatTrail,ConsumableMaster,DropWatcher,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	parse	9	0	0	0	0	0	AuraMaster,BankLedger,ConsumableMaster,KickCD,LibKa0sSkinTester,PanelMaster,PrettyChat,QuickComms,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	print	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	profiles	16	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,ConsumableMaster,DropWatcher,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	set	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	slash	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	slashAliases	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Slash-1.0	descriptor	version	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Launcher-1.0	lib	New	21	281	49	33	640	1240	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Launcher-1.0	lib	STRINGS	0	1	0	5	21	196		LootHistory
+LibKa0s-Launcher-1.0	instance	IsRegistered	9	1	0	17	0	73	AbsorbTracker,DropWatcher,ItemSearch,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	BankLedger
+LibKa0s-Launcher-1.0	instance	IsShown	11	573	17	43	38	4810	AbsorbTracker,BankLedger,CombatTrail,DropWatcher,ItemSearch,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Launcher-1.0	instance	Object	0	5	3	17	22	168		ItemSearch,TradeCraft
+LibKa0s-Launcher-1.0	instance	Register	21	58	25	29	156	475	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,WhatGroup
+LibKa0s-Launcher-1.0	instance	SetShown	21	509	4	29	23	117	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft
+LibKa0s-Launcher-1.0	descriptor	L	0	0	0	0	0	0		
+LibKa0s-Launcher-1.0	descriptor	debug	20	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Launcher-1.0	descriptor	debugAtEnable	20	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Launcher-1.0	descriptor	entryClients	0	0	0	0	0	0		
+LibKa0s-Launcher-1.0	descriptor	extraEntries	3	0	0	0	0	0	CharacterLedger,LootHistory,TradeCraft	
+LibKa0s-Launcher-1.0	descriptor	icon	20	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Launcher-1.0	descriptor	isEnabled	20	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Launcher-1.0	descriptor	isLocked	17	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Launcher-1.0	descriptor	isTestMode	13	0	0	0	0	0	AuraMaster,BankLedger,CharacterLedger,DropWatcher,ItemSearch,LootHistory,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Launcher-1.0	descriptor	label	20	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Launcher-1.0	descriptor	minimap	20	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Launcher-1.0	descriptor	name	20	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Launcher-1.0	descriptor	onTooltipShow	3	0	0	0	0	0	BankLedger,LootHistory,OutfitterReborn	
+LibKa0s-Launcher-1.0	descriptor	openSettings	20	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Launcher-1.0	descriptor	openSkinPicker	20	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Launcher-1.0	descriptor	owner	0	0	0	0	0	0		
+LibKa0s-Launcher-1.0	descriptor	print	20	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Launcher-1.0	descriptor	setEnabled	20	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Launcher-1.0	descriptor	version	20	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	lib	APPEARANCE_STRINGS	0	0	0	1	1	1		
+LibKa0s-Options-1.0	lib	CreateMediaPicker	2	1	1	1	1	9	LibKa0sSkinTester,PanelMaster	PanelMaster
+LibKa0s-Options-1.0	lib	KEYBIND_STRINGS	0	0	0	0	0	9		
+LibKa0s-Options-1.0	lib	LAYOUT	0	7	0	2	82	109		PartyFrameEnhanced
+LibKa0s-Options-1.0	lib	New	21	281	49	33	640	1240	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Options-1.0	lib	PatchAlwaysShowScrollbar	0	0	0	18	3	25		
+LibKa0s-Options-1.0	lib	SKIN_NOTICE_VERSION	0	0	0	0	19	24		
+LibKa0s-Options-1.0	lib	SKIN_PICKER_STRINGS	0	0	0	0	8	17		
+LibKa0s-Options-1.0	lib	STRINGS	0	1	0	5	21	196		LootHistory
+LibKa0s-Options-1.0	instance	AceGUI	32	65	0	29	795	1089	AuraMaster,BankLedger,DropWatcher,ItemSearch,PanelMaster,PremadeGroupsFilterExtension,QuickComms,WhatGroup	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,RangeMaster,TradeCraft
+LibKa0s-Options-1.0	instance	AddSpacer	38	22	0	21	8	22	AuraMaster,BankLedger,CharacterLedger,DropWatcher,LootHistory,PremadeGroupsFilterExtension,PrettyChat,QuickComms,WhatGroup	ConsumableMaster
+LibKa0s-Options-1.0	instance	AppearanceRows	1	0	1	33	1	14	CombatTrail	
+LibKa0s-Options-1.0	instance	AppearanceTab	20	1	1	25	39	30	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	ConsumableMaster
+LibKa0s-Options-1.0	instance	AttachTooltip	52	60	2	20	11	43	AbsorbTracker,AuraMaster,CharacterLedger,ConsumableMaster,DropWatcher,KickCD,MultiMeters,PanelMaster,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	ConsumableMaster,DropWatcher,ItemSearch
+LibKa0s-Options-1.0	instance	BANNER_H	5	0	0	6	5	33	AbsorbTracker,PanelMaster	
+LibKa0s-Options-1.0	instance	BUTTON_PAIR_REL	13	3	0	7	19	40	AuraMaster,DropWatcher,LootHistory,PanelMaster,QuickComms	ConsumableMaster,PanelMaster
+LibKa0s-Options-1.0	instance	BarGroup	11	0	0	18	5	21	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,KickCD,LootHistory,PanelMaster,PartyFrameEnhanced	
+LibKa0s-Options-1.0	instance	BorderGroup	23	5	1	18	14	23	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,OutfitterReborn,PanelMaster,PartyFrameEnhanced,RangeMaster	ConsumableMaster,QuickComms
+LibKa0s-Options-1.0	instance	BuildLandingPage	21	1	0	5	18	63	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	ConsumableMaster
+LibKa0s-Options-1.0	instance	CHROME_GAP	2	0	0	7	1	27	QuickComms	
+LibKa0s-Options-1.0	instance	CLASS_COLOR_NOTE	3	1	0	4	3	30	AuraMaster,PanelMaster	ConsumableMaster
+LibKa0s-Options-1.0	instance	ChoiceGrid	2	0	0	23	6	4	AuraMaster	
+LibKa0s-Options-1.0	instance	ClearScroll	42	0	0	23	44	66	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	instance	ColorPair	22	13	1	18	14	17	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,KickCD,LootHistory,OutfitterReborn,PartyFrameEnhanced,RangeMaster	ConsumableMaster,QuickComms
+LibKa0s-Options-1.0	instance	CreateOptionsPanel	21	11	0	35	14	59	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ItemSearch,KickCD,MultiMeters,OutfitterReborn,PartyFrameEnhanced,RangeMaster,TradeCraft
+LibKa0s-Options-1.0	instance	CreatePanel	72	6	1	22	24	102	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	ConsumableMaster
+LibKa0s-Options-1.0	instance	Drawer	1	0	0	40	9	22	QuickComms	
+LibKa0s-Options-1.0	instance	EnsureDefaultsButton	2	0	2	20	13	22	LibKa0sSkinTester,WhatGroup	
+LibKa0s-Options-1.0	instance	EnsureScroll	44	7	1	33	15	35	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,PanelMaster,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	ConsumableMaster
+LibKa0s-Options-1.0	instance	FONT_FLAGS	0	1	0	5	4	21		QuickComms
+LibKa0s-Options-1.0	instance	FONT_FLAGS_SORT	0	0	0	4	0	18		
+LibKa0s-Options-1.0	instance	FontGroup	16	5	1	19	14	18	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,OutfitterReborn,PartyFrameEnhanced,RangeMaster	ConsumableMaster,QuickComms
+LibKa0s-Options-1.0	instance	HideSkinPicker	30	73	21	34	79	267	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat,RangeMaster,TradeCraft	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Options-1.0	instance	ID_NAME_HINT	0	0	0	26	2	4		
+LibKa0s-Options-1.0	instance	IconChooser	8	4	1	11	17	39	LootHistory,OutfitterReborn,QuickComms	ConsumableMaster,QuickComms
+LibKa0s-Options-1.0	instance	IconChooserIsStoodDown	0	0	0	11	0	11		
+LibKa0s-Options-1.0	instance	IconChooserLease	0	0	0	11	0	11		
+LibKa0s-Options-1.0	instance	IconChooserStandDown	0	0	0	8	0	11		
+LibKa0s-Options-1.0	instance	IconChooserStandUp	0	0	0	8	0	11		
+LibKa0s-Options-1.0	instance	IdInput	1	1	0	22	7	21	KickCD	ConsumableMaster
+LibKa0s-Options-1.0	instance	IdList	14	0	0	25	53	114	AuraMaster,BankLedger,CombatTrail,DropWatcher,LootHistory,QuickComms,TradeCraft	
+LibKa0s-Options-1.0	instance	InlineButtonPair	41	0	1	21	12	23	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,LootHistory,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,RangeMaster	
+LibKa0s-Options-1.0	instance	KEYBINDS_UNCHANGED	15	0	0	27	3	21	BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,QuickComms,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	instance	KeybindRows	0	0	0	33	1	34		
+LibKa0s-Options-1.0	instance	KeybindingsTab	12	0	0	34	12	12	BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,QuickComms,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	instance	LSMValues	8	1	1	18	31	59	AbsorbTracker,CombatTrail,LootHistory,MultiMeters,RangeMaster	MultiMeters
+LibKa0s-Options-1.0	instance	LabelFont	3	8	4	23	7	16	PanelMaster,RangeMaster	ConsumableMaster,KickCD,QuickComms
+LibKa0s-Options-1.0	instance	MASTER_GROUP	21	4	0	14	6	64	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	LootHistory,QuickComms
+LibKa0s-Options-1.0	instance	MasterControls	16	6	1	30	40	76	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup	BankLedger,ConsumableMaster,PanelMaster,PrettyChat
+LibKa0s-Options-1.0	instance	NavRail	4	0	0	29	8	20	AuraMaster,KickCD,MultiMeters,RangeMaster	
+LibKa0s-Options-1.0	instance	OpenOptionsPanel	33	51	0	28	46	357	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat,RangeMaster,TradeCraft	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Options-1.0	instance	PADDING_X	2	0	0	2	8	34	PanelMaster	
+LibKa0s-Options-1.0	instance	PageBanner	9	1	0	20	27	52	AuraMaster,CombatTrail,KickCD,LootHistory,MultiMeters,QuickComms,RangeMaster	ConsumableMaster
+LibKa0s-Options-1.0	instance	PageHeader	7	0	0	22	18	22	AbsorbTracker,CharacterLedger,KickCD,PanelMaster,QuickComms,RangeMaster	
+LibKa0s-Options-1.0	instance	PatchAlwaysShowScrollbar	0	0	0	18	3	25		
+LibKa0s-Options-1.0	instance	PositionBlock	4	0	1	21	2	18	AbsorbTracker,CombatTrail,QuickComms	
+LibKa0s-Options-1.0	instance	ROW_VSPACER	24	8	0	8	20	86	AuraMaster,BankLedger,DropWatcher,LootHistory,PrettyChat,QuickComms,WhatGroup	ConsumableMaster
+LibKa0s-Options-1.0	instance	RefreshAllPanels	32	14	1	20	22	166	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,RangeMaster,TradeCraft	ConsumableMaster,DropWatcher,KickCD
+LibKa0s-Options-1.0	instance	RefreshPanel	52	8	0	15	14	64	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,PanelMaster,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,WhatGroup	BankLedger,CharacterLedger,ConsumableMaster,DropWatcher,KickCD,LootHistory,MultiMeters
+LibKa0s-Options-1.0	instance	RefreshScalars	39	4	1	18	21	98	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,PrettyChat,QuickComms,TradeCraft,WhatGroup	ConsumableMaster,DropWatcher,KickCD
+LibKa0s-Options-1.0	instance	RegisterOptionsPage	38	54	3	25	21	35	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ItemSearch,KickCD,MultiMeters,OutfitterReborn,PartyFrameEnhanced,RangeMaster,TradeCraft
+LibKa0s-Options-1.0	instance	RenderField	15	0	1	20	16	38	DropWatcher,LootHistory,PanelMaster,PremadeGroupsFilterExtension,PrettyChat,QuickComms	
+LibKa0s-Options-1.0	instance	RenderGrid	37	0	0	20	25	22	AuraMaster,ConsumableMaster,DropWatcher,KickCD,MultiMeters,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Options-1.0	instance	RenderRows	37	1	0	20	30	59	AuraMaster,CombatTrail,KickCD,LootHistory,MultiMeters,QuickComms,RangeMaster	ConsumableMaster
+LibKa0s-Options-1.0	instance	RenderSchema	0	0	0	23	17	25		
+LibKa0s-Options-1.0	instance	RenderTabbedSchema	36	2	0	38	72	98	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	ConsumableMaster,QuickComms
+LibKa0s-Options-1.0	instance	ResetAllTooltip	12	0	0	30	5	25	BankLedger,CharacterLedger,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	instance	ResolveId	5	1	0	24	5	9	AuraMaster,CombatTrail	ConsumableMaster
+LibKa0s-Options-1.0	instance	RestoreAllDefaults	32	7	4	23	66	217	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup	DropWatcher,LibKa0sSkinTester,PremadeGroupsFilterExtension,QuickComms,WhatGroup
+LibKa0s-Options-1.0	instance	RestoreDefaults	27	5	4	14	43	198	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	BankLedger,LootHistory,PanelMaster,QuickComms
+LibKa0s-Options-1.0	instance	SECTION_HEADING_H	1	1	0	7	12	34	PanelMaster	PanelMaster
+LibKa0s-Options-1.0	instance	Section	37	10	4	20	80	138	AuraMaster,CharacterLedger,ConsumableMaster,DropWatcher,LootHistory,MultiMeters,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft	ConsumableMaster,QuickComms
+LibKa0s-Options-1.0	instance	SelectTab	6	16	9	29	27	374	AuraMaster,CombatTrail,KickCD,MultiMeters,RangeMaster	BankLedger,CharacterLedger,DropWatcher,ItemSearch,LootHistory
+LibKa0s-Options-1.0	instance	SessionCheckbox	2	0	0	20	6	21	CombatTrail,ConsumableMaster	
+LibKa0s-Options-1.0	instance	SetChromeHeight	0	0	0	22	1	3		
+LibKa0s-Options-1.0	instance	SetRenderer	62	6	2	22	55	47	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	ConsumableMaster
+LibKa0s-Options-1.0	instance	SideTabs	2	0	0	29	3	0	LootHistory,RangeMaster	
+LibKa0s-Options-1.0	instance	SkinNotice	6	6	1	23	5	18	AbsorbTracker,RangeMaster	DropWatcher,PremadeGroupsFilterExtension
+LibKa0s-Options-1.0	instance	SkinNoticeArm	18	8	0	10	24	65	AuraMaster,BankLedger,CombatTrail,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat	ConsumableMaster,KickCD,QuickComms,WhatGroup
+LibKa0s-Options-1.0	instance	SkinPicker	30	12	1	33	58	185	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat,RangeMaster,TradeCraft	ConsumableMaster,DropWatcher,KickCD,PremadeGroupsFilterExtension,QuickComms,WhatGroup
+LibKa0s-Options-1.0	instance	SkinVerb	24	9	1	29	52	168	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat,RangeMaster,TradeCraft	ConsumableMaster,DropWatcher,KickCD,PremadeGroupsFilterExtension,QuickComms,WhatGroup
+LibKa0s-Options-1.0	instance	StrataTooltip	7	3	0	29	6	25	AuraMaster,CharacterLedger,CombatTrail,PanelMaster,PartyFrameEnhanced,RangeMaster	MultiMeters,PanelMaster
+LibKa0s-Options-1.0	instance	SubTabStrip	3	0	0	14	2	13	BankLedger,DropWatcher,LootHistory	
+LibKa0s-Options-1.0	instance	TAB_H	0	11	0	6	26	39		DropWatcher,ItemSearch,TradeCraft
+LibKa0s-Options-1.0	instance	TabStrip	8	3	0	25	17	76	KickCD,LootHistory,MultiMeters,PanelMaster,PrettyChat	ConsumableMaster
+LibKa0s-Options-1.0	instance	TextRow	125	0	0	10	8	56	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Options-1.0	instance	UnnamedCandidates	0	0	0	23	0	2		
+LibKa0s-Options-1.0	instance	VISIBILITY_SORT	0	0	0	4	0	18		
+LibKa0s-Options-1.0	instance	VISIBILITY_VALUES	0	0	0	4	0	18		
+LibKa0s-Options-1.0	descriptor	addonName	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	descriptor	afterRestoreAll	0	0	0	0	0	0		
+LibKa0s-Options-1.0	descriptor	allRows	20	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	descriptor	applyDefault	20	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	descriptor	buildMain	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	descriptor	bulkBegin	19	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	descriptor	bulkEnd	19	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	descriptor	colorDecode	13	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,ItemSearch,KickCD,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Options-1.0	descriptor	colorEncode	13	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,ItemSearch,KickCD,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Options-1.0	descriptor	debug	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	descriptor	get	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	descriptor	getLSM	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	descriptor	mainPanelName	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	descriptor	onAceGUI	13	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,RangeMaster,TradeCraft	
+LibKa0s-Options-1.0	descriptor	parentTitle	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	descriptor	print	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	descriptor	resetProfile	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	descriptor	rowsForPage	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	descriptor	scheduleTimer	17	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Options-1.0	descriptor	set	21	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	descriptor	skipRestoreAll	20	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-Options-1.0	descriptor	sliderCommit	1	0	0	0	0	0	ConsumableMaster	
+LibKa0s-Options-1.0	descriptor	validate	19	0	0	0	0	0	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup	
+LibKa0s-IconBrowser-1.0	lib	BUILTIN_TABS	0	0	0	0	0	3		
+LibKa0s-IconBrowser-1.0	lib	ColorFrom	1	0	2	0	6	2	QuickComms	
+LibKa0s-IconBrowser-1.0	lib	FALLBACK_ICON	0	5	0	0	11	6		ConsumableMaster,MultiMeters
+LibKa0s-IconBrowser-1.0	lib	GLYPH_LABELS	0	0	0	0	0	2		
+LibKa0s-IconBrowser-1.0	lib	IsGlyph	5	14	4	0	6	22	LootHistory,OutfitterReborn,QuickComms	OutfitterReborn,QuickComms
+LibKa0s-IconBrowser-1.0	lib	Lease	5	4	3	0	11	20	LootHistory,OutfitterReborn,QuickComms	LootHistory,QuickComms
+LibKa0s-IconBrowser-1.0	lib	MacroIcons	0	0	0	0	1	4		
+LibKa0s-IconBrowser-1.0	lib	New	1	301	49	33	640	1240	LootHistory	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-IconBrowser-1.0	lib	Resolve	0	129	22	21	152	409		AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,QuickComms,RangeMaster
+LibKa0s-IconBrowser-1.0	lib	SKIN_TOKENS	0	34	0	20	15	61		AuraMaster,BankLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PrettyChat,QuickComms,TradeCraft,WhatGroup
+LibKa0s-IconBrowser-1.0	lib	STRINGS	0	1	0	5	21	196		LootHistory
+LibKa0s-IconBrowser-1.0	lib	Sources	0	9	2	0	45	68		TradeCraft
+LibKa0s-IconBrowser-1.0	lib	Tint	3	3	4	0	19	10	LootHistory,OutfitterReborn,QuickComms	OutfitterReborn,QuickComms
+LibKa0s-IconBrowser-1.0	lib	ValidColor	4	2	1	0	8	6	LootHistory,OutfitterReborn,QuickComms	OutfitterReborn
+LibKa0s-IconBrowser-1.0	lib	ValidFileId	1	2	1	0	1	8	OutfitterReborn	OutfitterReborn
+LibKa0s-IconBrowser-1.0	lib	WOWHEAD_ICONS	0	0	0	0	0	2		
+LibKa0s-IconBrowser-1.0	instance	Browser	1	160	3	9	127	765	OutfitterReborn	BankLedger,LootHistory,OutfitterReborn,QuickComms
+LibKa0s-IconBrowser-1.0	instance	Built	0	1	1	0	128	57		ConsumableMaster
+LibKa0s-IconBrowser-1.0	instance	Cancel	3	160	14	10	195	177	LootHistory,OutfitterReborn,QuickComms	AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-IconBrowser-1.0	instance	Choose	0	0	0	0	315	118		
+LibKa0s-IconBrowser-1.0	instance	IsOpen	1	12	9	0	1	183	OutfitterReborn	OutfitterReborn,QuickComms,TradeCraft
+LibKa0s-IconBrowser-1.0	instance	IsStoodDown	1	432	20	2	34	303	LootHistory	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-IconBrowser-1.0	instance	LinkWindow	0	0	0	0	1	3		
+LibKa0s-IconBrowser-1.0	instance	Open	1	97	32	5	626	994	OutfitterReborn	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-IconBrowser-1.0	instance	ProfileChanged	1	0	0	0	1	0	QuickComms	
+LibKa0s-IconBrowser-1.0	instance	Revalidate	1	0	0	0	1	1	QuickComms	
+LibKa0s-IconBrowser-1.0	instance	ScrollTo	0	5	3	0	1	8		CombatTrail,TradeCraft
+LibKa0s-IconBrowser-1.0	instance	Select	0	31	8	0	222	161		AuraMaster,CharacterLedger,CombatTrail,LootHistory,OutfitterReborn,QuickComms,TradeCraft
+LibKa0s-IconBrowser-1.0	instance	SetColor	0	8	4	0	6	9		CharacterLedger,LootHistory,PanelMaster,QuickComms
+LibKa0s-IconBrowser-1.0	instance	SetFilter	0	14	8	0	4	108		BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LootHistory,TradeCraft
+LibKa0s-IconBrowser-1.0	instance	SetGlyphSet	0	0	0	0	1	0		
+LibKa0s-IconBrowser-1.0	instance	SetSearch	0	0	0	0	1	4		
+LibKa0s-IconBrowser-1.0	instance	SetTab	0	6	1	0	2	19		LootHistory,TradeCraft
+LibKa0s-IconBrowser-1.0	instance	StandDown	1	61	44	32	115	125	OutfitterReborn	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-IconBrowser-1.0	instance	StandUp	1	48	29	34	79	96	OutfitterReborn	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-IconBrowser-1.0	instance	State	0	896	10	49	765	2895		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-IconBrowser-1.0	instance	Widgets	0	59	0	0	354	628		AbsorbTracker,CharacterLedger,ItemSearch,TradeCraft
+LibKa0s-IconBrowser-1.0	descriptor	L	1	0	0	0	0	0	QuickComms	
+LibKa0s-IconBrowser-1.0	descriptor	copyWindow	2	0	0	0	0	0	LootHistory,QuickComms	
+LibKa0s-IconBrowser-1.0	descriptor	db	1	0	0	0	0	0	LootHistory	
+LibKa0s-IconBrowser-1.0	descriptor	fileIdOnly	0	0	0	0	0	0		
+LibKa0s-IconBrowser-1.0	descriptor	header	0	0	0	0	0	0		
+LibKa0s-IconBrowser-1.0	descriptor	height	0	0	0	0	0	0		
+LibKa0s-IconBrowser-1.0	descriptor	helpers	2	0	0	0	0	0	LootHistory,QuickComms	
+LibKa0s-IconBrowser-1.0	descriptor	hide	0	0	0	0	0	0		
+LibKa0s-IconBrowser-1.0	descriptor	inCombat	1	0	0	0	0	0	QuickComms	
+LibKa0s-IconBrowser-1.0	descriptor	layers	2	0	0	0	0	0	LootHistory,QuickComms	
+LibKa0s-IconBrowser-1.0	descriptor	name	1	0	0	0	0	0	QuickComms	
+LibKa0s-IconBrowser-1.0	descriptor	onClose	0	0	0	0	0	0		
+LibKa0s-IconBrowser-1.0	descriptor	owner	2	0	0	0	0	0	LootHistory,QuickComms	
+LibKa0s-IconBrowser-1.0	descriptor	pageName	0	0	0	0	0	0		
+LibKa0s-IconBrowser-1.0	descriptor	print	2	0	0	0	0	0	LootHistory,QuickComms	
+LibKa0s-IconBrowser-1.0	descriptor	releasePicker	0	0	0	0	0	0		
+LibKa0s-IconBrowser-1.0	descriptor	schedule	2	0	0	0	0	0	LootHistory,QuickComms	
+LibKa0s-IconBrowser-1.0	descriptor	settingsFrame	0	0	0	0	0	0		
+LibKa0s-IconBrowser-1.0	descriptor	tabs	0	0	0	0	0	0		
+LibKa0s-IconBrowser-1.0	descriptor	title	2	0	0	0	0	0	LootHistory,QuickComms	
+LibKa0s-IconBrowser-1.0	descriptor	trackPicker	0	0	0	0	0	0		
+LibKa0s-IconBrowser-1.0	descriptor	width	0	0	0	0	0	0		
+LibKa0s-Perf-1.0	lib	DEFAULT_RING	0	0	0	0	0	2		
+LibKa0s-Perf-1.0	lib	EncodeJSON	1	0	0	0	0	19	CharacterLedger	
+LibKa0s-Perf-1.0	lib	New	16	286	49	33	640	1240	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Perf-1.0	lib	SCHEMA	0	1	0	1	34	27		LibKa0sSkinTester
+LibKa0s-Perf-1.0	lib	STRINGS	0	1	0	5	21	196		LootHistory
+LibKa0s-Perf-1.0	instance	Announce	0	4	1	0	57	31		AuraMaster
+LibKa0s-Perf-1.0	instance	BuildRecord	0	1	1	0	0	27		LootHistory
+LibKa0s-Perf-1.0	instance	Cancel	0	163	14	10	195	177		AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Perf-1.0	instance	Close	0	56	19	4	182	242		AuraMaster,BankLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,LootHistory,OutfitterReborn,PanelMaster,QuickComms,TradeCraft
+LibKa0s-Perf-1.0	instance	Context	0	18	6	0	9	46		BankLedger,CharacterLedger,CombatTrail,DropWatcher
+LibKa0s-Perf-1.0	instance	ContextLines	0	0	0	0	0	0		
+LibKa0s-Perf-1.0	instance	EXPERIMENTS	0	0	0	0	0	0		
+LibKa0s-Perf-1.0	instance	EncodeJSON	1	0	0	0	0	19	CharacterLedger	
+LibKa0s-Perf-1.0	instance	FormatReport	0	0	0	0	0	3		
+LibKa0s-Perf-1.0	instance	HidePanel	0	18	0	1	5	122		AbsorbTracker,BankLedger,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster
+LibKa0s-Perf-1.0	instance	IsPanelShown	0	18	0	1	0	155		AbsorbTracker,BankLedger,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters
+LibKa0s-Perf-1.0	instance	LABELS	0	10	0	0	39	37		CombatTrail,DropWatcher,KickCD,PremadeGroupsFilterExtension
+LibKa0s-Perf-1.0	instance	Log	0	30	3	0	194	125		CharacterLedger,DropWatcher,LootHistory
+LibKa0s-Perf-1.0	instance	MarkReviewed	0	0	0	0	0	1		
+LibKa0s-Perf-1.0	instance	Measure	0	8	2	0	40	40		AuraMaster,LibKa0sSkinTester,LootHistory
+LibKa0s-Perf-1.0	instance	Note	141	14	6	17	147	301	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	AuraMaster,CombatTrail,DropWatcher,MultiMeters,TradeCraft,WhatGroup
+LibKa0s-Perf-1.0	instance	OnCommand	18	0	3	19	2	45	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Perf-1.0	instance	Open	0	98	32	5	626	994		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Perf-1.0	instance	PanelIsActionable	0	0	0	0	0	0		
+LibKa0s-Perf-1.0	instance	PanelStateOf	0	0	0	0	0	2		
+LibKa0s-Perf-1.0	instance	Progress	0	8	1	0	131	93		LootHistory,TradeCraft
+LibKa0s-Perf-1.0	instance	RefreshPanel	0	60	0	15	14	64		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,PanelMaster,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,WhatGroup
+LibKa0s-Perf-1.0	instance	Reset	0	11	16	18	843	755		CharacterLedger,CombatTrail,ConsumableMaster,LootHistory,MultiMeters,PanelMaster,RangeMaster
+LibKa0s-Perf-1.0	instance	Resume	0	30	58	0	93	342		BankLedger,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,OutfitterReborn,TradeCraft
+LibKa0s-Perf-1.0	instance	SCHEMA	0	1	0	1	34	27		LibKa0sSkinTester
+LibKa0s-Perf-1.0	instance	STEPS	0	2	0	0	31	22		ConsumableMaster
+LibKa0s-Perf-1.0	instance	Save	0	8	7	0	174	245		CombatTrail,LibKa0sSkinTester,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,WhatGroup
+LibKa0s-Perf-1.0	instance	ShowPanel	0	11	0	0	7	101		BankLedger,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster
+LibKa0s-Perf-1.0	instance	Start	0	30	23	0	178	565		AuraMaster,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,OutfitterReborn,QuickComms,RangeMaster
+LibKa0s-Perf-1.0	instance	StatusLines	0	0	0	0	0	1		
+LibKa0s-Perf-1.0	instance	Stop	0	88	17	1	164	387		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,OutfitterReborn,QuickComms,RangeMaster
+LibKa0s-Perf-1.0	instance	Suspend	0	16	64	0	68	250		CombatTrail,KickCD,MultiMeters,OutfitterReborn,TradeCraft
+LibKa0s-Perf-1.0	instance	TogglePanel	0	6	0	0	0	1		BankLedger,CharacterLedger,DropWatcher,KickCD,LootHistory,MultiMeters
+LibKa0s-Perf-1.0	instance	Usage	0	29	1	0	248	192		CombatTrail
+LibKa0s-Perf-1.0	instance	armed	1	7	2	6	408	964	ConsumableMaster	DropWatcher,KickCD
+LibKa0s-Perf-1.0	instance	context	0	3	4	0	339	276		BankLedger
+LibKa0s-Perf-1.0	instance	descriptor	0	0	1	12	471	1064		
+LibKa0s-Perf-1.0	instance	label	1	841	11	54	5176	6119	ConsumableMaster	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Perf-1.0	instance	name	0	1367	10	336	10676	16551		AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Perf-1.0	instance	on	144	55	11	500	19501	20334	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	CharacterLedger,CombatTrail,DropWatcher,ItemSearch,KickCD,LootHistory,MultiMeters,RangeMaster
+LibKa0s-Perf-1.0	instance	recording	1	3	0	3	104	255	ConsumableMaster	CombatTrail
+LibKa0s-Perf-1.0	instance	ringMax	0	0	0	0	0	0		
+LibKa0s-Perf-1.0	instance	run	1	38	72	30	1756	3124	ConsumableMaster	AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,LootHistory,MultiMeters,OutfitterReborn,PrettyChat,QuickComms,RangeMaster,TradeCraft
+LibKa0s-Perf-1.0	instance	slash	0	3	0	121	981	2103		QuickComms
+LibKa0s-Perf-1.0	instance	title	0	507	11	39	2326	2636		AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,ItemSearch,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PremadeGroupsFilterExtension,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Perf-1.0	descriptor	L	1	0	0	0	0	0	TradeCraft	
+LibKa0s-Perf-1.0	descriptor	addonName	16	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Perf-1.0	descriptor	buckets	16	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Perf-1.0	descriptor	decorate	0	0	0	0	0	0		
+LibKa0s-Perf-1.0	descriptor	lifecycle	16	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Perf-1.0	descriptor	log	16	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Perf-1.0	descriptor	name	16	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Perf-1.0	descriptor	onChange	1	0	0	0	0	0	ItemSearch	
+LibKa0s-Perf-1.0	descriptor	onSettings	0	0	0	0	0	0		
+LibKa0s-Perf-1.0	descriptor	print	16	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Perf-1.0	descriptor	ring	0	0	0	0	0	0		
+LibKa0s-Perf-1.0	descriptor	showLog	16	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Perf-1.0	descriptor	slash	16	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Perf-1.0	descriptor	sv	16	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Perf-1.0	descriptor	title	16	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Perf-1.0	descriptor	version	16	0	0	0	0	0	AbsorbTracker,AuraMaster,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PartyFrameEnhanced,QuickComms,RangeMaster,TradeCraft	
+LibKa0s-Sim-1.0	lib	CROWD_MAX	4	0	0	0	5	7	BankLedger,DropWatcher,LootHistory	
+LibKa0s-Sim-1.0	lib	Cover	1	0	0	20	9	4	DropWatcher	
+LibKa0s-Sim-1.0	lib	New	10	292	49	33	640	1240	AbsorbTracker,BankLedger,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,ItemSearch,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PanelMaster,PartyFrameEnhanced,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,TradeCraft,WhatGroup
+LibKa0s-Sim-1.0	lib	NewSeam	9	0	0	0	5	8	AbsorbTracker,BankLedger,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	
+LibKa0s-Sim-1.0	lib	SAMPLE	0	7	0	0	26	16		AuraMaster,CombatTrail
+LibKa0s-Sim-1.0	lib	STRINGS	0	1	0	5	21	196		LootHistory
+LibKa0s-Sim-1.0	lib	Sample	10	5	5	0	90	263	BankLedger,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,WhatGroup	CombatTrail
+LibKa0s-Sim-1.0	lib	SampleCrowd	16	1	1	0	10	64	BankLedger,CombatTrail,DropWatcher,LootHistory,MultiMeters,QuickComms	LootHistory
+LibKa0s-Sim-1.0	instance	AddListener	14	5	0	0	2	6	AbsorbTracker,BankLedger,CharacterLedger,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory
+LibKa0s-Sim-1.0	instance	After	12	50	8	1	202	298	BankLedger,DropWatcher,KickCD,MultiMeters	AuraMaster,BankLedger,CombatTrail,ConsumableMaster,DropWatcher,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,OutfitterReborn,PrettyChat,WhatGroup
+LibKa0s-Sim-1.0	instance	DeliverForCleanup	5	0	6	0	2	2	DropWatcher,KickCD	
+LibKa0s-Sim-1.0	instance	Fire	36	15	7	0	156	191	BankLedger,DropWatcher,KickCD,LootHistory,MultiMeters	CharacterLedger,ConsumableMaster,DropWatcher,LootHistory
+LibKa0s-Sim-1.0	instance	HidePanel	12	6	0	1	5	122	AbsorbTracker,BankLedger,CharacterLedger,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory
+LibKa0s-Sim-1.0	instance	IsActive	83	47	12	1	18	433	AbsorbTracker,BankLedger,CharacterLedger,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,OutfitterReborn,PartyFrameEnhanced,PremadeGroupsFilterExtension,RangeMaster
+LibKa0s-Sim-1.0	instance	IsDelivering	8	4	0	0	2	14	BankLedger,DropWatcher,KickCD,LootHistory,MultiMeters	CharacterLedger,DropWatcher,KickCD,LootHistory
+LibKa0s-Sim-1.0	instance	IsPanelShown	12	6	0	1	0	155	AbsorbTracker,BankLedger,CharacterLedger,DropWatcher,KickCD,LootHistory,MultiMeters	CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory
+LibKa0s-Sim-1.0	instance	Keys	3	3	9	0	31	60	BankLedger,CharacterLedger,MultiMeters	LootHistory,QuickComms
+LibKa0s-Sim-1.0	instance	Live	16	36	15	0	87	86	BankLedger,DropWatcher,KickCD,LootHistory,MultiMeters	CharacterLedger,CombatTrail,DropWatcher,ItemSearch,QuickComms,TradeCraft
+LibKa0s-Sim-1.0	instance	OnStop	18	5	0	0	11	7	AbsorbTracker,BankLedger,CharacterLedger,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory
+LibKa0s-Sim-1.0	instance	OnStopGuarded	4	4	0	0	4	1	BankLedger,DropWatcher,MultiMeters	CharacterLedger,DropWatcher,KickCD,LootHistory
+LibKa0s-Sim-1.0	instance	PanelRows	0	2	6	0	11	47		PremadeGroupsFilterExtension
+LibKa0s-Sim-1.0	instance	Pause	2	6	4	0	19	43	BankLedger,MultiMeters	CharacterLedger,DropWatcher,KickCD,LootHistory
+LibKa0s-Sim-1.0	instance	RefreshPanel	2	58	0	15	14	64	BankLedger,MultiMeters	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,KickCD,LibKa0sSkinTester,LootHistory,MultiMeters,PanelMaster,PremadeGroupsFilterExtension,PrettyChat,QuickComms,RangeMaster,WhatGroup
+LibKa0s-Sim-1.0	instance	ResetPanelPosition	3	4	0	0	0	5	BankLedger,DropWatcher,MultiMeters	CharacterLedger,DropWatcher,KickCD,LootHistory
+LibKa0s-Sim-1.0	instance	Restart	2	4	0	0	8	31	BankLedger,MultiMeters	CharacterLedger,DropWatcher,KickCD,LootHistory
+LibKa0s-Sim-1.0	instance	Resume	2	28	58	0	93	342	BankLedger,MultiMeters	BankLedger,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,OutfitterReborn,TradeCraft
+LibKa0s-Sim-1.0	instance	Run	3	30	10	6	155	579	BankLedger,MultiMeters,RangeMaster	AbsorbTracker,AuraMaster,BankLedger,CharacterLedger,CombatTrail,ConsumableMaster,DropWatcher,KickCD,LootHistory,OutfitterReborn,PremadeGroupsFilterExtension,TradeCraft
+LibKa0s-Sim-1.0	instance	RunVerb	26	26	14	3	12	103	AbsorbTracker,BankLedger,CharacterLedger,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	BankLedger,CombatTrail,LootHistory,OutfitterReborn,RangeMaster
+LibKa0s-Sim-1.0	instance	Session	34	10	9	0	150	110	BankLedger,CharacterLedger,DropWatcher,KickCD,MultiMeters	BankLedger,DropWatcher,MultiMeters
+LibKa0s-Sim-1.0	instance	SetProvider	9	0	7	0	9	20	BankLedger,CharacterLedger,DropWatcher,KickCD,LootHistory,MultiMeters	
+LibKa0s-Sim-1.0	instance	ShowPanel	5	6	0	0	7	101	BankLedger,DropWatcher,LootHistory,MultiMeters,RangeMaster	CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory
+LibKa0s-Sim-1.0	instance	Start	2	28	23	0	178	565	DropWatcher,RangeMaster	AuraMaster,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,OutfitterReborn,QuickComms,RangeMaster
+LibKa0s-Sim-1.0	instance	Status	14	16	18	0	93	221	BankLedger,CharacterLedger,DropWatcher,KickCD,LootHistory,MultiMeters	CombatTrail,DropWatcher,ItemSearch,LootHistory,OutfitterReborn,PartyFrameEnhanced,TradeCraft
+LibKa0s-Sim-1.0	instance	Step	0	5	7	0	71	179		AuraMaster,CombatTrail,QuickComms
+LibKa0s-Sim-1.0	instance	Steps	9	0	7	1	3	33	BankLedger,DropWatcher,LootHistory	
+LibKa0s-Sim-1.0	instance	Stop	25	63	17	1	164	387	AbsorbTracker,BankLedger,CharacterLedger,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	AuraMaster,BankLedger,CharacterLedger,CombatTrail,DropWatcher,KickCD,LootHistory,OutfitterReborn,QuickComms
+LibKa0s-Sim-1.0	instance	TogglePanel	2	4	0	0	0	1	BankLedger,MultiMeters	CharacterLedger,DropWatcher,KickCD,LootHistory
+LibKa0s-Sim-1.0	instance	Unwrapped	2	0	7	0	10	31	CharacterLedger,MultiMeters	
+LibKa0s-Sim-1.0	descriptor	L	5	0	0	0	0	0	BankLedger,DropWatcher,KickCD,LootHistory,MultiMeters	
+LibKa0s-Sim-1.0	descriptor	addonName	0	0	0	0	0	0		
+LibKa0s-Sim-1.0	descriptor	check	0	0	0	0	0	0		
+LibKa0s-Sim-1.0	descriptor	close	0	0	0	0	0	0		
+LibKa0s-Sim-1.0	descriptor	debug	7	0	0	0	0	0	AbsorbTracker,BankLedger,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	
+LibKa0s-Sim-1.0	descriptor	deliver	8	0	0	0	0	0	AbsorbTracker,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	
+LibKa0s-Sim-1.0	descriptor	footer	0	0	0	0	0	0		
+LibKa0s-Sim-1.0	descriptor	gate	4	0	0	0	0	0	BankLedger,CombatTrail,LootHistory,MultiMeters	
+LibKa0s-Sim-1.0	descriptor	isStoodDown	8	0	0	0	0	0	AbsorbTracker,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	
+LibKa0s-Sim-1.0	descriptor	name	8	0	0	0	0	0	AbsorbTracker,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	
+LibKa0s-Sim-1.0	descriptor	onClick	0	0	0	0	0	0		
+LibKa0s-Sim-1.0	descriptor	panel	8	0	0	0	0	0	AbsorbTracker,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	
+LibKa0s-Sim-1.0	descriptor	play	8	0	0	0	0	0	AbsorbTracker,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	
+LibKa0s-Sim-1.0	descriptor	prepare	8	0	0	0	0	0	AbsorbTracker,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	
+LibKa0s-Sim-1.0	descriptor	print	8	0	0	0	0	0	AbsorbTracker,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	
+LibKa0s-Sim-1.0	descriptor	refusal	8	0	0	0	0	0	AbsorbTracker,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	
+LibKa0s-Sim-1.0	descriptor	rows	0	0	0	0	0	0		
+LibKa0s-Sim-1.0	descriptor	scenarios	8	0	0	0	0	0	AbsorbTracker,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	
+LibKa0s-Sim-1.0	descriptor	seam	8	0	0	0	0	0	AbsorbTracker,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	
+LibKa0s-Sim-1.0	descriptor	slash	8	0	0	0	0	0	AbsorbTracker,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	
+LibKa0s-Sim-1.0	descriptor	statusLine	2	0	0	0	0	0	DropWatcher,MultiMeters	
+LibKa0s-Sim-1.0	descriptor	stepDelay	8	0	0	0	0	0	AbsorbTracker,BankLedger,CombatTrail,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	
+LibKa0s-Sim-1.0	descriptor	stopText	7	0	0	0	0	0	AbsorbTracker,BankLedger,DropWatcher,KickCD,LootHistory,MultiMeters,RangeMaster	
+LibKa0s-Sim-1.0	descriptor	title	0	0	0	0	0	0		
+LibKa0s-Sim-1.0	descriptor	tooltip	0	0	0	0	0	0		
+LibKa0s-Sim-1.0	descriptor	usage	3	0	0	0	0	0	CombatTrail,DropWatcher,LootHistory	
+LibKa0s-Sim-1.0	descriptor	verbs	2	0	0	0	0	0	DropWatcher,LootHistory	
+LibKa0s-Sim-1.0	descriptor	why	2	0	0	0	0	0	DropWatcher,LootHistory	

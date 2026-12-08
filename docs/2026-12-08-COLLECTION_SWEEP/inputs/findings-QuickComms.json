@@ -1,0 +1,231 @@
+{
+  "repo": "QuickComms",
+  "auditDir": "/mnt/d/Profile/Users/Tushar/Documents/GIT/QuickComms/docs/audits/2026-12-08",
+  "reviewDir": "/mnt/d/Profile/Users/Tushar/Documents/GIT/QuickComms/docs/reviews/2026-12-08",
+  "gate": "As measured by today's review (collator re-ran only the Forever perf run): luacheck 0 warnings / 0 errors in 189 files; Retail 2147 passed, 0 failed, 1 skipped (2148); Forever 2147 passed, 0 failed, 1 skipped (2148); --list total 2147 matches docs/test-cases.md and the README badge; seed pytest 17 passed; perf Retail pass (padRebuild12 86676.4, dialOpenClose 47333.7 B/iter); perf Forever FAIL, dialOpenClose 193289.7 B/iter over its 53248 ceiling (re-confirmed by the collator); complexity (kit rev 68, sighted) 1 warning, max CCN 16 (AT.Macro), 6154 functions, no blind files; no Makefile; vendor sync clean at LibKa0s v1.124.1.",
+  "findings": [
+    {
+      "id": "QCS-1",
+      "origin": "review:F-001",
+      "severity": "medium",
+      "kind": "perf",
+      "route": "addon",
+      "title": "Offline perf runner fails under the Forever profile: dialOpenClose 193289.7 B/iter against a 53248 B ceiling, and the scenario only ever bounds a ring-of-groups open",
+      "evidence": "tests/perf.lua:65 (`padRebuild12 = 87040, dialOpenClose = 53248, ...`); tests/perf.lua:197-198 (`measure(\"dialOpenClose\", 200, ...` on dial d2). Collator re-ran `KA0S_KIT_CLIENT=forever ka0s-bounded lua tests/perf.lua`: `dialOpenClose allocated 193289.7 bytes/iter, over its 53248-byte ceiling`. docs/testing.md:146 names the perf suite as `lua tests/perf.lua` only, while the tests row (:145) runs both profiles, so nothing exercises the Forever shape.",
+      "fix": "In tests/perf.lua pin the dial shape explicitly: keep dialOpenClose as the ring-of-groups open and add dialOpenCloseRing (a single-section plan, so the dial opens onto a callout ring) with its own ceiling measured after QCS-12 lands; make both profiles run the perf suite (docs/testing.md:146 -> `lua tests/perf.lua`, then `KA0S_KIT_CLIENT=forever lua tests/perf.lua`). Proof: both profile runs exit 0 with the new scenario present.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "QCS-2",
+      "origin": "both (audit:QC-14, review:F-002)",
+      "severity": "medium",
+      "kind": "should",
+      "route": "addon",
+      "title": "AT.Macro is CCN 16, blocking the next release tag; the test record is 213 commits stale and five files newly in the 1000-1500 band have no disposition",
+      "evidence": "modules/AutoThank.lua:95-116 `function AT.Macro(caster, buff, settings)` (sighted lizard: 22 NLOC, CCN 16, the only warning over 6154 functions); docs/automated-tests/RESULTS.md:89-90 still says Max CCN 15, 0 warned (bundle 20261104-042401, measured 7455a75). Band files by wc -l: core/Compat.lua 1022, modules/Pad_Render.lua 1013, settings/SchemaMembers.lua 1026, tests/test_autothank.lua 1124, tests/test_callout_popup.lua 1369; locales/enUS.lua now 744.",
+      "fix": "Characterization cases first in tests/test_autothank.lua (emote/whisper/both modes, noEmote/noWhisper, the cap arithmetic), green against the unchanged function; then split AT.Macro into an emote-line helper and a whisper-line helper in modules/AutoThank.lua. Proof: sighted `run-automated-tests.sh --suite complexity --no-bundle` reports 0 warnings, both profiles green; regenerate docs/test-cases.md and the README badge. At release cut the four-suite bundle and record dispositions for the five band files in RESULTS.md (automated-tests-§3, layout-§1).",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "QCS-3",
+      "origin": "audit:QC-33",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "Skin-notice combat retry is armed with C_Timer.After, so stand-down cannot cancel it and the stood-down branch can still write db.global.skinNotice",
+      "evidence": "core/SkinSetup.lua:600-605 `_G.C_Timer.After(NOTICE_RETRY, function() noticeWaiting = false; NS.MaybeShowSkinNotice() end)`; stood-down branch :593-597 calls `O.SkinNotice(nil, noticeStore, true)`, which can `store.set(v)` (libs/LibKa0s/OptionsSkinPicker.lua:1342/1350); NS.StandDown (core/QuickComms.lua:47-55) cancels only via NS.HideSkinPicker. slash-commands-§7 (v2.127.0) names this exact shape as the measured case.",
+      "fix": "Arm the retry with NS.addon:ScheduleTimer (or C_Timer.NewTimer), keep the handle, cancel it and reset noticeWaiting in the stand-down path beside pickerTimer (NS.HideSkinPicker). Add a tests/test_disabled.lua case: force a combat refusal, disable, advance the timer mock, assert no live timer and no write to global.skinNotice, with a `-- red under:` comment.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "QCS-4",
+      "origin": "audit:QC-32",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "/qc probe stores under db.global.probes; slash-commands-§2 and debug-logging-§15 name db.global.probe",
+      "evidence": "settings/SlashVerbs.lua:456-465 (probeStore uses g.probes), :508 and :663 (chat strings name QuickCommsDB.global.probes), :681 (`NS.db.global.probes = nil`); docs/ARCHITECTURE.md:136 and docs/slash-dispatch.md:27 document global.probes. Standard: slash-commands.md:40 and debug-logging.md:540 `stores under db.global.probe`.",
+      "fix": "Rename the store to db.global.probe (still keyed by client) in settings/SlashVerbs.lua, both locale strings and probe clear; add a schema migration step in core/Database.lua's runner moving global.probes into global.probe once; update ARCHITECTURE.md:136, slash-dispatch.md:27, schema.md. Tests: migration case (old key moved, new key kept, idempotent) plus re-pointed probe tests.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "QCS-5",
+      "origin": "audit:QC-35",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "Register row for options-ui-§17 (eleven dimmed color pairs) asserts a deviation that ended: its trigger fired when WowAddonStandards#13 closed and v2.122.0 permits the gate",
+      "evidence": "docs/ARCHITECTURE.md:607 (row `options-ui-§17 (no disabledIf on a color row)`, re-check trigger WowAddonStandards#13); `gh issue view 13` -> CLOSED 2026-11-28; standards options-ui.md:501 (v2.122.0) allows disabledIf on a color row wholly unread while its feature switch is off and names this addon's pairs.",
+      "fix": "Verify each of the eleven pairs (settings/SchemaMembers.lua) is wholly unread, color and alpha, while its switch is off; delete the register row; drop disabledIf from any pair still read. Comment on QuickComms issue #11 pointing at the ruling. Proof: grep the register for options-ui-§17 returns nothing; a schema test asserting each dimmed pair's disabledIf names its own feature switch.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "QCS-6",
+      "origin": "audit:QC-34",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "Four unanswered WoW Forever probes (PING-3, MARK-6, THANK-2, THANK-7) but no docs/forever-probes.md and no Conditional row",
+      "evidence": "docs/forever-probes.md absent (ls); probes live in docs/smoke-tests.md:2907, :2948, :2970, :2990 and docs/known-limitations.md:53, :63, :73; hub Conditional table docs/ARCHITECTURE.md:546-559 has no row. Standard documentation.md:299 and forever-quirks.md:72 (v2.127.0).",
+      "fix": "Write docs/forever-probes.md with one entry per probe (verb or steps, what to read, shipped safe default, an empty owner-only `Result:` line); cite it from docs/forever-quirks.md's own section and known-limitations.md; add a Present row to the Conditional table. The owner answers the results in game. Proof: doc exists, hub row present, the audit's doc-set check passes.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "QCS-7",
+      "origin": "audit:QC-31",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "README `## Reporting a bug` adds two Forever probe bullets and a paragraph to the fixed body",
+      "evidence": "README.md:162-175: after the three fixed bullets come two `On WoW Forever ... /qc probe` bullets (:167-170) and the `/qc why, /qc check <id> ...` paragraph (:172-173) before the fixed closing line (:175). documentation.md:82/:94 `Nothing else is added to the section`.",
+      "fix": "Cut the section to the three bullets plus the closing note verbatim; move the probe instructions to docs/forever-probes.md (QCS-6) and, if players need them, a Troubleshooting row; move the why/check sentence to Usage. De-AI pass on the moved text. Proof: section body diff equals the documentation-§1 item 9 text with /qc.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "QCS-8",
+      "origin": "audit:QC-16",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "Angle-bracket placeholder `/qc check <id>` in shipped README (derived from QCS-7)",
+      "evidence": "README.md:172 `` `/qc why`, `/qc check <id>`, ... `` renders on CurseForge without the <id>. documentation-§1 bans angle-bracket placeholders in README content.",
+      "fix": "Removed with QCS-7; if the sentence moves to Usage, write `/qc check id`. Proof: `grep -n '<[a-z]*>' README.md` finds no placeholder.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "QCS-9",
+      "origin": "audit:QC-36",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "Module Map spilled but its per-client feature table stayed in the hub; hub is 630 lines with three non-mandated sections",
+      "evidence": "docs/ARCHITECTURE.md:89 (`Every file ... is in module-map.md`), :112 `### Per-client features` table still in the hub; `wc -l docs/ARCHITECTURE.md` = 630; non-mandated `## Skins` :283, `## Tooltip placement` :449, `## The open and close animations` :580. documentation.md:386-389 (table spills whole, v2.124.0) and :390 (~400-line SHOULD).",
+      "fix": "Move `### Per-client features` whole into docs/module-map.md leaving the summary and one link; move Skins, Tooltip placement and the animations section into Tier 3 docs registered in the Documentation map (or their Tier 1 homes). Proof: hub under ~400 lines, no per-client table in the hub, relative links resolve.",
+      "effort": "M",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "QCS-10",
+      "origin": "audit:QC-37",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "Load-bearing TOC line defaults\\GameIds_Clients.lua carries no comment",
+      "evidence": "QuickComms.toc:124 `defaults\\GameIds_Clients.lua` with no comment (the :122 comment belongs to GameIds_Instances.lua); the file reads G.CLASSES/G.DUNGEONS/G.RAIDS/G.INSTANCES/G.ARENAS at file scope (defaults/GameIds_Clients.lua:127, :131-132) and calls G.UseClient(NS.Compat.ClientKey()) at :172. toc-file-§5.",
+      "fix": "Add above it: `# LOAD-BEARING: reads NS.GameIds' Retail lists (defaults\\GameIds.lua, defaults\\GameIds_Instances.lua, above) at file scope and picks the client's own through Compat.ClientKey().` Proof: kit test_toc_paths green; visual check.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "QCS-11",
+      "origin": "audit:QC-38",
+      "severity": "low",
+      "kind": "must",
+      "route": "addon",
+      "title": "Secure-macro sender lacks the events-frames-taint-§11 comment beside the button",
+      "evidence": "modules/SendEngine.lua:81-99 SE.NewButton creates a SecureActionButtonTemplate; SE.Arm writes type=macro/macrotext (:124-137); header comment :14-16 and the code carry no events-frames-taint-§11 reference (grep). SE.NewThankButton (:110) builds through SE.NewButton. events-frames-taint.md:270.",
+      "fix": "One comment beside SE.NewButton naming events-frames-taint-§11 and that the seam, player-act and hardware-event clauses are met by construction (the player's click runs the macro); NewThankButton inherits it. Proof: grep finds the citation.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "QCS-12",
+      "origin": "review:F-005",
+      "severity": "low",
+      "kind": "perf",
+      "route": "addon",
+      "title": "Anim_Ghost resetSub allocates an empty table per captured texture on every dial open and close",
+      "evidence": "modules/Anim_Ghost.lua:97 `for _, mask in ipairs(t.qcMasks or {}) do t:RemoveMaskTexture(mask) end`, run per used sub-frame on every capture.",
+      "fix": "Guard instead: `local masks = t.qcMasks; if masks then for _, m in ipairs(masks) do t:RemoveMaskTexture(m) end end` (or a shared empty constant). Proof: dialOpenClose bytes/iter drop in both perf profiles; tests green. Land before QCS-1 sets the new ceiling.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "QCS-13",
+      "origin": "review:F-003",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "docs/performance.md figures are stale, omit Forever, and padRebuild12 has 0.4% headroom",
+      "evidence": "docs/performance.md:63 (86193.5 B, 2026-11-15) and :64 (46214.0 B); today Retail 86676.4 / 47333.7 against ceilings 87040 / 53248 (tests/perf.lua:65); `grep -ci forever docs/performance.md` = 0.",
+      "fix": "After QCS-1/QCS-12, record both profiles' figures and dates in docs/performance.md, add the new scenario row, and either trim padRebuild12 or re-justify its ceiling with a note. Proof: figures match a fresh run of both profiles.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "QCS-14",
+      "origin": "review:F-004",
+      "severity": "low",
+      "kind": "perf",
+      "route": "addon",
+      "title": "Debug-line arguments are built with logging off on the press, Thank-click and caster paths",
+      "evidence": "modules/SendEngine.lua:584-585 (`table.concat(meta.chatTypes or {}, \"+\")` and tostring per press); :617-623 debugThank (ten tostring and two GetAttribute per Thank click edge, called at :630); core/Compat.lua:818-822 (five tostring/PlainString per considered aura; `if NS.Debug` tests existence, not the enabled flag).",
+      "fix": "Gate each on the debug flag before building arguments (e.g. `if NS.DebugEnabled() then NS.Debug(...) end`, using the DebugLog stub's IsEnabled). Proof: a test that stubs NS.Debug's enabled check off and asserts table.concat/GetAttribute are not reached (or a perf scenario of a press with logging off); SMOKE debug lines still appear with logging on.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "QCS-15",
+      "origin": "audit:QC-40",
+      "severity": "low",
+      "kind": "must",
+      "route": "libka0s",
+      "title": "HookScript(\"OnClick\") on a pooled AceGUI ColorPicker owned by LibKa0s-IconBrowser-1.0, never undone; the library's own default trackPicker does the same, ungated",
+      "evidence": "settings/Editors.lua:297-310 Ed.TrackPicker hooks swatch.frame OnClick (gated on weak swatchOf[self], so inert for a stranger), passed via settings/IconBrowser.lua:73; the swatch is created by the library, libs/LibKa0s/IconBrowser.lua:604 (`AceGUI:Create(\"ColorPicker\")`) and :611; the library's fallback trackPicker (:215-228) hooks the same pooled frame with no ownership gate and no OnRelease undo. options-ui-§19, anti-pattern #93.",
+      "fix": "LibKa0s-IconBrowser-1.0: replace the swatch frame hook with a pool-safe picker-open seam (an onPickerOpen/onPickerClose spec callback fired from the swatch's own callbacks, or an OnRelease undo on a widget the library owns), and fix the default trackPicker the same way; then drop Ed.TrackPicker's HookScript in the addon. Until it ships, record a register row citing options-ui-§19 with that trigger. Proof: a kit/library test that releases the browser and re-acquires a ColorPicker and asserts no foreign OnClick hook fires.",
+      "effort": "M",
+      "verdict": "corrected"
+    },
+    {
+      "id": "QCS-16",
+      "origin": "audit:QC-41",
+      "severity": "low",
+      "kind": "doc",
+      "route": "addon",
+      "title": "Doc drift: hub's midnight-quirks.md trigger cell predates v2.117.0; .pkgmeta .claude comment says the repo has none",
+      "evidence": "docs/ARCHITECTURE.md:554 `Always, from standard v2.102.0` (since v2.117.0 the trigger is Clients including Retail, documentation-§3/client-quirks-§1); .pkgmeta:11 `# - .claude  # ONLY once the repo HAS a .claude/ ... it has none today` while a git-ignored local .claude/ exists (`git check-ignore .claude`). Part (b) is a nit: no tracked .claude exists, so nothing ships.",
+      "fix": "Reword the row's trigger to `Clients value Retail · Forever includes Retail (client-quirks-§1)`; reword the .pkgmeta comment to `owed only while .claude/ is tracked`. Proof: grep for `v2.102.0` in the Conditional table returns nothing.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "QCS-17",
+      "origin": "audit:QC-42",
+      "severity": "low",
+      "kind": "nit",
+      "route": "addon",
+      "title": ".luacheckrc keeps a stanza for the deleted core/EUIBridge.lua",
+      "evidence": ".luacheckrc:73-76 `files[\"core/EUIBridge.lua\"] = { read_globals = { \"EllesmereUI\" } }`; `git ls-files core/EUIBridge.lua` is empty.",
+      "fix": "Delete the stanza and its comment. Proof: `luacheck .` still 0/0.",
+      "effort": "S",
+      "verdict": "confirmed"
+    },
+    {
+      "id": "QCS-18",
+      "origin": "audit:QC-44",
+      "severity": "low",
+      "kind": "nit",
+      "route": "addon",
+      "title": "Closed issues #16-#20 still labeled state:untriaged",
+      "evidence": "`gh issue list --state closed --label state:untriaged` returns #16, #17, #18, #19, #20 (combined actions, pings, markers, auto-thank toast, combo callouts).",
+      "fix": "Relabel each state:done (`gh issue edit N --remove-label state:untriaged --add-label state:done`). Proof: the same query returns nothing.",
+      "effort": "S",
+      "verdict": "confirmed"
+    }
+  ],
+  "refuted": [
+    {
+      "origin": "audit:QC-39",
+      "reason": "The cited requirement does not exist as stated. slash-commands-§7 step 7 asks to dispatch every NS.COMMANDS entry, and test_disabled.lua:339-375 does that (`debug` is a COMMANDS row and is dispatched; `debug diagnostics` is a word of it, not an entry). The quoted debug-logging-§14 text `tests/test_disabled.lua dispatches both forms` appears nowhere in the standard; what debug-logging-§14 (debug-logging.md:474) requires, that the report runs while disabled through both forms, is already asserted against this addon's dispatcher by the kit's tests/_kit/test_diagnostics_contract.lua:236-245 (`both forms run while the addon is disabled`, FORMS = diagnostics and debug diagnostics), listed in tests/run.lua:332."
+    }
+  ],
+  "notes": "Collator IDs use the QCS- prefix so they never collide with the audit bundle's QC- deviation IDs. 18 entries from 15 audit rows (14 roots, of which QC-14, QC-42 and QC-44 are Info, plus the dependent QC-16) and 5 review findings: 20 in, one merged as origin 'both' (audit QC-14 = review F-002, the AT.Macro CCN 16 release blocker plus the stale record). One refuted (QC-39), leaving 18. One corrected (QCS-15 = audit QC-40): the library's own default trackPicker in libs/LibKa0s/IconBrowser.lua:215-228 hooks the same pooled swatch frame with no ownership gate, so the root fix is a LibKa0s-IconBrowser-1.0 seam, routed libka0s rather than addon. Ordering: QCS-12 before QCS-1 sets the new ceiling; QCS-6 before QCS-7 (the probe bullets move to the sheet). Adoption declines (no issue filed, per the owner's request to collate them in documentation for later review): LibKa0s-Compat-1.0 restriction tracker and readers kept local (register row, LibKa0s#49); LibKa0s-Glow-1.0 lifecycle and IconStyle kept local, only the stateless driver adopted (register row, LibKa0s#56); LibKa0s-Sim-1.0 not adopted (not a finding); LibKa0s-Item-1.0 vendored, not wired (not a finding). The audit bundle lists these in 02_DEVIATIONS.md and 05_EXECUTION_PLAN.md. Both bundles are untracked in the QuickComms tree; nothing committed."
+}
