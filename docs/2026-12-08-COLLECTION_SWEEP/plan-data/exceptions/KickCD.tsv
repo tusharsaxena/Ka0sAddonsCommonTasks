@@ -1,0 +1,1 @@
+KCD-19	KickCD	GitHub label write, outside the executor fences (same ruling as CM-1/MM-15/ABT-22): issue #38 is confirmed CLOSED and still labeled state:triaged (gh issue view 38, 2026-12-08); the fix is `gh issue edit 38 --remove-label state:triaged --add-label state:done`, left for the owner or M7 close-out. Nothing in the repo tree to commit.

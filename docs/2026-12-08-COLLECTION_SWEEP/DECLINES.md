@@ -6,3 +6,4 @@ later. Re-opening one means adopting it in that addon (the evidence column says 
 
 | Addon | Library surface (major, member) | Why declined | Evidence (file:line) | Run item |
 |---|---|---|---|---|
+| MultiMeters | `LibKa0s-Widgets-1.0` WidgetsHeader minor 3: `place = true` with `btn:SetShownState` / `hb:Relayout` (header-mark-state) | Covers only the per-mark show toggle; the strip still needs host placement and paint for Control size, the class/custom color modes, the hover reveal and the art ladder, so adopting retires nothing (lead ruling on MM-7: the title-bar deviation row narrowed instead) | `modules/HeaderControls.lua:582` (`place = false`); `docs/ARCHITECTURE.md` Documented deviations, standalone-windows *Title-bar controls* row | MM-7 |

@@ -1,0 +1,1 @@
+WHG-15	WhatGroup	Release-time action, no code change: the full four-suite automated-test bundle and the band files' carry count are written at the release commit by /dev-copilot:bump-version + /dev-copilot:wow-automated-tests (automated-tests-§4/§6); the release checkpoint, owner-run, is not part of this sweep (no version bump)
