@@ -13,7 +13,7 @@ while IFS=$'\t' read -r id m repo sev route title deps; do
     LOG[$repo]=$( { git -C "$G/$repo" log --format=%s "$base..$B" 2>/dev/null; git -C "$G/$repo" log --format=%s "$base..master" 2>/dev/null; } )
   fi
   grep -qE "(^|\+ )$id(-[A-Za-z0-9]+)?( \+ [A-Za-z0-9-]+)*: " <<<"${LOG[$repo]}" && hit=1
-  [ -f "$D/exceptions.tsv" ] && grep -q "^$id"$'\t' "$D/exceptions.tsv" && hit=1
+  cat "$D"/exceptions.tsv "$D"/exceptions/*.tsv 2>/dev/null | grep -q "^$id"$'\t' && hit=1
   [ $hit = 1 ] && done=$((done+1)) || echo "OPEN $m $id $repo"
 done < "$D/items.tsv"
 echo "TOTAL $done/$tot"
