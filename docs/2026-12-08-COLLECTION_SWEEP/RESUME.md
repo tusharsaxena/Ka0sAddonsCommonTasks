@@ -28,3 +28,5 @@
 owner's go-ahead. Finalize in the order `99_REPORT.md` §7 gives: WowAddonStandards, then LibKa0s's
 post-release branch, then the 21 addons and this repo. After the merges, run the "after-merge" actions in
 `plan-data/gh-plan.json`, then clean up.
+
+**Finalized 2026-12-09.** Every repo is merged to master and pushed, the run branch is deleted everywhere, and the after-merge issue closes are done (row FIN in `checkpoints.tsv`). Still owed to the owner: the `06_SMOKE_TESTS.md` in-game pass, the owner checks in `99_REPORT.md` §6 (PFE-16's close of PartyFrameEnhanced#15 included), and the `DECLINES.md` review.
