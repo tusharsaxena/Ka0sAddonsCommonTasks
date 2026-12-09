@@ -1,1 +1,6 @@
 S0	2026-12-10	Branches created in 22 repos; plan written	-
+ISSUE-134	2026-12-10	Owner request: global appearance settings (texture, font, font flags, border) with a per-setting "Use global" checkbox, on by default	https://github.com/tusharsaxena/LibKa0s/issues/134
+S1	2026-12-10	Smoke: 266 SMOKE.md rows marked "pass (owner-marked 2026-12-10)" in 20 addons (14 by agents, reviewed; 6 by the lead after the permission classifier refused the agents: DropWatcher, KickCD, PanelMaster, PartyFrameEnhanced, PremadeGroupsFilterExtension, TradeCraft, gated, review in S5); SMOKE.md 266 of 266 ticked	20 addons
+S2	2026-12-10	LibKa0s v1.130.1 released: the runner reads perf rows wider than five columns (KC-AT-1), kit revision 74, no LibStub minor moved; release run green; LIB review pass; master, tag and branch pushed	LibKa0s master@86dfe54f, tag v1.130.1
+S3	2026-12-10	Adversarial review of 64 leftover findings: 37 to address, 27 dropped with reasons (ISSUE.md, plan-data/verdicts.json)	-
+S4	2026-12-10	Leftover issue filed	https://github.com/tusharsaxena/LibKa0s/issues/135

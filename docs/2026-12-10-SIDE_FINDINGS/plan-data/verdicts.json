@@ -1,0 +1,614 @@
+[
+ {
+  "repo": "AbsorbTracker",
+  "items": [
+   {
+    "id": "S-1",
+    "title": "Pressing Defaults on the General page brings the first-run skin picker back",
+    "needed": true,
+    "reason": "Still true at HEAD. The `skin.pickerSeen` row is on page `general` (settings/General.lua:486-489), but `resetExempt` holds only the minimap path and `skin.fullSkinReset` (settings/Schema.lua:401). The OptionsSetup veto is the same (settings/OptionsSetup.lua:66-67). So ApplyDefault puts it back to false inside the Defaults sweep (settings/Schema.lua:298-299), and the picker shows again while `pickerSeen` is false (core/SkinSetup.lua:46). Players see this. RangeMaster has the same gap (RangeMaster/settings/Schema.lua:402).",
+    "fix": "Add `[\"skin.pickerSeen\"] = true` to `resetExempt` at settings/Schema.lua:401 and to `survivesEveryReset` at settings/OptionsSetup.lua:67. Leave the profile reset clearing it, and update the comment at settings/General.lua:484. Make the same change in RangeMaster.",
+    "severity": "low"
+   },
+   {
+    "id": "S-3",
+    "title": "The localization-§1 deviation row in ARCHITECTURE.md lists the 'only' routed keys and leaves out four",
+    "needed": true,
+    "reason": "docs/ARCHITECTURE.md:426 says the listed keys are 'the only ones `enUS.lua` lists'. enUS.lua also carries the sim strip (locales/enUS.lua:70), the skin verb help (:94) and the perf refusal (:103). The sim help key, NS.L[\"Play a made-up absorb fight...\"] (settings/Slash.lua:126), is routed but missing from enUS.lua. The metatable fallback (locales/enUS.lua:6) hides that from players. The header comment (locales/enUS.lua:21-28) is just as stale. This row is the single home of a ratified deviation and audits read it, so it misleads.",
+    "fix": "Rewrite the ARCHITECTURE.md:426 row and the enUS.lua header comment to list the sim strip, sim help, skin help and perf refusal keys, and add the sim help key to enUS.lua.",
+    "severity": "low"
+   },
+   {
+    "id": "S-7",
+    "title": "Three test comments give the wrong count of appearance keys",
+    "needed": true,
+    "reason": "tests/test_units.lua:135 says 'Twenty-three writes: the twenty-two appearance keys', :155 says 'the twenty writes' and :175 says 'the other seventeen keys'. Units.APPEARANCE_KEYS holds 27 keys (core/Units.lua:25-33), and the assertion checks #APPEARANCE_KEYS + 1 = 28 writes (tests/test_units.lua:146). The comments are wrong and will mislead whoever debugs these cases, and fixing them costs about nothing.",
+    "fix": "Replace the hard-coded numbers in the three comments with '#APPEARANCE_KEYS' or 'every appearance key', and at :175 say 'every other key' instead of 'seventeen'.",
+    "severity": "nit"
+   },
+   {
+    "id": "S-6",
+    "title": "Reset all settings unlocks the bars and starts the preview, because the shipped default is unlocked",
+    "needed": false,
+    "reason": "This needs an owner ruling and is not a defect. `locked = false` is the shipped default (defaults/Profile.lua:119), and options-ui-§12 defines Reset all settings as 'put this back the way it shipped', so returning to a fresh-install state matches the standard. options-ui-§15's 'ended by Reset all settings' binds only the session-only Test mode row, which a lockIsPreview addon omits (standards options-ui.md:425). The behavior is deliberate and pinned by tests (tests/test_helpers.lua:535-550).",
+    "fix": "",
+    "severity": "low"
+   },
+   {
+    "id": "S-4",
+    "title": "Standing down during a sim prints 'the bars were released' instead of a stand-down reason",
+    "needed": false,
+    "reason": "Still true. NS.SimStop always calls Stop(\"preview\") (modules/Sim.lua:170), and StandDown reaches it through ClearPreview (core/Lifecycle.lua:92), which prints the stopText at modules/Sim.lua:212. It only shows when a player disables the addon mid-sim, and the line is not really false: the bars do go away. Fixing it means threading a reason through ClearPreview past the Host.arming guard (modules/Sim.lua:168, modules/Display.lua:119-122). That cost and risk outweigh a one-word chat change on a rare path, and no standard MUST asks for a distinct reason.",
+    "fix": "",
+    "severity": "low"
+   },
+   {
+    "id": "S-2",
+    "title": "MultiMeters' performance row on General > Behavior has no heading above Simulator",
+    "needed": false,
+    "reason": "This is in another repo (MultiMeters/settings/Schema_General.lua:243-264), not in AbsorbTracker. The row itself records that G-46 later found MultiMeters compliant under 'Meter data'. Nothing at AbsorbTracker HEAD needs to change.",
+    "fix": "",
+    "severity": "low"
+   },
+   {
+    "id": "S-5",
+    "title": "G-06's 'tension resolved by v2.129.0' note cannot go in the frozen settings-rework bundle",
+    "needed": false,
+    "reason": "Already handled. The target, docs/settings-rework/2026-12-09/02_PROPOSAL.md, is frozen, and the outcome is recorded at docs/revendor/2026-12-09-v1.130.0/03_DECISIONS.md:15 and 05_SUMMARY.md:16. All that is left is history wording that nothing reads.",
+    "fix": "",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "repo": "AuraMaster",
+  "items": [
+   {
+    "id": "S-3",
+    "title": "On the Filters page, the builder draws three subsection headings over schema rows instead of the rows declaring them",
+    "needed": true,
+    "reason": "Still true at HEAD, with lines shifted by one from the finding. settings/Filters.lua:966 draws H.Section \"Where spell lists don't apply\", :986 \"Which units\" and :993 \"Show in\", each over H.RenderRows(..., { noHeadings = true }) at :970, :989 and :994. options-ui-§7 (WowAddonStandards/standards/standards/options-ui.md:169, :175, :181) says a subsection heading is declared by the row and never drawn by a builder, so this breaks a MUST and the next audit will flag it. The settings-rework approval asked for a GitHub issue, and none exists yet: `gh issue list --state all` has no matching title among #1-#28. Players see nothing different, so it stays low.",
+    "fix": "Put `subgroup` on the situation, unit-filter and zone rows and let the flow draw the headings, using a heading-only copy for the note-only branches the way settings/Text.lua does. If the owner keeps it deferred, at least file the GitHub issue the settings-rework approval asked for.",
+    "severity": "low"
+   },
+   {
+    "id": "S-4",
+    "title": "Spark, Glow and text-Font rows that only work while a switch is on lack the 'Needs <label>.' tooltip tail, and Spark width has no dimming either",
+    "needed": true,
+    "reason": "Still true at HEAD. The tooltip of settings/Bars.lua:104 sparkWidth has no tail and the row sets no disabledIf, so with Show spark (Bars.lua:103) off the slider does nothing and gives the player no cue. The ColorPair at Bars.lua:110-113 and the FontGroup calls at Bars.lua:132-135, Icons.lua:92-95 and Text.lua:385-387 pass no `needs`. glowIntensity and glowThickness (Text.lua:403-408) dim, but their tooltips carry no tail. options-ui-§21 Dependent rows (options-ui.md:564) asks for the tail (SHOULD). Strays count as findings from the next release, and the vendored libs/LibKa0s/OptionsCompose.lua:86-90 already supports `needs`. Without the cue on sparkWidth the player is left guessing.",
+    "fix": "In one wording pass, add `needs = L[\"Show spark\"]`, `L[\"Glow behind the text\"]` or `L[\"Show\"]` to the ColorPair and FontGroup composers, and append the same \" Needs <label>.\" tail to sparkWidth, glowIntensity, glowThickness and glowX/glowY, with the locale and smoke rows.",
+    "severity": "low"
+   },
+   {
+    "id": "S-5",
+    "title": "A design spec cites a malformed 'slash-commands-§ parity'",
+    "needed": false,
+    "reason": "The text is still at docs/superpowers/specs/2026-11-14-auramaster-presets-design.md:174. But documentation-§3 lists `docs/superpowers/` as a frozen store (WowAddonStandards/standards/standards/documentation.md:403), and documentation-§6 says neither the sweep nor a malformed-reference fix reaches inside a frozen store (documentation.md:722, sweep pathspec excluding docs/superpowers/** at :733). The standard does not ask for this edit, and editing the spec would change a frozen record.",
+    "fix": "None. Close it as exempt because it sits in a frozen store (documentation-§6).",
+    "severity": "none"
+   }
+  ]
+ },
+ {
+  "repo": "BankLedger",
+  "items": [
+   {
+    "id": "BL-LG-1",
+    "title": "docs/windows.md gives the simulation step panel's title as \"Ka0s Bank Ledger - Simulation\", but the panel actually shows \"Ka0s Bank Ledger - SIM\"",
+    "needed": true,
+    "reason": "This is still true at HEAD (master 4464914). docs/windows.md:152 reads *Ka0s Bank Ledger - Simulation*. The code at modules/Sim.lua:387 sets `title = NS.BRAND_NAME .. \" - SIM\"`, and smoke SIM-1 at docs/smoke-tests.md:1260 checks *Ka0s Bank Ledger - SIM*. So a maintainer doc misstates a title the player can see. It is a live canonical doc, not a frozen bundle, and the fix is one phrase.",
+    "fix": "Change *Ka0s Bank Ledger - Simulation* to *Ka0s Bank Ledger - SIM* at docs/windows.md:152.",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "repo": "CombatTrail",
+  "items": [
+   {
+    "id": "S-1",
+    "title": "The \"Global font scale\" setting does nothing, but its tooltip says it scales all the addon's text",
+    "needed": true,
+    "reason": "Still true at HEAD. The row is at settings/General.lua:218-221, its tooltip at :221, its locale string at locales/enUS.lua:124 and its default at defaults/Profile.lua:146. No module or core file reads `general.fontScale`: outside the schema, the only hits are tests/test_settings.lua:116,184,188. docs/schema.md:33 and docs/settings-panel.md:93 also list it as a live setting, so a tooltip shown to the player says something false.",
+    "fix": "Retire `general.fontScale` with a savedvariables migration step that drops the stored key. In the same change, remove the schema row, the default, the locale strings, the test rows at tests/test_settings.lua:116,184-188 and the doc rows at docs/schema.md:33, docs/settings-panel.md:93 and docs/test-cases.md:65.",
+    "severity": "medium"
+   },
+   {
+    "id": "RM-1",
+    "title": "docs/settings-panel.md says the Combat Sequence filter chips are shown by default, but they are hidden by default",
+    "needed": true,
+    "reason": "Still true at HEAD. docs/settings-panel.md:538 reads \"while *Show the filter chips* is on, the default\", but defaults/Profile.lua:272 sets `drawer = { ..., chips = false }` and :274 sets `window = { chips = false, ... }`. The player doc gets a default wrong.",
+    "fix": "Change \"the default\" at docs/settings-panel.md:538 to say the chips are off by default and the eye shows them.",
+    "severity": "low"
+   },
+   {
+    "id": "S-4",
+    "title": "\"Show DPS HUD in combat\" overlaps with one of the \"Show the HUD\" choices",
+    "needed": false,
+    "reason": "The row works and does not lie. modules/Hud.lua:261 reads `general.hudInCombat` only under hud.show \"auto\", and its tooltip at settings/Hud.lua:158 says exactly that (\"Needs Show the HUD: On each fight's first hit\" and \"or for a race\"). No rule in the options-ui standard forbids two rows that overlap. Folding it into `hud.show` would cost a savedvariables migration and test churn (tests/test_settings.lua:94-101,113,171; tests/test_hud_page.lua:291-297; tests/test_hud_states.lua:500) for a small tidy-up. The owner also kept it out of scope in the 2026-12-09 settings rework (APPROVAL Q2).",
+    "fix": "None. Leave it until a future settings rework chooses to fold it in.",
+    "severity": "low"
+   },
+   {
+    "id": "SF-1",
+    "title": "The TOC's Retail interface (120105) is behind live Retail 12.1.7",
+    "needed": false,
+    "reason": "CombatTrail.toc:1 does read `## Interface: 120105, 16001`. Every sibling addon carries the same 120105 too (AbsorbTracker.toc:1, LootHistory.toc:1, DpsRace.toc:1, MultiMeters.toc:1 and others), so this is not a CombatTrail defect. It is the routine interface bump for the whole collection, which `/dev-copilot:wow-bump-interface` handles at release, and a CombatTrail-only fix would leave the addons out of step. The live build number cannot be checked from the repo.",
+    "fix": "None as a CombatTrail side fix. Run /dev-copilot:wow-bump-interface across the whole collection before the next release.",
+    "severity": "low"
+   },
+   {
+    "id": "SF-STD-1",
+    "title": "Five standard citations with no section number in the old superpowers plan and spec docs",
+    "needed": false,
+    "reason": "The citations do exist at HEAD: docs/superpowers/plans/2026-11-10-v0.2-recon.md:588,725,745, docs/superpowers/plans/2026-11-10-combat-trail-v0.1.0.md:410 and docs/superpowers/specs/2026-11-25-combat-sequence-design.md:293. But documentation-§3 names `docs/superpowers/` as an out-of-scope frozen store (WowAddonStandards standards/standards/documentation.md:403). documentation-§6 says frozen stores \"MUST NOT be swept\", and that \"neither the sweep nor a malformed-reference fix reaches inside a frozen store\" (documentation.md:708-723). Its own sweep command excludes `docs/superpowers/**` (documentation.md:733). Fixing these would break the standard.",
+    "fix": "None. Close the row as exempt under documentation-§6's frozen-store carve-out.",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "repo": "ConsumableMaster",
+  "items": [
+   {
+    "id": "RV130-1",
+    "title": "In combat, Force resync, Force rewrite macros, the priority reset and the global reset all print \"deferred until regen\", but nothing runs when combat ends",
+    "needed": true,
+    "reason": "Still true at HEAD a8947ff. settings/General.lua:72-75 inCombatNotice prints \"in combat — %s deferred until regen.\" for doForceResync (:96-98), doForceRewriteMacros (:103-105) and doResetAllPriorities (:126-127). Each one just returns and queues nothing. core/SlashCommands.lua:52 RESET_REPLY.combat prints the same promise after KCM.ResetAllToDefaults refuses (core/ConsumableMaster.lua:723 returns false,'combat'). No PLAYER_REGEN_ENABLED handler re-runs any of these acts (core/ConsumableMaster.lua:992 / OnRegenEnabled only flushes macro writes and bar work). The player is told the act will happen later, and it never does. docs/smoke-tests.md:120 and :126 even say \"nothing changes\" right after quoting the line.",
+    "fix": "Reword the combat line to \"in combat — <act> not run.\" (or \"refused\") in settings/General.lua:74 and core/SlashCommands.lua:52, and update the comment at core/ConsumableMaster.lua:695, tests/test_locale.lua:265, tests/test_slash.lua:327, tests/test_refuse_in_combat.lua:132 and smoke rows PANEL-11/PANEL-14 to match.",
+    "severity": "low"
+   },
+   {
+    "id": "SD-1",
+    "title": "Poison's test seam P._ResetState has no caller",
+    "needed": false,
+    "reason": "True at HEAD: modules/Poison.lua:337 defines it, and grep finds no caller in the addon, tests/ or docs/. But it is a one-line, underscore-prefixed test seam that resets three module-local values (:215). No player sees it, it costs a maintainer almost nothing to read, and no standard MUST covers it. public-api has no dead-export rule, and the dead-code MUSTs in compat/clients/options-ui-§12 are about other cases.",
+    "fix": "",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "repo": "DropWatcher",
+  "items": [
+   {
+    "id": "LG-SF-1",
+    "title": "Reset all settings (the panel button, General's Defaults and /dw resetall) doesn't refuse while a simulation is running",
+    "needed": false,
+    "reason": "Still true at HEAD: there is no NS.Sim:IsActive() check at settings/Schema.lua:377-382 (OnAccept calls RestoreAllDefaults), settings/Panel.lua:45-49 (showResetPopup) or settings/Slash.lua:244-249 (runResetAll). But the standard's simulator contract (WowAddonStandards standards/standards/preview-mode.md:59-70) lists the refusals and MUST NOTs and has no destructive-command refusal. The only source is the last sentence of the library's API doc (LibKa0s docs/api/Sim/version-8.3.13.6-docs.md:1108, H5), and the standard is canonical. No player sees harm: the reset is a real act the player confirms on their real profile, written by no simulated event (preview-mode.md:69), and saved history goes untouched because Purge routes to the session-only log during a session (settings/PageEditors.lua:91; modules/History.lua:633-644). The row itself says it needs its own ruling, which makes it an upstream library-versus-standard question, not a DropWatcher defect.",
+    "fix": "No DropWatcher change. If the owner wants the rule, raise it upstream: either add it to preview-mode's simulator MUSTs or drop the H5 sentence from the LibKa0s Sim doc.",
+    "severity": "low"
+   },
+   {
+    "id": "DW-SR-1",
+    "title": "The upgrade glow's per-knob tooltips don't end with 'Needs Main spec glow.' / 'Needs Off-spec glow.'",
+    "needed": false,
+    "reason": "Still true at HEAD: each knob passes the shared knob.tip unchanged for both columns (settings/SchemaRows.lua:591-634, emitted at 714-726), while the Style rows carry the tail (SchemaRows.lua:653-656). The rule is a SHOULD, not a MUST (options-ui.md:564), and no tooltip says anything false. Each knob already names its style dependency ('Pixel style only.' and so on, SchemaRows.lua:595-633). Its label names its column ('Main spec ...' / 'Off-spec ...'). It is grayed through knobOff while its glow is off (SchemaRows.lua:719). So the player-visible gain is marginal. The deferral in the settings-rework approval (S3 remainder) still holds.",
+    "fix": "Optional, if ever taken: append one of two new localized tails per column at SchemaRows.lua:720-725 (knob.tip .. ' ' .. NEEDS[key]) rather than splitting into twenty tooltips.",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "repo": "ItemSearch",
+  "items": [
+   {
+    "id": "IS-SD-1",
+    "title": "The Sold by ranking comment says LibKa0s has no vendor stock and points to docs/known-limitations.md, a file that does not exist",
+    "needed": true,
+    "reason": "Still true at HEAD. modules/ItemSearchModel.lua:917-920 says the stock tier 'waits on LibKa0s exposing ForeverDB's vendor stock, docs/known-limitations.md: the adapter gives no stock today'. But the vendored libs/LibKa0s/ForeverDB.lua:25,467-478,499-501 already returns `limited` and `stock` per vendor. docs/known-limitations.md does not exist (docs/ARCHITECTURE.md:213 lists it as Not applicable), and ARCHITECTURE.md's Known Limitations (161ff) has no vendor-stock line. A maintainer who trusts the comment would wait for a library change that has already shipped.",
+    "fix": "At minimum, rewrite the comment so it says vendorsOf (ItemSearchModel.lua:525-541) does not read ForeverDB's vendorInfo yet, and drop the dead file pointer. Adding the unlimited-before-limited tier stays the owner's call.",
+    "severity": "low"
+   },
+   {
+    "id": "IS-SD-2",
+    "title": "The reputation-discount comment in the price recorder points to docs/known-limitations.md, a file that does not exist",
+    "needed": true,
+    "reason": "Still true at HEAD. modules/ItemSearchPrices.lua:19-20 cites '(docs/known-limitations.md)'. That file is absent and listed as Not applicable at docs/ARCHITECTURE.md:213, and ARCHITECTURE.md's Known Limitations (161ff) has no line about reputation discounts on recorded prices. The pointer leads nowhere.",
+    "fix": "Add a one-line reputation-discount entry to ARCHITECTURE.md's Known Limitations and point the comment there, or drop the parenthetical.",
+    "severity": "low"
+   },
+   {
+    "id": "IS-SD-3",
+    "title": "Comments in the test mocks name Drop Watcher files and a Window.PlaceAbove function that do not exist in ItemSearch",
+    "needed": true,
+    "reason": "Still true at HEAD. tests/wow_mock_search.lua:211,311,329,373,448,558,568,695,782 name modules/ItemFacts.lua, core/CompatItem.lua, modules/Gear.lua, modules/Roster.lua, modules/Inspect.lua, modules/Session.lua, modules/WindowGroup.lua, core/CompatCollect.lua and tests/test_layers.lua. tests/wow_mock_collect.lua:3 names core/CompatCollect.lua again, and tests/test_row_tooltip.lua:260 names Window.PlaceAbove. git grep finds none of these files or that function outside these comments. The vendored kit records the same kind of stale path costing Drop Watcher months (tests/_kit/toc_paths.lua:8, audit DRW-12).",
+    "fix": "Change each comment to name the ItemSearch reader of that surface (often LibKa0s-Verdict-1.0 or the addon's own Compat module), or remove the dead path.",
+    "severity": "low"
+   },
+   {
+    "id": "IS-SD-4",
+    "title": "The README Screenshots section is a placeholder until the first CurseForge upload",
+    "needed": false,
+    "reason": "The placeholder is still at README.md:23-25, but the addon is not published yet: ItemSearch.toc:15 reads '# X-Curse-Project-ID: not published on CurseForge yet'. documentation-§1 item 4 (standards/standards/documentation.md:73) is a SHOULD until the addon is published and a MUST only after, so no MUST is broken at HEAD. The placeholder text is also accurate about when screenshots will arrive, and the screenshots need in-game capture, which no code change can supply.",
+    "fix": "No change now. The owner captures screenshots as a pre-publish step, and it becomes a MUST at the first CurseForge upload.",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "repo": "KickCD",
+  "items": [
+   {
+    "id": "RV130-1",
+    "title": "Turning off Enable cast bar or Show label leaves every dependent row looking live, and no tooltip says it needs the parent row",
+    "needed": true,
+    "reason": "Still true at HEAD. settings/Castbar.lua:103-111 (Enable cast bar) and settings/Label.lua:98-102 (Show label) gate every row after them: the gate is at modules/Castbar.lua:255. Yet `grep -rn disabledIf` over settings/ finds nothing, so those rows never gray out, and no tooltip carries the options-ui-§21 'Needs <label>.' tail. Two examples are Castbar.lua:121 and :248, and the second sits on the Size and position tab, so it also needs the location suffix. options-ui.md:564 asks for this tail (a SHOULD). A player who switches the bar off and then edits Orientation sees nothing change and gets no explanation.",
+    "fix": "In one pass, give every dependent row on Units > Cast bar and the Text label Font block a localized 'Needs Enable cast bar.' / 'Needs Show label.' tail, with ' (<Page> > <Tab>)' when the row is on another tab. Hand-written rows get it in their tooltip text. Composed groups get it through `needs` (LibKa0s v1.130.0), never through `tooltips`.",
+    "severity": "low"
+   },
+   {
+    "id": "KC-SD-1",
+    "title": "docs/midnight-quirks.md lost two KickCD-only sections in commit 534191f, yet the vendored catalog still names one of them as its source",
+    "needed": true,
+    "reason": "Confirmed at HEAD. In `git show 534191f^:docs/midnight-quirks.md`, line 362 holds '## Empowered casts' (EMPOWER routes, NS.SafeRegisterUnitEvent, CAST-14) and line 300 holds '### Probe results: in combat, EVERY DurationObject getter is secret' (the measured table, the zeroed-object trap, the KickCD#9 rationale). Neither exists in the current headings, which go from docs/midnight-quirks.md:327 to :420, and grep finds neither anywhere in docs/. Meanwhile docs/midnight-quirks.md:204 still cites 'KickCD docs/midnight-quirks.md, empowered casts' as its source, so that citation now points at nothing. The lost probe section is hard-won knowledge a future maintainer would have to measure again.",
+    "fix": "Use /dev-copilot:wow-revendor-standards (or a manual edit outside the vendored block) to restore both sections from 534191f^ into the KickCD-specific quirks part of docs/midnight-quirks.md.",
+    "severity": "low"
+   },
+   {
+    "id": "KC-G48-1",
+    "title": "One sentence in the standard's preview-mode section reads as unconditional, so an audit could flag KickCD's correct stop-on-unlock as a deviation",
+    "needed": true,
+    "reason": "Still unscoped at standard v2.129.0. standards/standards/preview-mode.md:61 says 'Unlocking or re-locking during a session neither stops it nor restarts it', and only then offers the MAY-refuse-while-unlocked branch. That branch does not say what a refusing host does when the display is unlocked mid-session. KickCD takes that branch (modules/Sim.lua:149-152) and stops the session on a Lock frame unlock (modules/IconGrid.lua:855-864), which is the only consistent behavior for a refusing host. Read alone, the sentence would grade that stop as a deviation and cost an audit cycle. Commit f754dd1 (G-48) wrote this text and did not scope it.",
+    "fix": "In WowAddonStandards preview-mode.md:61, scope the sentence to a host that lets a session run while the display is unlocked. Add that a host taking the refuse branch stops the session (or refuses the unlock) when the display is unlocked mid-session. Bump the version and changelog as usual. KickCD itself needs no change.",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "repo": "LootHistory",
+  "items": [
+   {
+    "id": "RV130-SF-1",
+    "title": "LootHistory's sample toasts show no TEST or SIM tag in their own text, and the per-feed Test feed button pushes samples with no marker at all",
+    "needed": true,
+    "reason": "This is still true at master HEAD. The only marker is the feed-level strip: stripFor answers nil unless test mode or a sim is on (modules/ToastFeed.lua:202-207), and SyncStrips applies it (ToastFeed.lua:210-214). No toast module draws a TEST or SIM word (git grep finds none in modules/Toast*.lua). Toasts.Test pushes TS.Copy samples even while the feed is off and test mode is off (ToastFeed.lua:281-309, ToastSample.lua:147-151), and the Test feed button calls it (settings/PanelToasts.lua:162-163), so those toasts show with no marker. This breaks preview-mode's v2.129.0 MUST, which has no grace clause: a toast carries the tag in its own text and a stack carries no strip (standards/standards/preview-mode.md:37). The addon already vendors LibKa0s v1.130.0 (CLAUDE.md:60), so nothing is blocked.",
+    "fix": "Have the toast build draw the localized TEST tag (SIM while a sim runs) in the title line of every sample payload, including Test-act copies, then drop the feed strip that the rule says a stack does not carry. Confirm the look in game.",
+    "severity": "medium"
+   },
+   {
+    "id": "RM-1",
+    "title": "docs/slash-dispatch.md's sim-verb scenario list leaves out `craft`, so the doc gives players an incomplete `/lh sim start` list",
+    "needed": true,
+    "reason": "Still true at HEAD: docs/slash-dispatch.md:97 lists `loot`, `key`, `vendor`, `ah`, `bank`, `social`. modules/SimScenario.lua:498 registers seven scenarios including `craft`, and the README already names it, so the slash reference contradicts the code.",
+    "fix": "Add `craft` to the list at docs/slash-dispatch.md:97, and note that `key` is not offered on WoW Forever (SimScenario.lua:496-499).",
+    "severity": "low"
+   },
+   {
+    "id": "SD-3",
+    "title": "docs/combat-path-sweep.md says in the present tense that the addon has no OnUpdate handler, and the same page counts two",
+    "needed": true,
+    "reason": "Still true at HEAD: docs/combat-path-sweep.md:17 says the addon 'owns **no `OnUpdate` handler**'. The same page's sweep says 'OnUpdate handlers: two' (line 39) and tables the FarmPanel one (line 211). The page is a live docs/ page kept as the event census, not a frozen bundle, so a maintainer who reads it gets a false claim. The banner at lines 3-8 does not withdraw the criterion (a) sentence.",
+    "fix": "Put the criterion (a) section at docs/combat-path-sweep.md:15-27 in the past tense ('when the exemption stood, the addon owned...'), or cut it.",
+    "severity": "low"
+   },
+   {
+    "id": "SD-4",
+    "title": "The dead export NS.HasWidgets keeps a doc comment whose reason for existing is no longer true",
+    "needed": true,
+    "reason": "At HEAD, core/WidgetsSetup.lua:170-172 defines NS.HasWidgets and git grep finds no caller anywhere (only the docs and frozen complexity.txt files mention it). Its comment at WidgetsSetup.lua:165-166 says modules/Export.lua's window carries a global name, but modules/Export.lua:395-399 now gets a lazy handle from NS.ExportWindow and builds no named frame. The comment misleads anyone reading the code. module-map.md (lines 151, 331, 618) admits there is no caller but repeats the old reason. No standard MUST forbids dead exports in general; options-ui.md:328 covers only the geometry-hook case. That leaves this low severity, but the fix is a cheap deletion with no runtime risk.",
+    "fix": "Delete NS.HasWidgets and its comment from core/WidgetsSetup.lua:160-172, and drop its three mentions in docs/module-map.md (lines 151, 331, 618).",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "repo": "MultiMeters",
+  "items": [
+   {
+    "id": "MM-RM-2",
+    "title": "The README Version History row for 1.2.0 shows `/mm profile <name>`. CurseForge strips the `<name>`, so players there read a command with no argument.",
+    "needed": true,
+    "reason": "Still true at HEAD: README.md:102 has `/mm profile <name>`. documentation.md:32-37 says angle-bracket placeholders MUST NOT appear in shipped README content, even inside backticks, and it makes no exception for released rows. Keeping released rows untouched was a rule of the repair brief, not of the standard. On CurseForge the row currently reads '`/mm profile` switches to one'.",
+    "fix": "Change `/mm profile <name>` to `/mm profile name` in the 1.2.0 row at README.md:102 and leave the rest of the row as it is.",
+    "severity": "low"
+   },
+   {
+    "id": "MM-SD-1",
+    "title": "The TOC comment says the simulator has four scenarios. It has five.",
+    "needed": true,
+    "reason": "Still true at HEAD: MultiMeters.toc:189 says \"The simulator's four scenarios\". modules/SimScenario.lua:2 says \"the simulator's five scenarios\", and README.md:101 says \"Five scenarios\". The comment is wrong on a load-order note a maintainer reads. The fix is one word and carries no risk.",
+    "fix": "Change \"four\" to \"five\" in the comment at MultiMeters.toc:189.",
+    "severity": "low"
+   },
+   {
+    "id": "MM-RV130-1",
+    "title": "Every row on Header > Title bar, Text and Controls does nothing while Show title bar is off, and no tooltip says so.",
+    "needed": true,
+    "reason": "Still true at HEAD. `window.header.show` (settings/Schema.lua:498) is the only reference to that path in settings/: no row carries 'Needs Show title bar' or `disabledIf`, and the composed font block has no `needs` (settings/Schema_Compose.lua:829). Examples are the Title bar height desc (Schema.lua:507) and the background rows (Schema.lua:515-526). options-ui.md:564 makes this tail a SHOULD and since v2.129.0 gives composed rows the `needs` field. A player who changes these rows sees nothing happen and gets no explanation. This is low priority: the owner deferred it to one wording pass over the Header page, and that deferral is reasonable.",
+    "fix": "In one Header-page wording pass, add ' Needs Show title bar (Header > Title bar).' to the hand-written rows' desc strings, pass `needs` to the composed FontGroup at Schema_Compose.lua:829, and add tests and a smoke row.",
+    "severity": "low"
+   },
+   {
+    "id": "MM-RM-1",
+    "title": "The Show rows under Header > Controls are listed in a different order from the buttons on the title bar.",
+    "needed": false,
+    "reason": "True at HEAD: in the panel the settings row comes before lock and minimize (settings/Schema.lua:634-648), while on the strip settings sits beside close (modules/HeaderControls.lua:170-174). No standard rule requires the panel order to follow the strip order. standalone-windows.md:41 governs only the order of the strip itself, and that order is correct. The rows are labeled clearly, so nothing a player sees is wrong, and the fix is a panel-order change that needs test updates. The cost is larger than the benefit.",
+    "fix": "",
+    "severity": "low"
+   },
+   {
+    "id": "MM-G27-1",
+    "title": "The General page's Defaults and Reset all settings unlock every window.",
+    "needed": false,
+    "reason": "This was decided on purpose and is documented. The deviation row at docs/ARCHITECTURE.md:428 states it, the Defaults tooltip at settings/General.lua:212 says 'This unlocks every window', and tests/test_options_tabs.lua:555-560 asserts both tooltips. The only exemption in applyDefault is the minimap row (settings/OptionsSetup.lua:170-173), which is what was intended. Nothing is wrong at HEAD. The finding reopens only if the owner's preference changes.",
+    "fix": "",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "repo": "OutfitterReborn",
+  "items": [
+   {
+    "id": "TS-SF-2",
+    "title": "The outfit bar crops every icon 8% per edge, so a glyph icon might lose its edges",
+    "needed": false,
+    "reason": "The crop is still there at HEAD (modules/Bar_Buttons.lua:283 `SetTexCoord(0.08, 0.92, 0.08, 0.92)`), while the window draws a glyph whole (modules/Window_Rows.lua:309-311, 407-409). But nobody has confirmed the visible damage. Smoke row TSM-OR-5, which asks exactly whether the bar crops the glyph's edges, is owner-marked pass on 2026-12-10 (docs/smoke-tests.md:897 on feat/2026-12-10-side-findings). With no player-visible defect on record, the extra icon-type branch costs more than it would buy.",
+    "fix": "",
+    "severity": "low"
+   },
+   {
+    "id": "TS-SF-3",
+    "title": "The bar's and the window's test-mode strips word the same mode differently",
+    "needed": false,
+    "reason": "The two strings do still differ at HEAD: the bar uses locales/enUS_Window.lua:60 (modules/Bar_Chrome.lua:238) and the window uses locales/enUS_Window.lua:154 (modules/Window.lua:141). Both are true, both name test mode, and both meet preview-mode's marker MUST (standards/standards/preview-mode.md:15). The standard does not ask for identical wording across displays, so this is a cosmetic nit that changes no behavior.",
+    "fix": "",
+    "severity": "nit"
+   },
+   {
+    "id": "SD-SF-1",
+    "title": "Open Forever probe P25 has no `-- PROBE P25` marker at its code site, contrary to what the addon's own docs claim",
+    "needed": true,
+    "reason": "Still true at HEAD. `rimTextures` (modules/QuickSlots.lua:566) has no PROBE comment, while P14, P17 and P27 are marked at their sites (modules/ItemStats.lua:58, defaults/TriggerData.lua:118, modules/Dock.lua:318). That makes two docs claim something false: docs/forever-probes.md:8 (\"marked `-- PROBE Pn` at its site\") and docs/ARCHITECTURE.md:275 (\"`-- PROBE Pn` at each site\"). The standard itself does not require the marker, but the fix is one comment line with no risk.",
+    "fix": "Add a `-- PROBE P25: whether the flyout's bgN pieces and NavigationFrame.BottomBackground take win.border on Forever` comment above `rimTextures` at modules/QuickSlots.lua:566.",
+    "severity": "nit"
+   }
+  ]
+ },
+ {
+  "repo": "PanelMaster",
+  "items": [
+   {
+    "id": "S-1",
+    "title": "The test kit's mocks define no geterrorhandler, so library error reports are silent in the headless gate",
+    "needed": false,
+    "reason": "This is still true at HEAD. No file under tests/ assigns geterrorhandler, and library reporters such as libs/LibKa0s/OptionsFlow.lua:134 and SkinPaint.lua:210's callers return quietly when it is missing. But the fix belongs to the LibKa0s kit, and PanelMaster vendors tests/_kit/ whole and cannot edit it. The only report the probe caught is a test-mock gap (a mock widget with no color setter), not a product bug. In game, the real error handler still shows these reports. No standard MUST asks for it, and it is already listed as an upstream library item in OWNER_CHECKS.md:170.",
+    "fix": "None in PanelMaster. If the owner wants it, it is a LibKa0s kit revision (a recording geterrorhandler in mock_base.lua with a per-case opt-out), tracked upstream rather than here.",
+    "severity": "low"
+   },
+   {
+    "id": "S-2",
+    "title": "The Lock frame tooltip tells PanelMaster players the unlocked view shows placeholder content, but it shows their own panels",
+    "needed": true,
+    "reason": "This is still true at HEAD, and also upstream at LibKa0s 9754063. libs/LibKa0s/OptionsComposeMaster.lua:49 hardcodes 'the display shows placeholder content'. PanelMaster passes lockIsPreview = true at settings/Schema.lua:727, and its unlocked view draws the player's own panels with edit chrome. The standard is out of step with itself: options-ui.md:425 and preview-mode.md:12 were widened in v2.129.0 to cover player-authored content, but options-ui.md:435 still requires the old sentence 'quoted exactly'. So the tooltip a player sees is wrong, and smoke PANEL-38 (docs/smoke-tests.md:739) repeats it.",
+    "fix": "At the next standard and library release, reword the sentence quoted at options-ui-§15 (options-ui.md:435) and LOCK_PREVIEW_TIP to cover both cases (for example 'shows its preview content'), then update PANEL-38 when it is re-vendored. PanelMaster itself needs no code change.",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "repo": "PartyFrameEnhanced",
+  "items": [
+   {
+    "id": "S-1",
+    "title": "Composed rows on Cast Bars, Target Frames and Pet Frames have no 'Needs Enable ...' tail for the page-wide Enable switch",
+    "needed": false,
+    "reason": "Still true at HEAD (settings/ElementRows.lua:106-115 passes no `needs`; settings/CastBars.lua:34-37 is the page's leading Enable switch), but options-ui-§21 Dependent rows (options-ui.md:564) is a SHOULD and does not cover a page-wide switch. options-ui-§7 U-05b (options-ui.md:177) and options-ui-§13 (options-ui.md:376) already treat that switch as the unheaded master switch governing the whole tab. PFE already tails every real sub-feature parent (CastBars.lua:76, PetFrames.lua:60-68, TargetFrames.lua:55-57, General.lua:253), so its wording is consistent. Tailing every element row would add noise players get nothing from. If anything is owed, it is a one-line standard clarification, not an addon fix.",
+    "fix": "None in PartyFrameEnhanced. If wanted, add one sentence to options-ui-§21 at the next standard refresh saying a tab's leading master switch is not a parent that needs a tail.",
+    "severity": "low"
+   },
+   {
+    "id": "S-2",
+    "title": "modules/TargetFrames.lua resolves LibKa0s-Sim-1.0 directly instead of through a setup file",
+    "needed": false,
+    "reason": "Still true at HEAD (modules/TargetFrames.lua:110-114). library-stack.md:152 describes how an addon wires a module it adopts. This is a nil-guarded, data-only read of `Sim.Sample()[1]` for one preview target, which preview-mode Sample characters requires, and it falls back to an NPC placeholder. docs/ARCHITECTURE.md:34-36 already documents the read as it stands. Adding a setup seam changes nothing a player sees and saves a maintainer no time.",
+    "fix": "None. Keep the documented read as is.",
+    "severity": "low"
+   },
+   {
+    "id": "S-3",
+    "title": "The README's released 1.2.0 row shows players '`/pfe profile` switches to one' on CurseForge, because CurseForge strips the `<name>` placeholder",
+    "needed": true,
+    "reason": "Still true at HEAD: README.md:140 (1.2.0 row) contains `/pfe profile <name>`. documentation-§1 (documentation.md:32-37) is an unqualified MUST that applies to all shipped README content, with no exemption for released Version History rows. The only limit on editing rows (documentation.md:96) is about adding `- ` prefixes. On CurseForge the line reads as if the bare verb switches profiles, which tells players something false.",
+    "fix": "In the README.md 1.2.0 row, change `/pfe profile <name>` to `/pfe profile name` and leave the rest of the row alone.",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "repo": "PremadeGroupsFilterExtension",
+  "items": [
+   {
+    "id": "PGFE-RM-1",
+    "title": "The Clear button's tooltip says the dungeon checkboxes stay as they are, but Clear puts them back the way they were before Apply",
+    "needed": true,
+    "reason": "Still true at master 3a8daf3. locales/enUS.lua:192 still says \"Your own text and the dungeon checkboxes stay as they are.\" But Apply.Clear passes char.dungeonSnapshot to Bridge.SetDungeons and then clears it (modules/Apply.lua:102-112, snapshot taken at :82), and the Clear button shows this string outside test mode (modules/PanelRows.lua:790). So the tooltip tells the player the opposite of what the button does, and it contradicts README.md:87 and the Unreleased row at README.md:140.",
+    "fix": "Reword L.CLEAR_TOOLTIP at locales/enUS.lua:192 so it says Clear removes this addon's block, leaves your own text alone, and puts the dungeon checkboxes back as they were before Apply.",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "repo": "PrettyChat",
+  "items": [
+   {
+    "id": "S-1",
+    "title": "On CurseForge, the README's 1.7.0 Version History row reads \"`/pc profile` switches to one\" because the site strips the `<name>` placeholder.",
+    "needed": true,
+    "reason": "Still true at PrettyChat master HEAD 115d9f5: README.md:92 contains `/pc profile <name>`, and it is the only angle-bracket placeholder in the README (the rest are `<br>`). The rule at WowAddonStandards standards/standards/documentation.md:32-37 is a MUST NOT for shipped README content, with no exemption for older Version History rows. The only exemption is for files outside the README. The \"no rewording\" clause at documentation.md:96 covers only adding `- ` prefixes, so it does not cover this row. Players reading the CurseForge page get a command line with its argument missing.",
+    "fix": "In README.md:92, change `/pc profile <name>` to `/pc profile name` and change nothing else in the row.",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "repo": "QuickComms",
+  "items": [
+   {
+    "id": "RV130-1",
+    "title": "Most QuickComms settings rows that depend on another row lack the 'Needs <label>.' tooltip tail that options-ui-§21 recommends",
+    "needed": false,
+    "reason": "Still true at HEAD (10cfa15): the only tail in settings/ is SchemaMembers.lua:299 (Inherit when conditions), while Pointer size/offset/color (SchemaMembers.lua:778-790, pointerOff), Dot border color (:844-852, borderOff), Background padding (:858-860, backOff) and the icon border rows (SchemaIcons.lua:161-163) are gated by disabledIf with no tail. The rule is a SHOULD and wording only (WowAddonStandards standards/standards/options-ui.md:564), not a MUST. The rows already gray out beside their parent switch, so the player can see the dependency and no tooltip says anything false. The owner already declined it as 'not now' at the v1.130.0 re-vendor (docs/revendor/2026-12-09-v1.130.0/03_DECISIONS.md) in favor of one later sweep, and a partial fix here would bring back the half-composed, half-hand mismatch that decline was meant to avoid.",
+    "fix": "None in this run; leave it to the owner's planned single sweep (composer `needs` for the composed rows plus hand tails for the rest, each naming the exact parent label and location).",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "repo": "RangeMaster",
+  "items": [
+   {
+    "id": "S-1",
+    "title": "Pressing Defaults on the General page also clears the skin picker's 'seen' flag, so the first-run skin picker comes back at the next login or profile change",
+    "needed": true,
+    "reason": "Still true at HEAD. `skin.pickerSeen` is a row on page `general` (settings/General.lua:167-170). The General Defaults click calls `H.RestoreDefaults(\"general\", ctx)` (settings/General.lua:213-214), which writes every row on the page (libs/LibKa0s/Options.lua:946-950). The only exemption is the minimap row: `resetExempt = { [MINIMAP_PATH] = true }` (settings/Schema.lua:402). After the reset, core/SkinSetup.lua:194 sees the flag false and shows the picker again. Players see this, and a page reset should not clear a first-run memory flag.",
+    "fix": "Add `skin.pickerSeen` to `resetExempt` in settings/Schema.lua:402, which vetoes it only inside a sweep bracket (libs/LibKa0s/Schema.lua:652-658), and add a test in tests/test_skin_picker.lua that pins it.",
+    "severity": "low"
+   },
+   {
+    "id": "GT-1",
+    "title": "The simulator still refuses to start in an instance or a group, though the standard would let RangeMaster drop those two refusals",
+    "needed": false,
+    "reason": "The waiver in preview-mode G-03 is permissive (MAY), not a requirement. The refusals at modules/Sim.lua:174-175 behave correctly and match the rest of the collection. No range module outside Sim reads group or instance state (a grep for IsInGroup/IsInInstance in modules/ finds only Sim). Taking the waiver is an owner choice that brings no fix, and it would cost a named comment plus a spec line. Nothing the player sees is wrong.",
+    "fix": "",
+    "severity": "low"
+   },
+   {
+    "id": "RV130-1",
+    "title": "On Containers > Display, rows under a Show switch lack the 'Needs <label>.' tooltip tail; only 'Number and text on one line' has it",
+    "needed": false,
+    "reason": "Still true at HEAD. Only settings/Containers_Display.lua:223 carries a 'Needs ...' tail, and the Format, Shape, Size and font rows at :215-217, :305-310 and :197-210 have none. But options-ui-§21 'Dependent rows' is a SHOULD (standards/standards/options-ui.md:564). Every parent is the solo `Show ...` row at the top of the same tab (:213-214, :226-228, :178-180), so no tooltip lies and the cause is on screen. The full composed-plus-hand-built sweep, with localized labels, was knowingly deferred at the v1.130.0 re-vendor (B7). The cost is higher than the small benefit.",
+    "fix": "",
+    "severity": "low"
+   },
+   {
+    "id": "RD-1",
+    "title": "The README Screenshots section is a placeholder line, not captioned in-game images",
+    "needed": false,
+    "reason": "Still true: README.md:23-25 reads 'Screenshots arrive with the first release.' But documentation-§1 item 4 makes `## Screenshots` a SHOULD that becomes a MUST only once the addon is published (standards/standards/documentation.md:73). RangeMaster has no git tags and has never been released, so no MUST is broken yet. The captures need the owner in-game, so this is a pre-release owner task rather than a defect to fix now.",
+    "fix": "",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "repo": "CharacterLedger",
+  "items": [
+   {
+    "id": "SR-SF-4",
+    "title": "Rows tab labels (and window block headers) join two subjects with '&' ('Base & Combat', 'Spell & Regen', 'Defense & Resists'), which options-ui-§21 forbids",
+    "needed": true,
+    "reason": "Still true at HEAD. modules/Blocks.lua:52-57 sets the short names with '&', and settings/Rows.lua:76 (Rows.TabKey returns NS.BlockDefs[id].short; used as the tab group at Rows.lua:96 and :164) turns them into settings tab labels. options-ui-§21 'Two subjects (MUST)' (WowAddonStandards standards/standards/options-ui.md:558) says to join with 'and', never '&'. Players see it, and it breaks a MUST.",
+    "fix": "Change the three short names and their stats-title strings to 'and' in modules/Blocks.lua:52-57 and the matching locales/enUS.lua keys. Because Rows.TabKey keys tabs on the short name, also check that no saved path or test uses the old string, and file the state:triaged issue if the fix is deferred.",
+    "severity": "low"
+   },
+   {
+    "id": "RM-SF-1",
+    "title": "docs/scope.md and the settings/Trainers.lua header still describe an 'unverified' trainer mark that the owner ruled out on 2026-11-25",
+    "needed": true,
+    "reason": "docs/scope.md:38-39 still says a trainer no offline source confirms 'stays marked unverified', and settings/Trainers.lua:3 names 'the unverified-data mark' on that page. No such row or mark exists: grep finds 'verif' in settings/Trainers.lua only at line 3. Both now misdescribe the addon. modules/Waypoints.lua:61-63 already states the ruling correctly, so that part of the row is not needed.",
+    "fix": "Rewrite the trainer clause at docs/scope.md:38-39 to say no trainer is shown as unverified (the provenance stays in the data for the probe), and delete 'the unverified-data mark' from the comment at settings/Trainers.lua:3. Comment and doc only, and leave Waypoints.lua alone.",
+    "severity": "low"
+   },
+   {
+    "id": "AT-SF-1",
+    "title": "The simulator scenario list does not say why E4 (weapon-gap toast), E8 (skill trained) and E12 (statistic change) have no step",
+    "needed": true,
+    "reason": "The doc comment on H.Timeline and the step list at modules/Simulator.lua:231-249 have no level, train or statistic step, and give no reason. The reason is recorded only in the frozen docs/test-sim/2026-12-09/04_PLAN.md:28 (D3) and 02_COVERAGE.md:113/115/119. preview-mode 'Kept current at every release', Coverage (preview-mode.md:109), requires each such feature to be in a step or the scenario list to say why not. The addon is unreleased (TOC 0.1.0, not on CurseForge), so all three features fall in the first release's re-look. The non-release ANALYSIS.md:115 answer 'Deferred' does not discharge the release run's MUST.",
+    "fix": "Add a short comment in H.Timeline's doc block at modules/Simulator.lua:231 naming E4, E8 and E12 and the cost reason for each. File a state:triaged issue so the release ANALYSIS 'Deferred' answer can cite it.",
+    "severity": "low"
+   },
+   {
+    "id": "RM-SF-2",
+    "title": "The README has no ## Screenshots section and the repo has no screenshots, ahead of the first CurseForge release",
+    "needed": true,
+    "reason": "README.md headings (lines 22-91) go Usage, How the bars work, FAQ, Troubleshooting, ... with no ## Screenshots, and media/ holds only logos/. documentation-§1 item 4 (documentation.md:73) makes it a SHOULD now and a MUST once published. The TOC (line 15) shows the addon is not published yet, but commit 916ea99 prepared the README for the first CurseForge release, so the MUST takes effect at that release. Only the owner can capture the images in game.",
+    "fix": "Before the first CurseForge upload, the owner captures captioned screenshots (the windows, a tooltip, the trainer window and arrow, the Journal, the settings pages) and adds a ## Screenshots section after the description in README.md.",
+    "severity": "medium"
+   }
+  ]
+ },
+ {
+  "repo": "TradeCraft",
+  "items": [
+   {
+    "id": "S-2",
+    "title": "The Mats bar's backdrop and border color swatches have no Use class color companion",
+    "needed": true,
+    "severity": "medium",
+    "reason": "Still true at HEAD: settings/PageMatsBar.lua:172-174 (bar.backdropColor) and :186-188 (bar.borderColor) are each followed only by Use the skin's color, and no ClassColor or classColorSource exists under settings/. options-ui-§17 is a MUST, and bar chrome is player-scoped, not a palette swatch, so its one exemption does not apply. The only register row, docs/ARCHITECTURE.md:252, names options-ui-§16 (not composing O.BorderGroup), so it does not ratify skipping the §17 companion. The vendored library already ships lib.FollowColor (libs/LibKa0s/Core.lua:520), and the startsLine layout (PageMatsBar.lua:164-167) leaves the cell free.",
+    "fix": "Add bar.backdropColorClassColor and bar.borderColorClassColor (bool, default false, classColorSource = \"player\"), placed right of each swatch and resolved through FollowColor (class, then skin, then swatch), with tooltip, test, docs and smoke updates. Otherwise the owner ratifies a Documented deviations row against options-ui-§17."
+   },
+   {
+    "id": "G-31-follow-up",
+    "title": "Three feature pages name their only tab General, though it holds no switch, identity or acts, and three docs cite options-ui-§13 for a rule it no longer states",
+    "needed": true,
+    "severity": "low",
+    "reason": "settings/Pages.lua:36 (Recipe list), :58 (Recipe tree) and :126-127 (Shopping and tracker) all use group = GENERAL (:33). None of these tabs leads with a page switch: the rows are pips, filter and counts; tree.open, Window and Sources; autoOpen and the tracker toast. options-ui-§13 at v2.129.0 says a first tab holding none of the basics 'is named for what it does hold'. Separately, Pages.lua:12, docs/settings-panel.md:20 and docs/common-tasks.md:9 each cite options-ui-§13 as requiring General on every first tab. That is now untrue and will mislead the next maintainer and the next audit. No deviation row exists.",
+    "fix": "The owner chooses one: rename the three tabs for what they hold (with tests, settings-panel.md, smoke WAY-3 and the README Unreleased line 'every page opens on a General tab' following), or add a Documented deviations row against options-ui-§13. Either way, correct the three stale citations."
+   },
+   {
+    "id": "SD-1",
+    "title": "Four exported functions have no callers, and one carries a comment and a module-map entry describing marks that no longer exist",
+    "needed": true,
+    "severity": "low",
+    "reason": "A grep of every .lua outside libs/ finds only the definitions: Compat.OnSpellLoad (core/Compat.lua:805), NS.SkinPanelIgnored (core/SkinSetup.lua:173), TC.SetMarkEnabled (modules/TreeChrome.lua:179) and Chrome:SetActionsShown (modules/TreeChrome.lua:399). The comment at TreeChrome.lua:174-175 names 'the back, forward and swap marks', which are retired, and docs/module-map.md:46 documents SetMarkEnabled as live API. Deletion carries no risk because nothing calls them, and it removes a misleading surface. The standard does not mandate it, so the value is in maintainer time.",
+    "fix": "Delete the four functions and their doc mentions (module-map.md:18 and :46, compat-layer.md:83, forever-probes.md:125), keeping Compat.ItemUseText, which tests still reach, then rerun luacheck and the harness."
+   },
+   {
+    "id": "S-3",
+    "title": "The Mats bar's When the bar shows values do not match General visibility's",
+    "needed": false,
+    "severity": "low",
+    "reason": "Still true at settings/PageMatsBar.lua:220-223. However, the options-ui-§21 shared family names bullet is a SHOULD, not a MUST. The overlap is disclosed in the row's own tooltip (PageMatsBar.lua:224) and in docs/known-limitations.md:26-30, as waiting on an owner ruling, so no doc or tooltip lies. Aligning the values changes stored values (a savedvariables migration, with On hover turning into a Fade unless hovered toggle), which costs more than a consistency gain the player cannot see.",
+    "fix": ""
+   },
+   {
+    "id": "S-6",
+    "title": "The Never show editor stays live when Bar shows is set to Only my Always show list",
+    "needed": false,
+    "severity": "low",
+    "reason": "True at HEAD (settings/PageMatsBarItems.lua:77-79, :147-157, :302 renders neverList unconditionally). The standard does not ask for this: options-ui-§22 covers schema rows, not a host-drawn editor. Nothing lies either, because the bar.mode choice label itself reads 'Every mat I hold, minus Never show' and its tooltip says Never show applies only to that mode (:78-79). An edit made while unused is kept and applies when the mode flips back, so leaving the editor live loses no data. Hiding it needs an Items-tab re-render on bar.mode, which costs more than it gains.",
+    "fix": ""
+   },
+   {
+    "id": "TS-side-1",
+    "title": "The tracker's and the waypoint arrow's test strips have no end-test-mode mark",
+    "needed": false,
+    "severity": "low",
+    "reason": "True at HEAD: modules/Tracker.lua:316-319 passes no onEnd, while modules/MatsBar.lua:427 and modules/TreeChrome.lua:244 do. The standard does not require one: preview-mode asks for an onEnd only on a non-test-mode preview flavor's strip, and onEnd is optional in libs/LibKa0s/Widgets.lua:501-528. Test mode still ends from the other strips, the slash command, settings and combat. This is a minor consistency polish, not a defect.",
+    "fix": ""
+   },
+   {
+    "id": "RM-1",
+    "title": "The README has only a placeholder for screenshots, and an Unreleased Version History row",
+    "needed": false,
+    "severity": "low",
+    "reason": "README.md:21-23 holds the placeholder. The addon is not published: the TOC has 'X-Curse-Project-ID: not published on CurseForge yet', and the latest tag is v0.2.0. documentation-§1 makes screenshots a SHOULD before publishing, so nothing is broken yet, and the work needs the owner's own in-game captures, which no code change can supply. The Unreleased row at README.md:155 is the normal pre-release state, which /dev-copilot:bump-version turns into the real version at release. This belongs on the release checklist, not in this run.",
+    "fix": ""
+   }
+  ]
+ },
+ {
+  "repo": "WhatGroup",
+  "items": [
+   {
+    "id": "TS-SF-1",
+    "title": "Long popup values (group title, instance path) run past the popup's right edge at narrow widths instead of truncating",
+    "needed": true,
+    "reason": "Still true at HEAD. modules/FrameLayout.lua:224-227 builds each value FontString with one TOPLEFT anchor and no SetWidth, right anchor or SetWordWrap, so it grows to fit its text on one line. Nothing clips it (no SetClipsChildren in modules/ or core/). The body is the frame width minus 28 (FrameLayout.lua:210-211) minus 78 for the label column, so about 214px at the 320 minimum that settings/Schema.lua:318 allows. That is about 314px at the default 420 (defaults/Profile.lua:39). A player-typed LFG title or an instance path like the sample's 'Dungeons > Mythic+ > Windrunner Spire' (core/TestPreview.lua:84) can overflow it. Not in GAPS.md, and TS-3 stays blocked until this is ruled on.",
+    "fix": "In MakeLabel, also anchor each value's RIGHT to the content frame's RIGHT and call SetWordWrap(false) so the value truncates with an ellipsis; check at /wg set frame.width 320, then unblock TS-3.",
+    "severity": "low"
+   },
+   {
+    "id": "RV130-SF-1",
+    "title": "Reset all settings re-offers the skin picker, then the session sweep immediately ends its test-mode preview ('Test mode on' then 'Test mode off')",
+    "needed": true,
+    "reason": "Still true at HEAD, and the code confirms the whole chain. settings/Schema.lua:717 calls db:ResetProfile(). The reset handler reaches core/WhatGroup.lua:280, NS.MaybeShowSkinPicker, because pickerSeen is false again. The picker's open enters the preview when the popup is hidden and test mode is off (libs/LibKa0s/OptionsSkinPicker.lua:842, through core/SkinSetup.lua:263-269 previewEnter). Then the sessionOnly sweep at Schema.lua:737-740 writes the state.testMode row's default false (the row's default is asserted in tests/test_testmode.lua:511), which turns test mode off. The player sees two contradictory chat lines and a picker with no preview, every time they use Reset all settings. Not a duplicate of any GAPS.md item.",
+    "fix": "Order Helpers.RestoreAllDefaults so the session sweep runs before the profile reset's picker re-offer. Either sweep first while keeping the 'reset raised' path intact, or defer the picker re-offer from reloadProfile by one frame. Add a headless case for the ordering, then confirm in game.",
+    "severity": "low"
+   }
+  ]
+ }
+]
