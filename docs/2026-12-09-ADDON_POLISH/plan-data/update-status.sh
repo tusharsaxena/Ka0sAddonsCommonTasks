@@ -20,4 +20,8 @@ cnt() { awk -v c=$1 -v v=$2 '$c==v' <<< "$st" | wc -l; }
     note=$(awk -F'\t' -v r=$repo '$1==r{print $2}' $D/blockers.tsv 2>/dev/null)
     echo "| $repo | $sr | $ts | $doc | $at | $note |"
   done <<< "$st"
+  echo
+  echo "## Run-level work in flight"
+  echo
+  awk -F'	' '$1 ~ /^P[0-9]/ {print "- **" $1 "**: " $3}' $D/blockers.tsv
 } > $OUT
