@@ -2528,3 +2528,10 @@ Every `fix-library` and `fix-both` change (13 clusters), as LibKa0s v1.130.0 ite
 
 - **LG-12 (G-22)**: Kit revision 73. `Kit.expose` carries SECRET_ERROR, secret, isSecret, reveal, installSecretValue and installSecretType (without overwriting); `Kit.installSecretValue([env])` also installs on the mock env; new `Kit.installSecretType(env)`. Tests in tests/test_kit_secrets.lua; docs/api/testkit/version-73-docs.md.
 - **LG-13 (G-23)**: Same revision 73. `SKIPPED_DIRS` adds docs/seed-research/, docs/test-sim/ and docs/settings-rework/; README "What it reads"; self-test cases. Lands after STD-129 names the stores (the kit lists only what the standard names).
+
+## Late rows (raised by AbsorbTracker's P3 after triage)
+
+| ID | Row | Ruling |
+|---|---|---|
+| G-02 (joined) | AbsorbTracker, library: the Sim API document still says slash-only (H7/C.11), "never a schema row" and an old H8 marker. | Same gap as G-02, fixed by LG-01 in LibKa0s v1.130.0. AbsorbTracker joins G-02's consumers. |
+| G-48 | AbsorbTracker, standard: preview-mode's simulator MUST refuse "while test mode is on", yet under the unlock-is-preview Exception the unlocked view IS the test mode, while preview-mode's strip-docking bullet describes a sim strip beside a shown drag handle (a sim on an unlocked display). | Queued: fix-standard, size S, as a v2.129.0 follow-up commit with its own review, after the LibKa0s release. |
