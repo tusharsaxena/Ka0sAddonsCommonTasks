@@ -1,2 +1,2 @@
 CharacterLedger	SF-2 multi-group ReorderList deferred to LibKa0s v1.130.0 (P4)
-P4	-	Triage DONE (GAPS.md, 13562091: 47 clusters; 29 standard, 7 library, 6 both, 2 addon-side, 3 declined). Implementing standard v2.129.0 + LibKa0s v1.130.0 (review loops, then pre-authorized library release) in wf_3f5bf20b-373
+P4	-	Standard v2.129.0 reviewed; LibKa0s v1.130.0 released and tagged. Running: standard library-count refresh (wf_3f5bf20b-373), then G-48 and the 20-addon re-vendor (follow-up workflow)
