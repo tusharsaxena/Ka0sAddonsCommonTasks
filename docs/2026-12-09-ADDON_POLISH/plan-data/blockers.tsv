@@ -1,2 +1,2 @@
 CharacterLedger	SF-2 multi-group ReorderList deferred to LibKa0s v1.130.0 (P4)
-P7	-	Report written and checked (1b22503, fixes f511b6a). Added step RG: 13 addons the release gate would refuse (functions above CCN 15 from the test-sim work, perf ceilings) are being brought back under it, re-tested and reviewed in wf_f49e9e69-e7b; the report is then refreshed
+P7	-	DONE. Waiting on the owner: merge go-ahead (finalize order in RESUME.md / 99_REPORT.md section 6)

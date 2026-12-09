@@ -10,11 +10,11 @@ owed, filing it is your call (see `OWNER_CHECKS.md`).
 Severity: **medium** blocks a release or changes behavior a player sees. **low** is a wording, doc or minor
 behavior problem. **nit** is cosmetic. Rows marked closed were fixed later in the run and are kept for the record.
 
-Sixteen rows block the next release tag: functions above CCN 15, a file lizard cannot read, or a perf
-ceiling. They are AuraMaster S-6, BankLedger BL-AT-1 to BL-AT-3, CombatTrail AT-1, ConsumableMaster AT-1,
-ItemSearch IS-SD-5, LootHistory AT-1, MultiMeters MM-AT-1, PanelMaster S-3, PremadeGroupsFilterExtension
-PGFE-SD-1, RangeMaster AT-1, TradeCraft AT-1 and WhatGroup AT-SF-1 and AT-SF-2. DropWatcher's two CCN 16 functions
-appear only in its automated-test RESULTS.md and are listed in `OWNER_CHECKS.md`.
+Sixteen rows, plus DropWatcher's two CCN 16 functions, blocked the next release tag when this file was first
+written. They were: AuraMaster S-6, BankLedger BL-AT-1 to BL-AT-3, CombatTrail AT-1, ConsumableMaster AT-1, ItemSearch
+IS-SD-5, LootHistory AT-1, MultiMeters MM-AT-1, PanelMaster S-3, PremadeGroupsFilterExtension PGFE-SD-1, RangeMaster
+AT-1, TradeCraft AT-1, and WhatGroup AT-SF-1 and AT-SF-2. **All of them are now closed** by the release-gate step
+(RG); see 99_REPORT.md, P6. The per-addon files in plan-data/side-findings/ mark them "closed (RG)".
 
 ## AbsorbTracker
 

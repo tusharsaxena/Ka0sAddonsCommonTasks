@@ -97,12 +97,21 @@ the unpublished ones.
 Each addon has a frozen `docs/automated-tests/<YYYYMMDD-HHMMSS>/` bundle, an updated RESULTS.md and an ANALYSIS.md,
 committed as `AT:`. Every commit gate is green: luacheck 0/0, and the headless suites have 0 failures on every
 client each addon ships. Three runs came back **amber**: BankLedger (complexity), PremadeGroupsFilterExtension
-(perf) and WhatGroup (perf). **The release gate would refuse a tag in 13 addons as they stand.** Most of these
-are functions that the test-sim work pushed above CCN 15. The 13 are AuraMaster, BankLedger, CombatTrail,
-ConsumableMaster, DropWatcher, ItemSearch, LootHistory, MultiMeters, PanelMaster, PremadeGroupsFilterExtension,
-RangeMaster, TradeCraft and WhatGroup. The other seven pass the release gate but have watch items: AbsorbTracker's
-perf headroom is 5.8 bytes, CharacterLedger has 13 functions sitting exactly at CCN 15, and KickCD's manifest
-misreads its perf scenario count.
+(perf) and WhatGroup (perf). The first reports showed **the release gate would have refused a tag in 13 addons**:
+AuraMaster, BankLedger, CombatTrail, ConsumableMaster, DropWatcher, ItemSearch, LootHistory, MultiMeters,
+PanelMaster, PremadeGroupsFilterExtension, RangeMaster, TradeCraft and WhatGroup. Most of these were functions the
+test-sim work had pushed above CCN 15.
+
+**Release-gate step (RG), added by the lead:** every one of the 13 was brought back under the gate without a
+behavior change. Over-limit functions were split, behind characterization tests where the behavior was not already
+pinned, and BankLedger's lizard-blind test file was made readable. No ceiling was loosened. Each addon re-ran its
+automated tests into a fresh bundle labeled "release gate": lint, tests, perf and complexity all pass, with 0
+complexity warnings and max CCN 15. Each passed an independent review (note `RG review: pass`). ConsumableMaster's
+interim bundle came back amber when one split raised a perf figure; the follow-up commit fixed it, and the amber
+bundle is kept as the record. These are not release records: the real `--release X.Y.Z` run, with its
+*Preview and simulation data* section, belongs to `/dev-copilot:bump-version` when you tag. The other seven passed
+the gate already, with watch items: AbsorbTracker's perf headroom is 5.8 bytes, CharacterLedger has 13 functions
+sitting exactly at CCN 15, and KickCD's manifest misreads its perf scenario count.
 
 ## 3. Per addon
 
@@ -199,8 +208,8 @@ On your go-ahead, finalize in this order (from `RESUME.md`):
 - **A look over the approvals made on your behalf.** Every settings-rework APPROVAL.md, every test-sim plan and
   every re-vendor adoption interview was decided by the run lead or its delegate. Each one is reversible at merge
   review.
-- **Release-gate fixes before the next tag** in the 13 addons listed in P6. The details are in
-  `SIDE_FINDINGS.md`, which lists the 16 blocking rows at its top.
+- **Nothing blocks a release tag** after the RG step. Each tag still needs its own
+  `/dev-copilot:bump-version` release run.
 - **The rulings listed in `OWNER_CHECKS.md`.** For example: whether Reset all settings should lock an
   unlock-is-preview addon (AbsorbTracker S-6), whether toasts must carry the tag in their own text (LootHistory
   RV130-SF-1), whether a reset should refuse during a sim (DropWatcher LG-SF-1), and the GitHub issues that a

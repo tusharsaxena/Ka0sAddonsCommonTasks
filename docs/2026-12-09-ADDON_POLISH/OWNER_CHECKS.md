@@ -19,9 +19,7 @@ and the findings behind several of these checks are in `SIDE_FINDINGS.md`.
 - [ ] **Decide which GitHub issues to file.** This run made no GitHub writes. Normally issues would have been filed
   for: the re-vendor declines in every addon; AuraMaster S-3; RangeMaster S-1; CharacterLedger SR-SF-4 and AT-SF-1;
   PartyFrameEnhanced TS-4; and the deferred test-sim items.
-- [ ] **Schedule the release-gate fixes before the next tag** in AuraMaster, BankLedger, CombatTrail, ConsumableMaster,
-  DropWatcher, ItemSearch, LootHistory, MultiMeters, PanelMaster, PremadeGroupsFilterExtension, RangeMaster,
-  TradeCraft and WhatGroup (details below and in `SIDE_FINDINGS.md`).
+- [x] **Release-gate fixes**: done in the run (RG step, 99_REPORT.md P6). All 13 addons now pass the gate; each tag still needs its own `/dev-copilot:bump-version` release run.
 - [ ] **Decide when to run the "Needs <label>." dependent-row sweep.** It would add the tail to composed and
   hand-written rows together. AuraMaster S-4, KickCD RV130-1, MultiMeters MM-RV130-1, QuickComms RV130-1,
   RangeMaster RV130-1 and PartyFrameEnhanced S-1 (whether a page-wide Enable counts as a parent) all wait on it.
