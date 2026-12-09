@@ -1,3 +1,2 @@
-AbsorbTracker	SR review failed 3 times; last finding: stale comment settings/UnitPanel.lua:86-88 contradicts D2. Lead repair queued after wf_3a0885b2-4e5.
-CombatTrail	TS fix running in wf_3a0885b2-4e5
+AbsorbTracker	SR review passed after the lead fix (76343ba); TS Phase 1 research running (standard fetch, inventory) in wf_16cdcc01-e74
 CharacterLedger	SF-2 multi-group ReorderList deferred to LibKa0s v1.130.0 (P4)
