@@ -1,2 +1,2 @@
 CharacterLedger	SF-2 multi-group ReorderList deferred to LibKa0s v1.130.0 (P4)
-P4	-	Standard v2.129.0 reviewed; LibKa0s v1.130.0 released and tagged. Running: standard library-count refresh (wf_3f5bf20b-373), then G-48 and the 20-addon re-vendor (follow-up workflow)
+P4	-	LibKa0s v1.130.0 released; standard counts unchanged (31 majors, 113 files). Running wf_01272504-667: G-48 + library-stack-§7 minors in v2.129.0 (review, push), then per addon: re-vendor v1.130.0, consumer items, standards ref v2.129.0, review (note "LG review: pass")

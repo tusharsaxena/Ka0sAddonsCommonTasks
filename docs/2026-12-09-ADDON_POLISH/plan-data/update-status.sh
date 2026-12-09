@@ -12,13 +12,13 @@ cnt() { awk -v c=$1 -v v=$2 '$c==v' <<< "$st" | wc -l; }
   echo
   echo "| Phase | done | part | open |"
   echo "|---|---|---|---|"
-  for p in "SR:2" "TS:3" "DOC:4" "AT:5"; do n=${p%%:*}; c=${p##*:}; echo "| $n | $(cnt $c done) | $(cnt $c part) | $(cnt $c open) |"; done
+  for p in "SR:2" "TS:3" "LG:4" "DOC:5" "AT:6"; do n=${p%%:*}; c=${p##*:}; echo "| $n | $(cnt $c done) | $(cnt $c part) | $(cnt $c open) |"; done
   echo
-  echo "| Addon | SR settings | TS test/sim | DOC docs+README | AT auto-tests | Note |"
-  echo "|---|---|---|---|---|---|"
-  while read -r repo sr ts doc at; do
+  echo "| Addon | SR settings | TS test/sim | LG re-vendor+gap items | DOC docs+README | AT auto-tests | Note |"
+  echo "|---|---|---|---|---|---|---|"
+  while read -r repo sr ts lg doc at; do
     note=$(awk -F'\t' -v r=$repo '$1==r{print $2}' $D/blockers.tsv 2>/dev/null)
-    echo "| $repo | $sr | $ts | $doc | $at | $note |"
+    echo "| $repo | $sr | $ts | $lg | $doc | $at | $note |"
   done <<< "$st"
   echo
   echo "## Run-level work in flight"
