@@ -1,3 +1,2 @@
-AbsorbTracker	TS audit committed (368787e); TS fix running in wf_16cdcc01-e74
 CharacterLedger	SF-2 multi-group ReorderList deferred to LibKa0s v1.130.0 (P4)
 P4	-	Triage DONE (GAPS.md, 13562091: 47 clusters; 29 standard, 7 library, 6 both, 2 addon-side, 3 declined). Implementing standard v2.129.0 + LibKa0s v1.130.0 (review loops, then pre-authorized library release) in wf_3f5bf20b-373
