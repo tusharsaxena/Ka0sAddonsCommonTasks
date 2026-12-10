@@ -1,0 +1,58 @@
+id	milestone	repo	title	deps	effort	smoke	trace
+PF-LK-01	M1	LibKa0s	Perf report prints a "(no bucket fired)" line when a record has no buckets	-	S	PF-S-LK1	IS 20261210-122253 A4; PFE 20261210-121508
+PF-LK-02	M1	LibKa0s	TooltipBlock Guard passes a parent key to perf.Note so the tooltip bucket's placement is observed	-	S	-	TC 20261210-122656 A3; IS 20261210-122253
+PF-LK-04	M1	LibKa0s	First-run skin picker closed with no choice stores the client default (DefaultSkin: WoW Forever on Forever, Ka0s Default on Retail); a pinned test proves the close path	-	S	PF-S-DEF1	owner 2026-12-10
+PF-LK-03	M1	LibKa0s	Release prep v1.131.0 (CHANGELOG, version, docs/api); tag cut locally, pushed only at finalize	PF-LK-01,PF-LK-02,PF-LK-04	S	-	run
+PF-RV-AT	M2	AbsorbTracker	Re-vendor LibKa0s v1.131.0	PF-LK-03	S	PF-S-LK1	run
+PF-RV-AM	M2	AuraMaster	Re-vendor LibKa0s v1.131.0	PF-LK-03	S	-	run
+PF-RV-CT	M2	CombatTrail	Re-vendor LibKa0s v1.131.0	PF-LK-03	S	-	run
+PF-RV-CM	M2	ConsumableMaster	Re-vendor LibKa0s v1.131.0	PF-LK-03	S	-	run
+PF-RV-DW	M2	DropWatcher	Re-vendor LibKa0s v1.131.0	PF-LK-03	S	-	run
+PF-RV-KCD	M2	KickCD	Re-vendor LibKa0s v1.131.0	PF-LK-03	S	-	run
+PF-RV-LH	M2	LootHistory	Re-vendor LibKa0s v1.131.0	PF-LK-03	S	-	run
+PF-RV-OR	M2	OutfitterReborn	Re-vendor LibKa0s v1.131.0	PF-LK-03	S	-	run
+PF-RV-PFE	M2	PartyFrameEnhanced	Re-vendor LibKa0s v1.131.0	PF-LK-03	S	-	run
+PF-RV-QC	M2	QuickComms	Re-vendor LibKa0s v1.131.0	PF-LK-03	S	-	run
+PF-RV-RM	M2	RangeMaster	Re-vendor LibKa0s v1.131.0	PF-LK-03	S	-	run
+PF-RV-IS	M2	ItemSearch	Re-vendor LibKa0s v1.131.0	PF-LK-03	S	-	run
+PF-RV-CL	M2	CharacterLedger	Re-vendor LibKa0s v1.131.0	PF-LK-03	S	-	run
+PF-RV-TC	M2	TradeCraft	Re-vendor LibKa0s v1.131.0	PF-LK-03	S	-	run
+PF-RV-MM	M2	MultiMeters	Re-vendor LibKa0s v1.131.0	PF-LK-03	S	-	run
+PF-CT-01	M2	CombatTrail	HUD beat redraws only rows whose value changed (10 Hz default kept); add a render sub-bucket	PF-RV-CT	M	PF-S-CT1	CT 20261210-125819 A2
+PF-CT-02	M2	CombatTrail	Find the 5.08 ms fight call and the 3.11 ms beat hitch; fix or document the cause	PF-RV-CT	M	-	CT 20261210-125819 A3
+PF-CT-03	M2	CombatTrail	Declare bucket nesting (casts in laneCast, meter in slices/hud, hud and raceWindow in raceClock) and pass parents at call sites	PF-RV-CT	S	-	CT 20261210-115902 A1
+PF-CL-01	M2	CharacterLedger	Bonus refresh: invalidate-only, liveness from enchant and buffs, no 19-slot tooltip re-read in combat	PF-RV-CL	M	PF-S-CL1	CL 20261210-122441 A1
+PF-CM-01	M2	ConsumableMaster	Defer recompute requested in combat to PLAYER_REGEN_ENABLED (anything shown live in combat stays live); log the request reason at debug	PF-RV-CM	M	PF-S-CM1	CM 20261210-120233 A1,A2
+PF-CM-02	M2	ConsumableMaster	Correct docs/performance.md:125 (recompute is not out-of-combat only)	PF-CM-01	S	-	CM 20261210-120233 A3
+PF-TC-01	M2	TradeCraft	Mats bar: skip relayout when the model is unchanged; update counts only on bag change	PF-RV-TC	M	PF-S-TC1	TC 20261210-122656 A1
+PF-RM-01	M2	RangeMaster	Bracket the steady band-rule poll (container.poll within ticker.tick), pinned in the suite	PF-RV-RM	S	-	RM 20261210-121945 A1
+PF-RM-02	M2	RangeMaster	/rm diagnostics: the ticker's watched units and a forced-refresh count (explains 4 range reads per tick)	PF-RV-RM	S	PF-S-RM1	RM 20261210-121945 A2
+PF-OR-01	M2	OutfitterReborn	Bucket for the 0.5 s state poll	PF-RV-OR	S	-	OR 20261210-121303 A5
+PF-OR-02	M2	OutfitterReborn	Pass "equipUpdate" as parent at modules/Equip.lua:277	PF-RV-OR	S	-	OR 20261210-121303 A3
+PF-OR-03	M2	OutfitterReborn	Check whether a Forever ammo shot reaches Inv.Sync per shot; if so, make it cheap	PF-RV-OR	M	PF-S-OR1	OR 20261210-121303 A4
+PF-OR-04	M2	OutfitterReborn	docs/performance.md: equipExecute is measured offline only (tests/perf.lua)	PF-OR-02	S	-	OR 20261210-121303 A2
+PF-QC-01	M2	QuickComms	Bucket and bracket for the auto-thank UNIT_AURA handler (modules/AutoThank.lua:281)	PF-RV-QC	S	-	QC 20261210-121720 A3
+PF-QC-02	M2	QuickComms	Pass parents so resolverResolve within bakeSurface is observed	PF-RV-QC	S	-	QC 20261210-121720
+PF-PFE-01	M2	PartyFrameEnhanced	Pass parents so castRender within castEvent and targetRender within targetTick are observed	PF-RV-PFE	S	-	PFE 20261210-121508
+PF-IS-01	M2	ItemSearch	Pass parents so gear.rebuild and evaluate within tooltipBlock are observed	PF-RV-IS	S	-	IS 20261210-122253
+PF-DW-01	M2	DropWatcher	Pass parents so evaluate and quality.gate within feed.add are observed	PF-RV-DW	S	-	DW 20261210-120439
+PF-MM-01	M2	MultiMeters	Visibility debug line and diagnostics report the effective outcome under forcedShow; fix Visibility.lua:19-20 header	PF-RV-MM	S	PF-S-MM1	MM 20261210-130818 A1
+PF-DOC-AT	M2	AbsorbTracker	Doc-only corrections named in the 2026-12-10 ANALYSIS.md actions (exceptions.tsv if none)	PF-RV-AT	S	-	AT 20261210-115114
+PF-DOC-AM	M2	AuraMaster	Doc-only corrections named in the 2026-12-10 ANALYSIS.md actions (exceptions.tsv if none)	PF-RV-AM	S	-	AM 20261210-115611
+PF-DOC-CT	M2	CombatTrail	Doc-only corrections named in the 2026-12-10 ANALYSIS.md actions (exceptions.tsv if none)	PF-CT-03	S	-	CT bundles
+PF-DOC-DW	M2	DropWatcher	Doc-only corrections named in the 2026-12-10 ANALYSIS.md actions (exceptions.tsv if none)	PF-DW-01	S	-	DW 20261210-120439
+PF-DOC-KCD	M2	KickCD	Doc-only corrections named in the 2026-12-10 ANALYSIS.md actions (exceptions.tsv if none)	PF-RV-KCD	S	-	KCD 20261210-120710
+PF-DOC-LH	M2	LootHistory	Doc-only corrections named in the 2026-12-10 ANALYSIS.md actions (exceptions.tsv if none)	PF-RV-LH	S	-	LH 20261210-121019
+PF-DOC-PFE	M2	PartyFrameEnhanced	Doc-only corrections named in the 2026-12-10 ANALYSIS.md actions (exceptions.tsv if none)	PF-PFE-01	S	-	PFE 20261210-121508
+PF-DOC-QC	M2	QuickComms	Doc-only corrections named in the 2026-12-10 ANALYSIS.md actions (exceptions.tsv if none)	PF-QC-02	S	-	QC 20261210-121720
+PF-DOC-RM	M2	RangeMaster	Doc-only corrections named in the 2026-12-10 ANALYSIS.md actions (exceptions.tsv if none)	PF-RM-02	S	-	RM 20261210-121945
+PF-DOC-IS	M2	ItemSearch	Doc-only corrections named in the 2026-12-10 ANALYSIS.md actions (exceptions.tsv if none)	PF-IS-01	S	-	IS 20261210-122253
+PF-DOC-CL	M2	CharacterLedger	Doc-only corrections named in the 2026-12-10 ANALYSIS.md actions (exceptions.tsv if none)	PF-CL-01	S	-	CL 20261210-122441
+PF-DOC-TC	M2	TradeCraft	Doc-only corrections named in the 2026-12-10 ANALYSIS.md actions (exceptions.tsv if none)	PF-TC-01	S	-	TC 20261210-122656
+PF-DOC-MM	M2	MultiMeters	Doc-only corrections named in the 2026-12-10 ANALYSIS.md actions (exceptions.tsv if none)	PF-MM-01	S	-	MM 20261210-130818
+PF-PR-RM	M2	RangeMaster	New profile: closing the first-run preset picker without a pick applies the simplest preset (Retail first load showed nothing)	PF-RV-RM	S	PF-S-DEF2	owner 2026-12-10
+PF-PR-AM	M2	AuraMaster	New profile: closing the first-run preset picker without a pick applies the simplest preset	PF-RV-AM	S	PF-S-DEF3	owner 2026-12-10
+PF-PR-LH	M2	LootHistory	New profile: closing the first-run toast preset picker without a pick applies the simplest preset	PF-RV-LH	S	PF-S-DEF4	owner 2026-12-10
+PF-PR-SWEEP	M2	Ka0sAddonsCommonTasks	Sweep every roster addon for other first-run preset/skin pickers whose close leaves nothing applied; any found become PF-PR-<addon> addenda (exceptions.tsv if none)	PF-LK-04	S	-	owner 2026-12-10
+PF-FIN-01	M3	Ka0sAddonsCommonTasks	Smoke-test sheet, execution report, checkpoint; push every branch	M2	S	-	run
+PF-FIN-02	M4	Ka0sAddonsCommonTasks	On owner go-ahead: merge --no-ff, push masters and tag v1.131.0, delete branches/stashes/worktrees	PF-FIN-01	S	-	run
