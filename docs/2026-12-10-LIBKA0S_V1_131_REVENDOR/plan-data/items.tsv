@@ -1,0 +1,9 @@
+id	milestone	repo	title	deps
+RV-BL BankLedger	M1		re-vendor LibKa0s v1.131.0 + adoption	-
+RV-PM PanelMaster	M1		re-vendor LibKa0s v1.131.0 + adoption	-
+RV-PC PrettyChat	M1		re-vendor LibKa0s v1.131.0 + adoption	-
+RV-WG WhatGroup	M1		re-vendor LibKa0s v1.131.0 + adoption	-
+RV-PGFE PremadeGroupsFilterExtension	M1		re-vendor LibKa0s v1.131.0 + adoption	-
+RV-SKT LibKa0sSkinTester	M1		re-vendor LibKa0s v1.131.0 + adoption	-
+RV-FIN-01	M1	Ka0sAddonsCommonTasks	smoke sheet, report, checkpoint	RV-*
+RV-FIN-02	M2	Ka0sAddonsCommonTasks	merge on go-ahead, cleanup	RV-FIN-01
