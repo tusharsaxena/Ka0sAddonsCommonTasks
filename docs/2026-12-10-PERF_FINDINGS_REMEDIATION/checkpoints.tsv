@@ -1,2 +1,3 @@
 milestone	date	evidence	heads
 M1-M3	2026-12-10	16 gates green (lead re-run), reviews noted, vendored libs = tag	LibKa0s=1eb4f011 AbsorbTracker=8b360c5 AuraMaster=32b3e56 CombatTrail=6262de6 ConsumableMaster=3ca9d42 DropWatcher=ee9d0be KickCD=6a9373e LootHistory=db59fcd8 OutfitterReborn=f115aca PartyFrameEnhanced=602f857 QuickComms=75e4adf RangeMaster=364637a ItemSearch=e59bbb1 CharacterLedger=c7067be TradeCraft=63999ca MultiMeters=61ae476
+M4	2026-12-10	owner smoke passed (23 rows); merged --no-ff in 17 repos; v1.131.0 pushed	see merge commits on master

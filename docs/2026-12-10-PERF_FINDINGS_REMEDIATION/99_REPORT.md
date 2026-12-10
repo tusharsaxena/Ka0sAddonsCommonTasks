@@ -55,3 +55,12 @@ command.
 ## Heads at checkpoint
 
 `LibKa0s=1eb4f011 AbsorbTracker=8b360c5 AuraMaster=32b3e56 CombatTrail=6262de6 ConsumableMaster=3ca9d42 DropWatcher=ee9d0be KickCD=6a9373e LootHistory=db59fcd8 OutfitterReborn=f115aca PartyFrameEnhanced=602f857 QuickComms=75e4adf RangeMaster=364637a ItemSearch=e59bbb1 CharacterLedger=c7067be TradeCraft=63999ca MultiMeters=61ae476`
+
+## Finalize (PF-FIN-02, 2026-12-10)
+
+- Owner: "smokes pass, go ahead". All 23 smoke rows recorded as passed in `06_SMOKE_TESTS.md`.
+- Range Master "Not now" ruling was not given; the current behaviour stands (Not now leaves the
+  profile empty, closing the picker applies Simple). Still open for a later call.
+- Merged `--no-ff` in LibKa0s, the 15 addons and this repo; `v1.131.0` tag pushed; run branches
+  deleted locally and on origin. ItemSearch and CharacterLedger master had moved (README follow-ups);
+  both merged cleanly.
