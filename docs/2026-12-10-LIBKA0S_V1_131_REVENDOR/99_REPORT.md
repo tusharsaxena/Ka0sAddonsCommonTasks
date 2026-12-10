@@ -19,3 +19,8 @@ change is inert in hosts whose `SkinChoice` always returns a skin (BankLedger, P
 the others; either way the client default ends up worn.
 
 Open: owner smoke (`06_SMOKE_TESTS.md`) and the merge go-ahead (RV-FIN-02).
+
+## Finalize (RV-FIN-02, 2026-12-10)
+
+Owner: "smoke tests pass, go ahead and merge". All 7 smoke rows recorded as passed. Merged `--no-ff`
+in the six addons and this repo, pushed, run branches deleted locally and on origin. No tags, no bumps.
