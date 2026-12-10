@@ -8,7 +8,7 @@ done=0; total=0
 while IFS=$'\t' read -r id ms repo title deps rest; do
   [ "$id" = id ] && continue; total=$((total+1)); r="$GIT/$repo"
   ref=$BR; git -C "$r" rev-parse -q --verify "$ref" >/dev/null || ref=master
-  if git -C "$r" log "$ref" --since=2026-12-10 --format=%s 2>/dev/null | grep -qE "(^|\+ )$id: |^$id \+ " \
+  if git -C "$r" log "$ref" --since=2026-12-10T00:00:00 --format=%s 2>/dev/null | grep -qE "(^|\+ )$id: |^$id \+ " \
      || grep -q "^$id"$'\t' "$HERE/exceptions.tsv"; then done=$((done+1)); st=DONE; else st=todo; fi
   printf '%-5s %-4s %-22s %-10s %s\n' "$st" "$ms" "$repo" "$id" "$title"
 done < "$HERE/items.tsv"
