@@ -34,3 +34,6 @@
   until it was hovered. Committed `d9d6ef2` on the run branch after TC-REV (the review note sits on
   `90457a9`, one commit below). The hover poll now rechecks each shown row's name color. Smoke ROWS-19
   is owed.
+  The owner confirmed it worked (ROWS-19 passed) and asked for the merge. Merged `--no-ff` into TradeCraft
+  `master` (`c15ca64`) and pushed. Then `master` was merged into the run branch (`39df080`) so the batch's
+  final merge stays conflict-free.
