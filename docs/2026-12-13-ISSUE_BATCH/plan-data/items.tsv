@@ -91,3 +91,4 @@ PC-21	M3	PrettyChat	Gray the tab label of a disabled category	RV-PC	S	PC-21 smok
 PC-20	M3	PrettyChat	Categories: show the footnote only when a gate is closed	RV-PC	S	PC-20 smoke	PrettyChat#20
 MM-137	M3	MultiMeters	adopt the LibKa0s header minimize mark + fold helper (LibKa0s#137)	RV-MM	M	-	LibKa0s#137
 FIN	M5	Ka0sAddonsCommonTasks	finalize: merge --no-ff, push, close issues, delete branches (owner go-ahead)	M4	M	-	-
+LH-FK	M3	LootHistory	Farm session details: Kills tab (layout C, group by, unlooted XP kills) — addendum LH_FARM_KILLS.md	RV-LH	L	LH-FK smoke	owner 2026-12-13
