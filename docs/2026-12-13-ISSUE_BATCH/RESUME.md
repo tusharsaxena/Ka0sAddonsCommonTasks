@@ -30,3 +30,7 @@
   interrupted items, no review notes yet). Relaunched as `wf_b1ffde3f-3af`. For each repo it first runs a
   recovery agent that reads and finishes the dirty tree, then the remaining items, then the review. Script:
   `<session 780a68c9 workflows dir>/issue-batch-m2-m3-resume-wf_b1ffde3f-3af.js`.
+- **Outside the batch, 2026-12-14:** TradeCraft TC-39, an owner report: a green recipe's name drew white
+  until it was hovered. Committed `d9d6ef2` on the run branch after TC-REV (the review note sits on
+  `90457a9`, one commit below). The hover poll now rechecks each shown row's name color. Smoke ROWS-19
+  is owed.
