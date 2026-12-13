@@ -16,3 +16,13 @@
    - After each checkpoint, append a row to `checkpoints.tsv`: the milestone, the date, the evidence and
      the pushed heads.
 5. M5 (finalize) runs only on the owner's explicit go-ahead.
+
+## Execution log
+
+- **M1:** complete, with its checkpoint recorded in `checkpoints.tsv`. M1 run `wf_d417dae8-c8b`.
+- **M2+M3:** launched 2026-12-13 as one pipeline per repo (re-vendor, then items in order, then
+  review). Run `wf_6db20641-caf`. If it is interrupted, resume with
+  `Workflow({scriptPath: <session workflows dir>/issue-batch-m2-m3-wf_6db20641-caf.js, resumeFromRunId: "wf_6db20641-caf"})`.
+  If the session is gone, run `resume-state.sh` and relaunch the per-repo remainder.
+- **Outside the batch:** the TradeCraft row-click regression fix (TC-37, TC-38) merged to `master` on
+  2026-12-13 (`3a139bf`, smoke `15871c9`), at the owner's request, before RV-TC branched.
