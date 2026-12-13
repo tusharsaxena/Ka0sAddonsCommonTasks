@@ -26,3 +26,7 @@
   If the session is gone, run `resume-state.sh` and relaunch the per-repo remainder.
 - **Outside the batch:** the TradeCraft row-click regression fix (TC-37, TC-38) merged to `master` on
   2026-12-13 (`3a139bf`, smoke `15871c9`), at the owner's request, before RV-TC branched.
+- **2026-12-14, reboot:** run `wf_6db20641-caf` died with its session (41/93 done, 10 repos dirty with
+  interrupted items, no review notes yet). Relaunched as `wf_b1ffde3f-3af`. For each repo it first runs a
+  recovery agent that reads and finishes the dirty tree, then the remaining items, then the review. Script:
+  `<session 780a68c9 workflows dir>/issue-batch-m2-m3-resume-wf_b1ffde3f-3af.js`.
