@@ -1,1 +1,2 @@
 milestone	date	evidence	heads
+M1	2026-12-13	LibKa0s v1.132.0 gate 6373 passed 0 failed, luacheck 0/0 in 499 files, CCN 0 over 15 (bundle 20261213-225640); LK-REV approved after 3 fixes; local tag v1.132.0 at 0c70eaf4 (not pushed)	LibKa0s 0c70eaf4, WowAddonStandards 287f548 (v2.131.1)

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drop Watcher card options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Inter:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+.c{background:#1b1e25;border:1px solid #3a3f4b;border-radius:4px;padding:8px 10px;display:flex;flex-direction:column;gap:3px;font:13px/1.35 Inter,sans-serif;color:#d9dce3}
+.r{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.m{font-family:'JetBrains Mono',monospace}
+.btn{margin-left:auto;background:#2b3a52;border:1px solid #4d6a94;color:#e8eefa;border-radius:3px;padding:1px 10px;font:600 12px Inter,sans-serif}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; padding: 48px 56px; background: #0f1115; color: #e6e8ee; font-family: Inter, sans-serif; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font: 600 40px/1.05 Oxanium, sans-serif; color: #f2f3f6">Drop Watcher #9: a lighter card, as a setting</h1>
+<p style="margin: 0; font-size: 16px; color: #aab0bd; max-width: 1100px">The same two drops are drawn four ways. "Detailed" is today's card and stays the default (your comment on the issue). The other three are candidates for the new "Card style: Simple" option. Whatever a simple card drops is still shown in its tooltip.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font: 600 18px Oxanium, sans-serif; color: #ffd27a">Today: Detailed (default)</div>
+<div style="font-size: 13px; color: #9aa1ae">4 lines. Every number is visible.</div>
+<div class="c">
+<div class="r"><span>639</span><span style="color: #c77dff">Signet of the Hidden Door</span><span style="color: #7d8494">(2m)</span></div>
+<div class="r"><span style="color: #c69b6d">Thrallgar</span><span style="color: #9aa1ae">Finger</span><span style="color: #9aa1ae">·</span><span class="btn">Ask</span></div>
+<div class="r"><span style="color: #9aa1ae">Trade</span><span style="color: #7fd67f">Likely</span><span style="color: #7d8494">Not equipped</span></div>
+<div class="r m" style="font-size: 12px"><span style="color: #9aa1ae">You</span><span>626</span><span style="color: #7fd67f">▲13</span><span>/ 619</span><span style="color: #7fd67f">▲20</span><span style="margin-left: 10px; color: #9aa1ae">Them</span><span>642</span><span style="color: #ff7b72">▼3</span></div>
+</div>
+<div class="c">
+<div class="r"><span>636</span><span style="color: #4aa3ff">Greaves of Quiet Water</span><span style="color: #7d8494">(5m)</span></div>
+<div class="r"><span style="color: #f58cba">Lysaria</span><span style="color: #9aa1ae">Legs · Plate</span><span class="btn">Ask</span></div>
+<div class="r"><span style="color: #9aa1ae">Trade</span><span style="color: #ff7b72">No</span><span style="color: #7d8494">Bonus roll</span></div>
+<div class="r m" style="font-size: 12px"><span style="color: #9aa1ae">You</span><span>640</span><span style="color: #ff7b72">▼4</span><span style="margin-left: 10px; color: #9aa1ae">Them</span><span>612</span><span style="color: #7fd67f">▲24</span></div>
+</div>
+<div style="font-size: 12px; color: #7d8494">Height per card: 4 lines</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font: 600 18px Oxanium, sans-serif; color: #ffd27a">A · Two lines</div>
+<div style="font-size: 13px; color: #9aa1ae">The verdict as a glyph and word. Slot, worn ilvl, deltas and "Them" go in the tooltip.</div>
+<div class="c">
+<div class="r"><span>639</span><span style="color: #c77dff">Signet of the Hidden Door</span><span style="color: #7d8494">(2m)</span></div>
+<div class="r"><span style="color: #c69b6d">Thrallgar</span><span class="m" style="color: #7fd67f">▲ Upgrade</span><span class="m" style="color: #7fd67f">⇄ Likely</span><span class="btn">Ask</span></div>
+</div>
+<div class="c">
+<div class="r"><span>636</span><span style="color: #4aa3ff">Greaves of Quiet Water</span><span style="color: #7d8494">(5m)</span></div>
+<div class="r"><span style="color: #f58cba">Lysaria</span><span class="m" style="color: #ff7b72">▼ Worse</span><span class="m" style="color: #ff7b72">⇄ No</span><span class="btn">Ask</span></div>
+</div>
+<div style="font-size: 12px; color: #7d8494">Height per card: 2 lines (half). It reads fastest mid-pull and leaves the most room for #23 auto-fit.</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font: 600 18px Oxanium, sans-serif; color: #ffd27a">B · Three lines</div>
+<div style="font-size: 13px; color: #9aa1ae">Slot and type merged into one token. One summary line keeps your delta. "Them" goes in the tooltip.</div>
+<div class="c">
+<div class="r"><span>639</span><span style="color: #c77dff">Signet of the Hidden Door</span><span style="color: #7d8494">(2m)</span></div>
+<div class="r"><span style="color: #c69b6d">Thrallgar</span><span style="color: #9aa1ae">Finger</span><span class="btn">Ask</span></div>
+<div class="r m" style="font-size: 12px"><span style="color: #9aa1ae">You</span><span style="color: #7fd67f">▲13</span><span style="color: #9aa1ae">·</span><span style="color: #9aa1ae">Trade</span><span style="color: #7fd67f">likely</span></div>
+</div>
+<div class="c">
+<div class="r"><span>636</span><span style="color: #4aa3ff">Greaves of Quiet Water</span><span style="color: #7d8494">(5m)</span></div>
+<div class="r"><span style="color: #f58cba">Lysaria</span><span style="color: #9aa1ae">Plate legs</span><span class="btn">Ask</span></div>
+<div class="r m" style="font-size: 12px"><span style="color: #9aa1ae">You</span><span style="color: #ff7b72">▼4</span><span style="color: #9aa1ae">·</span><span style="color: #9aa1ae">Trade</span><span style="color: #ff7b72">no</span></div>
+</div>
+<div style="font-size: 12px; color: #7d8494">Height per card: 3 lines. Keeps a number for you (the size of the upgrade).</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font: 600 18px Oxanium, sans-serif; color: #ffd27a">C · Four lines, no numbers</div>
+<div style="font-size: 13px; color: #9aa1ae">Today's shape, but every half says only its glyph and word, and an implied slot is dropped.</div>
+<div class="c">
+<div class="r"><span>639</span><span style="color: #c77dff">Signet of the Hidden Door</span><span style="color: #7d8494">(2m)</span></div>
+<div class="r"><span style="color: #c69b6d">Thrallgar</span><span class="btn">Ask</span></div>
+<div class="r"><span style="color: #9aa1ae">Trade</span><span style="color: #7fd67f">Likely</span></div>
+<div class="r m" style="font-size: 12px"><span style="color: #9aa1ae">You</span><span style="color: #7fd67f">▲ Upgrade</span><span style="margin-left: 10px; color: #9aa1ae">Them</span><span style="color: #ff7b72">▼ Worse</span></div>
+</div>
+<div class="c">
+<div class="r"><span>636</span><span style="color: #4aa3ff">Greaves of Quiet Water</span><span style="color: #7d8494">(5m)</span></div>
+<div class="r"><span style="color: #f58cba">Lysaria</span><span style="color: #9aa1ae">Plate</span><span class="btn">Ask</span></div>
+<div class="r"><span style="color: #9aa1ae">Trade</span><span style="color: #ff7b72">No</span></div>
+<div class="r m" style="font-size: 12px"><span style="color: #9aa1ae">You</span><span style="color: #ff7b72">▼ Worse</span><span style="margin-left: 10px; color: #9aa1ae">Them</span><span style="color: #7fd67f">▲ Upgrade</span></div>
+</div>
+<div style="font-size: 12px; color: #7d8494">Height per card: 4 lines. Calmer, but no shorter.</div>
+</div>
+</div>
+<div style="display: flex; gap: 16px; align-items: center; padding: 14px 18px; background: #171a20; border: 1px solid #2c313b; border-radius: 6px; font-size: 14px; color: #c3c8d2">
+<span style="font: 600 15px Oxanium, sans-serif; color: #ffd27a">The same in every option</span>
+<span>A setting under Window: "Card style: Detailed / Simple", defaulting to Detailed. It covers the Drops and History compact cards. The detail card is unchanged. The tooltip over a card always shows the full numbers.</span>
+</div>
+<p style="margin: 0; font-size: 12px; color: #7d8494">Sample drops; the colors approximate the Ka0s Default skin.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
