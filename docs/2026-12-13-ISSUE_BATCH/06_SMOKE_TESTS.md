@@ -102,7 +102,7 @@ Smoke files: `../CharacterLedger/docs/smoke-tests.md`, `../CharacterLedger/docs/
 | SM-SPEC-5 | CL-12 | Forever | The Journal's Alts tab shows another character's specialization as a suffix on its profession cell (for example "230/300 · Gnomish") with a tooltip; a character with none shows no suffix. | |
 | SM-SPEC-6 | CL-12 | Forever | At a specialization master, record whether the school can be unlearned or switched without unlearning the profession (the data says no). | |
 | SM-SPEC-7 | CL-12 | Forever | `/cl spec` lists specializations; setting one the spellbook contradicts is refused; setting by hand, `clear` and an invalid id behave as described; setting is refused in test mode. | |
-| SM-SPEC-8 | CL-12 | Forever | Talk to Norzsh in Durotar (40.5, 68.1) and record what he trains; the data keeps him a Journeyman Blacksmithing trainer until known. | |
+| SM-SPEC-8 | CL-12 | Forever | Talk to Norzsh in Durotar (40.5, 68.1) and record what he trains; the data keeps him a Journeyman Blacksmithing trainer until known. | passed (owner, 2026-12-14) |
 | SM-CL20-1 | CL-20 | Forever | Out of combat, each primary stat's tooltip has a "What it means" section (no "~") whose numbers match the stock character panel's stat tooltips for your class. | |
 | SM-CL20-2 | CL-20 | Forever | Attack Power, Ranged AP, Melee Hit, Spell Hit, Armor, Defense and a resistance tooltips explain their values (DPS and per-hit AP, miss chances against same level and +3 boss, armor reduction matching stock, defense against crits). | |
 | SM-CL20-3 | CL-20 | Forever | A weapon row below its cap lists miss, dual-wield miss, dodge, parry, glancing and crit change for same level and a +3 boss, marked "~", then "At 300 against the boss"; ranged weapons drop parry, glancing and dual-wield; a capped weapon has no "At" line. | |
@@ -543,7 +543,7 @@ These checks need special setup, a particular character or item, or an owner rul
 - **CharacterLedger SM-SPEC-4**: Blacksmithing 200+ at level 40+, plus a Weaponsmith at 250+ and an Armorsmith; record which quest ids Forever uses.
 - **CharacterLedger SM-SPEC-5**: a second character with a specialization logged once.
 - **CharacterLedger SM-SPEC-6**: record the answer from a specialization master.
-- **CharacterLedger SM-SPEC-8**: visit Norzsh in Durotar and record what he trains.
+- **CharacterLedger SM-SPEC-8**: visit Norzsh in Durotar and record what he trains. Passed (owner, 2026-12-14).
 - **CharacterLedger SM-CL20-3**: a weapon skill below its cap.
 - **CharacterLedger P15**: compare every figure with the stock panel; ideally level 60 with a 300 weapon for the glancing probe; record any figure that differs.
 - **CombatTrail SM-CT-S21**: a profile whose Global font scale was set away from 100% on a build before this one.
@@ -594,7 +594,7 @@ These checks need special setup, a particular character or item, or an owner rul
 - **QuickComms SEND-10**: record `restrictedClock=true/false` from `/qc diagnostics` on each client; the expected result depends on it.
 - **QuickComms PING-7, MARK-9**: a profile saved by a build from before QC-23/QC-24.
 - **QuickComms MARK-10**: a raid where you lack leader or assist, plus a boss encounter.
-- **QuickComms MACRO-5**: owner ruling on whether `/run` stays allowed in the Macro action (documented deviation from anti-pattern #20).
+- **QuickComms MACRO-5**: owner ruling on whether `/run` stays allowed in the Macro action (documented deviation from anti-pattern #20). Ruled 2026-12-14: `/run` stays allowed and the deviation is ratified; the check itself still runs.
 - **RangeMaster CONT-18**: a second character of another class on the same profile (the example steps use a Mage).
 - **RangeMaster ANCHOR-17**: ElvUI with its UnitFrames module (and a Forever build of ElvUI, if one exists).
 - **RangeMaster ANCHOR-18**: Shadowed Unit Frames (and a Forever build, if one exists); record whether a lazily enabled unit needs a reload.
