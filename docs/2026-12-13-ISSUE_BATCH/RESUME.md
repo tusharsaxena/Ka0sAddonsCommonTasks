@@ -43,3 +43,14 @@
   filed: WowAddonStandards#31 (the minimize standard rule), LibKa0s#139 (the minimize rollout) and
   PremadeGroupsFilterExtension#29 (blocklist import/export). DropWatcher#24 (the card editor) was already
   filed. The owner now runs the smoke. M5 waits for the owner's go-ahead.
+
+## 2026-12-14: owner rulings and M6 (minimize rollout)
+
+- Owner rulings built and reviewed: MM-137 perf fix (`4d19978`), OR-D10 (`02bd9f7`, `4ad4af1`), PFE-7b
+  (`ec63f48`, `6f8c483`), QC-23b (`46a9791`), QC-8 ruling (`bdfa4dd`); recorded: CL SM-SPEC-8, KC-5, AT-8, LH-FK.
+- M6 (see `M6_MINIMIZE_ROLLOUT.md`): STD-31 committed in WowAddonStandards (v2.132.0 on the branch); LK-139 in
+  LibKa0s with local tag v1.133.0 at `07813e50` (never pushed). Addon rollout launched as `wf_2da764e3-27f` from
+  `plan-data/m6-rollout.js` (one build + one review per addon). To resume in a new session: relaunch that script;
+  each build agent sees its RV133-/MIN-/TB- commits in `git log master..HEAD` and should continue, not redo.
+- After M6 is green: push every feature branch and `refs/notes/ka0s-review` (owner authorized, 2026-12-14). The
+  v1.133.0 tag is NOT pushed.
