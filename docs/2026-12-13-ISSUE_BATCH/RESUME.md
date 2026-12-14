@@ -54,3 +54,8 @@
   each build agent sees its RV133-/MIN-/TB- commits in `git log master..HEAD` and should continue, not redo.
 - After M6 is green: push every feature branch and `refs/notes/ka0s-review` (owner authorized, 2026-12-14). The
   v1.133.0 tag is NOT pushed.
+- M6 done 2026-12-14: all 42 rollout agents finished (21 reviews PASS, 7 with one fix); lead re-ran every gate and
+  vendor parity; LibKa0s `dae90103` documents minimise/expand as host-declared icons (docs only, tag unmoved). All
+  23 feature branches and `refs/notes/ka0s-review` pushed and verified equal on the remote; v1.133.0 not pushed.
+  Smoke: 104 checks added to `06_SMOKE_TESTS.md` (8e16525). Next: owner smoke, then M5 on the go-ahead (push the
+  v1.132.0 and v1.133.0 tags, close std#31 and LibKa0s#139 with the batch issues).

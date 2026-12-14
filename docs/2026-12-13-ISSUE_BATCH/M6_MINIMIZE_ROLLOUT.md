@@ -52,3 +52,8 @@ LibKa0sSkinTester showroom and a specimen of the mark. MultiMeters already carri
 ## Execution record
 
 Progress is in git: commit subjects start with the IDs above. Results are appended here as they land.
+
+- 2026-12-14: LK-139 (v1.133.0, local tag) and STD-31 (v2.132.0) reviewed PASS. The 21-addon rollout
+  (`wf_2da764e3-27f`) passed every review; every addon gate green on its clients; vendor parity exact; branches and
+  notes pushed. The re-vendors found that hosts must declare `minimise` and `expand` for the console's mark;
+  LibKa0s `docs/releasing.md` now says so (`dae90103`). 104 smoke checks are in `06_SMOKE_TESTS.md`.
