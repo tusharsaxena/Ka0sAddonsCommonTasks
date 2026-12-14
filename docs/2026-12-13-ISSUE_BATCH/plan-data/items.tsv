@@ -1,0 +1,94 @@
+id	milestone	repo	title	deps	effort	smoke	issue
+LK-FP	M1	LibKa0s	FramePicker: peel AuraMaster's frame picker into LibKa0s (for AT#6, PM#13)	-	L	AT-6/PM-13 smoke	AT#6 PM#13
+LK-TABS	M1	LibKa0s	OptionsTabs: per-tab disabled (grayed) label state (for PC#21)	-	S	PC-21 smoke	PC#21
+LK-EUI	M1	LibKa0s	SkinEUI: pass borderInset through for checkboxes (for PGFE#28)	-	S	PGFE-28 smoke	PGFE#28
+STD-136	M1	WowAddonStandards	perf-analysis playbook + record schema: context.client and Forever identity (LibKa0s#136); LibKa0s#135 KC-G48-1 preview-mode.md sentence	LK-136	S	-	LibKa0s#136
+LK-TAG	M1	LibKa0s	v1.132.0: CHANGELOG, minors, local tag (push at finalize with go-ahead)	LK-138 LK-137 LK-136 LK-135 LK-FP LK-TABS LK-EUI	S	-	-
+LK-138	M1	LibKa0s	Never show the player's real character name in test or sim mode	-	M	LK-138 smoke	LibKa0s#138
+LK-137	M1	LibKa0s	Header strip: a stock minimize/expand mark for every window (HUDs first), as Multi Meters has	-	L	LK-137 smoke	LibKa0s#137
+LK-136	M1	LibKa0s	Perf: record the client, and the full character name on Forever	-	S	LK-136 smoke	LibKa0s#136
+LK-135	M1	LibKa0s	LibKa0s#135 library rows (PM S-2 LOCK_PREVIEW_TIP); addon rows ride each RV-<repo> item	-	L	LK-135 smoke	LibKa0s#135
+RV-AT	M2	AbsorbTracker	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	AbsorbTracker
+RV-AM	M2	AuraMaster	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	AuraMaster
+RV-BL	M2	BankLedger	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	BankLedger
+RV-CT	M2	CombatTrail	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	CombatTrail
+RV-CM	M2	ConsumableMaster	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	ConsumableMaster
+RV-DW	M2	DropWatcher	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	DropWatcher
+RV-IS	M2	ItemSearch	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	ItemSearch
+RV-KC	M2	KickCD	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	KickCD
+RV-ST	M2	LibKa0sSkinTester	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	LibKa0sSkinTester
+RV-LH	M2	LootHistory	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	LootHistory
+RV-MM	M2	MultiMeters	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	MultiMeters
+RV-OR	M2	OutfitterReborn	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	OutfitterReborn
+RV-PM	M2	PanelMaster	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	PanelMaster
+RV-PFE	M2	PartyFrameEnhanced	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	PartyFrameEnhanced
+RV-PGFE	M2	PremadeGroupsFilterExtension	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	PremadeGroupsFilterExtension
+RV-PC	M2	PrettyChat	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	PrettyChat
+RV-QC	M2	QuickComms	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	QuickComms
+RV-RM	M2	RangeMaster	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	RangeMaster
+RV-CL	M2	CharacterLedger	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	CharacterLedger
+RV-TC	M2	TradeCraft	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	TradeCraft
+RV-WG	M2	WhatGroup	re-vendor LibKa0s v1.132.0; adopt #138's sample "you" where test or sim shows the player; fix this repo's open LibKa0s#135 rows	LK-TAG	S	RV smoke	WhatGroup
+DW-23	M3	DropWatcher	Compact view: resize to fit the current drops	RV-DW	M	DW-23 smoke	DropWatcher#23
+DW-16	M3	DropWatcher	perf: insightsCompute rose 29120 bytes/iter with no change on its path	RV-DW	S	DW-16 smoke	DropWatcher#16
+DW-15	M3	DropWatcher	Run the owed in-game smoke checks (ITEM-6/7, SKIN-3/14/15/32/38/40/45), marked passed provisionally	RV-DW	S	DW-15 smoke	DropWatcher#15
+DW-9	M3	DropWatcher	Simplify the card view: it is very information dense	RV-DW	M	DW-9 smoke	DropWatcher#9
+DW-7	M3	DropWatcher	Loot-spec nudge on entering an instance	RV-DW	S	DW-7 smoke	DropWatcher#7
+TC-5	M3	TradeCraft	Show AH value for gathered reagents and coin icons for reagent costs	RV-TC	S	TC-5 smoke	TradeCraft#5
+LH-58	M3	LootHistory	Farm session HUD undercounts Fish caught	RV-LH	S	LH-58 smoke	LootHistory#58
+LH-57	M3	LootHistory	Toasts: show the item's own icon on item toasts (setting, default on)	RV-LH	M	LH-57 smoke	LootHistory#57
+LH-56	M3	LootHistory	Holdings tab: rework the layout around holdings (who, where, how many) instead of item attributes	RV-LH	L	LH-56 smoke	LootHistory#56
+LH-55	M3	LootHistory	Holdings: Open in Loot History binding should match the exact item, not a name substring	RV-LH	S	LH-55 smoke	LootHistory#55
+LH-54	M3	LootHistory	Move Farm Insights to its own header tab; rename Insights to History Insights	RV-LH	M	LH-54 smoke	LootHistory#54
+LH-53	M3	LootHistory	Farm sessions: Vendor/AH price toggle, group by zone/date, overall best (blue star)	RV-LH	L	LH-53 smoke	LootHistory#53
+LH-16	M3	LootHistory	Handle item-returning refunds ("You are refunded: [item]" on CHAT_MSG_LOOT)	RV-LH	S	LH-16 smoke	LootHistory#16
+CM-51	M3	ConsumableMaster	Spec-aware stat priorities on WoW Forever, and no stat priority for Druid	RV-CM	L	CM-51 smoke	ConsumableMaster#51
+IS-9	M3	ItemSearch	Quest items: name the quest and the relation (starts / used in / drop for / reward) in the tooltip and the window	RV-IS	M	IS-9 smoke	ItemSearch#9
+IS-7	M3	ItemSearch	Tooltip: an icon selector like Quick Comms' for the tooltip's icons	RV-IS	M	IS-7 smoke	ItemSearch#7
+CL-21	M3	CharacterLedger	tools/seeds/seeds.py is over the 1500-line cap (1584 lines): peel it	RV-CL	S	CL-21 smoke	CharacterLedger#21
+CL-20	M3	CharacterLedger	Explain what every stat and weapon skill value means in game, with numbers	RV-CL	XL	CL-20 smoke	CharacterLedger#20
+CL-12	M3	CharacterLedger	Profession specializations on Forever: Gnomish/Goblin engineering, leatherworking and blacksmithing schools	RV-CL	L	CL-12 smoke	CharacterLedger#12
+RM-14	M3	RangeMaster	Spell chip list editor	RV-RM	M	RM-14 smoke	RangeMaster#14
+RM-10	M3	RangeMaster	Unit-frame providers for ElvUI, Shadowed Unit Frames and Cell	RV-RM	S	RM-10 smoke	RangeMaster#10
+KC-35	M3	KickCD	A large Text Label font reaches down into the icon grid	RV-KC	S	KC-35 smoke	KickCD#35
+KC-5	M3	KickCD	Add the ability to add items along with spells for tracking	RV-KC	L	KC-5 smoke	KickCD#5
+QC-25	M3	QuickComms	core/IconBrowserSetup.lua comments still describe IB:New	RV-QC	S	QC-25 smoke	QuickComms#25
+QC-24	M3	QuickComms	Built-in callout group for pings (text optional)	RV-QC	M	QC-24 smoke	QuickComms#24
+QC-23	M3	QuickComms	Built-in callout group for marking your target with raid marks (text optional)	RV-QC	M	QC-23 smoke	QuickComms#23
+QC-8	M3	QuickComms	Allow macro text in callouts	RV-QC	L	QC-8 smoke	QuickComms#8
+QC-3	M3	QuickComms	Callout cooldown: per-callout spam protection	RV-QC	M	QC-3 smoke	QuickComms#3
+QC-1	M3	QuickComms	Callout variants: several wordings picked at random	RV-QC	M	QC-1 smoke	QuickComms#1
+MM-62	M3	MultiMeters	Bar animations beyond the fill slide: rank changes, rows entering and leaving, value changes	RV-MM	L	MM-62 smoke	MultiMeters#62
+MM-61	M3	MultiMeters	Insights view: post-fight analysis of a segment, out of combat	RV-MM	XL	MM-61 smoke	MultiMeters#61
+AT-15	M3	AbsorbTracker	Allow configuring the bar maximum instead of always using max health	RV-AT	M	AT-15 smoke	AbsorbTracker#15
+AT-9	M3	AbsorbTracker	Add support for Frame Strata	RV-AT	S	AT-9 smoke	AbsorbTracker#9
+AT-8	M3	AbsorbTracker	Add support for Absorb and Heal Absorbs as separate bars	RV-AT	L	AT-8 smoke	AbsorbTracker#8
+AT-6	M3	AbsorbTracker	Add support for attaching to frame (with frame selector, attach anchor points and offset)	RV-AT	L	AT-6 smoke	AbsorbTracker#6
+AT-4	M3	AbsorbTracker	Add support for fill direction support LTR or RTL	RV-AT	S	AT-4 smoke	AbsorbTracker#4
+AT-3	M3	AbsorbTracker	Add support for Border offset	RV-AT	S	AT-3 smoke	AbsorbTracker#3
+AT-2	M3	AbsorbTracker	Add support for text placement (inside, outside, left ,right, center)	RV-AT	M	AT-2 smoke	AbsorbTracker#2
+OR-4	M3	OutfitterReborn	Quick-slot click-to-open runs Blizzard's flyout handlers under addon taint (in-combat weapon swaps can be blocked)	RV-OR	M	OR-4 smoke	OutfitterReborn#4
+OR-3	M3	OutfitterReborn	Audit every trigger and automation on Retail and Forever, then reorganize the picker	RV-OR	L	OR-3 smoke	OutfitterReborn#3
+OR-2	M3	OutfitterReborn	Forever: /or show and the window key can't open a closed character sheet	RV-OR	S	OR-2 smoke	OutfitterReborn#2
+OR-1	M3	OutfitterReborn	Forever: ammo slot (0) in outfits (ruling D1)	RV-OR	M	OR-1 smoke	OutfitterReborn#1
+PM-13	M3	PanelMaster	Autosize a panel to a target frame, with per-side padding	RV-PM	L	PM-13 smoke	PanelMaster#13
+PM-8	M3	PanelMaster	Animate the mouseover fade instead of snapping	RV-PM	M	PM-8 smoke	PanelMaster#8
+PM-5	M3	PanelMaster	Live preview while dragging the editor's geometry sliders	RV-PM	M	PM-5 smoke	PanelMaster#5
+PM-2	M3	PanelMaster	Add an optional text label inside a panel	RV-PM	L	PM-2 smoke	PanelMaster#2
+PFE-16	M3	PartyFrameEnhanced	Cast Bars > Icon: dim Icon side while Show spell icon is off	RV-PFE	S	PFE-16 smoke	PartyFrameEnhanced#16
+PFE-13	M3	PartyFrameEnhanced	Fade elements by their own range check, with an opacity slider per feature	RV-PFE	L	PFE-13 smoke	PartyFrameEnhanced#13
+PFE-8	M3	PartyFrameEnhanced	Attach the player's row to PlayerFrame in Blizzard's classic party layout	RV-PFE	M	PFE-8 smoke	PartyFrameEnhanced#8
+PFE-7	M3	PartyFrameEnhanced	Show auras and target-of-target on target frames	RV-PFE	L	PFE-7 smoke	PartyFrameEnhanced#7
+PFE-6	M3	PartyFrameEnhanced	Show the cast's target on the cast bar	RV-PFE	M	PFE-6 smoke	PartyFrameEnhanced#6
+PFE-5	M3	PartyFrameEnhanced	Allow per-unit style overrides	RV-PFE	L	PFE-5 smoke	PartyFrameEnhanced#5
+PFE-4	M3	PartyFrameEnhanced	Draw empowered-cast stage markers on cast bars	RV-PFE	M	PFE-4 smoke	PartyFrameEnhanced#4
+PGFE-28	M3	PremadeGroupsFilterExtension	Checkboxes do not match EllesmereUI's checkboxes under the EllesmereUI skin	RV-PGFE	M	PGFE-28 smoke	PremadeGroupsFilterExtension#28
+PGFE-27	M3	PremadeGroupsFilterExtension	Presets also save Premade Groups Filter's own settings	RV-PGFE	M	PGFE-27 smoke	PremadeGroupsFilterExtension#27
+PGFE-3	M3	PremadeGroupsFilterExtension	Leader blocklist	RV-PGFE	L	PGFE-3 smoke	PremadeGroupsFilterExtension#3
+PC-23	M3	PrettyChat	Restyle skill-up and other progression lines (e.g. "Your skill in First Aid has increased to 174.")	RV-PC	S	PC-23 smoke	PrettyChat#23
+PC-22	M3	PrettyChat	Add a Test this category button beside Enable <Category>	RV-PC	S	PC-22 smoke	PrettyChat#22
+PC-21	M3	PrettyChat	Gray the tab label of a disabled category	RV-PC	S	PC-21 smoke	PrettyChat#21
+PC-20	M3	PrettyChat	Categories: show the footnote only when a gate is closed	RV-PC	S	PC-20 smoke	PrettyChat#20
+MM-137	M3	MultiMeters	adopt the LibKa0s header minimize mark + fold helper (LibKa0s#137)	RV-MM	M	-	LibKa0s#137
+FIN	M5	Ka0sAddonsCommonTasks	finalize: merge --no-ff, push, close issues, delete branches (owner go-ahead)	M4	M	-	-
+LH-FK	M3	LootHistory	Farm session details: Kills tab (layout C, group by, unlooted XP kills) — addendum LH_FARM_KILLS.md	RV-LH	L	LH-FK smoke	owner 2026-12-13

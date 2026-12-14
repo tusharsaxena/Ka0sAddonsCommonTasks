@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loot History Holdings options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Inter:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+.p{background:#171a20;border:1px solid #2c313b;border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.t{display:grid;font:13px/1.3 Inter,sans-serif;color:#d9dce3;background:#1b1e25;border:1px solid #3a3f4b;border-radius:4px;overflow:hidden}
+.t > span{padding:6px 8px;border-bottom:1px solid #262a33;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h{background:#232731;color:#9aa1ae;font-weight:600;font-size:12px}
+.n{text-align:right;font-family:'JetBrains Mono',monospace;font-size:12px}
+.g{color:#7d8494;font-size:12px}
+.chip{display:inline-block;background:#262b35;border:1px solid #3a4150;border-radius:10px;padding:0 7px;margin-right:4px;font-size:12px;color:#d9dce3}
+.k{font:600 17px Oxanium,sans-serif;color:#ffd27a}
+.d{font-size:13px;color:#9aa1ae}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1180px; box-sizing: border-box; padding: 48px 56px; background: #0f1115; color: #e6e8ee; font-family: Inter, sans-serif; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font: 600 40px/1.05 Oxanium, sans-serif; color: #f2f3f6">Loot History #56: Holdings, built around who holds it and where</h1>
+<p style="margin: 0; font-size: 16px; color: #aab0bd; max-width: 1150px">The same two items, Thick Leather (a trade good) and Lifestone (gear, so iLvl shows), are drawn four ways on WoW Forever. On Retail the location set swaps Keyring for Reagent bank and Warband bank. Quality, Type and SubType leave the table in every option; the filters still reach them.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+
+<div class="p">
+<div class="k">Today</div>
+<div class="d">Where and when are grey text spilling into the AH price and Value columns.</div>
+<div class="t" style="grid-template-columns: 2.2fr 0.9fr 1fr 0.8fr 1fr 0.6fr 1.1fr">
+<span class="h">Name</span><span class="h">Quality</span><span class="h">Type</span><span class="h">SubType</span><span class="h n">AH price</span><span class="h n">Total</span><span class="h n">Value</span>
+<span>− Thick Leather</span><span>Common</span><span>Trade Goods</span><span>Leather</span><span class="n">5s 68c</span><span class="n">247</span><span class="n">14g 2s 96c</span>
+<span style="padding-left: 22px; color: #abd473">Traxex Silentshot</span><span></span><span></span><span></span><span class="n g">Bags 41 · Bank 205</span><span class="n">246</span><span class="n g">3 h</span>
+<span style="padding-left: 22px; color: #fff569">Bursar Dinwiddie</span><span></span><span></span><span></span><span class="n g">Mail 1</span><span class="n">1</span><span class="n g">1 d</span>
+<span>− <span style="color: #4aa3ff">Lifestone</span></span><span>Rare</span><span>Armor</span><span>Misc</span><span class="n">48g</span><span class="n">1</span><span class="n">48g</span>
+<span style="padding-left: 22px; color: #abd473">Traxex Silentshot</span><span></span><span></span><span></span><span class="n g">Equipped 1</span><span class="n">1</span><span class="n g">now</span>
+</div>
+</div>
+
+<div class="p">
+<div class="k">A · One "Where" column of chips (recommended)</div>
+<div class="d">A single labelled Where column. The column set never changes, so it reads the same narrow or wide.</div>
+<div class="t" style="grid-template-columns: 2fr 2.2fr 0.6fr 0.9fr 1.1fr 0.8fr">
+<span class="h">Name / holder</span><span class="h">Where</span><span class="h n">Total</span><span class="h n">AH price</span><span class="h n">Value</span><span class="h n">Last seen</span>
+<span>− Thick Leather</span><span><span class="chip">Bags 41</span><span class="chip">Bank 205</span><span class="chip">Mail 1</span></span><span class="n">247</span><span class="n">5s 68c</span><span class="n">14g 2s 96c</span><span class="n"></span>
+<span style="padding-left: 22px; color: #abd473">Traxex Silentshot</span><span><span class="chip">Bags 41</span><span class="chip">Bank 205</span></span><span class="n">246</span><span class="n"></span><span class="n">13g 97s 28c</span><span class="n">3 h</span>
+<span style="padding-left: 22px; color: #fff569">Bursar Dinwiddie</span><span><span class="chip">Mail 1</span></span><span class="n">1</span><span class="n"></span><span class="n">5s 68c</span><span class="n">1 d</span>
+<span>− <span style="color: #4aa3ff">Lifestone</span> <span class="g">iLvl 60</span></span><span><span class="chip">Equipped 1</span></span><span class="n">1</span><span class="n">48g</span><span class="n">48g</span><span class="n"></span>
+<span style="padding-left: 22px; color: #abd473">Traxex Silentshot</span><span><span class="chip">Equipped 1</span></span><span class="n">1</span><span class="n"></span><span class="n">48g</span><span class="n">now</span>
+</div>
+</div>
+
+<div class="p">
+<div class="k">B · One column per location</div>
+<div class="d">Only the locations someone holds for the shown items appear, so the column set changes with what is listed.</div>
+<div class="t" style="grid-template-columns: 2fr 0.6fr 0.6fr 0.6fr 0.9fr 0.6fr 1.1fr 0.8fr">
+<span class="h">Name / holder</span><span class="h n">Bags</span><span class="h n">Bank</span><span class="h n">Mail</span><span class="h n">Equipped</span><span class="h n">Total</span><span class="h n">Value</span><span class="h n">Last seen</span>
+<span>− Thick Leather</span><span class="n">41</span><span class="n">205</span><span class="n">1</span><span class="n g">–</span><span class="n">247</span><span class="n">14g 2s 96c</span><span class="n"></span>
+<span style="padding-left: 22px; color: #abd473">Traxex Silentshot</span><span class="n">41</span><span class="n">205</span><span class="n g">–</span><span class="n g">–</span><span class="n">246</span><span class="n">13g 97s 28c</span><span class="n">3 h</span>
+<span style="padding-left: 22px; color: #fff569">Bursar Dinwiddie</span><span class="n g">–</span><span class="n g">–</span><span class="n">1</span><span class="n g">–</span><span class="n">1</span><span class="n">5s 68c</span><span class="n">1 d</span>
+<span>− <span style="color: #4aa3ff">Lifestone</span> <span class="g">iLvl 60</span></span><span class="n g">–</span><span class="n g">–</span><span class="n g">–</span><span class="n">1</span><span class="n">1</span><span class="n">48g</span><span class="n"></span>
+<span style="padding-left: 22px; color: #abd473">Traxex Silentshot</span><span class="n g">–</span><span class="n g">–</span><span class="n g">–</span><span class="n">1</span><span class="n">1</span><span class="n">48g</span><span class="n">now</span>
+</div>
+<div class="g">AH price moves to the item row's tooltip to make room.</div>
+</div>
+
+<div class="p">
+<div class="k">C · Columns when wide, chips when narrow</div>
+<div class="d">B at full width. Below a width threshold it collapses to A, shown here as the shrunk window.</div>
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<div class="t" style="width: 330px; grid-template-columns: 1.6fr 1.5fr 0.5fr">
+<span class="h">Name / holder</span><span class="h">Where</span><span class="h n">Total</span>
+<span>− Thick Leather</span><span><span class="chip">Bags 41</span><span class="chip">Bank 205</span></span><span class="n">247</span>
+<span style="padding-left: 16px; color: #abd473">Traxex</span><span><span class="chip">Bags 41</span><span class="chip">Bank 205</span></span><span class="n">246</span>
+<span style="padding-left: 16px; color: #fff569">Bursar</span><span><span class="chip">Mail 1</span></span><span class="n">1</span>
+</div>
+<div class="d" style="flex: 1">Most information at full width. The cost is two layouts to keep working, test and skin, and a table whose columns change as you resize it.</div>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 16px; align-items: center; padding: 14px 18px; background: #171a20; border: 1px solid #2c313b; border-radius: 6px; font-size: 14px; color: #c3c8d2">
+<span style="font: 600 15px Oxanium, sans-serif; color: #ffd27a">The same in every option</span>
+<span>Holder rows are class-coloured, and Last seen gets its own column. The "Holdings per character" group mode gets the same breakdown. Export keeps a full flat form with one column per location.</span>
+</div>
+<p style="margin: 0; font-size: 12px; color: #7d8494">Sample characters and prices.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
