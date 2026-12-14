@@ -600,3 +600,291 @@ These checks need special setup, a particular character or item, or an owner rul
 - **RangeMaster ANCHOR-18**: Shadowed Unit Frames (and a Forever build, if one exists); record whether a lazily enabled unit needs a reload.
 - **TradeCraft BADGES-7**: ForeverDB and a scanned Auctionator, a Cooking character, and a record of whether the three-coin tag fits the 180 px box.
 - **TradeCraft DIAG-4**: a character with a surname on Forever to read the `who:` line.
+
+## Added 2026-12-14: owner rulings and M6 (minimize rollout)
+
+These checks were added or rewritten on 2026-12-14, after the sheet above was written: the owner's rulings (AT-8,
+KC-5, PFE-7b, QC-23b, OR-D10, SM-SPEC-8, MACRO-5) and the M6 minimize rollout (`M6_MINIMIZE_ROLLOUT.md`: the
+LibKa0s v1.133.0 re-vendor RV133-xx, the stock minimize mark MIN-xx, the title bar that can no longer be hidden
+TB-xx, and the review fixes xx-M6REV). A row marked Amended or Reopened rewrites a check, and any earlier pass for
+it is withdrawn; where that check also has a row above, this row replaces it. Item is the commit id prefix that
+added or rewrote the check. Where the commit's prefix differs from the item the check itself names, the check's own
+item is in brackets.
+
+### Summary
+
+| Repo | Checks | Clients |
+|---|---|---|
+| AbsorbTracker | 2 | Retail 2 |
+| AuraMaster | 1 | Both 1 |
+| BankLedger | 3 | Both 3 |
+| CharacterLedger | 13 | Forever 13 |
+| CombatTrail | 20 | Both 14, Retail 6 |
+| ConsumableMaster | 1 | Both 1 |
+| DropWatcher | 3 | Both 3 |
+| ItemSearch | 6 | Forever 6 |
+| KickCD | 1 | Both 1 |
+| LibKa0sSkinTester | 4 | Retail 4 |
+| LootHistory | 6 | Both 6 |
+| MultiMeters | 3 | Retail 3 |
+| OutfitterReborn | 15 | Both 11, Forever 3, Retail 1 |
+| PanelMaster | 1 | Retail 1 |
+| PartyFrameEnhanced | 7 | Forever 1, Retail 6 |
+| PremadeGroupsFilterExtension | 1 | Retail 1 |
+| PrettyChat | 1 | Both 1 |
+| QuickComms | 10 | Both 10 |
+| RangeMaster | 1 | Both 1 |
+| TradeCraft | 4 | Forever 4 |
+| WhatGroup | 1 | Retail 1 |
+| **Total** | **104** | |
+
+### AbsorbTracker
+
+Smoke file: `../AbsorbTracker/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| DIAG-2 | RV133-AT, AT-M6REV | Retail | Amended: the debug console's title bar holds five marks and no words (copy, clear, minimize, settings, close), Debug and Diagnostics stay words at the left and the title centered; a gap, a word, an × or a blank square fails. | |
+| DIAG-58 | RV133-AT | Retail | The console's minimize mark folds it to its title bar (log, scrollbar, footer and grip hide, the bar stays put) and turns to expand; the folded bar drags; expand restores the grip's height; a close keeps the fold, a `/reload` opens expanded; works in combat. | |
+
+### AuraMaster
+
+Smoke file: `../AuraMaster/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| DIAG-23 | RV133-AM | Both | The debug console's minimize mark draws (no blank square) and folds the console to its title bar where it stands, turning to "Expand window"; it reopens folded, expands to the grip's height, and opens expanded after `/reload`. | |
+
+### BankLedger
+
+Smoke file: `../BankLedger/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| LEDG-77 | MIN-BL | Both | The ledger window's minimize mark (between padlock and gear) folds it to its title bar where it stood and stays folded across close and `/reload`; expand restores its height and tab; folded test mode shows TEST MODE in the title; per profile; works in combat; Export and copy windows carry no mark. | |
+| SESS-22 | MIN-BL | Both | The session window folds to its title bar, comes back folded at the next bank visit and after `/reload`, and expands to its height; a folded preview reads SAMPLE and a folded simulation SIM in the title instead of the strip. | |
+| DIAG-34 | MIN-BL (RV133-BL) | Both | The debug console's title bar reads Copy, Clear, minimize, gear, close, each drawn; the mark folds the console to its title bar where it stood and expands it back at its height. | |
+
+### CharacterLedger
+
+Smoke file: `../CharacterLedger/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| SM-RV133-1 | RV133-CL | Forever | `/cl debug`: the title bar reads Copy, Clear, minimize, settings, close with the mark drawn; it folds the console to its title bar in place and expands it back; a close keeps the fold, a `/reload` opens expanded. | |
+| SM-MIN-1 | MIN-CL | Forever | The Professions, Skills, Character Stats, Currencies, Reputations and Statistics windows each carry a minimize mark before settings and close that folds the window to its title bar in place and expands it back to its Window height with its rows. | |
+| SM-MIN-2 | MIN-CL | Forever | A folded Skills window stays folded across `/reload`, and the fold follows the profile (expanded on a profile that never folded it, folded again on switching back). | |
+| SM-MIN-3 | MIN-CL | Forever | Folds, expands and a folded `/reload` never change the Professions window's size, place, or its Window width and height settings. | |
+| SM-MIN-4 | MIN-CL | Forever | In combat the Professions window's minimize mark folds nothing and prints one "Can't minimize or expand this window in combat." line; out of combat it folds; a folded window leaves no click target where its rows were. | |
+| SM-MIN-5 | MIN-CL | Forever | Folded in `/cl test` the amber strip goes and the title reads "Professions - Test mode", "Simulation" under `/cl sim`; expand brings the strip back and the plain title. | |
+| SM-MIN-6 | MIN-CL | Forever | The Journal's title bar reads lock, minimize, settings, close; it folds to its title bar, expands to its saved size, stays folded across `/reload`, and folds in combat. | |
+| SM-MIN-7 | MIN-CL | Forever | A detached block (Weapon Skills, and a sub-category such as Reputations > Alliance) has the minimize mark in place of the old chevron, collapsing the block to its band and expanding it again. | |
+| SM-MIN-8 | MIN-CL | Forever | A merged window's band reads Dock all, minimize, settings; the mark collapses every section and expands them all, and shows expand once the last section is closed by its own chevron. | |
+| SM-MIN-9 | CL-M6REV | Forever | The Professions window and the Journal, dragged while folded into the lower and then the upper half of the screen, reopen folded after `/reload` with the title bar where dropped and expand downward from it. | |
+| SM-TB-1 | TB-CL | Forever | Settings > Layout > Detached windows > Window lists Window scale, Window opacity and Detached block strata, with no Title band row. | |
+| SM-TB-2 | TB-CL | Forever | On a profile whose Title band was Never or On hover before this build, every detached and merged window shows its band, title and marks and drags by it; SavedVariables hold no `titleBand` key after a logout. | |
+| SM-TB-3 | TB-CL | Forever | `/cl test` with a block detached puts the amber strip right under the window's band and the rows under the strip. | |
+
+### CombatTrail
+
+Smoke file: `../CombatTrail/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| SM-CT-L11 | MIN-CT (RV133-CT) | Both | The debug console's title bar reads Copy, Clear, Minimize, Settings, Close; the mark folds the console to its title bar and turns to expand, a hide and show keeps the fold, the second click restores its height, and `/reload` opens it expanded. | |
+| SM-CT-MN1 | MIN-CT | Both | The DPS HUD's minimize mark (between Lock and Settings) folds the HUD and its docked Combat Sequence to the title band in place; the band drags; expand restores the width, spell rows and Combat Sequence rows where the drag left it. | |
+| SM-CT-MN2 | MIN-CT | Both | A folded HUD comes back folded after `/reload`, each profile keeps its own folded or expanded state, and a profile from before this build opens expanded. | |
+| SM-CT-MN3 | MIN-CT | Retail | An attached Race window has no minimize mark of its own and folds and expands with the HUD on every side, mid-race and on a result card. | |
+| SM-CT-MN4 | MIN-CT | Retail | A detached Race window shows the mark between Attach and Settings, folds alone in place, stays folded across `/reload`, expands to its own size, and follows the HUD again once reattached. | |
+| SM-CT-MN5 | MIN-CT | Both | The Results window's mark (between the view arrow and Settings) folds it to its title band in place; Reset position moves it and keeps it folded; expand restores its saved size and view. | |
+| SM-CT-MN6 | MIN-CT | Both | The Results view arrow's tips read "Hide the detail: the list alone (a click opens a fight in its place)" and "Show the detail beside the list"; only the minimize mark's tip speaks of folding or minimizing. | |
+| SM-CT-MN7 | MIN-CT | Both | The detached Combat Sequence folds mid-fight with no Lua error and stays up, catches up with the fight's lines at its saved size on expand, and comes back folded after `/reload`. | |
+| SM-CT-MN8 | MIN-CT | Both | With the HUD, Results and detached Combat Sequence folded, test mode and `/ct sim newbest` hang no strip under a band and put the sample or Test word in each title instead; expand restores the strip and the plain title. | |
+| SM-CT-MN9 | MIN-CT | Both | A fight's Timeline, Compare and gear view, and the lanes while unlocked, carry no minimize mark (ruling D7). | |
+| SM-CT-H17 | MIN-CT | Both | Amended: the DPS HUD's title bar reads Results, Race (Retail with Race mode on), Lock, Minimize, Settings, Close, evenly spaced with their tooltips (Minimize window among them), and the same under the other skin. | |
+| SM-CT-R17 | MIN-CT | Both | Amended: the Results title bar's view arrow (formerly the fold arrow) shows a right chevron collapsed and a left one expanded; the Character column opens at 104 px, resizes from its header edge, survives `/reload` and resets with Reset position. | |
+| SM-CT-R27 | MIN-CT | Both | Amended: the Results title bar reads the view arrow, Minimize, Settings, Close, evenly spaced, with the arrow's tips Hide the detail / Show the detail beside the list; the gear opens the settings panel and the window stays open; same under the other skin. | |
+| SM-CT-RM95 | MIN-CT | Retail | Amended: the Race window's title bar reads Lock, Attach, Settings, Close attached and Lock, Attach, Minimize, Settings, Close detached, with their tooltips; the gear opens the Race mode page and the lock and attach marks swap their art. | |
+| SM-CT-S22 | TB-CT | Both | On a profile that had Show title bar off before this build, every window (HUD, Race attached and detached, detached Combat Sequence) shows its title bar and drags by it; the Window tab has no Show title bar row, `/ct get hud.window.titleBar` finds nothing, and diagnostics reads schema 14. | |
+| SM-CT-H8 | TB-CT | Both | Amended: in `/ct test` and `/ct sim newbest`, on both skins and at small heights, the amber then cyan strip sits directly under the title bar at full width with nothing covered, the title has no mode word, and the body is not clipped (the hide-title-bar step is gone). | |
+| SM-CT-M11 | TB-CT | Both | Amended: the detached Combat Sequence wears the amber strip under its title bar in test mode and the cyan one in the sim, never both, each going when its mode stops (the hide-title-bar step is gone). | |
+| SM-CT-RM49 | TB-CT | Retail | Amended: with Race mode on the HUD's title bar reads Results, Race (a plain flag), Lock, Settings, Close; the flag toggles the Race window only and lights only under the pointer; with Race mode off it is gone (the hide-title-bar step is gone). | |
+| SM-CT-RM50 | TB-CT | Retail | Amended: an attached Race window stays level with the HUD on the right and left through resizes, the log opening and closing and the footer hidden and shown; Top, Bottom, detached and Match height off use its own height (no title-bar hide step). | |
+| SM-CT-RM94 | TB-CT | Retail | Amended: the Race window's sample race (test and sim) wears its own amber or cyan strip under its title bar, attached and detached, the window growing by the strip with nothing covered, and the strip goes with the sample (the hide-title-bar step is gone). | |
+
+### ConsumableMaster
+
+Smoke file: `../ConsumableMaster/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| RV133CM-1 | RV133-CM | Both | After `/reload` with no Lua error, the debug console's minimize mark draws, folds the console to its title bar in place, expands back to the size the grip set, keeps the fold across a close but not a `/reload`, folds in combat; the macro bar, flyouts and copy window carry no mark. | |
+
+### DropWatcher
+
+Smoke file: `../DropWatcher/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| DIAG-5 | MIN-DW (RV133-DW) | Both | The debug console's title bar reads Copy, Clear, minimize, settings, close; the mark (never blank) folds it to its title bar where it stood, the bar still drags, and the expand face brings back the height it had. | |
+| FEED-117 | MIN-DW | Both | The main window's minimize is the library's stock mark with its tooltip; it folds to the title bar in place (closing Offer, Edit message and an open dropdown), shows TEST MODE and the `n new` chip while folded, and expands (or a title-bar double-click) to its size, in combat too. | |
+| FEED-118 | MIN-DW | Both | The folded state survives `/reload` and follows the profile; a fold never changes the saved size or position; a lock while folded keeps the grip hidden on expand; an old profile opens expanded and one saved minimized opens minimized. | |
+
+### ItemSearch
+
+Smoke file: `../ItemSearch/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| WINDOW-10 | MIN-IS | Forever | The title bar reads lock, minimize, settings, close; minimize folds the window to its title bar in place at the same width, and expand brings it back at its size on the same item and tab. | |
+| WINDOW-11 | MIN-IS | Forever | A fold survives `/reload` (`/is diagnostics` shows `minimized=true`), a profile that never folded opens expanded, and changing a window setting while folded keeps it folded. | |
+| WINDOW-12 | MIN-IS | Forever | A fold keeps the resized size and dragged spot across `/reload`, and a window dragged while folded expands hanging from where the title bar was dropped. | |
+| WINDOW-13 | MIN-IS | Forever | The Item Search key over a bag item and `/is search blade` expand a folded window onto their result; folding and expanding in combat gives no error. | |
+| WINDOW-14 | IS-M6REV | Forever | In test mode a fold hides the amber strip and the title reads "Item Search - Test mode"; expand restores the strip and plain title; ending test mode while folded restores the plain title and leaves it folded. | |
+| DIAG-5 | RV133-IS | Forever | The debug console's title bar reads Copy, Clear, minimize, settings, close; minimize folds it to its title bar in place and expand restores its height at the same width; `/reload` reopens it expanded. | |
+
+### KickCD
+
+Smoke file: `../KickCD/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| DIAG-51 | RV133-KC | Both | The debug console's title bar reads Copy, Clear, minimize, gear, close, all drawn; the mark folds it to its title bar in place and turns to expand, expand restores the dragged height, a close keeps the fold and `/reload` opens expanded; works in combat; the copy window and step panel carry no mark. | |
+
+### LibKa0sSkinTester
+
+Smoke file: `../LibKa0sSkinTester/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| DIAG-8 | RV133-ST | Retail | `/st debug`: the title bar reads Copy, Clear, minimize, settings, close; the mark folds the console in place and expand restores the taller height; a close keeps the fold, `/reload` opens expanded; the copy window has no minimize mark. | |
+| SHOW-67 | MIN-ST | Retail | Amended: the Library widgets header-mark sample now holds five marks, the minimize mark in its corner, with the badged squares, the turned chevron and the eye's hidden info mark behaving as before across every skin; the showroom's own title bar reads minimize, settings, X. | |
+| SHOW-70 | MIN-ST | Retail | The showroom's minimize mark (before settings and X) folds it to its title bar in place at the same width; the folded bar drags and expands at 960 x 640; the fold survives a close and `/reload`, works in combat, follows the profile, holds through Master scale and skin switches. | |
+| SHOW-71 | MIN-ST | Retail | The header-mark sample's minimize mark flips between its dash and plus faces with the matching tips, folding nothing, and draws in each skin's mark color at the strip's size. | |
+
+### LootHistory
+
+Smoke file: `../LootHistory/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| HIST-62 | MIN-LH | Both | The History window's title bar reads farm, lock, minimize, settings, close; minimize folds it to its title bar in place, the folded bar drags, and expand restores its size; it works in combat. | |
+| HIST-63 | MIN-LH | Both | A fold survives `/reload`, keeps the saved size, expands from where a folded drag left it, follows each profile, and `/lh set settings.windowFolded false` expands it; an older profile opens expanded. | |
+| HIST-64 | MIN-LH | Both | A folded History window swaps the amber test strip for a red TEST MODE title word, and the cyan sim strip for a SIM word; expand brings the strip back. | |
+| FARM-55 | MIN-LH | Both | The Details window's minimize mark folds it to its title bar in place without unpressing the panel's Details button, expands on its tab at its size, works in combat; the finish summary carries no mark. | |
+| FARM-56 | MIN-LH | Both | The Details fold survives `/reload` at its size and place, expands from a folded drag's spot, is per profile, and shows a SIM title word in place of the cyan strip while folded. | |
+| FARM-57 | MIN-LH | Both | The farm panel keeps its own shrink mark and small view (Minimize the panel / Expand the panel) with no second "Minimize window" mark (ruling D5). | |
+
+### MultiMeters
+
+Smoke file: `../MultiMeters/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| PANEL-65 | TB-MM | Retail | Windows > Header > Title bar has Title bar height (px) alone with no Show title bar row, no tooltip mentions it, and `/mm set window.header.show false` is refused with the title bar staying. | |
+| WIN-63 | TB-MM | Retail | A window saved with Show title bar off on an older build logs in with its full title bar (band, name, controls) at its height, folds and expands from its minimize mark, and carries the test strip under the bar. | |
+| DIAG-49 | RV133-MM | Retail | The debug console's title bar reads (right to left) close, settings, minimize, Clear, Copy; the mark folds it to its title bar in place and expand restores the grip's height; a close keeps the fold and `/reload` opens expanded. | |
+
+### OutfitterReborn
+
+Smoke file: `../OutfitterReborn/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| OR3-32 | OR-D10 | Both | Amended: Druid: Bear Form is on in Bear Form, and on Forever also on in Dire Bear Form (9634, ruling D10). | |
+| OR3-37 | OR-D10 | Both | Amended: Druid: Prowl is on while prowling, and on Forever also at Prowl rank 2 or 3 (ruling D10). | |
+| OR3-39 | OR-D10 | Both | Amended: Rogue: Stealth is on while stealthed, and on Forever also at Stealth rank 2 to 4 (ruling D10). | |
+| D10-1 | OR-D10 | Forever | A level 40+ druid's Druid: Bear Form outfit is on in Dire Bear Form and off in caster form, with no Lua error. | |
+| D10-2 | OR-D10 | Forever | A druid's Druid: Prowl outfit is on while prowling at Prowl rank 2 or 3 and off after, with no Lua error. | |
+| D10-3 | OR-D10 | Forever | A rogue's Rogue: Stealth outfit (auto loot while equipped on) is on while stealthed at rank 2+ and off after, auto loot restored, with no Lua error. | |
+| D10-4 | OR-D10 | Retail | Bear Form, Prowl and Stealth outfits still go on in their form or aura and off after, as before. | |
+| RV133-OR-1 | RV133-OR | Both | After `/reload`, `/or debug`'s title bar reads Copy, Clear, minimize, settings, close; the mark folds the console in place and expands it back to its height, with no Lua error. | |
+| MIN-OR-1 | MIN-OR | Both | The outfit bar's band reads lock, minimize, settings, close; the minimize tip says Minimize window and hovering it holds the bar at full opacity. | |
+| MIN-OR-2 | MIN-OR | Both | Minimize folds the bar to its Outfits band at the same width and place, the mark turning to Expand window; expand puts every outfit button and label back. | |
+| MIN-OR-3 | MIN-OR | Both | On a bar growing up from the bottom half, folds and expands never move the band, and after a folded drag the bar expands from where the band was dropped. | |
+| MIN-OR-4 | MIN-OR | Both | A folded bar stays folded across `/reload`; a profile that never folded shows it expanded, and switching back shows the first profile's bar folded in its saved place. | |
+| MIN-OR-5 | MIN-OR | Both | The bar folds and expands in combat with no blocked-action message or Lua error. | |
+| MIN-OR-6 | MIN-OR | Both | Folded in `/or test` the band keeps the amber test strip under it, and the bar stays folded after test mode ends. | |
+| MIN-OR-7 | MIN-OR | Both | The outfit window carries no minimize mark, docked on the character sheet or in test mode's stand-alone place (ruling D2). | |
+
+### PanelMaster
+
+Smoke file: `../PanelMaster/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| DIAG-32 | RV133-PM | Retail | `/pm debug`: the title bar reads Copy, Clear, minimize (a dash), gear, close; the mark folds the console in place and turns to a plus, expand restores the grip's height at the same width; a close keeps the fold, `/reload` opens expanded; no blank square. | |
+
+### PartyFrameEnhanced
+
+Smoke file: `../PartyFrameEnhanced/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| INSTALL-4 | RV133-PFE | Retail | Reopened for v1.133.0: a clean load and `/reload` twice with no Lua error or LibKa0s module line, every page draws, and all fourteen declared icons draw where they are used, now including the console's minimize and expand marks. | |
+| PANEL-9 | PFE-7b | Retail | Amended: Target Frames has five tabs (General, Size and position, Bar, Text, Marker; no Auras); Target of target position's tooltip ends "Needs Show target of target."; a change on each tab survives `/reload`. | |
+| PANEL-14 | PFE-7b | Retail | Amended: the Style for picker on Cast Bars, Target Frames and Pet Frames; picking Party 2 shows only the style tabs (Target Frames: Bar, Text, Marker, no Auras) with Same as others beside it; All units restores every tab. | |
+| UNIT-17 | PFE-7b | Retail | Amended: `/pfe unlock` with Show target of target ticked shows a » Name line with a sample name on every target placeholder and no aura icon; unticking removes the line. | |
+| UNIT-18 | PFE-7b | Retail | On the client that ran the batch with Show harmful auras on, this build shows no target aura icon, no Auras tab or Party 2 style tab, `/pfe set target.showAuras true` is not found, the target of target still draws, and no aura key remains in SavedVariables after `/reload`. | |
+| FOREVER-23 | PFE-7b | Forever | Amended: run UNIT-16 and UNIT-18 on Forever and record in forever-quirks.md whether the target of target's name reads on `partyNtargettarget` and follows the target's target. | |
+| DIAG-19 | RV133-PFE | Retail | `/pfe debug`: the title bar reads Copy, Clear, minimize, gear, close; the mark folds the console in place and turns to expand, expand restores the grip's height; a close keeps the fold, `/reload` opens expanded; works in combat; Copy and the perf panel carry no mark. | |
+
+### PremadeGroupsFilterExtension
+
+Smoke file: `../PremadeGroupsFilterExtension/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| DIAG-5 | RV133-PGFE | Retail | `/pgfe debug`: every title-bar mark draws its glyph (none a green square); minimize folds the console to its title bar in place and turns to expand, expand restores the grip's height; a close keeps the fold, `/reload` opens expanded. | |
+
+### PrettyChat
+
+Smoke file: `../PrettyChat/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| RV-133 | RV133-PC | Both | A clean `/reload` on LibKa0s v1.133.0; `/pc debug`'s title bar reads Copy, Clear, minimize, gear, close with the mark drawn; it folds the console in place, expands to the grip's height, keeps the fold across hide and show, opens expanded after `/reload`, works in combat; the Copy window has no mark. | |
+
+### QuickComms
+
+Smoke file: `../QuickComms/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| PAD-22 | MIN-QC | Both | Amended: a pad header's right end reads padlock, minimize mark, settings gear, X at one pitch, the X in the corner, the situation text never running under them, each mark lighting under the pointer. | |
+| PAD-30 | MIN-QC | Both | The pad header's minimize mark is the library's art with Minimize window / Expand window tips; it folds the pad to its header row and back exactly as it was (a header click does the same), under Obsidian and WoW Default and at Header height 14. | |
+| PAD-31 | MIN-QC | Both | Folding and expanding never move the header (also on a pad growing up) or change the pad's size, and Layout's X and Y read the same throughout. | |
+| PAD-32 | MIN-QC | Both | A folded pad stays folded across `/reload` while another stays expanded; a new profile's pads start expanded; Defaults keeps it folded, `/qc reset pad.collapsed` expands it, and an older pad starts expanded. | |
+| PAD-33 | MIN-QC | Both | In combat a click on the minimize or expand mark changes nothing and prints one "can be minimized or expanded after combat" line; `/qc set pad.collapsed true` in combat waits until combat ends; no blocked-action error. | |
+| PING-6 | QC-23b | Both | Amended: a fresh profile's Pings set (Attack, Warning, On my way, Assist) is listed last on its pad and dial, after Raid marks, shows its four buttons solo, and appears on a New pad and New dial. | |
+| PING-7 | QC-23b | Both | Amended: an existing profile gains Pings once with pads and dials unchanged; a deleted set stays gone after `/reload`; Restore built-in groups brings it back at the end of every pad and dial. | |
+| MARK-8 | QC-23b | Both | Amended: a fresh profile's Raid marks set (eight untinted markers plus Clear mark) is listed after In Group on its pad and dial, then Pings, shows its nine buttons solo, and appears on a New pad and New dial. | |
+| MARK-9 | QC-23b | Both | Amended: an existing profile gains Raid marks once with pads and dials unchanged; a deleted set stays gone; Restore puts it at the end of every pad and dial, and a New pad lists it with Pings. | |
+| MARK-12 | QC-23b | Both | On a fresh profile the dial always opens on a ring of groups ending in Raid marks and Pings (open world, dungeon, battleground), Raid marks marks the target, and with World and Emotes off it still opens; record the accepted consequences (no one-group dial, thirteen more pad buttons). | |
+
+### RangeMaster
+
+Smoke file: `../RangeMaster/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| DIAG-7 | RV133-RM | Both | `/rm debug`: the title bar reads Copy, Clear, minimize, settings, close, all drawn; the mark folds the console in place, the folded bar drags, expand restores the grip's height; a close keeps the fold and `/reload` opens expanded; works in combat. | |
+
+### TradeCraft
+
+Smoke file: `../TradeCraft/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| TREE-34 | MIN-TC | Forever | The docked Recipe tree has no minimize mark; floating, a mark between lock and gear folds it to its title bar in place, survives a drag and `/reload`, docks at full height; the details chevron reads Hide details / Show details; the fold follows the profile. | |
+| DIAG-5 | MIN-TC (RV133-TC) | Forever | `/tc debug`: the title bar reads Copy, Clear, minimize (drawn, not a bare dash), gear, close; the mark folds the console in place and expand restores its height; a close keeps the fold, `/reload` opens expanded. | |
+| SHOP-17 | MIN-TC, TC-M6REV | Forever | The shopping list's minimize mark sits left of gear and close with the full title clear of them; it folds to its band beside the merchant, reopens folded, stays folded on add, follows the profile, folds in combat, and a folded drag survives `/reload` with the band staying put on expand. | |
+| TRACK-10 | MIN-TC | Forever | The tracker's band reads lock, minimize, settings, close with the title clear of them; it folds to its band in place, stays folded when tracking or looting and across `/reload`, expands with bands and bars back, and the lock holds. | |
+
+### WhatGroup
+
+Smoke file: `../WhatGroup/docs/smoke-tests.md`
+
+| ID | Item | Client | Check | Result |
+|---|---|---|---|---|
+| DIAG-34 | RV133-WG | Retail | `/wg debug`: the title bar reads Copy, Clear, minimize, settings, close, all drawn; the mark folds the console in place, the folded bar drags, expand restores the grip's height; a close keeps the fold, `/reload` opens expanded; works in combat; the `/wg test` popup shows lock, settings and close only. | |
