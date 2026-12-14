@@ -37,3 +37,9 @@
   The owner confirmed it worked (ROWS-19 passed) and asked for the merge. Merged `--no-ff` into TradeCraft
   `master` (`c15ca64`) and pushed. Then `master` was merged into the run branch (`39df080`) so the batch's
   final merge stays conflict-free.
+- **M2+M3:** complete 2026-12-14 (run `wf_b1ffde3f-3af`, 81 agents, no errors). The checkpoint is recorded and
+  every branch is pushed with its notes.
+- **M4:** `06_SMOKE_TESTS.md` holds 344 checks, plus a "Needs setup or a ruling" list. Follow-up issues
+  filed: WowAddonStandards#31 (the minimize standard rule), LibKa0s#139 (the minimize rollout) and
+  PremadeGroupsFilterExtension#29 (blocklist import/export). DropWatcher#24 (the card editor) was already
+  filed. The owner now runs the smoke. M5 waits for the owner's go-ahead.
