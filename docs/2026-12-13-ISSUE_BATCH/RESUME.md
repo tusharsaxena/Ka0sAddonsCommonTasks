@@ -59,3 +59,11 @@
   23 feature branches and `refs/notes/ka0s-review` pushed and verified equal on the remote; v1.133.0 not pushed.
   Smoke: 104 checks added to `06_SMOKE_TESTS.md` (8e16525). Next: owner smoke, then M5 on the go-ahead (push the
   v1.132.0 and v1.133.0 tags, close std#31 and LibKa0s#139 with the batch issues).
+
+## 2026-12-14: M5 finalize (owner go-ahead)
+
+- The owner asked for the merge with the smoke still owed. `feat/2026-12-13-issue-batch` merged `--no-ff` into `master`
+  in 24 repos, pushed, branch deleted locally and on GitHub. Every merge tree equals its gated branch head.
+- LibKa0s tags `v1.132.0` and `v1.133.0` pushed. No addon version bumped or tagged.
+- 64 issues closed with `state:done` and a comment. DropWatcher#15 and LootHistory#16 stay open by design.
+- Report: `99_REPORT.md`. The 448 smoke checks in `06_SMOKE_TESTS.md` are still the owner's to run (1 passed).
