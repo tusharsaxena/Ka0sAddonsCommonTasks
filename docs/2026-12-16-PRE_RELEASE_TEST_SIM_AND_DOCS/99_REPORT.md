@@ -715,3 +715,156 @@ Retail assumed the same (owner). An independent review found no lockdown path; i
 stand-down; the Forever level restore) were fixed. Built in a worktree, cherry-picked onto this branch (5 OR-CF commits). Smoke:
 OutfitterReborn `docs/smoke-tests.md` section 46, CF-1 to CF-9, plus T-1a and OR4-1 re-opened.
 
+
+## Addendum (2026-12-17): sync docs after the merge (SD-FIN-09)
+
+Owner: "do a sync docs on all repos that have changes since the last sync docs". 20 addons on `feat/2026-12-17-sync-docs`
+(LootHistory had no change since SD-FIN-08). Workflow `wf_d0a1fa47-8ab` (`plan-data/sync-docs-09.js`): sync, then an independent verify.
+
+| Addon | Sync commit | Files | Owner-reserved | Verify |
+|---|---|---|---|---|
+| AbsorbTracker | `b3c1fd1` | 4 | 0 | PASS |
+| AuraMaster | `34aaf34` | 5 | 1 | PASS |
+| BankLedger | `1b3e708` | 4 | 0 | PASS |
+| CharacterLedger | `6fc58f1` | 3 | 5 | PASS |
+| CombatTrail | `394406e` | 3 | 8 | PASS |
+| ConsumableMaster | `19b9f62` | 4 | 1 | PASS |
+| DropWatcher | `85c39f5` | 2 | 0 | PASS |
+| ItemSearch | `e614ce9` | 2 | 0 | PASS |
+| KickCD | `8563a87` | 2 | 4 | PASS |
+| LibKa0sSkinTester | `ec1a0db` | 2 | 1 | PASS |
+| MultiMeters | `e697b58` | 4 | 5 | PASS_AFTER_FIX |
+| OutfitterReborn | `77758d39b7446afa80da7f2a60730b61c41394e3` | 5 | 3 | PASS |
+| PanelMaster | `b37bc33` | 3 | 2 | PASS |
+| PartyFrameEnhanced | `14f2917` | 3 | 6 | PASS |
+| PremadeGroupsFilterExtension | `bce05ea` | 4 | 1 | PASS |
+| PrettyChat | `08e4028` | 6 | 0 | PASS |
+| QuickComms | `980fc6b` | 5 | 3 | PASS_AFTER_FIX |
+| RangeMaster | `8ff8e8a` | 4 | 1 | PASS |
+| TradeCraft | `1a3ffbb` | 3 | 1 | PASS |
+| WhatGroup | `3ffcdd0` | 1 | 0 | PASS |
+
+### Owner-reserved items and missed drift (SD-FIN-09)
+
+**AbsorbTracker**
+
+- No drift was missed. Every file line count in docs/module-map.md matches the file on disk, and every referenced path exists. README.md is not in this diff.
+
+**AuraMaster**
+
+- docs/automated-tests/RESULTS.md: newest automated-test run is 20261210-233456, older than the 2.0.0-release tag (2026-12-13); regenerated at release by /dev-copilot:bump-version, reported only, not hand-edited
+- Drift the commit missed (flagged, not fixed): docs/common-tasks.md:127 still says 'run the green gate plus python3 -m pytest -q tools/spell-research', which is now redundant because the gate defined at the top of the file already includes that pytest.
+- Drift the commit missed (flagged, not fixed): DEPENDENCIES.md:52 calls luacheck 'the other half of the green gate', but the gate now has six checks: two clients, each also run with --jobs auto, plus lint and pytest.
+
+**BankLedger**
+
+- Flag (missed drift, not fixed): DEPENDENCIES.md:72 still says luacheck 'is one of the two commands that must pass before every commit'. The gate now has five commands. Suggested wording: 'one of the five commands' or 'the lint half of the green gate'.
+
+**CharacterLedger**
+
+- docs/forever-quirks.md:323 says forever-probes.md covers '(P1-P14)', but forever-probes.md now has P15 (CL-20). The line is inside the file's own quirks section, which sync-docs does not edit. Route it to /dev-copilot:wow-revendor-standards or the owner.
+- modules/StatMeaning.lua:66 (M.Api) calls the paper doll's client readers by name through _G, outside NS.Compat. The calls are feature-detected, wrapped in pcall and refused on a secret value. Owner decides between a Documented deviations row and a move into core/Compat.lua. Carried over from SD-FIN-08.
+- README.md:125 Version History still has only 2.0.0. Rolling the post-release work into it, including the JOBS-1 first-fade fix, is /dev-copilot:bump-version's job at release.
+- docs/automated-tests/RESULTS.md: the newest row is older than 2.0.0-release (2026-12-13). The file is generated and gets regenerated at release by bump-version; it was not hand-edited.
+- docs/module-map.md has no per-file rows for tools/trainer_probe/*.lua (checks, cmangos, era, io, pfquest, questiedb, report). The directory is named at docs/module-map.md:122, which may be deliberate grouping. Owner's call.
+- Flagged, not fixed (nit): the code comments on both f:Hide() calls cite FF-2, while module-map cites JOBS-1. Both IDs exist (FF-2 is the fade feature, JOBS-1 the hidden-build fix), so this is a minor inconsistency, not an error.
+- Flagged, not fixed (nit): DEPENDENCIES.md names only nproc, but cpuCount falls back to `sysctl -n hw.ncpu` when nproc is missing. This only matters off Linux.
+
+**CombatTrail**
+
+- settings/General.lua:4 - stale header comment 'with the global font scale under it'. Global font scale was retired by schema step 13. Needs a comment-only fix, not applied.
+- settings/General.lua:177 - stale comment 'The global font scale is this addon's own row'. That row is gone (step 13).
+- defaults/Profile.lua:131 - stale comment 'and the global font scale (General > Look and skin)'. The key was retired by step 13.
+- modules/Style.lua:436-438 - the doc comment names modules/LogTable_View.lua as a caller of Style.ScaledFont, but nothing calls it. The comment names a caller that does not call.
+- core/WidgetsSetup.lua:109 - the comment describes strip docking 'while the title bar is hidden', but the title bar can no longer be hidden (step 14). Ambiguous, left for the owner.
+- docs/smoke-tests.md:177 (SM-CT-H17), :210 (SM-CT-LG7), :639 (SM-CT-RM95) - expected title-bar mark orders were written before the minimize mark existed. These are owner smoke rows, not edited.
+- README.md Version History lists only 2.0.0. The post-2.0.0 work is undocumented there; /dev-copilot:bump-version writes it at release.
+- docs/automated-tests/RESULTS.md: the newest row (20261210-233338) is older than the 2.0.0 release. The file is generated at release, so this is a finding, not a hand fix.
+- Flag only, not fixed (nit): docs/testing.md:13 still says '-j auto' splits the suite 'across one worker per CPU'. The kit also caps the worker count at the number of suites (framework.lua:665, math.min(jobs, #suites)), and the memory cap applies to any N, not just auto. Minor drift; the wording is not wrong for auto on a typical machine.
+
+**ConsumableMaster**
+
+- Comment-citation scan: none in this repo. Every unresolved path is a reference into another repo or upstream: core/SlashCommands.lua:16 (KickCD core/KickCD.lua), modules/MacroBarButton.lua:308 (KickCD modules/IconGrid_Render.lua), settings/StatPriority.lua:484 (MultiMeters settings/ColumnBlocks.lua), core/Compat.lua:22/94, settings/SchemaStub.lua:6 and core/SkinSetup.lua:327 (LibKa0s docs/api), tests/run.lua:15/17 (says 'was tests/harness.lua' / 'was tests/loader.lua'), and core/SkinSetup.lua:151 (a CommonTasks bundle). None is reported as drift
+- Drift it missed (flagged, not fixed): docs/testing.md '## The green gate' still says 'Two gates guard every change', and its table lists only the headless runs and lint. It leaves out `python3 -m pytest -q tools/seeds`, which CLAUDE.md and DEPENDENCIES.md count in the commit gate.
+- Drift it missed (flagged, not fixed): DEPENDENCIES.md section 4 'Am I set up correctly?' runs only the two plain suite runs in its command block. The --jobs auto runs appear only in the prose below it, so that block does not show the full six-command gate.
+
+**DropWatcher**
+
+- Missed drift, flagged and not fixed: docs/testing.md line 5 still says 'All three MUST pass before every commit', but the gate block under it now lists five commands. Those are Retail, Forever, both again with --jobs auto, and luacheck. CLAUDE.md also adds `python3 -m pytest -q tools/seeds`. JOBS-1 introduced this mismatch, so it is not an error in the SD-FIN-09 diff.
+
+**ItemSearch**
+
+- No drift missed: every other place that restates the gate (docs/testing.md) already carries `--jobs auto`. The README Tests badge (593/593) and docs/test-cases.md match the run. README Usage is 794 words, within the 1250 cap.
+
+**KickCD**
+
+- modules/IconGrid.lua:889 COMMENT CITATION: the comment refers to a bare 'ARCHITECTURE.md *launcher*'; the file is docs/ARCHITECTURE.md. Comment-only fix; the owner must confirm it (carried from SD-FIN-08).
+- modules/Sim.lua:202 COMMENT CITATION: the same bare 'ARCHITECTURE.md *launcher*' reference. Comment-only fix; the owner must confirm it (carried from SD-FIN-08).
+- KickCD.toc:83 and core/FadeSetup.lua:127 stale comments: both say modules/Castbar.lua attaches its fader, but the attach is in modules/Castbar_Frame.lua. The paths resolve, so the mechanical check does not flag them; the owner must supply the replacement text (carried from the 2026-12-16 re-look).
+- README.md Version History: no row yet for the work since 2.0.0-release. /dev-copilot:bump-version writes that row at release (carried from SD-FIN-08).
+- Flag, not fixed (missed drift): DEPENDENCIES.md:53 calls luacheck 'half the green commit gate', but the gate now has six commands.
+- Flag, not fixed (missed drift): docs/validate-seeds.md:243 (## Gate) says the first two commands are CLAUDE.md's green gate. It lists only the Retail suite and luacheck, while the gate also has the Forever run and the two --jobs auto runs, and the seeds unittest (its third command) is part of the gate too.
+
+**LibKa0sSkinTester**
+
+- docs/automated-tests/RESULTS.md:51 is generated and stale. Its newest run is 20261210-233424 (996 cases), which predates the 2.0.0 release of 2026-12-13; HEAD has 1024 cases. It must be regenerated at the next release by /dev-copilot:bump-version, never edited by hand.
+
+**MultiMeters**
+
+- MultiMeters.toc:197: the TOC comment says 'The simulator's five scenarios', but there are six (dungeon, raid, wipe, zone, ranks, contexts). The count is wrong in a code comment, which sync-docs may not edit.
+- modules/SimWorld.lua:62-63: the comment still names the '12.0.5 Map table'. The TOC is on 120107, and the ids were re-checked offline against 12.1.7.71423. Only the build number in the comment is stale (comment-only, owner's call).
+- docs/ARCHITECTURE.md:434: a row in the Documented deviations register still names 'Windows > Header > Controls and Button style', but the Button style tab was merged into Controls. Left alone because it is ratified register text.
+- docs/data-flow.md:30: the diagram says 'core/Compat.lua (14 guarded shims, no logic)', but Compat has 39 shims, 8 of them meter shims. It is unclear which figure was meant.
+- docs/ARCHITECTURE.md:68 area: 'a seam like the other six', but the core seam list names eight (ten counting EnvSetup and SimSetup). Ambiguous, so left unedited.
+- Drift flagged, not fixed: tests/_kit/framework.lua:460 says --shard is 'Set by the driver on each child; not for hand use', but docs/testing.md (JOBS-1) and now docs/common-tasks.md tell contributors to run `--shard I/N` by hand as the isolation check. It works, but a shard prints the __KIT_SHARD count line instead of the human summary. This is a kit-comment matter for LibKa0s; libs/ and tests/_kit/ are off-limits here.
+
+**OutfitterReborn**
+
+- docs/automated-tests/RESULTS.md: the newest run, 20261210-233427, is older than the 2.0.0 release. It is a generated record, so it waits for /dev-copilot:bump-version (carried from SD-FIN-08).
+- docs/scope.md:17: '77 shipped triggers' wording, while neither client offers all 77 (carried from SD-FIN-08, left for the owner).
+- Comment citations: the path scan found no real hits in the new OR-CF code or anywhere else. Every unresolved path names another repo or an upstream fork file (LibKa0s docs/api/*, Ka0sAddonsCommonTasks docs/2026-*, Chonky/CCS core/styles.lua and core/utils.lua, DpsRace core/DpsRace.lua and modules/Style.lua, AuraMaster settings/Layout.lua, SkillMaster tests/test_no_foreverdb.lua, the fork's Outfitter*.lua) or a deliberately removed file named in a 'red under' line (tests/test_missing_items.lua:203 core/ForeverDBSetup.lua). None needs a correction.
+- Flag (not fixed, unverified): the window.drawer row says that with the drawer off a slot click opens a flyout only where Blizzard shows the arrow '(the Equipment Manager pane)'. That pane note comes from the Retail source. On WoW Forever, which F-UI frames show the arrows with the drawer off was not checked here, so the parenthetical may be Retail-only.
+
+**PanelMaster**
+
+- README.md:106 slash parity, older than this change: NS.COMMANDS (settings/Slash.lua:455) has version, get, list, reset, resetall and delete, which the README never names. The README points readers to `/pm help` for the full list and must not carry a command table, so nothing was changed. Owner decides whether any of these needs prose.
+- Comment citations: none actionable. The mechanical scan's hits are retirement history or cross-repo paths, not stale citations. Examples: modules/DebugLog.lua at core/DebugLogSetup.lua:5,134 and tests/test_libka0s.lua:115; core/PerfSetup.lua at tests/test_disabled.lua:33; tests/test_layout_cap.lua at tests/run.lua:119; the LibKa0s docs/api/* paths; the SunnArt upstream files in modules/SunnArt.lua. No comment edits made.
+- Drift the commit missed (flagged, not fixed): docs/testing.md:34 'nothing in the two commands above can tell the difference' refers to the gate block, which now holds five commands. It should say 'the commands above' or 'the five commands above'.
+- Minor drift (flagged, not fixed): CLAUDE.md:42 'neither of the other two can see a stale vendored copy' was written when the gate was tests plus lint. With five gate commands now, 'neither of the others' (or 'none of the five') reads more accurately.
+
+**PartyFrameEnhanced**
+
+- docs/smoke-tests.md:5: the intro names the headless gate as `lua tests/run.lua` plus luacheck only (no Forever run, no --jobs). It is loose prose in the owner's smoke doc, so it was left alone
+- Carried from SD-FIN-08 and still open: docs/ARCHITECTURE.md:421 (## Taint Notes is about 60 lines, the trigger for splitting out a Tier 2 docs/taint.md, which would be a new doc)
+- Carried from SD-FIN-08: docs/ARCHITECTURE.md:363, docs/midnight-quirks.md:345-346 and :456, docs/forever-quirks.md:286 and :331 still say 'unmeasured' although the matching smoke checks are owner-marked passed. Whether that counts as measured is the owner's call
+- Carried from SD-FIN-08: docs/smoke-tests.md:356, the DIAG Result reads '(owed, AD-79-PFE)'. Only the owner edits Results
+- Carried from SD-FIN-08: the README Version History has no entry for the post-2.0.0 work. /dev-copilot:bump-version writes it
+- Comment citations: none to correct. The only comment added since SD-FIN-08 (tests/test_targetframes.lua:483-484) cites no path or symbol
+- Flag (not fixed): docs/smoke-tests.md:5 still names the headless gate as only `lua tests/run.lua` + luacheck, omitting the KA0S_KIT_CLIENT=forever run and the --jobs auto runs.
+
+**PremadeGroupsFilterExtension**
+
+- Comment citations: no actionable hits. Every unresolved path in a comment names a file in another repo (PGF's own source in core/PGFBridge.lua, modules/EnvInject.lua, tests/pgf_fake.lua; Blizzard's SharedUIPanelTemplates.xml; LibKa0s tests/test_header_band.lua and tools/prune-icons.lua; Ka0sAddonsCommonTasks bundles) or a file that was deliberately removed and is named as removed (core/SkinSetup.lua:75 and tests/test_skin_eui.lua:4 for modules/EUISkin.lua and core/EUIBridge.lua; tests/perf.lua:13 and tests/test_setup.lua:114 for core/PerfSetup.lua, under the exemption). None were edited.
+- Searched the repo docs for missed drift: every place that states the gate now includes the --jobs line. The other `lua tests/run.lua` mentions (realm-map-maintenance.md, testing.md's suite table, --list and --shard) refer to running the suite and are not gate statements. The diff touched no README prose and no Usage section.
+
+**PrettyChat**
+
+- No missed drift found. Every doc that lists the gate (CLAUDE.md, DEPENDENCIES.md, docs/testing.md, docs/validate-seeds.md, docs/common-tasks.md, docs/ARCHITECTURE.md) now includes the --jobs auto runs.
+
+**QuickComms**
+
+- docs/ARCHITECTURE.md ## Documented deviations: the Comms Dial's exemption from the FF-2 fade is not ratified there. Its stated reason does not hold for test mode or Preview as (modules/Dial.lua:437, modules/Dial_Secure.lua:379). The owner must choose between a deviation row and routing the dial through the fader (carried from the pre-release report)
+- docs/forever-probes.md: the Result lines for WM-F1 and MS-F1 are blank, but smoke marks them pass. Only the owner can supply the probed values
+- Comment citations, all pre-existing and comment-only, owner to confirm. Each path does not resolve in this repo but points at another repo, a Blizzard source file or a retired file the comment itself calls retired. Examples: core/Compat.lua:9 docs/api/Compat/version-1-docs.md (LibKa0s); modules/Pad.lua:27 modules/Window.lua; modules/Pad_Layout.lua:5,10 modules/IconGrid_Layout.lua and core/MacroBarModel.lua (other addons); modules/Preview.lua:11 core/DropWatcher.lua; modules/SendEngine.lua:18 modules/MacroBarButton.lua and MacroManager.lua; settings/ModalWindow.lua:43 settings/CalloutPopup_Skin.lua (retired); core/WidgetsSetup.lua:20 modules/IconGrid_Handle.lua; tests/skin_surfaces.lua:11 tests/fixture_skin_switch.lua; tests/test_icon_browser.lua:8,92; tests/test_skin_windows.lua:725 tests/test_header_band.lua; tests/test_skinsetup.lua:139 core/EUIBridge.lua (retired). The SD-FIN-08 verification already judged these as cross-repo or historical, so none is a mechanical hit to apply
+- FLAG (not fixed): README.md:46-48 still has the showcase slide caption and alt text 'One press, four actions'. A callout now holds six actions. The slide is an uploaded CurseForge image, so the next showcase run should change it.
+- FLAG (not fixed): docs/module-map.md's Tests table is not exhaustive. These 18 suites have no row of their own and are covered only by the tests/test_*.lua catch-all: test_autothank_testmode, test_bus, test_database, test_diagnostics, test_disabled, test_edit_preview, test_emotes, test_harness, test_identity, test_launcher_skin_entry, test_probe, test_profile, test_reports, test_setup, test_title_bars, test_tooltips, test_variants, test_vendor_sync.
+- FLAG (minor): tests/run.lua already shards by default (jobs = "auto"), so the plain `lua tests/run.lua` gate lines are sharded runs too. The extra explicit --jobs auto lines repeat them, though docs/testing.md documents it the same way.
+
+**RangeMaster**
+
+- Comment-citation check: no actionable hits. Every unresolved path token is a cross-repo reference: LibKa0s docs/api/* and docs/releasing.md, AppelSwingsForever Bands.lua, RangeLens.lua, EllesmereUI/ElvUI/SUF files, MultiMeters settings/ColumnBlocks.lua, AuraMaster settings/PresetPicker.lua, LibKa0s tools/prune-icons.lua, standards ADDONS.md. The rest are symbol uses (Loader.tocFiles) or resolve under libs/, tests/_kit/ or docs/seed-research. Nothing needs owner confirmation.
+
+**TradeCraft**
+
+- README.md:149 slash parity is ambiguous: the README's Usage names 14 of the 25 NS.COMMANDS verbs (settings/Slash.lua:31) and sends the rest to `/tc help`. Missing are config, hide, disable, list, get, set, reset, resetall, probe, perf and version. Every one is covered in docs/slash-dispatch.md and ARCHITECTURE.md, and Usage is already at 1228 of its 1250-word cap, so adding them is the owner's call.
+
