@@ -43,3 +43,5 @@ If possible, in the selector, show side by side view of how TradeCraft shows it 
 ## 2026-12-16, after R9-TC4
 
 "[Image #14] Working as expected now" (the Leatherworking window after picking TradeCraft and reloading: TradeCraft rows, no EllesmereUI restyle).
+
+"mark all smoke passed and merge round 9"
