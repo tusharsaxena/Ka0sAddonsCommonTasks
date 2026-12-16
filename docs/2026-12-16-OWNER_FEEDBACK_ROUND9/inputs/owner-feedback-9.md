@@ -39,3 +39,7 @@ Images 5 (profession window: recipe list with a right-click menu showing only "S
 This should happen on new profile, or existing profile where this decision has not been taken.
 Decision to be taken and action to be applied ONLY if EllesemereUI is also enabled (figure out which setting in EllesemereUI causes this).
 If possible, in the selector, show side by side view of how TradeCraft shows it v/s how ellesemereUI shows it."
+
+## 2026-12-16, after R9-TC4
+
+"[Image #14] Working as expected now" (the Leatherworking window after picking TradeCraft and reloading: TradeCraft rows, no EllesmereUI restyle).
