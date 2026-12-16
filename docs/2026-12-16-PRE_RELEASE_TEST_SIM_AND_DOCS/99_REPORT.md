@@ -670,3 +670,48 @@ The sync did not apply these: code-comment corrections, owner-ratified deviation
 - README Usage is 811 words, under the 1250 cap. The changed README sentence reads plainly and has no AI tells.
 - Gate (retail is the only roster client): lua tests/run.lua passed 1209, failed 0, skipped 1 (1210 total). luacheck reported 0 warnings / 0 errors in 81 files. The working tree is clean.
 
+
+## Addendum (2026-12-17): `--jobs` in every addon
+
+Owner: "fix the --jobs auto failures in all addons". Workflow `wf_8676c6f3-90a` (`plan-data/jobs-fix.js`): one fix agent per addon
+(single-suite shard sweep plus `--jobs` 2-7 and auto on each roster client) and an independent verifier (serial, `--jobs` 2-16 and
+auto, the full sweep). A green `--jobs auto` run alone proves little: auto picks a different N under load.
+
+| Addon | Root causes fixed | Commits | Verify |
+|---|---|---|---|
+| AbsorbTracker | 3 | 3 | PASS |
+| AuraMaster | 0 | 1 | PASS |
+| BankLedger | 5 | 2 | PASS |
+| CharacterLedger | 6 | 6 | PASS |
+| CombatTrail | 0 | 1 | PASS |
+| ConsumableMaster | 0 | 1 | PASS |
+| DropWatcher | 0 | 1 | PASS |
+| ItemSearch | 0 | 1 | PASS |
+| KickCD | 0 | 1 | PASS |
+| LibKa0sSkinTester | 0 | 1 | PASS |
+| MultiMeters | 0 | 1 | PASS |
+| OutfitterReborn | 0 | 1 | PASS |
+| PanelMaster | 1 | 1 | PASS |
+| PartyFrameEnhanced | 1 | 2 | PASS |
+| PremadeGroupsFilterExtension | 0 | 1 | PASS |
+| PrettyChat | 0 | 1 | PASS |
+| QuickComms | 0 | 1 | PASS |
+| RangeMaster | 1 | 2 | PASS |
+| TradeCraft | 0 | 1 | PASS |
+| WhatGroup | 0 | 2 | PASS_AFTER_FIX |
+
+CharacterLedger JOBS-1 is an addon fix: a first detach or merge skipped its fade-in (smoke SM-JOBS-1, added by the lead as JOBS-7).
+LootHistory was fixed earlier (LH-JOBS). Lead gate after the run: all 21 green on every roster client, luacheck 0/0.
+
+## Addendum (2026-12-17): OutfitterReborn, a slot click opens its flyout (OR-CF)
+
+Owner request: a left-click pick-up on a sheet slot also opens the slot's flyout; ruling: always on, out of combat, both clients,
+"should not affect any functionality in combat or later". This reverses #4's slot-click open, so it is built without calling any
+Blizzard flyout function: while a filled slot is hovered, the slot's own arrow is armed (hit rect over the slot, level above it on
+Forever, mouse-click and motion propagation), so one hardware click reaches both Blizzard handlers. Forever probes (owner, 2026-12-17):
+P1 APIs exist; P2 opens locked; P3 drag, right- and shift-click unchanged; P5 `issecurevariable` clean on every flyout key; P4 FAILED
+(the propagate setter is protected in lockdown), so the arrow disarms at `PLAYER_REGEN_DISABLED` and never calls a setter in lockdown.
+Retail assumed the same (owner). An independent review found no lockdown path; its two medium findings (a pending disarm lost at a
+stand-down; the Forever level restore) were fixed. Built in a worktree, cherry-picked onto this branch (5 OR-CF commits). Smoke:
+OutfitterReborn `docs/smoke-tests.md` section 46, CF-1 to CF-9, plus T-1a and OR4-1 re-opened.
+

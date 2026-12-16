@@ -162,3 +162,19 @@ file (the owner runs every check in game).
 | POPUP-1 | retail | amended: /wg test notify popup also wears the amber preview strip under its title bar with no mode word (Result blank) | |
 | TEST-9 | retail | amended: with test mode on, /wg test notify unticks the box and the test strip is replaced by the preview strip, never both (Result cleared) | |
 
+
+## Added 2026-12-17
+
+| Check | Client | What to see | Result |
+|---|---|---|---|
+| SM-JOBS-1 (CharacterLedger) | Forever | A first detach and a first merge fade in, never appearing at once | |
+| CF-1 (OutfitterReborn §46) | Forever, then Retail | Left-click an equipped item: its flyout opens and stays open, the item on the cursor | |
+| CF-2 (OutfitterReborn §46) | Forever, then Retail | Drag, right-click (use) and shift-click (link) are unchanged | |
+| CF-3 (OutfitterReborn §46) | Forever, then Retail | With no arrow shown, a click only picks up | |
+| CF-4 (OutfitterReborn §46) | Forever, then Retail | Enter combat while hovering an armed slot: no Lua error, no ADDON_ACTION_BLOCKED | |
+| CF-5 (OutfitterReborn §46) | Forever, then Retail | In combat, open a flyout with its arrow and pick an item: not blocked (T-1 regression) | |
+| CF-6 (OutfitterReborn §46) | Forever, then Retail | The issecurevariable line after a click prints all true | |
+| CF-7 (OutfitterReborn §46) | Retail | Retail: CF-1 to CF-6 and CF-8 | |
+| CF-8 (OutfitterReborn §46) | Forever, then Retail | Hover an armed slot: the tooltip shows and stays | |
+| CF-9 (OutfitterReborn §46) | Forever | Forever: after a raise of the sheet, the arrow sits 3 levels under its slot and still opens by its own click | |
+| T-1a, OR4-1 (OutfitterReborn, re-opened) | Retail | Rewritten for the slot click; Results cleared | |
