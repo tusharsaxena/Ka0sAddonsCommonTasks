@@ -36,3 +36,9 @@ Lead gate re-run on the final trees: CharacterLedger Forever 1389 pass; TradeCra
 - R9-TC3 (TradeCraft aab0af6): with EllesmereUI's restyle on, no row profit (it stays in the row tooltip) and the count box moves to the row's right, 51 px in, left of EllesmereUI's dot and chance. Deviation from the mockup (count box shifted right on the left): on the left it covered EllesmereUI's recipe icon as well as the game's glyph, so it moved into the space the profit freed.
 
 Follow-ups noted: LootHistory `--jobs auto` (sharded) runs fail 22 tests already on master (sequential gate green); LootHistory README badge and test-cases.md counts stale (sync-docs).
+
+## Addendum: R9-TC4, the TradeCraft / EllesmereUI chooser (2026-12-16)
+
+Owner direction (inputs, last section) replaces step-aside as the end state. EllesmereUI's switch is its "Profession Tabs" toggle, `EllesmereUIDB.professionTabs` (account-wide, reload-gated; EllesmereUIOptions `EUI_BlizzardSkin_Options.lua:2677-2694`). Owner rulings: the choice is per TradeCraft profile and re-applied at login (TradeCraft writes the EllesmereUI key to match and offers a reload); the chooser is built as drawn (canvas artboard "TradeCraft or EllesmereUI chooser", approved "ux looks good, go ahead"). Step-aside stays as the interim layout while the question is unanswered or a reload is pending.
+
+P15 answered (TradeCraft f038d41): `hooked, 2 menus seen`; ROWS-20 passed in the owner's client. P16 answered (f474749): restyle `on`.

@@ -32,3 +32,10 @@ Images 5 (profession window: recipe list with a right-click menu showing only "S
 - (image 7) RHS of recipe list has weird overlapping text. What is causing this?
 - (image 8) LHS of recipe list has some weird icons - what is that?
 - (image 9) The recipe details now has a skill up section - is this added by TradeCraft or some other addon?
+
+## TradeCraft, later the same day (after R9-TC3 step-aside was built)
+
+"Instead of stepping aside, if the addon detects ellesemereUI is selected - it should ask whether to use TradeCraft or EllesemereUI. Accordingly, disable this functionality in the other.
+This should happen on new profile, or existing profile where this decision has not been taken.
+Decision to be taken and action to be applied ONLY if EllesemereUI is also enabled (figure out which setting in EllesemereUI causes this).
+If possible, in the selector, show side by side view of how TradeCraft shows it v/s how ellesemereUI shows it."
