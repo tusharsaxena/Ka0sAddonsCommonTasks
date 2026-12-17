@@ -1,0 +1,10 @@
+!!!! Warnings (cyclomatic_complexity > 15 or length > 1500 or nloc > 1000000 or parameter_count > 100) !!!!
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+      26     16    411      1      26 window@59-84@./modules/Diagnostics.lua
+      36     19    570      2      36 E.CardPreviewDrops@308-343@./settings/Editors.lua
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+     78135       7.6     2.5       78.3     9449            2      0.00    0.00

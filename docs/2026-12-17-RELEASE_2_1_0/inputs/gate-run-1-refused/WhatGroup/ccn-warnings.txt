@@ -1,0 +1,9 @@
+!!!! Warnings (cyclomatic_complexity > 15 or length > 1500 or nloc > 1000000 or parameter_count > 100) !!!!
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+      28     18    273      0      30 (anonymous)@969-998@./tests/test_testmode.lua
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+     18844       7.0     1.9       55.0     2542            1      0.00    0.00

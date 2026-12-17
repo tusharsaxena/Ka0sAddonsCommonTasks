@@ -1,0 +1,16 @@
+!!!! Warnings (cyclomatic_complexity > 15 or length > 1500 or nloc > 1000000 or parameter_count > 100) !!!!
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+      26     16    264      5      26 FK.OnWindow@240-265@./modules/FarmKills.lua
+      19     16    224      3      19 FD.ExportTable@555-573@./modules/FarmDetails.lua
+      16     22    202      1      18 FP.PaintBasis@367-384@./modules/FarmPanel.lua
+      29     19    256      2      29 HT.ColumnLayout@108-136@./modules/HoldingsTab.lua
+      25     16    213      3      25 Toasts.AwaitItemIcon@181-205@./modules/ToastFeed.lua
+      15     16    170      1      18 B.UpdateTestStrip@534-551@./modules/Browser.lua
+      23     16    191      2      23 onFold@706-728@./modules/Browser.lua
+      42     22    500      2      42 fillKills@197-238@./modules/FarmTestData.lua
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+     92480       6.5     2.3       60.7    14098            8      0.00    0.00

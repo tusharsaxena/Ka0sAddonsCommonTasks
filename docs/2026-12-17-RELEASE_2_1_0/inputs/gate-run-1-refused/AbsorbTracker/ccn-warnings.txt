@@ -1,0 +1,11 @@
+!!!! Warnings (cyclomatic_complexity > 15 or length > 1500 or nloc > 1000000 or parameter_count > 100) !!!!
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+      38     17    352      1      39 NS.PlaceValueText@315-353@./modules/Bar.lua
+      18     18    219      2      21 timeline@114-134@./modules/Sim.lua
+      26     19    236      2      27 Attach.SetTarget@172-198@./modules/Attach.lua
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+     24017       6.5     1.9       50.8     3663            3      0.00    0.00
