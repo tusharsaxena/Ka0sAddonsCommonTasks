@@ -1,0 +1,14 @@
+Ka0s WhatGroup — offline perf  (v2.0.0, label 'offline')
+
+scenario                iters     ms/iter  api/iter  bytes/iter
+cooldownTick             2000     0.00214       2.0       240.4
+formatDurationLong       2000     0.00049       0.0        34.5
+formatDurationShort      2000     0.00046       0.0         0.8
+combatGateSteady         2000     0.00022       0.0         0.0
+combatGateFlipping       2000     0.00896       7.5       912.4
+showFrameRepeat           500     0.01118      19.0      1648.2
+applyScale                500     0.00030       1.0         0.0
+applyAlpha                500     0.00041       1.0         0.0
+
+timings are for orientation only — compare scenarios within a run, never across machines
+wrote docs/automated-tests/20261217-215054/perf.json

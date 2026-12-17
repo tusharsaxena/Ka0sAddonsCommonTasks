@@ -1,0 +1,16 @@
+Ka0s Quick Comms — offline perf  (v2.0.0, label 'offline')
+
+scenario                    iters     ms/iter notes/iter  bytes/iter
+bracketCaptureOff            1000     0.00002       0.00         0.0
+dialPointerCaptureOff        1000     0.00514       0.00       224.0
+dialPointerNoHarness         1000     0.00376       0.00       224.0
+padRebuild12                  200     0.63920       3.00     90311.4
+dialOpenClose                 200     0.32185       1.00     46404.2
+dialOpenCloseRing             200     0.97692       1.00    186761.3
+situationRefresh              500     0.04671       1.00      2016.0
+
+timings are for orientation only — compare scenarios within a run, never across machines
+
+1 assertion FAILED:
+  - padRebuild12 allocated 90311.4 bytes/iter, over its 87040-byte ceiling
+wrote docs/automated-tests/20261217-214948/perf.json

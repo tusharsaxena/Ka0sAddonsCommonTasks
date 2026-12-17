@@ -1,0 +1,14 @@
+!!!! Warnings (cyclomatic_complexity > 15 or length > 1500 or nloc > 1000000 or parameter_count > 100) !!!!
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+      11     16    193      5      11 columnEntry@619-629@./core/Compat.lua
+      25     20    402      0      28 PR.Lines@164-191@./modules/Probe.lua
+      21     16    228      4      21 Prices.SourceText@88-108@./modules/Prices.lua
+      22     17    152      1      26 hostShown@657-682@./modules/RecipeTree.lua
+      21     16    134      0      21 pollHover@565-585@./modules/RecipeList.lua
+      56     16    779      0      68 (anonymous)@707-774@./tests/test_recipe_card_layout.lua
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+     31902       7.3     2.5       69.0     4092            6      0.00    0.01

@@ -1,0 +1,11 @@
+!!!! Warnings (cyclomatic_complexity > 15 or length > 1500 or nloc > 1000000 or parameter_count > 100) !!!!
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+      26     16    156      1      28 resolveSpecKey@164-191@./core/SlashCommands.lua
+      22     19    211      1      23 describeSpec@194-216@./core/SlashCommands.lua
+      31     18    269      1      39 formatSpec@187-225@./settings/StatPriority.lua
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+     40483       7.7     2.5       66.0     4826            3      0.00    0.00

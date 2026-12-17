@@ -1,0 +1,10 @@
+!!!! Warnings (cyclomatic_complexity > 15 or length > 1500 or nloc > 1000000 or parameter_count > 100) !!!!
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+      31     17    289      2      46 NS.MakeResizable@149-194@./core/CoreSetup.lua
+      12     16    170      1      12 B.PinTop@271-282@./modules/Browser_Chrome.lua
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+     37239       6.2     2.1       52.0     5884            2      0.00    0.00

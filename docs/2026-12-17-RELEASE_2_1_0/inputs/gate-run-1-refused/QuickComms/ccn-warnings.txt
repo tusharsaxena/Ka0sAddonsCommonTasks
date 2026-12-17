@@ -1,0 +1,12 @@
+!!!! Warnings (cyclomatic_complexity > 15 or length > 1500 or nloc > 1000000 or parameter_count > 100) !!!!
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+      31     16    324      3      34 buildCollapse@923-956@./modules/Pad_Render.lua
+      21     19    219      2      26 arm@252-277@./modules/Pad.lua
+      22     16    186      1      32 press@697-728@./modules/SendEngine.lua
+      30     17    347      3      30 B.BakeActions@269-298@./modules/Bake.lua
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+     58145       8.1     2.5       79.1     6573            4      0.00    0.00

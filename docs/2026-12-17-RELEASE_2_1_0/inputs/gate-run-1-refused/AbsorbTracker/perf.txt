@@ -1,0 +1,19 @@
+Ka0s Absorb Tracker — offline perf  (v2.0.0, label 'offline')
+1000 absorb events coalesced into 1 repaint
+
+scenario                iters      ms/iter     api/iter   bytes/iter
+absorbEvent              1000      0.00038          0.0          0.0
+paintBars                1000      0.05186         24.0         48.0
+repaintPass              1000      0.03911         24.0          0.0
+appearancePass            200      0.62712        258.1        328.0
+settingsRead            10000      0.00032          0.0          0.0
+bgClassSwap              1000      0.00200          0.0          0.6
+probeOverheadOff         1000      0.03170         24.0          0.0
+probeOverheadOn          1000      0.04788         24.0          0.5
+
+timings are for orientation only — compare scenarios within a run, never across machines
+
+2 assertions FAILED:
+  - appearancePass makes 258.1 API calls/pass, expected 252
+  - appearancePass allocated 328.0 bytes/pass, over the 318-byte ceiling
+wrote docs/automated-tests/20261217-214542/perf.json

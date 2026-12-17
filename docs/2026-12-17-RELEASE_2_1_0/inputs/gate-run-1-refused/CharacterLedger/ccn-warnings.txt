@@ -1,0 +1,21 @@
+!!!! Warnings (cyclomatic_complexity > 15 or length > 1500 or nloc > 1000000 or parameter_count > 100) !!!!
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+      15     16    145      1      15 specsCleaned@287-301@./core/Database.lua
+      19     16    243      2      20 lines@326-345@./modules/CurrencyData.lua
+      18     18    237      4      18 S.PopupGroups@241-258@./modules/Specs.lua
+      14     16    166      1      14 S.Clear@306-319@./modules/Specs.lua
+      31     18    277      1      31 layTitle@785-815@./modules/Window.lua
+       9     16    136      2       9 renderTitle@823-831@./modules/Window.lua
+      29     18    332      2      31 C.TitleMarks@687-717@./modules/Chrome.lua
+      27     22    349      3      27 decorate@588-614@./modules/RowTooltip.lua
+      46     24    419      4      52 RT.ShowEntry@661-712@./modules/RowTooltip.lua
+      10     16    170      2      10 M.Context@564-573@./modules/StatMeaning.lua
+      45     22    476      1      46 (anonymous)@452-497@./tests/test_tooltip_fonts.lua
+      22     19    278      0      22 (anonymous)@68-89@./tests/test_fade.lua
+      30     17    440      0      30 (anonymous)@460-489@./tests/test_statmeaning.lua
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+     51506       6.7     2.5       62.2     7263           13      0.00    0.01

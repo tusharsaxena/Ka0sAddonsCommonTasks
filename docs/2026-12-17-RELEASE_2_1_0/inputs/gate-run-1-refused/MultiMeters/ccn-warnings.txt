@@ -1,0 +1,10 @@
+!!!! Warnings (cyclomatic_complexity > 15 or length > 1500 or nloc > 1000000 or parameter_count > 100) !!!!
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+      29     17    319      1      77 WindowProto.ApplyTitle@419-495@./modules/Window_Header.lua
+      33     16    335      6      40 WindowProto.AnimateRows@452-491@./modules/Row_Anim.lua
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+     62168       8.4     2.5       70.4     6746            2      0.00    0.00
