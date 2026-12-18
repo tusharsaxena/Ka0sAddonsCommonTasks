@@ -76,3 +76,10 @@ repo's head.
 
 The standard records all five in f258f49. *Title text* gains a drag-strip MUST, and states that body owner
 labels keep the brand and that a settings-launched modal with its own title bar reads the bare name.
+
+## Smoke and merge, 2026-12-19
+
+The owner reported the window-titles smoke passed. Each addon's new rows are marked `pass
+(owner-marked 2026-12-19)` in a SMOKE-WT commit. All 15 repos were merged `--no-ff` into master and
+pushed, and the feature branches were deleted. The standard stays at v2.135.0, untagged. Still owed:
+Item Search's section icon browser (after the NPC Search run).
