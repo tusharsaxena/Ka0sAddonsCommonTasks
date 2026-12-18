@@ -63,3 +63,16 @@ repo's head.
   - Is a missing `BRAND_SHORT` on its own a SHOULD note or #136?
 - Merge order: land the NPC Search run (LibKa0s v1.136.0 and the standard's counts) before this
   branch's standard merge and tag, or rebase this branch onto it.
+
+## Owner calls, 2026-12-19
+
+| Call | Ruling | Result |
+|---|---|---|
+| a. QC's settings-launched modals read the bare name | Keep | No change |
+| b. Owner labels in body text stay branded | Yes | No change |
+| c. KickCD's drag strips | Drop the brand | KickCD 504380a: "KickCD — Target" / "— Focus", tests failed first, WT-1 smoke step added; the audit of every other addon's drag strips found no other branded label |
+| d. PGFE's panel without "Ka0s" | Fine | No change |
+| e. Missing `BRAND_SHORT` alone | A SHOULD note | No change |
+
+The standard records all five in f258f49. *Title text* gains a drag-strip MUST, and states that body owner
+labels keep the brand and that a settings-launched modal with its own title bar reads the bare name.
