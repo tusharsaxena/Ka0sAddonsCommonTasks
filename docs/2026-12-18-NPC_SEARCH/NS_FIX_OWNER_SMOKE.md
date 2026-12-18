@@ -109,3 +109,33 @@ quest known, the verdict fell to the quest-item floor of 20, which is Hold.
 - Should the quest view list a quest's source item? That needs a LibKa0s QuestInfo change.
 - Should a turned-in quest item stay at Hold 20?
 - The new member's name, `QuestsSourcingItem`.
+
+## Third round: the badge freeze (2026-12-19)
+
+The owner's `[TIMING]` log showed that opening the window over creature 7045 (540 drops) froze for 11.7 s,
+11.2 s of it spent on a verdict badge per drop in one frame (+402 MB). Creature 7041 took 6.7 s. The
+512-item facts cache thrashed, so reopens stayed slow, and a 130-200 ms hitch came every second from
+LibKa0s's gear-score retry.
+
+- **NS-FIX-7 (LibKa0s b496e2ac, record 3fe65d11).** The cause is Pawn: it returns nil for an item it
+  reads no stats from (a random-suffix base link, or a ring or trinket with only a use or equip
+  effect), so the score never settled. Such an item now settles at once with no score. The retry
+  judges at most 4 links per tick and stops after 4 ms. VerdictScore is now minor 2 and VerdictGear
+  minor 3. The local tag v1.136.0 moved to 3fe65d11.
+- **NS-FIX-8 (ItemSearch 1115c66 re-vendor, d3cfca1, review fix 4d8b4cf).**
+  - The window works out 20 badges in its own frame and steps the rest within 8 ms or 40 badges per
+    frame (never in a load's frame, paused in combat), then repaints once.
+  - Badges are kept per item under the verdict generation, so a reopen works nothing out.
+  - Badge facts are lighter and stay out of the 512 cache.
+  - A hover's Still need is memoized and capped at 12 scans.
+  - Offline over real data for 7045, the show frame went from 2.8 s to 0.28 s, and a reopen does no
+    badge work. In game, expect roughly 4-5x the offline figures.
+- **Review.** One minor finding: the IVD memo-hit path dropped the retry time and gear signature.
+  Fixed in 4d8b4cf, with a test that failed first.
+- **Smoke owed (blank):** NS-PERF-5..8, plus a fresh `/is debug on` `[TIMING]` log over 7045 and 7041.
+- **Open owner calls:**
+  - The retry bounds (4 links / 4 ms) and the badge step (8 ms, 20 first).
+  - A LibKa0s vendors-only ForeverDB member, to cut what a cold badge still costs.
+  - Building the Drops grid's rows on demand. What remains of a first 540-row show is ~160 ms offline,
+    most of it building row frames.
+  - Item Search's section icon browser title (window-titles run), owed after this run merges.
