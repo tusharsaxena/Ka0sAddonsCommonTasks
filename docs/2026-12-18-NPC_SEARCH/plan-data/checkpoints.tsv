@@ -1,1 +1,2 @@
 milestone	date	evidence	heads
+M1-M5	2026-12-18	LibKa0s 6486/0/4, luacheck 0/0 (509); ItemSearch 689/0/1 serial and --jobs auto, luacheck 0/0 (130); reviews in refs/notes/ka0s-review	LibKa0s 0f8475b6, ItemSearch 53fefe1 (feature branches pushed; tag v1.136.0 local)
