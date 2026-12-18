@@ -1,3 +1,4 @@
 milestone	date	evidence	heads
 M1-M5	2026-12-18	LibKa0s 6486/0/4, luacheck 0/0 (509); ItemSearch 689/0/1 serial and --jobs auto, luacheck 0/0 (130); reviews in refs/notes/ka0s-review	LibKa0s 0f8475b6, ItemSearch 53fefe1 (feature branches pushed; tag v1.136.0 local)
 NS-FIX	2026-12-18	LibKa0s 6499/0/4, luacheck 0/0 (510); ItemSearch 698/0/1 serial and --jobs auto, luacheck 0/0 (131); real-data stepped build median 5.03 ms, 0 one-go builds; reviews in refs/notes/ka0s-review	LibKa0s 7f940a2a, ItemSearch 016c81d (feature branches pushed; tag v1.136.0 local, moved)
+NS-FIX-R2	2026-12-19	LibKa0s 6504/0/4, luacheck 0/0 (510); ItemSearch 708/0/1 serial and --jobs auto, luacheck 0/0 (134); review: no findings	LibKa0s aa428560, ItemSearch 7f4b095 (branches pushed; tag v1.136.0 local, moved)

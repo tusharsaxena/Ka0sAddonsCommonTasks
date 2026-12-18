@@ -57,3 +57,55 @@ so re-check them:
   means a shorter wait and heavier frames.
 - **Library opt-in is per ForeverDB instance.** Another addon that adopts the creature lookups later
   must step the builds as well.
+
+## Second round (2026-12-18/19): quest source items, and timing lines
+
+### What the owner reported
+
+- Linken's Training Sword (11133) showed "Quest item (quest unknown)", in the tooltip and in the
+  window, while its quest, "It's a Secret to Everybody", was in the log as Complete.
+- The verdict was Hold 50.
+- A stutter of up to half a second on hovering a new creature, then a "big freeze" on a hover and on
+  Ctrl-Alt-S.
+
+### Cause of the quest item
+
+ForeverDB ties the item to quest 3908 through `qx` field 18, the quest's source item. LibKa0s read
+only field 10, the objectives. 1,359 quests carry a field 18, over 1,112 distinct items. With no
+quest known, the verdict fell to the quest-item floor of 20, which is Hold.
+
+### Commits
+
+| ID | Repo | Commit | What |
+|---|---|---|---|
+| NS-FIX-5 | LibKa0s | 0c238291, aa428560 | New member `QuestsSourcingItem` (ForeverDB minor 7, still unreleased), indexed in the same qx pass (+1 ms, +171 KB). Release record re-run as bundle 20261218-232151. The local tag v1.136.0 moved to aa428560 and is not pushed. Also fixed: `preQuests` dropped field 4 when field 3 was empty (120 real quests). |
+| NS-FIX-6 | ItemSearch | c3c054b, c82b7ea | Re-vendored. A source item reads "Used in quest: <title>"; one that also starts the quest keeps a single "Starts quest" line. The verdict scores the quest. On real data, 11133 reads Keep 60 while in the log or ready, Hold 20 once turned in, and Hold 35 when not yet taken. |
+| NS-DBG-1 | ItemSearch | 7f4b095 | The owner asked for timing lines. `[TIMING]` lines go to the debug console while debug logging is on, covering the creature hover's parts (with badge and `collect(Judge)` counts), the key press and window show, both ForeverDB loads, the index steps, and every frame over 100 ms with the last Item Search work. |
+
+### The freeze, measured so far
+
+- **Offline:** a first creature hover over the real data costs 2–27 ms, for creatures with up to 484
+  drops.
+- **The owner's `/is perf` capture (2026-12-18 23:33):** it recorded only in combat. The
+  tooltipBlock bucket shows 3 calls, 14 ms in total, 11.5 ms at most, so the tooltip drawing is
+  cheap in game too.
+- **Not timed by `/is perf`:** the two ForeverDB loads, the stepper and the key press. NS-DBG-1
+  times them. Next is the owner's console log with debug on.
+
+### Gates
+
+- LibKa0s aa428560: 6504 passed / 0 failed / 4 skipped; luacheck 0/0 in 510 files.
+- ItemSearch 7f4b095: 708 / 0 / 1, serial and `--jobs auto`; luacheck 0/0 in 134 files; perf exit 0.
+- The review of NS-FIX-5 and NS-FIX-6 found nothing. Notes are pushed.
+
+### Smoke owed
+
+- The sword with its quest in the log reads "Used in quest: It's a Secret to Everybody" and Keep.
+- The window's Quests tab lists the quest.
+- The console's `[TIMING]` lines appear with `/is debug on`.
+
+### Open questions for the owner
+
+- Should the quest view list a quest's source item? That needs a LibKa0s QuestInfo change.
+- Should a turned-in quest item stay at Hold 20?
+- The new member's name, `QuestsSourcingItem`.
