@@ -139,3 +139,40 @@ LibKa0s's gear-score retry.
   - Building the Drops grid's rows on demand. What remains of a first 540-row show is ~160 ms offline,
     most of it building row frames.
   - Item Search's section icon browser title (window-titles run), owed after this run merges.
+
+## Fourth round: the FPS drop, the open hitch and the wrong badges (2026-12-19)
+
+The owner's second `[TIMING]` log over creature 7444 (577 drops) showed the freeze gone: the first
+open took 0.47 s against 11.7 s before, and the once-a-second retry hitches had stopped. Three
+problems remained:
+- The badge stepper cost about 19 ms per badge in game, every frame for 243 frames (the owner saw
+  300 fps drop to 40).
+- Every open painted all 577 rows (140-460 ms, then a 160-510 ms frame of client layout).
+- Over Frostsaber 7431, badges read Hold where the tooltip said Auction 75 or Vendor, and corrected only
+  after a hover.
+
+The fixes:
+- **NS-FIX-9 (b703c19, review fixes ffd3f0d and d83addc).**
+  - Virtual table rows: only the rows in view plus 4 each side are drawn, on every tab.
+  - Badges for the rows on screen only, under a hard average cap of 6 ms a frame. The Badge sort fills
+    the rest at 2 ms a frame, with "Reading badges: n left".
+  - The badge cost is now split into parts in [TIMING], and long-frame lines carry the heap change, so
+    a collector pause is visible.
+  - The extra index step was harmless: each show armed one empty step. Now only a changed
+    ForeverDB_Full state arms it.
+  - Offline, the first show over 7444 went from 274 ms to 67 ms and a reopen to 17 ms.
+- **NS-FIX-10 (73ca76e, review fix 71aa844).** The cause: the badge path judged items the client had
+  not loaded, which have no sell or auction price, so the verdict was a plain Hold, kept as final and
+  never asked for.
+  - Such a badge is now pending ("...").
+  - The rows on screen ask the client once per show, and the badge settles in place when the item
+    arrives.
+  - The Badge sort's fill asks for nothing off screen and leaves unloaded items last.
+- **Smoke owed (blank):** NS-PERF-9..16, plus a fresh `[TIMING]` log over 7431 and 7444.
+- **Open owner calls:**
+  - The fill rate (the Badge sort over 577 drops takes about 1.5 min at 60 fps).
+  - A LibKa0s vendors-only ForeverDB read: offline, 98% of a cold badge is ItemSources sorting 365,655
+    rows.
+  - Whether the badge memo should survive QUEST_LOG_UPDATE generation moves.
+  - Whether a settling Pawn score should hand the badge back.
+  - Whether arrivals under the Badge sort should re-sort once.
