@@ -176,3 +176,27 @@ The fixes:
   - Whether the badge memo should survive QUEST_LOG_UPDATE generation moves.
   - Whether a settling Pawn score should hand the badge back.
   - Whether arrivals under the Badge sort should re-sort once.
+
+## Fifth round: the Badge sort, the vendors-only read and quest-safe badges (2026-12-19)
+
+The owner's log of 09:53–09:56 over 7443, 7455 and 7458 (Forever): "wayyyy snappier", with only a micro stutter on the first tooltip and window.
+- Window shows took 70–205 ms. On a reopen, badges were only 6.5 ms of 71 ms, and a show with no badge work still took 72 ms. Most of the open is the row build, not badges.
+- After the show, `badges in view` frames ran up to 23–32 ms. The `judge` part varies by creature: 0.1 ms over 7455, 148.9 ms for 13 badges over 7458.
+
+The owner's rulings:
+- The Badge sort's 1.5 min is too long.
+- The vendors-only read was approved, to be built and adopted now (LibKa0s#151).
+- Badges should survive quest-log updates.
+- The return on badges should be examined. My answer: badges don't drive the open time; they drive the post-show stutters and the Badge sort. Keep them through this round and decide from the next log. The middle option is tooltip-only badges.
+
+The fixes:
+- **NS-FIX-11 (LibKa0s b9ec5b07, record 92169fc9; tag v1.136.0 moved locally):** `ItemVendors(itemID)` at ForeverDB minor 7, which never shipped. It reads `vend`/`vendx`/`vp` only.
+- **NS-FIX-12 (ItemSearch 94845d6):** QUEST_LOG_UPDATE and QUEST_TURNED_IN are quest-only bumps. A badge survives them unless its facts carry quest rows or a started quest (4–9 of 480–650 drops).
+- **NS-FIX-13 (a74a1e4):** the fill earns half the real time, with an 8 ms bank and an 8 ms slice. Over 577 drops at 4 ms a badge, offline: about 4.6 s at 300 fps or 60 fps vsync, and about 7 s at 60 fps CPU-bound.
+- **NS-DBG-2 (492420b):** the window show's `paint` mark carries sub-parts.
+- **NS-FIX-14 (bd41a8c re-vendor, b56e039 adoption):** IS.BadgeStatic reads ItemVendors. Cold BadgeFacts went from 308 to 17 ms over 7444, and from 273 to 14 ms over 7448.
+- **Review (d690cba):** no serious findings. Fixed: a fill with no clock is capped at 2 a frame; a re-picked fill keeps its own stat; ItemVendors is guarded; the low-fps wording is corrected; a perf largest-frame check is added.
+
+Filed: LibKa0s#151 (the vendors-only read), ItemSearch#12 (QuestieDB as an optional source) and ItemSearch#13 (a creature's own drops by default, with world drops of unknown or tiny chance hidden).
+
+Smoke owed (blank): NS-PERF-17..20, plus a fresh `[TIMING]` log over 7444 and 7448.
