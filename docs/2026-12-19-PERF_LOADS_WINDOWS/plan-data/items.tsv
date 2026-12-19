@@ -1,0 +1,96 @@
+id	ms	repo	title	deps	effort	smoke	traces
+PL-PLAN	M0	Ka0sAddonsCommonTasks	bundle: inputs, overview, plan, manifest, resume	-	S	-	owner 2026-12-19
+PL-AUD-AbsorbTracker
+AuraMaster
+BankLedger
+CombatTrail
+ConsumableMaster
+DropWatcher
+ItemSearch
+KickCD
+LibKa0sSkinTester
+LootHistory
+MultiMeters
+OutfitterReborn
+PanelMaster
+PartyFrameEnhanced
+PremadeGroupsFilterExtension
+PrettyChat
+QuickComms
+RangeMaster
+CharacterLedger
+TradeCraft
+WhatGroup	M1	Ka0sAddonsCommonTasks	audit AbsorbTracker
+AuraMaster
+BankLedger
+CombatTrail
+ConsumableMaster
+DropWatcher
+ItemSearch
+KickCD
+LibKa0sSkinTester
+LootHistory
+MultiMeters
+OutfitterReborn
+PanelMaster
+PartyFrameEnhanced
+PremadeGroupsFilterExtension
+PrettyChat
+QuickComms
+RangeMaster
+CharacterLedger
+TradeCraft
+WhatGroup: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-SUM	M1	Ka0sAddonsCommonTasks	01_AUDIT.md consolidated audit and per-addon fix list	PL-AUD-*	M	-	LibKa0s#149 #150
+PL-LK-146	M2	LibKa0s	ForeverDB minor 8: vendorInfo limit from vlim, stack exposed	PL-PLAN	S	-	LibKa0s#146
+PL-LK-147	M2	LibKa0s	tests/perf.lua: ForeverDBCreatures index build scenarios + ceilings	PL-PLAN	M	-	LibKa0s#147
+PL-LK-148	M2	LibKa0s	SearchBox clear x icon	PL-PLAN	M	yes	LibKa0s#148
+PL-LK-149	M2	LibKa0s	Stepper, loading state, OpenTimer	PL-PLAN	L	-	LibKa0s#149
+PL-LK-150	M2	LibKa0s	ForeverDB load scheduler (idle default, shared), diagnostics line	PL-LK-149	L	yes	LibKa0s#150
+PL-LK-152	M2	LibKa0s	Verdict judge: measure, cache worn scores + scorer + candidate	PL-PLAN	M	yes	LibKa0s#152
+PL-LK-KIT	M2	LibKa0s	kit: frame-budget helpers, load-path static check, RESULTS column	PL-LK-150	M	-	LibKa0s#149 #150
+PL-LK-REL	M2	LibKa0s	v1.137.0 record: CHANGELOG, docs/api, release bundle, local tag	PL-LK-KIT	S	-	-
+PL-STD	M3	WowAddonStandards	performance §13 frame budgets + §14 large loads, playbooks, context pack, v2.136.0	PL-LK-REL	M	-	LibKa0s#149 #150
+PL-R-AbsorbTracker
+AuraMaster
+BankLedger
+CombatTrail
+ConsumableMaster
+DropWatcher
+ItemSearch
+KickCD
+LibKa0sSkinTester
+LootHistory
+MultiMeters
+OutfitterReborn
+PanelMaster
+PartyFrameEnhanced
+PremadeGroupsFilterExtension
+PrettyChat
+QuickComms
+RangeMaster
+CharacterLedger
+TradeCraft
+WhatGroup	M4	AbsorbTracker
+AuraMaster
+BankLedger
+CombatTrail
+ConsumableMaster
+DropWatcher
+ItemSearch
+KickCD
+LibKa0sSkinTester
+LootHistory
+MultiMeters
+OutfitterReborn
+PanelMaster
+PartyFrameEnhanced
+PremadeGroupsFilterExtension
+PrettyChat
+QuickComms
+RangeMaster
+CharacterLedger
+TradeCraft
+WhatGroup	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL PL-STD	M	yes	LibKa0s#148 #149 #150
+PL-IS-14	M4	ItemSearch	first-hover long frame: pre-warm, GC step; IconSpec title	PL-R-ItemSearch	M	yes	ItemSearch#14
+PL-TC-146	M4	TradeCraft	unlimitedVendor on corrected vendorInfo	PL-R-TradeCraft	S	yes	LibKa0s#146
