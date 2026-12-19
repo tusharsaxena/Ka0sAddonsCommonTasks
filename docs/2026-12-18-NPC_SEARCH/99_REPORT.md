@@ -58,3 +58,12 @@ Independent reviewers read both branches. Their findings are recorded as `refs/n
 - **Owner smoke:** 40 checks, listed in `06_SMOKE_TESTS.md`.
 - **On the owner's go-ahead:** merge the three branches (`/dev-copilot:finalize`, LibKa0s first), push the v1.136.0 tag, close ItemSearch#10, and comment on LibKa0s#144 that the creature members shipped.
 - **Follow-ups filed:** LibKa0s#146, LibKa0s#147. Also LibKa0s#145 (the hi-res showcase GIF), which the owner asked for during the run.
+
+## Finalized (2026-12-19)
+
+- The owner gave the go-ahead to merge ("it's fine for now") after the round-6 log (18:56, Forever 1.60.1).
+- LibKa0s merged to master (d64e8efb), tag v1.136.0 pushed. ItemSearch merged to master (4129cdb). The feature branches were deleted locally and on origin.
+- The merged trees are identical to the gated heads: LibKa0s 92169fc9 (6518/0/4) and ItemSearch 880e433 (803/0/1, luacheck 0/0, perf exit 0).
+- **Smoke left unmarked:** the owner merged with NS-PERF-5..20, NS-WD-1..14 and WH-1..8 still blank. They are not marked passed here.
+- Ctrl-Alt-W as a default key (the ARCHITECTURE deviation row): accepted with the merge.
+- Follow-ups carried into the next run: LibKa0s#146-#150, #152 and ItemSearch#14.
