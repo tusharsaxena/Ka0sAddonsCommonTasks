@@ -200,3 +200,38 @@ The fixes:
 Filed: LibKa0s#151 (the vendors-only read), ItemSearch#12 (QuestieDB as an optional source) and ItemSearch#13 (a creature's own drops by default, with world drops of unknown or tiny chance hidden).
 
 Smoke owed (blank): NS-PERF-17..20, plus a fresh `[TIMING]` log over 7444 and 7448.
+
+## Sixth round: world drops hidden (ItemSearch#13), tab rows built when shown, the Wowhead link (2026-12-19)
+
+**The owner's log, 14:57–14:59.** On every creature show, `rows` was 51–96 ms of `paint`: 69–147 ms over 7443, 7451, 7455 and 7458. After the show, the badge `judge` part (LibKa0s Verdict JudgeFacts) cost about 19–22 ms per gear badge, which gave frames of 20–36 ms. The first tooltip after `/reload` showed a 251 ms long frame that Item Search's own work does not explain; that is filed as ItemSearch#14.
+
+**The owner's requests.**
+- Build ItemSearch#13.
+- Keep world recipes in Still need.
+- Build tab rows lazily.
+- Add a Wowhead link: Ctrl-Alt-W, a header button, and `/is wowhead [item|npc|quest] <id>`.
+
+**Filed.** ItemSearch#12 (QuestieDB as an optional source) and ItemSearch#14 (the first-tooltip long frame).
+
+**Commits on ItemSearch.**
+- **IS13-1..6** (6d741f3..f271e60): a drop shows by default when its chance is known and at least 0.1%, or when it is a quest drop; every other drop is a world drop, hidden behind the Drops filter's "World drops" toggle. The default is the setting `creatures.worldDrops`. The tooltip follows the same rule.
+- **IS13-R** (8d1d083), **IS13-7** (7ec269c): Still need keeps world recipes.
+- **IS13-8** (fae1405, c997c7f): a tab's rows are built when the tab is shown, and the counts come from raw list sizes.
+- **IS13-R2** (880e433).
+- **WH-1..3** (e1d7c3e..4d56c3f): the Wowhead link, its window built on LibKa0s's CopyWindow, with URLs of the form `https://www.wowhead.com/forever/<kind>=<id>`.
+- **WH-R** (1d640ce).
+
+**Offline results** (realfdb13, over the real ForeverDB and Full):
+- A reopen's paint went from 12–17 ms to 2.8–4.1 ms.
+- A first show went from 24–39 ms to 18–29 ms. What remains is mostly reading the Related groups, once per creature per session.
+- Selecting Related the first time costs 10–18 ms.
+
+**Reviews.** There were three independent reviews, and none found anything serious. Their findings are fixed in 8d1d083, 1d640ce and 880e433. The notes are on f271e60, 4d56c3f and c997c7f.
+
+**Smoke owed.** Results are blank for:
+- NS-PERF-5..20;
+- NS-WD-1..14;
+- WH-1..8;
+- a fresh `[TIMING]` log over 7443, 7448, 7451, 7455 and 7458.
+
+Also owed: the owner's confirmation of the Ctrl-Alt-W default-key deviation row in ItemSearch's ARCHITECTURE.md.
