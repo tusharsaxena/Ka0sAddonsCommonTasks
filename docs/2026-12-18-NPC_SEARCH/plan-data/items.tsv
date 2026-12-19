@@ -1,0 +1,14 @@
+id	ms	repo	title	deps	effort	smoke	traces
+NS-PLAN	M0	Ka0sAddonsCommonTasks	bundle: inputs, spec, plan, manifest	-	S	-	ItemSearch#10 owner 2026-12-18
+NS-LK-01	M1	LibKa0s	ForeverDBCreatures secondary: DropsOf, QuestsOf, SearchNPCs, SearchQuests, VendorItems, Services, Rare, Money, ItemPrice, Trains, SkinsInto, QuestInfo; reverse indexes once, out of combat; kit mock rows; tests; perf scenario	NS-PLAN	L	-	spec §3, LibKa0s#144
+NS-LK-REL	M1	LibKa0s	v1.136.0: docs page + members manifest, CHANGELOG block, release record bundle + RESULTS row; local annotated tag only	NS-LK-01	S	-	spec §3
+NS-IS-00	M2	ItemSearch	re-vendor LibKa0s v1.136.0 (delta bundle, provenance line, surface parity)	NS-LK-REL	S	-	spec §3
+NS-IS-01	M2	ItemSearch	creature model (pure): facts, quest relations + log status, drops ranking, still-need, worth per kill, vendor best-3, trainer counts, skinning rule, related; quest log cache on QUEST_LOG_UPDATE	NS-IS-00	L	NS-*	spec §4 §5
+NS-IS-02	M2	ItemSearch	creature tooltip block: Unit HookType, GUID -> npc id (secret-safe), gates + modifier, sections, cache, first-hover load ask	NS-IS-01	L	NS-TIP-*	spec §4
+NS-IS-03	M3	ItemSearch	window browser: subjects item/creature/quest, history back/forward, grouped search (Items/Creatures/Quests), cross-links, key over a creature tooltip	NS-IS-01	L	NS-WIN-*	spec §5
+NS-IS-04	M3	ItemSearch	creature tabs (Drops, Quests, Where, Related, Sells, Trains, Skinned into), creature header + Nearest spawn + worth, quest view	NS-IS-03	L	NS-WIN-*	spec §5
+NS-IS-05	M4	ItemSearch	Creatures settings page + window rows, schema bump, locale, owner token, /is npc	NS-IS-02 NS-IS-04	M	NS-SET-*	spec §6
+NS-IS-06	M4	ItemSearch	test mode + sim data for creatures, diagnostics, perf scenarios	NS-IS-05	M	NS-TM-*	spec §7
+NS-IS-07	M4	ItemSearch	docs: ARCHITECTURE, module-map, schema, settings-panel, data-flow, smoke-tests rows (blank), README, CHANGELOG Unreleased	NS-IS-06	M	-	spec §7
+NS-REV	M5	ItemSearch	independent review of LibKa0s + ItemSearch branches; fixes as NS-REV-FIX commits; notes in refs/notes/ka0s-review	NS-IS-07	M	-	CLAUDE.md verification
+NS-REC	M5	Ka0sAddonsCommonTasks	execution record + smoke sheet for the owner	NS-REV	S	-	-
