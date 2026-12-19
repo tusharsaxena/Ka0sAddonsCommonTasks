@@ -1,1 +1,2 @@
 milestone	date	evidence	heads
+PL-M2	2026-12-20	LibKa0s 6634/0/4 retail+forever, luacheck 0/0 (531), perf exit 0 (lead re-run); review: 1 serious + 3 low fixed/answered (PL-LK-R); standard check-standard.sh pass; 21 audits + 01_AUDIT committed; M2b added (M2B_LIBRARY_ROUND.md)	LibKa0s 3503778e (tag v1.137.0 local), WowAddonStandards c7c7e78, branches + notes pushed
