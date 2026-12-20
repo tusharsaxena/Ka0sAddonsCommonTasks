@@ -8,3 +8,4 @@
 3. Relaunch from the first TODO item in manifest order. A workflow run is resumable with its run id (`Workflow resumeFromRunId`). Agents re-check git before acting, so a replayed step finds its commit and moves on.
 4. At each milestone, run the checkpoint in `04_EXECUTION_PLAN.md`, push the feature branches and review notes, and append a row to `plan-data/checkpoints.tsv`.
 5. Workflow run ids are recorded in `plan-data/runs.tsv`.
+6. M4 runs as workflow `wf_c99ce65e-046` from `plan-data/m4-rollout.workflow.js` (args: `{"addons": [...the 21 roster addons...]}`). If it dies, relaunch it with `resumeFromRunId` only in the same session; in a new session, relaunch the script fresh. Every step checks git first and skips work already committed.
