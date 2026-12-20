@@ -42,6 +42,27 @@ PL-LK-X9	M2b	LibKa0s	DebugLog Report stepped append	PL-LK-REL	S	-	01_AUDIT X-9
 PL-LK-X13	M2b	LibKa0s	RefreshAllPanels hidden-dirty confirm + doc	PL-LK-REL	S	-	01_AUDIT X-13
 PL-LK-REL2	M2b	LibKa0s	v1.137.0 record re-run, local tag moved	PL-LK-REL	S	-	01_AUDIT X-
 PL-STD-2	M2b	WowAddonStandards	S-1..S-6 into §13/§14, M2b API names	PL-LK-REL2	S	-	01_AUDIT S-1..S-6
+PL-RV-AbsorbTracker	M4	AbsorbTracker	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-AuraMaster	M4	AuraMaster	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-BankLedger	M4	BankLedger	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-CombatTrail	M4	CombatTrail	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-ConsumableMaster	M4	ConsumableMaster	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-DropWatcher	M4	DropWatcher	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-ItemSearch	M4	ItemSearch	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-KickCD	M4	KickCD	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-LibKa0sSkinTester	M4	LibKa0sSkinTester	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-LootHistory	M4	LootHistory	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-MultiMeters	M4	MultiMeters	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-OutfitterReborn	M4	OutfitterReborn	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-PanelMaster	M4	PanelMaster	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-PartyFrameEnhanced	M4	PartyFrameEnhanced	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-PremadeGroupsFilterExtension	M4	PremadeGroupsFilterExtension	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-PrettyChat	M4	PrettyChat	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-QuickComms	M4	QuickComms	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-RangeMaster	M4	RangeMaster	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-CharacterLedger	M4	CharacterLedger	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-TradeCraft	M4	TradeCraft	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-WhatGroup	M4	WhatGroup	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
 PL-R-AbsorbTracker	M4	AbsorbTracker	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
 PL-R-AuraMaster	M4	AuraMaster	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
 PL-R-BankLedger	M4	BankLedger	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
