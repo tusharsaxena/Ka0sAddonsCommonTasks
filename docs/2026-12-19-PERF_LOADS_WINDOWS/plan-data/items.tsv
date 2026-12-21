@@ -1,0 +1,88 @@
+id	ms	repo	title	deps	effort	smoke	traces
+PL-PLAN	M0	Ka0sAddonsCommonTasks	bundle: inputs, overview, plan, manifest, resume	-	S	-	owner 2026-12-19
+PL-AUD-AbsorbTracker	M1	Ka0sAddonsCommonTasks	audit AbsorbTracker: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-AuraMaster	M1	Ka0sAddonsCommonTasks	audit AuraMaster: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-BankLedger	M1	Ka0sAddonsCommonTasks	audit BankLedger: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-CombatTrail	M1	Ka0sAddonsCommonTasks	audit CombatTrail: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-ConsumableMaster	M1	Ka0sAddonsCommonTasks	audit ConsumableMaster: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-DropWatcher	M1	Ka0sAddonsCommonTasks	audit DropWatcher: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-ItemSearch	M1	Ka0sAddonsCommonTasks	audit ItemSearch: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-KickCD	M1	Ka0sAddonsCommonTasks	audit KickCD: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-LibKa0sSkinTester	M1	Ka0sAddonsCommonTasks	audit LibKa0sSkinTester: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-LootHistory	M1	Ka0sAddonsCommonTasks	audit LootHistory: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-MultiMeters	M1	Ka0sAddonsCommonTasks	audit MultiMeters: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-OutfitterReborn	M1	Ka0sAddonsCommonTasks	audit OutfitterReborn: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-PanelMaster	M1	Ka0sAddonsCommonTasks	audit PanelMaster: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-PartyFrameEnhanced	M1	Ka0sAddonsCommonTasks	audit PartyFrameEnhanced: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-PremadeGroupsFilterExtension	M1	Ka0sAddonsCommonTasks	audit PremadeGroupsFilterExtension: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-PrettyChat	M1	Ka0sAddonsCommonTasks	audit PrettyChat: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-QuickComms	M1	Ka0sAddonsCommonTasks	audit QuickComms: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-RangeMaster	M1	Ka0sAddonsCommonTasks	audit RangeMaster: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-CharacterLedger	M1	Ka0sAddonsCommonTasks	audit CharacterLedger: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-TradeCraft	M1	Ka0sAddonsCommonTasks	audit TradeCraft: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-WhatGroup	M1	Ka0sAddonsCommonTasks	audit WhatGroup: windows, transitions, large loads, search boxes	PL-PLAN	M	-	LibKa0s#149 #150 #148
+PL-AUD-SUM	M1	Ka0sAddonsCommonTasks	01_AUDIT.md consolidated audit and per-addon fix list	PL-AUD-*	M	-	LibKa0s#149 #150
+PL-LK-146	M2	LibKa0s	ForeverDB minor 8: vendorInfo limit from vlim, stack exposed	PL-PLAN	S	-	LibKa0s#146
+PL-LK-147	M2	LibKa0s	tests/perf.lua: ForeverDBCreatures index build scenarios + ceilings	PL-PLAN	M	-	LibKa0s#147
+PL-LK-148	M2	LibKa0s	SearchBox clear x icon	PL-PLAN	M	yes	LibKa0s#148
+PL-LK-149	M2	LibKa0s	Stepper, loading state, OpenTimer	PL-PLAN	L	-	LibKa0s#149
+PL-LK-150	M2	LibKa0s	ForeverDB load scheduler (idle default, shared), diagnostics line	PL-LK-149	L	yes	LibKa0s#150
+PL-LK-152	M2	LibKa0s	Verdict judge: measure, cache worn scores + scorer + candidate	PL-PLAN	M	yes	LibKa0s#152
+PL-LK-KIT	M2	LibKa0s	kit: frame-budget helpers, load-path static check, RESULTS column	PL-LK-150	M	-	LibKa0s#149 #150
+PL-LK-REL	M2	LibKa0s	v1.137.0 record: CHANGELOG, docs/api, release bundle, local tag	PL-LK-KIT	S	-	-
+PL-STD	M3	WowAddonStandards	performance §13 frame budgets + §14 large loads, playbooks, context pack, v2.136.0	PL-LK-REL	M	-	LibKa0s#149 #150
+PL-LK-X2	M2b	LibKa0s	SearchBox debounce + Autocomplete; IconBrowser on lib.SearchBox	PL-LK-REL	M	-	01_AUDIT X-2
+PL-LK-X1	M2b	LibKa0s	Options: keep built tab groups, dirty-flag re-render	PL-LK-REL	L	-	01_AUDIT X-1
+PL-LK-X3	M2b	LibKa0s	Skin:Repaint shown frames only, dirty-until-shown	PL-LK-REL	M	-	01_AUDIT X-3
+PL-LK-X5	M2b	LibKa0s	name search top-K + extend reuse	PL-LK-REL	M	-	01_AUDIT X-5
+PL-LK-X6	M2b	LibKa0s	virtual list helper	PL-LK-REL	L	-	01_AUDIT X-6
+PL-LK-X7	M2b	LibKa0s	LSM font preload in idle slot	PL-LK-REL	S	-	01_AUDIT X-7
+PL-LK-X8	M2b	LibKa0s	skin picker list/preview cache + idle pre-warm	PL-LK-REL	S	-	01_AUDIT X-8
+PL-LK-X9	M2b	LibKa0s	DebugLog Report stepped append	PL-LK-REL	S	-	01_AUDIT X-9
+PL-LK-X13	M2b	LibKa0s	RefreshAllPanels hidden-dirty confirm + doc	PL-LK-REL	S	-	01_AUDIT X-13
+PL-LK-REL2	M2b	LibKa0s	v1.137.0 record re-run, local tag moved	PL-LK-REL	S	-	01_AUDIT X-
+PL-STD-2	M2b	WowAddonStandards	S-1..S-6 into §13/§14, M2b API names	PL-LK-REL2	S	-	01_AUDIT S-1..S-6
+PL-RV-AbsorbTracker	M4	AbsorbTracker	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-AuraMaster	M4	AuraMaster	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-BankLedger	M4	BankLedger	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-CombatTrail	M4	CombatTrail	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-ConsumableMaster	M4	ConsumableMaster	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-DropWatcher	M4	DropWatcher	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-ItemSearch	M4	ItemSearch	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-KickCD	M4	KickCD	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-LibKa0sSkinTester	M4	LibKa0sSkinTester	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-LootHistory	M4	LootHistory	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-MultiMeters	M4	MultiMeters	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-OutfitterReborn	M4	OutfitterReborn	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-PanelMaster	M4	PanelMaster	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-PartyFrameEnhanced	M4	PartyFrameEnhanced	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-PremadeGroupsFilterExtension	M4	PremadeGroupsFilterExtension	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-PrettyChat	M4	PrettyChat	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-QuickComms	M4	QuickComms	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-RangeMaster	M4	RangeMaster	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-CharacterLedger	M4	CharacterLedger	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-TradeCraft	M4	TradeCraft	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-RV-WhatGroup	M4	WhatGroup	re-vendor LibKa0s v1.137.0 (final local tag) + standards reference v2.136.0	PL-LK-REL2 PL-STD-2 PL-M2B-CP	S	no	LibKa0s#146-#150 #152
+PL-R-AbsorbTracker	M4	AbsorbTracker	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-AuraMaster	M4	AuraMaster	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-BankLedger	M4	BankLedger	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-CombatTrail	M4	CombatTrail	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-ConsumableMaster	M4	ConsumableMaster	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-DropWatcher	M4	DropWatcher	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-ItemSearch	M4	ItemSearch	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-KickCD	M4	KickCD	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-LibKa0sSkinTester	M4	LibKa0sSkinTester	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-LootHistory	M4	LootHistory	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-MultiMeters	M4	MultiMeters	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-OutfitterReborn	M4	OutfitterReborn	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-PanelMaster	M4	PanelMaster	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-PartyFrameEnhanced	M4	PartyFrameEnhanced	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-PremadeGroupsFilterExtension	M4	PremadeGroupsFilterExtension	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-PrettyChat	M4	PrettyChat	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-QuickComms	M4	QuickComms	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-RangeMaster	M4	RangeMaster	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-CharacterLedger	M4	CharacterLedger	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-TradeCraft	M4	TradeCraft	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-R-WhatGroup	M4	WhatGroup	rollout: re-vendor, clear icon, window perf scenarios, over-budget fixes, scheduler, smoke rows	PL-AUD-SUM PL-LK-REL2 PL-STD-2	M	yes	LibKa0s#148 #149 #150
+PL-IS-14	M4	ItemSearch	first-hover long frame: pre-warm, GC step; IconSpec title	PL-R-ItemSearch	M	yes	ItemSearch#14
+PL-TC-146	M4	TradeCraft	unlimitedVendor on corrected vendorInfo	PL-R-TradeCraft	S	yes	LibKa0s#146
