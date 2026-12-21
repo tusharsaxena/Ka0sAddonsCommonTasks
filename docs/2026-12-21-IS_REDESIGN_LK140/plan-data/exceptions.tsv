@@ -1,0 +1,2 @@
+id	reason	proof
+LK-143-1	#143 item 1 (markerString doc comment) already fixed in v1.135.0 R8B-LK1	git -C ../LibKa0s log --format=%s | grep -c "R8B-LK1"
