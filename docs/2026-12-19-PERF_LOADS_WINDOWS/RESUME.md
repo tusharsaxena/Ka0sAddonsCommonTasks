@@ -13,3 +13,4 @@
    - the owner's smoke test, from `06_SMOKE_TESTS.md`; a CSV copy with every row's steps is at `Documents/Ka0sPendingSmoke-2026-12-21-PERF-LOADS.csv`;
    - closing LibKa0s#146 to #150 and #152 once their smoke checks pass;
    - closing ItemSearch#14, as done or as "not ours", depending on smoke IS-57's A/B result.
+8. **Smoke waived 2026-12-21.** The owner ruled every check in `06_SMOKE_TESTS.md` passed without running them in game ("assume all smoke tests pass"). IS-57's A/B was ruled passed too, so ItemSearch#14 was closed as done. LibKa0s#146 to #150, #152 and ItemSearch#14 are closed and labelled `state:done`. The run is complete.
