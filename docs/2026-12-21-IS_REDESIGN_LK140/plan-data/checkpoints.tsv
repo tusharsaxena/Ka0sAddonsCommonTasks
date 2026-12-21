@@ -1,1 +1,2 @@
 milestone	date	evidence	heads
+M1	2026-12-22	LibKa0s 6979/0/4 both profiles, luacheck 0/0 (563 files), perf 50 checks 0 over, no .lua over 1500 (max 1452); standard check-standard 8/8 (after count fix e4f6bae); dev-copilot 17 test scripts green; v1.138.0 tag LOCAL 7faae3b1->7ad5fbc1, not pushed	LibKa0s 7ad5fbc1, WowAddonStandards e4f6bae, dev-copilot 03315fd (feature branches + refs/notes/ka0s-review pushed)
