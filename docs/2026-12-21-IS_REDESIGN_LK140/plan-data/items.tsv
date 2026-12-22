@@ -1,0 +1,77 @@
+id	ms	repo	title	deps	effort	smoke	traces
+IR-PLAN	M0	Ka0sAddonsCommonTasks	bundle: decisions, recon, spec, plan, manifest, resume	-	S	-	owner 2026-12-21
+IR-LK-ICON	M1	LibKa0s	icon-crop API at 0.08 across the library	-	M	LK-ICON	R10 R11
+IR-LK-140	M1	LibKa0s	Skin.Header title bounding	IR-LK-ICON	M	LK-140	LibKa0s#140 R15
+IR-LK-143	M1	LibKa0s	title-role font, mock mask textures (kit rev)	IR-LK-140	S	-	LibKa0s#143
+IR-LK-142	M1	LibKa0s	TooltipBlock several rules + role table + band	IR-LK-143	M	LK-142	LibKa0s#142 R16
+IR-LK-141	M1	LibKa0s	WaypointArrow shared TomTom adapter, Resolve, row, migration	IR-LK-142	M	LK-141	LibKa0s#141 R14
+IR-LK-153	M1	LibKa0s	LibKa0sForever.xml opt-in, vendor_sync declaration, prune	IR-LK-141	M	LK-153	LibKa0s#153 R13
+IR-LK-154	M1	LibKa0s	RunDiagnostics stepped under stepReports	IR-LK-153	S	LK-154	LibKa0s#154
+IR-LK-155	M1	LibKa0s	ForeverDB WithdrawLoad, FullStatus failed	IR-LK-154	S	-	LibKa0s#155
+IR-LK-156	M1	LibKa0s	stepped item-name index, index-ready status	IR-LK-155	M	-	LibKa0s#156
+IR-LK-157	M1	LibKa0s	ItemSources kinds, ItemSourceCounts	IR-LK-156	M	-	LibKa0s#157
+IR-LK-158	M1	LibKa0s	stepped Recipes index	IR-LK-157	M	-	LibKa0s#158
+IR-LK-159	M1	LibKa0s	stepped export job + ExportWindow Preparing/cancel	IR-LK-158	L	LK-159	LibKa0s#159 R12
+IR-LK-160	M1	LibKa0s	Options kept bodies on every switch, above-fold first	IR-LK-159	L	LK-160	LibKa0s#160 R12 R17
+IR-LK-161	M1	LibKa0s	pooled reorder list, IsDragging()	IR-LK-160	L	LK-161	LibKa0s#161 R12 R17
+IR-LK-162	M1	LibKa0s	W.VirtualBand variable heights	IR-LK-161	L	LK-162	LibKa0s#162 R12 R17
+IR-LK-REV	M1	LibKa0s	LibKa0s independent review + fixes	IR-LK-162	M	-	-
+IR-LK-REL	M1	LibKa0s	v1.138.0 release record, local tag	IR-LK-REV	S	-	-
+IR-STD	M1	WowAddonStandards	skinning-§11 + #140, Forever opt-in, tooltip roles; v2.137.0	IR-PLAN	M	-	R10 R13 R16
+IR-STD-REV	M1	WowAddonStandards	standard review + fixes	IR-STD	S	-	-
+IR-DC-153	M1	dev-copilot	revendor-libka0s honours LibKa0s forever:; 2.32.0	IR-PLAN	S	-	R13
+IR-RV-ItemSearch	M2	ItemSearch	re-vendor v1.138.0 (forever: yes) + standard v2.137.0	IR-LK-REL	S	IS	R1-R9
+IR-IS-T1	M2	ItemSearch	tooltip quest marks	IR-RV-ItemSearch	S	IS	R1-R9
+IR-IS-T2	M2	ItemSearch	tooltip verbs + quest-log progress	IR-IS-T1	M	IS	R1-R9
+IR-IS-T3	M2	ItemSearch	tooltip item icons + verdict edge, Still need	IR-IS-T2	M	IS	R1-R9
+IR-IS-T4	M2	ItemSearch	worth at best of vendor/auction	IR-IS-T3	S	IS	R1-R9
+IR-IS-T5	M2	ItemSearch	tooltip roles + rules adopted	IR-IS-T4	S	IS	R1-R9
+IR-IS-W1	M2	ItemSearch	window 1180x680	IR-IS-T5	S	IS	R1-R9
+IR-IS-W2	M2	ItemSearch	search tabs Items/NPCs/Quests, per-tab search	IR-IS-W1	L	IS	R1-R9
+IR-IS-W3	M2	ItemSearch	verdict box every item + NPC drop row	IR-IS-W2	M	IS	R1-R9
+IR-IS-W4	M2	ItemSearch	NPC Drops Value column, flex weights, pin last	IR-IS-W3	M	IS	R1-R9
+IR-IS-W5	M2	ItemSearch	column grammar for every tab, header, pins	IR-IS-W4	L	IS	R1-R9
+IR-IS-W6	M2	ItemSearch	lazy tabs with counts first	IR-IS-W5	M	IS	R1-R9
+IR-IS-ADOPT	M2	ItemSearch	#141 #155 #161 icon sites #160	IR-IS-W6	M	IS	R1-R9
+IR-IS-REV	M2	ItemSearch	Item Search review + fixes	IR-IS-ADOPT	M	IS	R1-R9
+IR-RV-AbsorbTracker	M3	AbsorbTracker	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-AbsorbTracker	M3	AbsorbTracker	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-AbsorbTracker	M	yes	R11 R17 R18
+IR-RV-AuraMaster	M3	AuraMaster	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-AuraMaster	M3	AuraMaster	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-AuraMaster	M	yes	R11 R17 R18
+IR-RV-BankLedger	M3	BankLedger	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-BankLedger	M3	BankLedger	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-BankLedger	M	yes	R11 R17 R18
+IR-RV-CombatTrail	M3	CombatTrail	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-CombatTrail	M3	CombatTrail	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-CombatTrail	M	yes	R11 R17 R18
+IR-RV-ConsumableMaster	M3	ConsumableMaster	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-ConsumableMaster	M3	ConsumableMaster	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-ConsumableMaster	M	yes	R11 R17 R18
+IR-RV-DropWatcher	M3	DropWatcher	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-DropWatcher	M3	DropWatcher	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-DropWatcher	M	yes	R11 R17 R18
+IR-RV-KickCD	M3	KickCD	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-KickCD	M3	KickCD	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-KickCD	M	yes	R11 R17 R18
+IR-RV-LibKa0sSkinTester	M3	LibKa0sSkinTester	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-LibKa0sSkinTester	M3	LibKa0sSkinTester	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-LibKa0sSkinTester	M	yes	R11 R17 R18
+IR-RV-LootHistory	M3	LootHistory	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-LootHistory	M3	LootHistory	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-LootHistory	M	yes	R11 R17 R18
+IR-RV-MultiMeters	M3	MultiMeters	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-MultiMeters	M3	MultiMeters	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-MultiMeters	M	yes	R11 R17 R18
+IR-RV-OutfitterReborn	M3	OutfitterReborn	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-OutfitterReborn	M3	OutfitterReborn	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-OutfitterReborn	M	yes	R11 R17 R18
+IR-RV-PanelMaster	M3	PanelMaster	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-PanelMaster	M3	PanelMaster	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-PanelMaster	M	yes	R11 R17 R18
+IR-RV-PartyFrameEnhanced	M3	PartyFrameEnhanced	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-PartyFrameEnhanced	M3	PartyFrameEnhanced	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-PartyFrameEnhanced	M	yes	R11 R17 R18
+IR-RV-PremadeGroupsFilterExtension	M3	PremadeGroupsFilterExtension	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-PremadeGroupsFilterExtension	M3	PremadeGroupsFilterExtension	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-PremadeGroupsFilterExtension	M	yes	R11 R17 R18
+IR-RV-PrettyChat	M3	PrettyChat	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-PrettyChat	M3	PrettyChat	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-PrettyChat	M	yes	R11 R17 R18
+IR-RV-QuickComms	M3	QuickComms	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-QuickComms	M3	QuickComms	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-QuickComms	M	yes	R11 R17 R18
+IR-RV-RangeMaster	M3	RangeMaster	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-RangeMaster	M3	RangeMaster	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-RangeMaster	M	yes	R11 R17 R18
+IR-RV-CharacterLedger	M3	CharacterLedger	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-CharacterLedger	M3	CharacterLedger	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-CharacterLedger	M	yes	R11 R17 R18
+IR-RV-TradeCraft	M3	TradeCraft	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-TradeCraft	M3	TradeCraft	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-TradeCraft	M	yes	R11 R17 R18
+IR-RV-WhatGroup	M3	WhatGroup	re-vendor v1.138.0 + standard v2.137.0	IR-LK-REL IR-STD	S	-	R18
+IR-R-WhatGroup	M3	WhatGroup	icon crop sites + zoom floor, adoptions, docs, review	IR-RV-WhatGroup	M	yes	R11 R17 R18
+IR-REC	M4	Ka0sAddonsCommonTasks	smoke sheet + rollout record	IR-IS-REV	S	-	-
