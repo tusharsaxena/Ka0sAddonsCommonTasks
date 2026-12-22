@@ -1,0 +1,47 @@
+id	ms	repo	title	deps	effort	smoke	traces
+FU-PLAN	M0	Ka0sAddonsCommonTasks	bundle, rulings, recon, spec, plan	-	S	-	C1-C7 F1-F4
+FU-LK-VB	M1	LibKa0s	VirtualBand: no redraw mid-layout (owner Lua error)	FU-PLAN	S	FU-VB	bug 2026-12-22, #162
+FU-LK-POOL	M1	LibKa0s	ReorderPool kinds, heights, headings, host widgets, stepped build; engine geometry	FU-LK-VB	L	FU-POOL	C6, #161
+FU-LK-KEEP	M1	LibKa0s	Options KeepOwn/KeepDefer for host-owned objects	FU-LK-POOL	M	FU-KEEP	C6, #160, R17
+FU-LK-163	M1	LibKa0s	ExportWindow chat, whisper, memory, host rows; ExportChat.lua	FU-LK-KEEP	L	FU-EXP	C7, #163
+FU-LK-REV	M1	LibKa0s	LibKa0s review + fixes	FU-LK-163	M	-	-
+FU-LK-REL	M1	LibKa0s	v1.139.0 release record, local tag	FU-LK-REV	S	-	-
+FU-RV-ItemSearch	M2	ItemSearch	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-AbsorbTracker	M2	AbsorbTracker	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-AuraMaster	M2	AuraMaster	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-BankLedger	M2	BankLedger	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-CharacterLedger	M2	CharacterLedger	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-CombatTrail	M2	CombatTrail	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-ConsumableMaster	M2	ConsumableMaster	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-DropWatcher	M2	DropWatcher	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-KickCD	M2	KickCD	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-LibKa0sSkinTester	M2	LibKa0sSkinTester	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-LootHistory	M2	LootHistory	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-MultiMeters	M2	MultiMeters	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-OutfitterReborn	M2	OutfitterReborn	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-PanelMaster	M2	PanelMaster	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-PartyFrameEnhanced	M2	PartyFrameEnhanced	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-PremadeGroupsFilterExtension	M2	PremadeGroupsFilterExtension	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-PrettyChat	M2	PrettyChat	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-QuickComms	M2	QuickComms	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-RangeMaster	M2	RangeMaster	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-TradeCraft	M2	TradeCraft	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-RV-WhatGroup	M2	WhatGroup	re-vendor LibKa0s v1.139.0	FU-LK-REL	S	-	-
+FU-IS-TYPE	M2	ItemSearch	search as you type: root cause + fix	FU-RV-ItemSearch	M	FU-IS-TYPE	F4
+FU-IS-PANE	M2	ItemSearch	left pane 60/40, verdict for items only	FU-IS-TYPE	M	FU-IS-PANE	F2 F3
+FU-IS-GAP	M2	ItemSearch	tooltip icon gap	FU-IS-PANE	S	FU-IS-GAP	F1
+FU-IS-WORTH	M2	ItemSearch	worth per kill matches the verdict	FU-IS-GAP	M	FU-IS-WORTH	C4
+FU-IS-REV	M2	ItemSearch	review + fixes	FU-IS-WORTH	M	-	-
+FU-CM-LISTS	M2	ConsumableMaster	four lists onto the pooled list	FU-RV-ConsumableMaster	L	FU-CM	C6
+FU-CM-REV	M2	ConsumableMaster	review + fixes	FU-CM-LISTS	M	-	-
+FU-QC-LISTS	M2	QuickComms	lists onto the pool, Groups/Pad/Dial kept	FU-RV-QuickComms	L	FU-QC	C6 C1 R17
+FU-QC-REV	M2	QuickComms	review + fixes	FU-QC-LISTS	M	-	-
+FU-CL-BOX	M2	CharacterLedger	BoxList onto the pool	FU-RV-CharacterLedger	M	FU-CL	C6
+FU-CL-REV	M2	CharacterLedger	review + fixes	FU-CL-BOX	M	-	-
+FU-MM-EXPORT	M2	MultiMeters	onto the library export window	FU-RV-MultiMeters	L	FU-MM	C7
+FU-MM-REV	M2	MultiMeters	review + fixes	FU-MM-EXPORT	M	-	-
+FU-OR-TAB	M2	OutfitterReborn	Forever side tab drawn whole	FU-RV-OutfitterReborn	S	FU-OR	C2
+FU-OR-REV	M2	OutfitterReborn	review + fixes	FU-OR-TAB	S	-	-
+FU-DW-BAND	M2	DropWatcher	band size-hook regression test	FU-RV-DropWatcher	S	FU-DW	bug 2026-12-22
+FU-REC	M3	Ka0sAddonsCommonTasks	smoke sheet + record	M2	S	-	-
+FU-LK-TIPFONT	M1	LibKa0s	TooltipBlock reasserts role fonts after another addon re-fonts on show (addendum)	FU-LK-163	S	FU-TIPFONT	owner report 2026-12-22
