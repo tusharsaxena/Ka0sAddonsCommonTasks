@@ -44,3 +44,4 @@ FU-OR-TAB	M2	OutfitterReborn	Forever side tab drawn whole	FU-RV-OutfitterReborn	
 FU-OR-REV	M2	OutfitterReborn	review + fixes	FU-OR-TAB	S	-	-
 FU-DW-BAND	M2	DropWatcher	band size-hook regression test	FU-RV-DropWatcher	S	FU-DW	bug 2026-12-22
 FU-REC	M3	Ka0sAddonsCommonTasks	smoke sheet + record	M2	S	-	-
+FU-LK-TIPFONT	M1	LibKa0s	TooltipBlock reasserts role fonts after another addon re-fonts on show (addendum)	FU-LK-163	S	FU-TIPFONT	owner report 2026-12-22
