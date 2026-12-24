@@ -9,7 +9,8 @@ export const meta = {
 }
 
 const GIT = '/mnt/d/Profile/Users/Tushar/Documents/GIT'
-const BUNDLE = GIT + '/Ka0sAddonsCommonTasks/docs/2026-12-24-BETTER_WHO'
+const CT = '/tmp/claude-1000/s/785925853667/scratchpad/ct-better-who' // worktree of feat/2026-12-24-better-who; the shared CommonTasks checkout is on another session's branch
+const BUNDLE = CT + '/docs/2026-12-24-BETTER_WHO'
 const BR = 'feat/2026-12-24-better-who'
 const TRAILER = 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01JV4dmNtci1Je8NUvoB5s1E'
 
@@ -59,7 +60,7 @@ const VERIFY_SCHEMA = {
 function itemPrompt(id, ms) {
   const repo = id === 'BW-ROSTER' ? 'WowAddonStandards' : (id === 'BW-CHK' ? 'Ka0sAddonsCommonTasks' : 'BetterWho')
   return COMMON + `
-Your item: **${id}** (milestone ${ms}) in repo ${GIT}/${repo}. Its section in 04_EXECUTION_PLAN.md is the contract: implement exactly it (interfaces, file names, tests). Where the plan says "builder's call", decide and record it in the repo's docs and in your notes.
+Your item: **${id}** (milestone ${ms}) in repo ${repo === 'Ka0sAddonsCommonTasks' ? CT + ' (a worktree already on branch ' + BR + '; never touch ' + GIT + '/Ka0sAddonsCommonTasks, another session uses it)' : GIT + '/' + repo}. Its section in 04_EXECUTION_PLAN.md is the contract: implement exactly it (interfaces, file names, tests). Where the plan says "builder's call", decide and record it in the repo's docs and in your notes.
 ${id === 'BW-SCAF' ? 'Scaffold by following ' + GIT + '/WowAddonStandards/NEW_ADDON.md steps 1-9 to the letter, and the installed command text at /home/tushar/.claude/plugins/cache/dev-copilot/dev-copilot/2.32.0/commands/wow-new-addon.md (it is the same procedure; the repo already exists with .gitattributes as its first commit, so skip creating it). Fetch the context pack to a scratch path, never into the repo. Vendor LibKa0s and tests/_kit from ' + GIT + '/LibKa0s at tag v1.141.0 (git -C ' + GIT + '/LibKa0s show / archive at the tag, not the working tree). Do NOT do step 10 (roster) — a separate item does it. Do not tag.' : ''}
 ${id === 'BW-ROSTER' ? 'Work in ' + GIT + '/WowAddonStandards on branch ' + BR + ' (create it from an up-to-date master after git fetch). Follow that repo\'s CLAUDE.md for a substantive change (version + changelog entry, check-standard script if any). No tag. Read ' + GIT + '/BetterWho for the launcher menu entries it actually ships.' : ''}
 Return the structured result.`
