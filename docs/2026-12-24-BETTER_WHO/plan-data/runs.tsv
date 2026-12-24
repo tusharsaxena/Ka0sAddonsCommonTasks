@@ -2,3 +2,4 @@ run	workflow	scope
 wf_44fb81d2-7a5	better-who-build (plan-data/build.workflow.js, args M1 steps [[BW-SCAF],[BW-PROBES,BW-ROSTER]])	M1
 wf_2a4bc06e-807	better-who-build (plan-data/build.workflow.js + RESUME conventions line; args M2 STORE,CAPTURE,GROUPS,INSPECT then M3 WHO,WHOHOOK,HOOKS)	M2+M3
 wf_35c02789-bfc	better-who-build (BUNDLE now the CommonTasks worktree; args M4 WIN,SEARCH,CARD,POPUP then M5 HIST,INS,GUILDS,SAVED)	M4+M5
+wf_PENDING	better-who-build (args M6 SETTINGS,TESTSIM,PERF,DOCS,GATE then M7 REVIEW,CHK)	M6+M7

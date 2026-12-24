@@ -34,3 +34,13 @@
   - BW-PERF builds its 150k database through `Store.Attach`. It also times the prune's first slice, which includes the key-list snapshot, and designs a resumable version if that slice goes over 16 ms.
   - Open low finding: the runner sets `SetWhoToUi(true)` and never restores it. The restore rule needs a probe on both clients first.
 - **2026-12-24, lead:** the shared CommonTasks checkout was switched to another session's branch (`feat/2026-12-24-settings-release`), so the M1 checkpoint commit a694943 landed there and was pushed with it. It was cherry-picked onto this branch (98d0827). From M2 on, this bundle is committed from a separate worktree of `feat/2026-12-24-better-who`. When that other branch merges, the duplicate touches only this bundle's files, with identical content.
+- **2026-12-25, M4/M5 hand-offs to M6:**
+  - BW-SETTINGS adds a Recruit page row for `profile.recruit.message`.
+  - BW-PERF times these, all at 150k:
+    - the walkers' key snapshots (`Walker`, `PeopleWalker`, `StatsWalker`), each still one step;
+    - the History stale re-read (about 4 ms a frame in a busy city; consider scaling `RELOAD_S` by the last read's time);
+    - `Insights.Compute` and its layout.
+  - BW-DOCS fixes ARCHITECTURE line ~99 ("There is no Search tab yet").
+  - Owner probe P-LINK: the Saved reminder's custom `addon:` chat link, on both clients.
+  - The LibKa0s heatmap promotion is filed as LibKa0s#169.
+- **2026-12-25, lead:** the owner's terminal was killed during the M4+M5 run. The run had finished every item; only verify:M5 and fix:M5 were left. The scratchpad worktree was lost and was re-created from the pushed branch. The run was then resumed with `resumeFromRunId` (10 of 10 results cached).
