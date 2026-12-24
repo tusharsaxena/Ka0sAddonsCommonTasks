@@ -56,4 +56,22 @@ release record off HEAD, where the tag is cut. So it is recorded here.
 
 ## Finalize
 
-Filled in at merge.
+- The owner gave the go-ahead on 2026-12-24 ("yes go ahead"): merge, tag v1.141.0, push, delete branches.
+- **LibKa0s:**
+  - merged `--no-ff` at 6713e5fb;
+  - gate re-run on the merge: 7140 / 0 / 4, luacheck 0/0;
+  - tag v1.141.0 cut on 93ce128f;
+  - master and tag pushed.
+- **ItemSearch:**
+  - merged `--no-ff` at e87a69e;
+  - gate re-run with the tag present: 972 / 0 / 1, serial and with `--jobs auto`; the vendor-sync cases pass
+    and match the 972 badge;
+  - luacheck 0/0, perf exit 0;
+  - master pushed.
+- **Ka0sAddonsCommonTasks:** merged with this record.
+- `feat/2026-12-24-is-toys` deleted locally and on origin in all three repos. The run made no stashes or
+  worktrees.
+- No addon version bump and no addon tag.
+- **Still owed:**
+  - the owner's in-game checks NS-SN-7..9, with Result lines blank in ItemSearch `docs/smoke-tests.md`;
+  - re-vendoring v1.141.0 into the other 20 addons at the next collection-wide re-vendor (owner ruling).
