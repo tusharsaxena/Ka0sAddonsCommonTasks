@@ -107,3 +107,64 @@ KickCD also lags LibKa0s (1.140.1 against 1.141.0). The proposed version is 2.1.
   open for the pilot.
 - **Next:** the owner updates and reloads the plugin. Then PIL-COV-LK and PIL-COV-KC run from the installed
   plugin.
+
+## Milestone 2: the pilot (2026-12-24/25)
+
+### Coverage (PIL-COV-LK, PIL-COV-KC) and checkpoint 2
+
+- **The bundles:**
+  - LibKa0s `docs/settings-coverage/2026-12-24/` (723da3cb, c5579668);
+  - KickCD the same path (95ba9ee, 728ef46).
+  - Completeness critics found CC-LK-1..7 and CC-KC-1..6, all folded into the bundles.
+- **Owner rulings at checkpoint 2:**
+  - **KickCD:** build SC-1..9, SC-26, SC-27 and SC-31; the rest is fixed by design.
+  - **LibKa0s:** build SC-1..6 and SC-50. SC-7 is later (filed as LibKa0s#167); the rest is fixed by design.
+  - **SC-6 strata:** a new General > Advanced tab.
+  - **Perf ceilings:** re-baselined openly.
+
+### Build (PIL-BLD-LK, PIL-BLD-KC)
+
+- **LibKa0s:**
+  - The builds: call-out opacity, tag size and fade-out; arrow opacity; toast opacity and sound channel; feed opacity.
+  - The 45-row register `docs/fixed-by-design.md`.
+  - The v1.142.0 bump (c92eb69c) and its release records.
+  - Review fixes PBR-LK-1..6 (f238286e).
+  - The head is **093a1038** and is pushed. **No tag.**
+- **KickCD:**
+  - Re-vendored LibKa0s v1.141.0 (d79bd3c).
+  - The 12 settings and the Advanced tab, with visibility per unit and the register.
+  - Review fixes PBR-KC-1..6 (8be2b11, 41b0ac5).
+- **Lead's gate, 2026-12-25 01:22 (load 3.6):**
+
+  | Repo | Retail | Forever | luacheck | perf |
+  |---|---|---|---|---|
+  | LibKa0s | 7184 passed / 4 skipped | 7184 passed / 4 skipped | 0/0 in 578 files | 55 checks, 0 over |
+  | KickCD | 2160 passed / 1 skipped | 2150 passed / 11 skipped | 0/0 in 192 files | exit 0 |
+
+  The trees are clean.
+- **The LibKa0s release bundles from the build:**
+  - 20261224-232914, 20261225-002523 and 20261225-003448 all recorded perf `fail`: 2 to 9 checks over, on wall-clock time only.
+  - All were in untouched code, and the load average was 12 to 24.
+  - The release run is re-taken on a quiet machine before the tag (docs/releasing.md step 7).
+
+### Review identify (PIL-REV-ID)
+
+- KickCD `docs/settings-review/2026-12-25/findings.md` (977cf59), pushed.
+- **It contains:**
+  - 33 findings needing no picture, PF-1..33. PF-32 is a library finding, now LibKa0s#168 (composed rows emit the default sentence). PF-2 is a move.
+  - A capture checklist of 104 shots: Ka0s Default and WoW Default on Retail, Ka0s Default on Forever, 19 states, and the minimum size.
+- An interrupted session's staged draft was kept and committed after it was read in full.
+
+### Interruption
+
+- The terminal died at about 01:00 on 2026-12-25.
+- The workflow was resumed from its journal (wf_02e25f1e-6ff); 7 of 7 results came from the cache and only the identify commit re-ran.
+- The DropWatcher agent was resumed from its transcript.
+- Nothing was lost: every commit was in git.
+
+### Checkpoint 3 waits on the owner
+
+- The in-game smoke of the new settings: KickCD SCOV-1..15, blank in its `docs/smoke-tests.md`.
+- The 104 captures into KickCD `docs/settings-review/2026-12-25/captures/`, then `review`.
+- The go-ahead to tag LibKa0s v1.142.0, after a passing release run.
+- **Then:** PIL-REV (review and fix), PIL-PRC (pre-release trial on KickCD), SR-FIN.
