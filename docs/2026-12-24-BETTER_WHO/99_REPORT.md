@@ -84,3 +84,19 @@ holds the conventions and the hand-offs between milestones.
   - The owner probe P-LINK (the Saved reminder's chat link).
   - LibKa0s#169 (heatmap promotion).
   - A re-vendor to LibKa0s v1.142.0: 20 roster addons are already on it, and BetterWho vendors v1.141.0.
+
+## Lead's close-out (2026-12-25)
+
+- The lead re-ran the gate at BetterWho b9d318c: Retail 383/0/1, Forever 383/0/1, luacheck 0/0 in 100 files. BetterWho (with `refs/notes/ka0s-review`) and this bundle branch are pushed.
+- Follow-ups filed:
+  - BetterWho#1: the runner never restores `SetWhoToUi` (F-005); waits on probe P-WHO4.
+  - BetterWho#2: Guilds recruiting and No guild detail read in one call at 30k people.
+  - BetterWho#3: person summaries have no cap of their own.
+  - LibKa0s#170: the kit's `lizard_sighted` misses a continued `or (` line.
+  - LibKa0s#169, filed at M5: the heatmap promotion.
+- Owner call open: retention settings are per profile, but the history is account-wide, so the shortest profile's value wins at the next prune. Loot History stores retention account-wide.
+- Still owed:
+  - the owner's Forever probes and smoke checks (`06_SMOKE_TESTS.md`);
+  - the owner's go-ahead to merge;
+  - the roster row, deferred by the owner;
+  - a fresh automated-test record at release.
