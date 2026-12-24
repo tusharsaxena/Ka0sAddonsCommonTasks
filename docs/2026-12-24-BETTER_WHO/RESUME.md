@@ -26,3 +26,11 @@
   `BW_PERSON_UPDATED` etc. map to that form, architecture-§4); the namespace is `NS`; `/bwho` is the printed command
   (deviation row in the addon's ARCHITECTURE.md). Compat gained `WhoCount`, `ClassName`, faction-aware `Races`;
   `MaxLevel` reads `GetMaxLevelForLatestExpansion`.
+- **2026-12-24, M2/M3 hand-offs the later items must pick up:**
+  - BW-POPUP implements `NS.Popup.Show(key)`. The hooks already call it, falling back to the main window until it exists.
+  - BW-WIN swaps WhoHook's `NS.Window.Show()` for `MainWindow.Open("search")`.
+  - BW-SETTINGS adds rows for `capture.*`, `retention.*`, `hooks.who`, `hooks.whoFrame`, `hooks.shiftClick`, `hooks.chatMenu`, `hooks.unitMenu` and `hooks.applicant`. Their onChange calls `NS.WhoHook.Sync` or `NS.Hooks.Sync`.
+  - BW-TESTSIM must swap in a scratch store (`Store.Attach`) around sim sessions, so sample people never land in the real history. It also gives the sample people gear data.
+  - BW-PERF builds its 150k database through `Store.Attach`. It also times the prune's first slice, which includes the key-list snapshot, and designs a resumable version if that slice goes over 16 ms.
+  - Open low finding: the runner sets `SetWhoToUi(true)` and never restores it. The restore rule needs a probe on both clients first.
+- **2026-12-24, lead:** the shared CommonTasks checkout was switched to another session's branch (`feat/2026-12-24-settings-release`), so the M1 checkpoint commit a694943 landed there and was pushed with it. It was cherry-picked onto this branch (98d0827). From M2 on, this bundle is committed from a separate worktree of `feat/2026-12-24-better-who`. When that other branch merges, the duplicate touches only this bundle's files, with identical content.
