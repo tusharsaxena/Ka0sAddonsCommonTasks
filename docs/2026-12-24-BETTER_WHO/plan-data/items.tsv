@@ -1,0 +1,28 @@
+id	ms	repo	title	deps	effort	smoke	traces
+BW-PLAN	M0	Ka0sAddonsCommonTasks	bundle: decisions, spec, plan, manifest, resume	-	S	-	owner 2026-12-24
+BW-REPO	M1	BetterWho	GitHub repo + labels + .gitattributes initial commit	-	S	-	owner 2026-12-24
+BW-SCAF	M1	BetterWho	scaffold born compliant (NEW_ADDON steps 1-9), /bw claim check	BW-REPO	L	BW-SLASH	spec 3.7 9
+BW-PROBES	M1	BetterWho	forever-probes.md + Compat seams	BW-SCAF	M	-	spec 2 10
+BW-ROSTER	M1	WowAddonStandards	ADDONS.md row (untagged)	BW-SCAF	S	-	spec 13.2
+BW-STORE	M2	BetterWho	storage, keys, cooldown, caps, chunked prune	BW-PROBES	L	BW-DATA	spec 6.2 6.3 6.5
+BW-CAPTURE	M2	BetterWho	sighting sources, capitals and zone exclusions	BW-STORE	M	BW-CAP	spec 6.1 6.4
+BW-GROUPS	M2	BetterWho	groups + loot with you	BW-STORE	M	BW-GRP	spec 6.6 13.1
+BW-INSPECT	M2	BetterWho	inspect cache	BW-STORE	M	BW-INS	spec 5.3
+BW-WHO	M3	BetterWho	query parser, split planner, runner with Continue	BW-CAPTURE	L	BW-WHO	spec 4.1 4.2
+BW-WHOHOOK	M3	BetterWho	/who replace + Who tab alongside	BW-WHO	M	BW-HOOK	spec 3.1 3.6
+BW-HOOKS	M3	BetterWho	shift-click, chat/unit menus, Retail applicants	BW-WHO	M	BW-HOOK	spec 3.2-3.5
+BW-WIN	M4	BetterWho	main window, tabs, two panes	BW-HOOKS	M	BW-UI	spec 4.1 mockup layout A
+BW-SEARCH	M4	BetterWho	Search tab	BW-WIN	M	BW-UI	spec 4.1 4.2
+BW-CARD	M4	BetterWho	full character card	BW-WIN	L	BW-CARD	spec 5 card.html
+BW-POPUP	M4	BetterWho	popup card	BW-CARD	S	BW-CARD	spec 5
+BW-HIST	M5	BetterWho	History tab	BW-POPUP	L	BW-HIST	spec 7 history-insights.html
+BW-INS	M5	BetterWho	Insights tab + heatmap	BW-HIST	L	BW-HIST	spec 7
+BW-GUILDS	M5	BetterWho	Guilds tab + recruiting	BW-INS	L	BW-GLD	spec 8 guilds-saved.html
+BW-SAVED	M5	BetterWho	Saved tab + saved searches	BW-GUILDS	M	BW-SAV	spec 4.3
+BW-SETTINGS	M6	BetterWho	settings panel pages	BW-SAVED	M	BW-SET	spec 9
+BW-TESTSIM	M6	BetterWho	test mode + sim mode data	BW-SETTINGS	M	BW-TS	spec 9
+BW-PERF	M6	BetterWho	offline perf scenarios, global cap	BW-TESTSIM	M	-	spec 6.5 11
+BW-DOCS	M6	BetterWho	README, docs, smoke-tests.md	BW-PERF	M	-	spec 11
+BW-GATE	M6	BetterWho	automated-test bundle, CCN<=15	BW-DOCS	S	-	spec 11
+BW-REVIEW	M7	BetterWho	independent review + fixes + ka0s-review note	BW-GATE	L	-	spec 11
+BW-CHK	M7	Ka0sAddonsCommonTasks	smoke pointer, report, checkpoint	BW-REVIEW	S	-	-

@@ -1,0 +1,113 @@
+<style>
+  .wow{background:#0d0d0f;border:1px solid #3a3326;border-radius:4px;color:#ddd;font:11px/1.4 "Segoe UI",Arial,sans-serif;overflow:hidden}
+  .wow .tb{background:#000;border-bottom:1px solid #3a3326;color:#eee;font-weight:600;text-align:center;padding:5px 8px;position:relative}
+  .wow .tb .x{position:absolute;right:8px;color:#999;letter-spacing:4px}
+  .tabs{display:flex;gap:2px;padding:6px 8px 0;border-bottom:1px solid #2a261e}
+  .tab{padding:3px 14px;color:#999}.tab.on{color:#fff;border-bottom:2px solid #f2c94c;background:#1a1812}
+  .bar{display:flex;gap:4px;padding:6px 8px;align-items:center}
+  .dd{background:#141414;border:1px solid #333;border-radius:2px;padding:2px 5px;color:#ccc;font-size:10px;white-space:nowrap}
+  .dd:after{content:" ▾";color:#888}
+  .in{flex:1;background:#000;border:1px solid #333;padding:2px 5px;color:#777;font-size:10px}
+  .btn{background:#2a2418;border:1px solid #6b5a2e;color:#f2c94c;border-radius:3px;padding:1px 7px;font-size:10px;display:inline-block;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;font-size:10.5px}
+  th{color:#f2c94c;font-weight:400;text-align:left;padding:2px 6px;border-bottom:1px solid #2a261e}
+  td{padding:3px 6px;border-bottom:1px solid #16140f;white-space:nowrap}
+  tr.sel td{background:#2a2418}
+  .nm{color:#f2c94c}.dim{color:#888}.new{color:#8fd48f}
+  .c-rog{color:#fff468}.c-mag{color:#3fc7eb}.c-dru{color:#ff7c0a}.c-pal{color:#f48cba}.c-hun{color:#aad372}.c-pri{color:#fff}.c-war{color:#c69b6d}.c-wlk{color:#8788ee}
+  .pane{display:flex}.l{flex:1;border-right:1px solid #2a261e}.r{flex:1.15;padding:6px 8px}
+  .r h4{margin:0;color:#f2c94c;font-size:14px}
+  .sec{color:#f2c94c;font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin:6px 0 3px;border-bottom:1px solid #2a261e}
+  .mix{display:flex;height:8px;margin:2px 0}.mix i{display:block;height:8px}
+  .kv{display:grid;grid-template-columns:90px 1fr;gap:1px 8px}.kv b{color:#888;font-weight:400}
+  .ft{padding:3px 8px;border-top:1px solid #2a261e;color:#888;font-size:10px;display:flex;justify-content:space-between}
+  .tag{font-size:9.5px;padding:0 4px;border-radius:2px;background:#203320;color:#8fd48f;border:1px solid #2f5a2f}
+  .tag.y{background:#332b1a;color:#e0c070;border-color:#5a4a2f}
+  .lbl{font-size:11px;color:#999;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.05em}
+</style>
+
+<h2>Guilds and Saved tabs</h2>
+<p class="subtitle">Both use the same two panes: a list on the left, details on the right. Everything here comes from your sightings and /who results; nothing is fetched from outside the game.</p>
+
+<div class="lbl">Guilds: every guild you've seen, plus a "No guild" entry for recruiting</div>
+<div class="wow">
+  <div class="tb">Ka0s Better Who<span class="x">● 🔒 ⚙ ✕</span></div>
+  <div class="tabs"><span class="tab">Search</span><span class="tab">Saved</span><span class="tab on">Guilds</span><span class="tab">History</span><span class="tab">Insights</span></div>
+  <div class="bar"><span class="in">Filter guilds…</span><span class="dd">Seen: Last 30 days</span><span class="dd">Sort: Members seen</span></div>
+  <div class="pane">
+    <div class="l">
+      <table>
+        <tr><th>Guild</th><th>Seen</th><th>Lvl 60</th><th>Active 7 d</th><th>Last seen</th></tr>
+        <tr><td class="nm">No guild <span class="tag y">recruit</span></td><td>3 410</td><td>402</td><td>1 120</td><td class="dim">now</td></tr>
+        <tr class="sel"><td class="nm">RUNT</td><td>214</td><td>131</td><td>88</td><td class="dim">now</td></tr>
+        <tr><td class="nm">Stormchasers</td><td>148</td><td>140</td><td>61</td><td class="dim">2 h</td></tr>
+        <tr><td class="nm">Hordemar</td><td>110</td><td>72</td><td>40</td><td class="dim">1 d</td></tr>
+        <tr><td class="nm">Booty Bay Bankers</td><td>12</td><td>0</td><td>3</td><td class="dim">5 d</td></tr>
+        <tr><td class="nm">Salty Dogs</td><td>9</td><td>4</td><td>0</td><td class="dim">19 d</td></tr>
+      </table>
+    </div>
+    <div class="r">
+      <h4>&lt;RUNT&gt;</h4>
+      <div class="dim">214 members seen · first seen 4 months ago · <span class="btn">/who all of RUNT ▸</span></div>
+      <div class="sec">Class mix</div>
+      <div class="mix"><i style="width:22%;background:#c69b6d"></i><i style="width:18%;background:#fff468"></i><i style="width:17%;background:#3fc7eb"></i><i style="width:15%;background:#aad372"></i><i style="width:12%;background:#ddd"></i><i style="width:9%;background:#ff7c0a"></i><i style="width:7%;background:#f48cba"></i></div>
+      <div class="kv"><b>Levels</b><span>60: 131 · 50–59: 38 · under 50: 45</span><b>Usually in</b><span>Blackrock Mtn, Winterspring, Org</span><b>Online most</b><span>20:00–23:00, weekends</span><b>Grew</b><span class="new">+22 joined, −6 left this month</span></div>
+      <div class="sec">Members seen</div>
+      <table>
+        <tr><th>Name</th><th>Lvl</th><th>Class</th><th>Last seen</th><th>Where</th></tr>
+        <tr><td class="nm">Stabbz Alot</td><td>60</td><td class="c-rog">Rogue</td><td>now</td><td class="dim">Blackrock Mtn</td></tr>
+        <tr><td class="nm">Adeline Moonblade</td><td>60</td><td class="c-dru">Druid</td><td>now</td><td class="dim">Blackrock Mtn</td></tr>
+        <tr><td class="nm">Verse Hunt</td><td>60</td><td class="c-hun">Hunter</td><td>3 h</td><td class="dim">Booty Bay</td></tr>
+        <tr><td class="nm">Fuel Efficient</td><td>49</td><td class="c-dru">Druid</td><td>2 d</td><td class="dim">Tanaris</td></tr>
+      </table>
+      <div class="dim" style="margin-top:3px">Click a member to open their card. "Left" means last seen in RUNT, later seen in another guild or none.</div>
+    </div>
+  </div>
+  <div class="ft"><span>612 guilds · 9 140 players</span><span></span></div>
+</div>
+
+<div class="lbl">Guilds › No guild: the recruiting view</div>
+<div class="wow">
+  <div class="tb">Ka0s Better Who<span class="x">● 🔒 ⚙ ✕</span></div>
+  <div class="tabs"><span class="tab">Search</span><span class="tab">Saved</span><span class="tab on">Guilds</span><span class="tab">History</span><span class="tab">Insights</span></div>
+  <div class="bar"><span class="dd">Level: 55–60</span><span class="dd">Class: Priest, Druid</span><span class="dd">Seen: Last 7 days</span><span class="dd">Contacted: Hide</span><span class="in">Search…</span></div>
+  <table>
+    <tr><th>Name</th><th>Lvl</th><th>Class</th><th>Seen</th><th>Last seen</th><th>Where</th><th>Last guild</th><th>Your note</th><th></th></tr>
+    <tr><td class="nm">Mendsalot</td><td>60</td><td class="c-pri">Priest</td><td>14×</td><td>now</td><td class="dim">Winterspring</td><td class="dim">Hordemar (left 3 d ago)</td><td class="dim">—</td><td><span class="btn">Whisper</span> <span class="btn">Guild invite</span></td></tr>
+    <tr><td class="nm">Barkbark</td><td>58</td><td class="c-dru">Druid</td><td>6×</td><td>1 h</td><td class="dim">Burning Steppes</td><td class="dim">never guilded</td><td class="dim">—</td><td><span class="btn">Whisper</span> <span class="btn">Guild invite</span></td></tr>
+    <tr><td class="nm">Holypally</td><td>55</td><td class="c-pri">Priest</td><td>3×</td><td>2 d</td><td class="dim">Tanaris</td><td class="dim">never guilded</td><td class="dim">"Asked, maybe later"</td><td><span class="btn">Whisper</span> <span class="btn">Guild invite</span></td></tr>
+  </table>
+  <div class="ft"><span>3 of 402 unguilded level-60s match · whispering or inviting marks someone "contacted" (with the date)</span><span></span></div>
+</div>
+<p class="dim" style="font-size:11px">Guild invite only shows if your rank can invite. Whisper uses a recruit message you set once in settings (editable before it's sent; never sent automatically).</p>
+
+<div class="lbl">Saved: your searches, with what changed since the last run</div>
+<div class="wow">
+  <div class="tb">Ka0s Better Who<span class="x">● 🔒 ⚙ ✕</span></div>
+  <div class="tabs"><span class="tab">Search</span><span class="tab on">Saved</span><span class="tab">Guilds</span><span class="tab">History</span><span class="tab">Insights</span></div>
+  <div class="pane">
+    <div class="l">
+      <table>
+        <tr><th>Name</th><th>Search</th><th>Last run</th><th>Found</th><th></th></tr>
+        <tr class="sel"><td class="nm">RUNT online</td><td class="dim">g-"RUNT"</td><td>10 min</td><td>143 <span class="new">+4</span></td><td><span class="btn">Run</span></td></tr>
+        <tr><td class="nm">60 healers in Org</td><td class="dim">60 c-Priest z-Orgrimmar · +Druid, Shaman</td><td>1 d</td><td>17 <span class="new">+2</span></td><td><span class="btn">Run</span></td></tr>
+        <tr><td class="nm">Friends' alts</td><td class="dim">n-"Stabbz" · n-"Pom"</td><td>3 d</td><td>4</td><td><span class="btn">Run</span></td></tr>
+        <tr><td class="nm">Rivals</td><td class="dim">g-"Stormchasers" 60</td><td>never</td><td class="dim">—</td><td><span class="btn">Run</span></td></tr>
+      </table>
+      <div style="padding:6px 8px"><span class="btn">+ Save current search</span></div>
+    </div>
+    <div class="r">
+      <h4>RUNT online</h4>
+      <div class="dim">g-"RUNT" · split into 3 searches (levels 1–49, 50–59, 60)</div>
+      <div class="sec">Since last run</div>
+      <div><span class="new">+ 4 new:</span> Pom Pyroo, Alistair Evander, Grimtusk, Selwyn</div>
+      <div class="dim">− 7 not online now · 2 levelled up (Fuel Efficient 48 → 49, Selwyn 33 → 35)</div>
+      <div class="sec">Options</div>
+      <div>☐ Remind me on login (a chat line with a link that runs it)</div>
+      <div>☐ Pin to the Search tab's dropdown</div>
+      <div style="margin-top:6px"><span class="btn">Run ▸</span> <span class="btn">Edit</span> <span class="btn">Rename</span> <span class="btn">Delete</span></div>
+    </div>
+  </div>
+  <div class="ft"><span>4 saved searches</span><span></span></div>
+</div>
+<p class="dim" style="font-size:11px">A saved search can combine several /who terms (e.g. three classes), which the addon runs one after another and merges. Running always takes a click, because the game only allows /who from a click or key press.</p>

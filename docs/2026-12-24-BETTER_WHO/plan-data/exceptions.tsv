@@ -1,0 +1,2 @@
+id	reason	proof
+BW-REPO	repo created, labels cloned, .gitattributes initial commit on master by the lead (no BW-REPO subject: initial commit predates the id)	gh label list -R tusharsaxena/BetterWho | grep -c "state:" && git -C ../BetterWho log master --format=%s | grep -c "line-ending policy"
