@@ -1,1 +1,2 @@
 milestone	date	evidence	heads
+M1	2026-12-24	BetterWho gate re-run by lead at 4e0cb42: Retail 169/0/1, Forever 169/0/1, luacheck 0/0 (50 files), max file 465 lines, automated record 20261224-192645 green (CCN max 12); verify: 2 findings (MaxLevel cap, Window secret read) fixed in BW-VFY-M1; BW-ROSTER deferred by owner (no commit made)	BetterWho 4e0cb42 (feature branch + refs/notes/ka0s-review pushed); CommonTasks feature branch pushed

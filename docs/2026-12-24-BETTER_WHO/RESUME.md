@@ -13,3 +13,16 @@
 5. **Order:** items are sequential in manifest order (one repo, one branch); BW-ROSTER may run beside BW-PROBES.
 6. **Never** merge, push a tag, bump a version or close an issue without the owner's go-ahead. After merge, delete
    every branch, stash and worktree this run created (BetterWho, WowAddonStandards, Ka0sAddonsCommonTasks).
+
+## Later developments
+
+- **2026-12-24, owner:** do **not** add Better Who to the roster (`WowAddonStandards/standards/ADDONS.md`) yet;
+  remind the owner later. BW-ROSTER is deferred (`exceptions.tsv`). The M1 workflow was already running with
+  BW-ROSTER queued; its WowAddonStandards branch is read and deleted unpushed after M1. Until the roster row lands,
+  collection sweeps (re-vendor, sync-docs, audits) will not pick Better Who up — the reminder goes in the run's
+  final report and before any release.
+- **2026-12-24, M1 builder calls the later items follow:** UI files live under `modules/` (the plan's `ui/` paths are
+  outside the standard layout); AceEvent messages are `NS.MSG.<NAME> = "Ka0s_BetterWho_<Name>"` (the plan's
+  `BW_PERSON_UPDATED` etc. map to that form, architecture-§4); the namespace is `NS`; `/bwho` is the printed command
+  (deviation row in the addon's ARCHITECTURE.md). Compat gained `WhoCount`, `ClassName`, faction-aware `Races`;
+  `MaxLevel` reads `GetMaxLevelForLatestExpansion`.
