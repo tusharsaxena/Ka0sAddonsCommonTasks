@@ -91,3 +91,19 @@ KickCD also lags LibKa0s (1.140.1 against 1.141.0). The proposed version is 2.1.
 **Checkpoint 1 is waiting on the owner:**
 - the go-ahead to merge WowAddonStandards (and push tag v2.138.0) and dev-copilot 2.33.0;
 - then the plugin update and reload.
+
+### Checkpoint 1: merged (owner go-ahead 2026-12-24, "merge and push both")
+
+- **WowAddonStandards:**
+  - merged `--no-ff` at **d95e280**;
+  - annotated tag **v2.138.0** on 96a9df6 (the branch head, which carries the final v2.138.0 text);
+  - master and the tag pushed.
+- **dev-copilot 2.33.0:** merged `--no-ff` at **dd7a1eb** and pushed. No tag, as with earlier plugin
+  versions.
+- **The gates, re-run on the merge results:**
+  - check-standard passed every check;
+  - dev-copilot passed 421 tests, and check_overlays reports OK.
+- **Branches:** the run branch is deleted locally and on origin in both repos. The CommonTasks branch stays
+  open for the pilot.
+- **Next:** the owner updates and reloads the plugin. Then PIL-COV-LK and PIL-COV-KC run from the installed
+  plugin.
