@@ -38,3 +38,8 @@ order to avoid the B14 failure".
   "actually hold on - regenerate test/sim mode data for all addons in the roster". Bumps held;
   `/dev-copilot:wow-test-sim-mode-data` runs for every roster addon (Phase 1 bundles
   `docs/test-sim/2026-12-26/`, Phase 2 on the owner's approval), and Step 1b is then *Refreshed*.
+- **Owner, 2026-12-26:** "after the test/sim mode data pass (use your best judgement for this, dont wait for
+  my approval) continue with the bump version pass where you left off. Do everything; go ahead and
+  merge/push everything, create the GH tags - but do NOT push the tags". So: Phase 2 runs on the lead's
+  judgement of each fix list; then bump, merge and push every addon, CurseForge apply, re-run the check;
+  create each `<X.Y.Z>-release` tag locally and never push it.
