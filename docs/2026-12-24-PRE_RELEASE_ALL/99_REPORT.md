@@ -144,3 +144,19 @@ branch deleted locally and on origin.
 | CharacterLedger | 505760a | 1438 | 1438 | 0/0 in 239 |
 | TradeCraft | f5dcb16 | 1017 | 1017 | 0/0 in 140 |
 | WhatGroup | 4666c0d | 1221 | n/a | 0/0 in 82 |
+
+## Owner rulings, 2026-12-25 (late)
+
+- **Smoke rows since 2.1.0-release: all pass.** Recorded as "owner reported pass (2026-12-25)" on every
+  B8-blocking check in the 20 other addons (branch `feat/2026-12-25-owner-smoke`, pushed, unmerged).
+- **The load check on each client: all pass.** AuraMaster INSTALL-12 and PanelMaster INSTALL-10 filled
+  per client; the other 15 dual-client addons get a `REL-LOAD-1` row (releasing-§2.B7) carrying the
+  owner's pass on Retail and WoW Forever (LootHistory's index table names it). Retail-only addons
+  (MultiMeters, PGFE, WhatGroup) have no B7.
+- **Perf captures (B11): not needed** for this release round.
+- Each branch re-read by the release helper: 0 blocking in all 20 once dev-copilot 2.34.1's parser fix is
+  applied (`feat/2026-12-25-prerelease-parser`, pushed, unmerged): an escaped `\|` in a table cell
+  (KickCD SREV-1) and step text "in the Result:" (PrettyChat PANEL-32) were misread as blank Results.
+- Issues filed on request: TradeCraft #7 (mats bar header with a Character / Account toggle),
+  ItemSearch #19 (reindex only on change, delta indexing), LootHistory #60 (gold broker and Accountant-style
+  window; brainstorm first).
