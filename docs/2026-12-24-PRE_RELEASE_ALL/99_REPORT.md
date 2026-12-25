@@ -106,3 +106,41 @@ branch deleted locally and on origin.
 - **The owner, in game:** the per-client load check (B7) and the smoke rows since each tag (B8).
 - **KickCD:** re-vendor LibKa0s v1.142.0, then the CurseForge sync.
 - Then re-run `/dev-copilot:wow-pre-release-check all` on dev-copilot 2.34.0 for the remaining blockers.
+
+## Round 3 (owner go-ahead, 2026-12-25)
+
+- **PRR3-SMOKE (CombatTrail):** the owner reported CombatTrail working in game. Recorded as "owner
+  reported pass (2026-12-25)" on SM-CT-L13 (both clients, the B7 load check) and the 22 checks new since
+  2.1.0-release (RM104-106, PL1-11, IC1-7). The helper then reads CombatTrail's B8 blocking list as empty.
+  CombatTrail #14 had already been lowered to medium the same day.
+- **PRR3-STD:** standard reference v2.139.0 in all 21 addons. The quirks catalogs' text is the same at
+  v2.138.0 and v2.139.0, so only the vendored stamps moved; the three-place reference carries no version.
+  Branch `feat/2026-12-25-standard-v2-139`, merged `--no-ff`, gated on the merge, pushed, deleted.
+- **B11 and LibKa0s v1.142.0:** the library diff v1.141.0..v1.142.0 changes no OnUpdate body, combat
+  handler or tooltip fill (opacity and fade settings applied when a frame shows, the WaypointArrow scale and
+  sample strip), so the re-vendor adds no perf capture to any addon. The addons' own changes since 2.1.0
+  are judged per addon by the next full pre-release check.
+
+| Addon | Merge | Retail | Forever | luacheck |
+|---|---|---|---|---|
+| AbsorbTracker | a2e73aa | 1295 | 1295 | 0/0 in 103 |
+| AuraMaster | 5cdc905 | 2733 | 2732 | 0/0 in 252 |
+| BankLedger | 7cd375c | 2020 | 1998 | 0/0 in 143 |
+| CombatTrail | 0b67473 | 2060 | 2050 | 0/0 in 235 |
+| ConsumableMaster | 976bdae | 1762 | 1762 | 0/0 in 176 |
+| DropWatcher | 0d45fbb | 2808 | 2696 | 0/0 in 281 |
+| ItemSearch | 98dd687 | 973 | 973 | 0/0 in 156 |
+| KickCD | e73d3e6 | 2178 | 2168 | 0/0 in 193 |
+| LibKa0sSkinTester | 9ec797e | 1057 | 1057 | 0/0 in 90 |
+| LootHistory | ebb5f5e1 | 3574 | 3555 | 0/0 in 281 |
+| MultiMeters | 5875a1e | 2846 | n/a | 0/0 in 210 |
+| OutfitterReborn | d528b28 | 1792 | 1819 | 0/0 in 217 |
+| PanelMaster | eea78c8 | 1351 | 1351 | 0/0 in 98 |
+| PartyFrameEnhanced | f2fd1ec | 807 | 807 | 0/0 in 101 |
+| PremadeGroupsFilterExtension | affd3f2 | 708 | n/a | 0/0 in 84 |
+| PrettyChat | 5cb2ebe | 780 | 780 | 0/0 in 77 |
+| QuickComms | 978a8e2 | 2355 | 2355 | 0/0 in 207 |
+| RangeMaster | 9c116c5 | 1005 | 1005 | 0/0 in 127 |
+| CharacterLedger | 505760a | 1438 | 1438 | 0/0 in 239 |
+| TradeCraft | f5dcb16 | 1017 | 1017 | 0/0 in 140 |
+| WhatGroup | 4666c0d | 1221 | n/a | 0/0 in 82 |
