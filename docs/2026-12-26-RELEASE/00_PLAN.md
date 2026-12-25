@@ -31,3 +31,8 @@ order to avoid the B14 failure".
    four-suite battery, commit bump + bundle + record.
 4. Merge and push each addon to master (no tag), CurseForge apply for the 20 published addons, re-run the
    check with `commit`. Tags only on the owner's ask.
+
+## Later rulings
+
+- **Step 1b (preview and simulation re-look): "Current for all"** (owner, 2026-12-26), recorded in each
+  release bundle's `ANALYSIS.md`.
