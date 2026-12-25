@@ -1,0 +1,9 @@
+id	repo	title	depends
+SMR-01	SearchMaster	TOC renamed (SearchMaster.toc), title, notes, SavedVariables, icon path; new logo PNG/JPG and TGAs	-
+SMR-02	SearchMaster	addon-level code: brand, global frame names, binding header, slash /sm /searchmaster, tests	SMR-01
+SMR-03	SearchMaster	UI strings: addon-level Item Search to Search Master; settings page Item Search to Items	SMR-02
+SMR-04	SearchMaster	docs: README (H1, body, FAQ), CLAUDE.md, live docs/, schema note, smoke rows	SMR-03
+SMR-05	WowAddonStandards	roster row and live mentions; standard v2.140.1	-
+SMR-06	<21 addons>	standard reference and quirks stamps refreshed to v2.140.1	SMR-05
+SMR-07	LibKa0s, LootHistory	live consumer lists and path citations	-
+SMR-08	Ka0sAddonsCommonTasks	run bundle and report	-
