@@ -226,3 +226,16 @@ Branches deleted locally and on origin; `refs/notes/ka0s-review` pushed with eac
 - **KickCD:** in-game smoke SREV-1..10; a re-vendor of LibKa0s v1.142.0; the CurseForge sync
   (`/dev-copilot:wow-update-curseforge-project apply KickCD`); PIL-PRC, the pre-release trial.
 - **SR-FIN:** close the run once those land.
+
+### KickCD catch-up (owner go-ahead, 2026-12-25)
+
+- **PIL-RV2:** KickCD re-vendored LibKa0s v1.142.0 (8853362; payload only, bundle
+  `docs/revendor/2026-12-25-v1.142.0`), merged 956f437 and pushed, branch deleted. Gate on the merge:
+  2178 / 2168 passed, luacheck 0/0 in 193 files, perf 57 checks 0 over, seed tests OK.
+- **CurseForge:** every KickCD field matched except the description (test badge, the Simulator-into-Advanced
+  wording, unit visibility, frame strata). The description was replaced from master 956f437 and read back
+  as matching.
+- **Pre-release facts re-run on dev-copilot 2.34.0, all 21 addons:** B1 and B2 pass everywhere. B3/B6
+  now fail everywhere: each addon carries standard v2.138.0 (three places and both quirks stamps) and the
+  current standard is v2.139.0, merged earlier the same day. B8 blocking counts range from 5 (PGFE,
+  WhatGroup) to 146 (ItemSearch).
