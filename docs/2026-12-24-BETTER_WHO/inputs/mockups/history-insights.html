@@ -1,0 +1,144 @@
+<style>
+  .wow{background:#0d0d0f;border:1px solid #3a3326;border-radius:4px;color:#ddd;font:11px/1.35 "Segoe UI",Arial,sans-serif;overflow:hidden}
+  .wow .tb{background:#000;border-bottom:1px solid #3a3326;color:#eee;font-weight:600;text-align:center;padding:5px 8px;position:relative}
+  .wow .tb .x{position:absolute;right:8px;color:#999;letter-spacing:4px}
+  .strip{background:#2b2208;color:#e0c070;padding:2px 8px;font-size:10px}
+  .tabs{display:flex;gap:2px;padding:6px 8px 0;border-bottom:1px solid #2a261e}
+  .tab{padding:3px 14px;color:#999}.tab.on{color:#fff;border-bottom:2px solid #f2c94c;background:#1a1812}
+  .fb{display:grid;grid-template-columns:repeat(6,1fr) 46px 46px 46px;gap:4px;padding:6px 8px}
+  .dd{background:#141414;border:1px solid #333;border-radius:2px;padding:2px 5px;color:#ccc;font-size:10px;white-space:nowrap;overflow:hidden}
+  .dd:after{content:" ▾";float:right;color:#888}
+  .bt{background:#1d1a14;border:1px solid #4a4030;border-radius:2px;color:#ddd;text-align:center;font-size:10px;padding:2px 0}
+  .srch{grid-column:span 3;background:#000;border:1px solid #333;padding:2px 5px;color:#777;font-size:10px}
+  table{width:100%;border-collapse:collapse;font-size:10.5px}
+  th{color:#f2c94c;font-weight:400;text-align:left;padding:2px 6px;border-bottom:1px solid #2a261e}
+  td{padding:2px 6px;border-bottom:1px solid #16140f;white-space:nowrap}
+  tr:nth-child(even) td{background:#111}
+  .grp td{background:#1a1812 !important;color:#f2c94c}
+  .nm{color:#f2c94c}.dim{color:#888}
+  .c-rog{color:#fff468}.c-mag{color:#3fc7eb}.c-dru{color:#ff7c0a}.c-pal{color:#f48cba}.c-hun{color:#aad372}.c-pri{color:#fff}.c-war{color:#c69b6d}.c-wlk{color:#8788ee}.c-sha{color:#0070dd}
+  .src{font-size:9.5px;padding:0 4px;border-radius:2px;border:1px solid #333;color:#bbb}
+  .src.who{border-color:#5a4a2f;color:#e0c070}.src.np{border-color:#2f4a5a;color:#7fb8e0}.src.grp{border-color:#2f5a2f;color:#8fd48f}
+  .up{color:#8fd48f}
+  .ft{padding:3px 8px;border-top:1px solid #2a261e;color:#888;font-size:10px;display:flex;justify-content:space-between}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 8px}
+  .tile{background:#141210;border:1px solid #2a261e;text-align:center;padding:5px 2px}
+  .tile b{display:block;color:#f2c94c;font-size:14px;font-weight:600}.tile span{color:#777;font-size:9.5px}
+  .sh{color:#f2c94c;text-align:center;font-size:10px;letter-spacing:.08em;margin:6px 8px 3px;border-bottom:1px solid #2a261e}
+  .bars{padding:0 8px}.bars div{display:grid;grid-template-columns:110px 1fr 38px;align-items:center;gap:6px;margin:1px 0;font-size:10px}
+  .bars i{display:block;height:7px;background:#3a6a3a}.bars i.b{background:#3a5a7a}
+  .bars em{font-style:normal;color:#8fd48f;text-align:right}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .heat{display:grid;grid-template-columns:28px repeat(24,1fr);gap:1px;padding:0 8px;font-size:8.5px;color:#666}
+  .heat i{height:9px;display:block}
+  .lbl{font-size:11px;color:#999;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.05em}
+</style>
+
+<h2>History and Insights tabs</h2>
+<p class="subtitle">Built like Loot History's History and Insights tabs: the same filter bar, Save / Reset / Clear / Export, Group by and sortable headers. The main window's tabs become <b>Search · Saved · Guilds · History · Insights</b>. Every sighting row belongs to a person, so clicking a row opens that person's card in the right pane (the same two-pane layout as Search).</p>
+
+<div class="lbl">History: every sighting, newest first (here grouped by Player)</div>
+<div class="wow">
+  <div class="tb">Ka0s Better Who<span class="x">● 🔒 ⚙ ✕</span></div>
+  <div class="tabs"><span class="tab">Search</span><span class="tab">Saved</span><span class="tab">Guilds</span><span class="tab on">History</span><span class="tab">Insights</span></div>
+  <div class="fb">
+    <span class="dd">Group: Player</span><span class="dd">Date: Last 7 days</span><span class="srch">Search names, guilds, zones…</span><span class="bt">Save</span><span class="bt">Reset</span><span class="bt">Clear</span>
+    <span class="dd">Source: All</span><span class="dd">Zone: All</span><span class="dd">Class: All</span><span class="dd">Level: 55–60</span><span class="dd">Guild: All</span><span class="dd">Seen by: All chars</span><span class="bt" style="grid-column:span 3">Export</span>
+  </div>
+  <table>
+    <tr><th>Date ▾</th><th>Time</th><th>Player</th><th>Lvl</th><th>Race</th><th>Class</th><th>Guild</th><th>Zone</th><th>Sub-zone</th><th>Source</th><th>Seen by</th></tr>
+    <tr class="grp"><td colspan="11">▾ Stabbz Alot · 6 sightings · first 4 months ago · 41 → 60</td></tr>
+    <tr><td>24-Dec-2026</td><td>18:13</td><td class="nm">Stabbz Alot</td><td>60</td><td>Human</td><td class="c-rog">Rogue</td><td>RUNT</td><td>Blackrock Mountain</td><td class="dim">—</td><td><span class="src who">/who</span></td><td class="dim">Ka0sbank</td></tr>
+    <tr><td>22-Dec-2026</td><td>20:41</td><td class="nm">Stabbz Alot</td><td>60</td><td>Human</td><td class="c-rog">Rogue</td><td>RUNT</td><td>Blackrock Spire</td><td class="dim">Hordemar City</td><td><span class="src grp">Group</span></td><td class="dim">Ka0smage</td></tr>
+    <tr><td>21-Dec-2026</td><td>17:02</td><td class="nm">Stabbz Alot</td><td class="up">60 ▲</td><td>Human</td><td class="c-rog">Rogue</td><td>RUNT</td><td>Burning Steppes</td><td class="dim">Flame Crest</td><td><span class="src np">Nameplate</span></td><td class="dim">Ka0smage</td></tr>
+    <tr><td>21-Dec-2026</td><td>16:20</td><td class="nm">Stabbz Alot</td><td>59</td><td>Human</td><td class="c-rog">Rogue</td><td>RUNT</td><td>Burning Steppes</td><td class="dim">Dreadmaul Rock</td><td><span class="src np">Target</span></td><td class="dim">Ka0smage</td></tr>
+    <tr class="grp"><td colspan="11">▾ Adeline Moonblade · 3 sightings · first 12 days ago</td></tr>
+    <tr><td>24-Dec-2026</td><td>18:14</td><td class="nm">Adeline Moonblade</td><td>60</td><td>Night Elf</td><td class="c-dru">Druid</td><td>RUNT</td><td>Blackrock Mountain</td><td class="dim">—</td><td><span class="src who">/who</span></td><td class="dim">Ka0sbank</td></tr>
+    <tr><td>20-Dec-2026</td><td>21:55</td><td class="nm">Adeline Moonblade</td><td>58</td><td>Night Elf</td><td class="c-dru">Druid</td><td class="dim">—</td><td>Winterspring</td><td class="dim">Everlook</td><td><span class="src np">Mouseover</span></td><td class="dim">Ka0smage</td></tr>
+    <tr class="grp"><td colspan="11">▸ Verse Hunt · 11 sightings · first 3 weeks ago</td></tr>
+    <tr class="grp"><td colspan="11">▸ Pom Pyroo · 2 sightings · first 2 days ago</td></tr>
+  </table>
+  <div class="ft"><span>Showing 22 of 48 210 sightings · 9 140 players</span><span>Database ~3.1 MB · kept 30 days</span></div>
+</div>
+<p class="dim" style="font-size:11px">A green ▲ marks a level-up sighting. Sub-zone is blank for /who, which only gives the zone. Right-click a row for <b>Open card</b>, <b>Whisper</b>, <b>Delete sighting</b> and <b>Forget player</b>. Group by: None, Player, Guild, Zone, Day, Source.</p>
+
+<div class="lbl">Insights: the same filter bar; every number follows it</div>
+<div class="wow">
+  <div class="tb">Ka0s Better Who<span class="x">● 🔒 ⚙ ✕</span></div>
+  <div class="tabs"><span class="tab">Search</span><span class="tab">Saved</span><span class="tab">Guilds</span><span class="tab">History</span><span class="tab on">Insights</span></div>
+  <div class="fb">
+    <span class="dd">Group: None</span><span class="dd">Date: Last 30 days</span><span class="srch">Search names, guilds, zones…</span><span class="bt">Save</span><span class="bt">Reset</span><span class="bt">Clear</span>
+    <span class="dd">Source: All</span><span class="dd">Zone: All</span><span class="dd">Class: All</span><span class="dd">Level: All</span><span class="dd">Guild: All</span><span class="dd">Seen by: All chars</span><span class="bt" style="grid-column:span 3">Export</span>
+  </div>
+  <div class="tiles">
+    <div class="tile"><b>48 210</b><span>sightings</span></div>
+    <div class="tile"><b>9 140</b><span>players</span></div>
+    <div class="tile"><b>612</b><span>guilds</span></div>
+    <div class="tile"><b>1 304</b><span>new this week</span></div>
+    <div class="tile"><b>Blackrock Mountain</b><span>busiest zone</span></div>
+    <div class="tile"><b>20:00–21:00</b><span>busiest hour</span></div>
+    <div class="tile"><b>Verse Hunt (41)</b><span>most seen</span></div>
+    <div class="tile"><b>212</b><span>dinged while you watched</span></div>
+  </div>
+  <div class="two">
+    <div>
+      <div class="sh">PLAYERS BY CLASS</div>
+      <div class="bars">
+        <div><span class="c-war">Warrior</span><i style="width:92%;background:#c69b6d"></i><em>1 612</em></div>
+        <div><span class="c-rog">Rogue</span><i style="width:78%;background:#fff468"></i><em>1 380</em></div>
+        <div><span class="c-mag">Mage</span><i style="width:74%;background:#3fc7eb"></i><em>1 301</em></div>
+        <div><span class="c-hun">Hunter</span><i style="width:70%;background:#aad372"></i><em>1 240</em></div>
+        <div><span class="c-pri">Priest</span><i style="width:51%;background:#ddd"></i><em>902</em></div>
+        <div><span class="c-dru">Druid</span><i style="width:40%;background:#ff7c0a"></i><em>705</em></div>
+      </div>
+      <div class="sh">PLAYERS BY LEVEL</div>
+      <div class="bars">
+        <div><span>60</span><i class="b" style="width:95%"></i><em>3 820</em></div>
+        <div><span>50–59</span><i class="b" style="width:42%"></i><em>1 690</em></div>
+        <div><span>40–49</span><i class="b" style="width:30%"></i><em>1 210</em></div>
+        <div><span>1–39</span><i class="b" style="width:60%"></i><em>2 420</em></div>
+      </div>
+    </div>
+    <div>
+      <div class="sh">TOP ZONES</div>
+      <div class="bars">
+        <div><span>Blackrock Mountain</span><i style="width:90%"></i><em>6 102</em></div>
+        <div><span>Winterspring</span><i style="width:55%"></i><em>3 720</em></div>
+        <div><span>Burning Steppes</span><i style="width:44%"></i><em>2 980</em></div>
+        <div><span>Tanaris</span><i style="width:30%"></i><em>2 010</em></div>
+      </div>
+      <div class="sh">TOP GUILDS (players seen)</div>
+      <div class="bars">
+        <div><span>RUNT</span><i class="b" style="width:80%"></i><em>214</em></div>
+        <div><span>Stormchasers</span><i class="b" style="width:55%"></i><em>148</em></div>
+        <div><span>Hordemar</span><i class="b" style="width:41%"></i><em>110</em></div>
+      </div>
+      <div class="sh">BY SOURCE</div>
+      <div class="bars">
+        <div><span>Nameplate</span><i style="width:85%"></i><em>71%</em></div>
+        <div><span>/who</span><i style="width:18%"></i><em>15%</em></div>
+        <div><span>Target · Mouseover</span><i style="width:11%"></i><em>9%</em></div>
+        <div><span>Group</span><i style="width:6%"></i><em>5%</em></div>
+      </div>
+    </div>
+  </div>
+  <div class="sh">WHEN PEOPLE ARE ONLINE (sightings by hour and weekday)</div>
+  <div class="heat" id="heat"></div>
+  <script>
+  (function(){var h=document.getElementById('heat');var d=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];var s='';
+  d.forEach(function(n,di){s+='<span>'+n+'</span>';for(var i=0;i<24;i++){var v=Math.max(0,Math.sin((i-8)/24*Math.PI*1.6))*(di>4?1:.8)+((i>=19&&i<=22)?.35:0);v=Math.min(1,v);s+='<i style="background:rgba(242,201,76,'+(0.08+v*0.85).toFixed(2)+')"></i>';}});
+  s+='<span></span>';for(var i=0;i<24;i++)s+='<span style="text-align:center">'+(i%6==0?i:'')+'</span>';h.innerHTML=s;})();
+  </script>
+  <div class="ft" style="margin-top:6px"><span>Showing 48 210 of 48 210 sightings</span><span>Database ~3.1 MB</span></div>
+</div>
+
+<div class="lbl">Settings › Capture (the new zone option)</div>
+<div class="wow" style="max-width:520px;padding:8px 10px;font-size:11.5px">
+  <div style="color:#f2c94c;margin-bottom:4px">Capture</div>
+  <div>☑ Record sightings from /who</div>
+  <div>☑ Record sightings in the open world (nameplates, target, mouseover, group)</div>
+  <div>☑ Record in capital cities <span class="dim">(Stormwind, Orgrimmar, Ironforge, Dornogal …)</span></div>
+  <div style="margin-top:4px">Never record in these zones: <span class="dd" style="display:inline-block;width:180px">Add zone… (or current zone)</span></div>
+  <div class="dim" style="margin:2px 0 0 12px">• Booty Bay ✕ &nbsp; • Gadgetzan ✕</div>
+  <div style="margin-top:4px">Repeat sighting cooldown: <span class="dd" style="display:inline-block;width:70px">1 hour</span> &nbsp; Keep sightings for: <span class="dd" style="display:inline-block;width:70px">30 days</span></div>
+</div>

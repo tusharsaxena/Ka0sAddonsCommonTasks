@@ -1,0 +1,4 @@
+id	reason	proof
+BW-REPO	repo created, labels cloned, .gitattributes initial commit on master by the lead (no BW-REPO subject: initial commit predates the id)	gh label list -R tusharsaxena/BetterWho | grep -c "state:" && git -C ../BetterWho log master --format=%s | grep -c "line-ending policy"
+BW-ROSTER	DEFERRED by owner 2026-12-24 ("dont add this addon to the ka0s addon roster just yet - but remind me later"); any roster commit made by the M1 workflow is discarded unpushed	grep -c BetterWho ../../../WowAddonStandards/standards/ADDONS.md || true
+BW-REVIEW	review landed as BW-RVW-01..03 per the plan (fixes committed as BW-RVW-NN), so no subject starts "BW-REVIEW: "; summary is the ka0s-review note on b9d318c	git -C ../BetterWho log feat/2026-12-24-better-who --format=%s | grep -c "^BW-RVW-" && git -C ../BetterWho notes --ref=ka0s-review show b9d318c | grep -c "^BW-REVIEW"

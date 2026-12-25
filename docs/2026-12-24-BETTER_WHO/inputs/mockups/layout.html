@@ -1,0 +1,123 @@
+<style>
+  .wow{background:#0d0d0f;border:1px solid #3a3326;border-radius:4px;color:#ddd;font:12px/1.35 "Segoe UI",Arial,sans-serif;overflow:hidden}
+  .wow .tb{background:linear-gradient(#1c1a16,#121110);border-bottom:1px solid #3a3326;color:#f2c94c;font-weight:600;text-align:center;padding:5px 8px;position:relative}
+  .wow .tb .x{position:absolute;right:8px;color:#999}
+  .wow .tabs{display:flex;gap:2px;padding:6px 8px 0;border-bottom:1px solid #2a261e}
+  .wow .tab{padding:3px 10px;border:1px solid #2a261e;border-bottom:none;border-radius:3px 3px 0 0;color:#aaa;background:#151412}
+  .wow .tab.on{color:#f2c94c;background:#1f1c16}
+  .wow .bar{display:flex;gap:6px;padding:6px 8px;align-items:center}
+  .wow .in{flex:1;background:#000;border:1px solid #444;border-radius:3px;padding:3px 6px;color:#fff}
+  .wow .btn{background:#2a2418;border:1px solid #6b5a2e;color:#f2c94c;border-radius:3px;padding:2px 8px;font-size:11px}
+  .wow .chip{background:#1a1a1a;border:1px solid #333;border-radius:10px;padding:1px 7px;font-size:10px;color:#bbb}
+  .wow .row{display:flex;align-items:center;gap:6px;padding:4px 8px;border-bottom:1px solid #1d1b17}
+  .wow .row.sel{background:#2a2418}
+  .wow .nm{color:#f2c94c;font-weight:600}
+  .wow .dim{color:#888}
+  .wow .ft{padding:4px 8px;border-top:1px solid #2a261e;color:#f2c94c;font-size:11px;display:flex;justify-content:space-between}
+  .wow .prog{height:3px;background:#222;margin:0 8px}.wow .prog i{display:block;height:3px;width:60%;background:#f2c94c}
+  .c-rog{color:#fff468}.c-mag{color:#3fc7eb}.c-dru{color:#ff7c0a}.c-pal{color:#f48cba}.c-hun{color:#aad372}.c-pri{color:#fff}.c-war{color:#c69b6d}
+  .tag{font-size:10px;padding:0 5px;border-radius:2px;background:#203320;color:#8fd48f;border:1px solid #2f5a2f}
+  .tag.bad{background:#331d1d;color:#e08a8a;border-color:#5a2f2f}
+  .card h4{margin:0;color:#f2c94c;font-size:14px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;font-size:11px}.kv b{color:#888;font-weight:400}
+  .sec{color:#f2c94c;font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin:6px 0 2px;border-bottom:1px solid #2a261e}
+</style>
+
+<h2>Main window layout: which arrangement fits?</h2>
+<p class="subtitle">Same content in each: search, results, and a character card. Sample data: a "runt" search on Dae'gun. Click the one you'd pick, then tell me in the terminal what you'd change.</p>
+
+<div class="cards">
+
+<!-- A: two-pane -->
+<div class="card" data-choice="a" onclick="toggleSelect(this)">
+<div class="card-image">
+<div class="wow" style="width:100%">
+  <div class="tb">Ka0s Better Who<span class="x">✕</span></div>
+  <div class="tabs"><span class="tab on">Search</span><span class="tab">Saved</span><span class="tab">Guilds</span><span class="tab">History</span></div>
+  <div class="bar"><span class="in">runt</span><span class="btn">Search</span><span class="btn">Filter ▾</span></div>
+  <div class="prog"><i></i></div>
+  <div class="bar" style="padding-top:3px"><span class="dim" style="font-size:10px">Searching 4 of 6 (needs a click to continue) · 143 found</span><span class="btn" style="margin-left:auto">Continue ▸</span></div>
+  <div style="display:flex">
+    <div style="flex:1.1;border-right:1px solid #2a261e">
+      <div class="row dim" style="font-size:10px"><span style="flex:1">Name</span><span style="width:24px">Lvl</span><span style="width:52px">Class</span><span style="width:70px">Zone</span></div>
+      <div class="row sel"><span class="nm" style="flex:1">Stabbz Alot</span><span style="width:24px">60</span><span class="c-rog" style="width:52px">Rogue</span><span class="dim" style="width:70px">Blackrock Sp.</span></div>
+      <div class="row"><span class="nm" style="flex:1">Adeline Moonblade</span><span style="width:24px">60</span><span class="c-dru" style="width:52px">Druid</span><span class="dim" style="width:70px">Blackrock Sp.</span></div>
+      <div class="row"><span class="nm" style="flex:1">Verse Hunt</span><span style="width:24px">60</span><span class="c-hun" style="width:52px">Hunter</span><span class="dim" style="width:70px">Booty Bay</span></div>
+      <div class="row"><span class="nm" style="flex:1">Fuel Efficient</span><span style="width:24px">49</span><span class="c-dru" style="width:52px">Druid</span><span class="dim" style="width:70px">Tanaris</span></div>
+      <div class="row"><span class="nm" style="flex:1">Pom Pyroo</span><span style="width:24px">40</span><span class="c-mag" style="width:52px">Mage</span><span class="dim" style="width:70px">Bristle Hills</span></div>
+      <div class="row"><span class="nm" style="flex:1">Alistair Evander</span><span style="width:24px">14</span><span class="c-mag" style="width:52px">Mage</span><span class="dim" style="width:70px">Alexston</span></div>
+    </div>
+    <div class="card" style="flex:1;padding:8px">
+      <h4>Stabbz Alot</h4>
+      <div>Level 60 Human <span class="c-rog">Rogue</span> · &lt;RUNT&gt;</div>
+      <div style="margin:4px 0"><span class="tag">Grouped 3×</span> <span class="tag">friend of guild</span></div>
+      <div class="sec">Seen</div>
+      <div class="kv"><b>First</b><span>4 months ago, lvl 41</span><b>Last</b><span>now · Blackrock Spire</span></div>
+      <div class="sec">Note</div>
+      <div class="dim">"Solid kicks, stayed for the full run"</div>
+      <div style="margin-top:6px;display:flex;gap:4px"><span class="btn">Whisper</span><span class="btn">Invite</span><span class="btn">…</span></div>
+    </div>
+  </div>
+  <div class="ft"><span>143 people found</span><span class="dim">Saved: "RUNT members"</span></div>
+</div>
+</div>
+<div class="card-body"><h3>A · Two panes</h3><p>List on the left, card on the right of one wide window. Click a row and the card updates. Fastest for browsing; the window is wide (~720 px).</p></div>
+</div>
+
+<!-- B: list like screenshot, card as own window -->
+<div class="card" data-choice="b" onclick="toggleSelect(this)">
+<div class="card-image" style="display:flex;gap:8px;align-items:flex-start">
+<div class="wow" style="flex:1">
+  <div class="tb">Ka0s Better Who<span class="x">✕</span></div>
+  <div class="tabs"><span class="tab on">Search</span><span class="tab">Saved</span><span class="tab">Guilds</span></div>
+  <div class="bar"><span class="in">runt</span><span class="btn">⌕</span><span class="btn">Filter ▾</span></div>
+  <div class="row sel" style="display:block"><div class="nm">Stabbz Alot</div><div>Level 60 Human <span class="c-rog">Rogue</span></div><div class="dim">Blackrock Spire · RUNT</div></div>
+  <div class="row" style="display:block"><div class="nm">Adeline Moonblade</div><div>Level 60 Night Elf <span class="c-dru">Druid</span></div><div class="dim">Blackrock Spire · RUNT</div></div>
+  <div class="row" style="display:block"><div class="nm">Verse Hunt</div><div>Level 60 Night Elf <span class="c-hun">Hunter</span></div><div class="dim">Booty Bay · RUNT</div></div>
+  <div class="ft"><span>143 people found</span></div>
+</div>
+<div class="wow card" style="flex:.9">
+  <div class="tb">Stabbz Alot<span class="x">✕</span></div>
+  <div style="padding:8px">
+    <div>Level 60 Human <span class="c-rog">Rogue</span> · &lt;RUNT&gt;</div>
+    <div style="margin:4px 0"><span class="tag">Grouped 3×</span></div>
+    <div class="sec">Seen</div>
+    <div class="kv"><b>First</b><span>4 mo ago, lvl 41</span><b>Last</b><span>now</span></div>
+    <div class="sec">Gear</div><div class="dim">Inspected 2 d ago · ilvl 62</div>
+    <div class="sec">Note</div><div class="dim">"Solid kicks"</div>
+  </div>
+</div>
+</div>
+<div class="card-body"><h3>B · Your screenshot's list + separate card window</h3><p>Three-line rows like the screenshot; the card is its own window, so it can also open alone (chat shift-click, unit frame). Shows fewer rows per screen.</p></div>
+</div>
+
+<!-- C: drill-in -->
+<div class="card" data-choice="c" onclick="toggleSelect(this)">
+<div class="card-image" style="display:flex;gap:8px;align-items:flex-start">
+<div class="wow" style="flex:1">
+  <div class="tb">Ka0s Better Who<span class="x">✕</span></div>
+  <div class="tabs"><span class="tab on">Search</span><span class="tab">Saved</span><span class="tab">Guilds</span></div>
+  <div class="bar"><span class="in">runt</span><span class="btn">⌕</span></div>
+  <div class="row"><span class="nm" style="flex:1">Stabbz Alot</span><span>60</span><span class="c-rog">Rogue</span><span class="dim">›</span></div>
+  <div class="row"><span class="nm" style="flex:1">Adeline Moonblade</span><span>60</span><span class="c-dru">Druid</span><span class="dim">›</span></div>
+  <div class="row"><span class="nm" style="flex:1">Verse Hunt</span><span>60</span><span class="c-hun">Hunter</span><span class="dim">›</span></div>
+  <div class="ft"><span>143 found</span></div>
+</div>
+<div style="color:#888;align-self:center">→</div>
+<div class="wow card" style="flex:1">
+  <div class="tb"><span style="position:absolute;left:8px;color:#aaa">‹ Back</span>Ka0s Better Who<span class="x">✕</span></div>
+  <div style="padding:8px">
+    <h4>Stabbz Alot</h4>
+    <div>Level 60 Human <span class="c-rog">Rogue</span></div>
+    <div style="margin:4px 0"><span class="tag">Grouped 3×</span></div>
+    <div class="sec">Seen</div><div class="kv"><b>First</b><span>4 mo ago</span></div>
+    <div class="sec">Note</div><div class="dim">"Solid kicks"</div>
+  </div>
+</div>
+</div>
+<div class="card-body"><h3>C · One narrow window, drill in</h3><p>Compact single-line rows; clicking one replaces the list with the card, with a Back button. Smallest footprint; you lose the list while reading a card.</p></div>
+</div>
+
+</div>
+
+<p class="subtitle" style="margin-top:14px">I'd pick <b>A</b>: browsing is the curiosity use, and seeing the card without losing the list is the point. The card would still open on its own as a smaller window from shift-click, chat and unit-frame menus.</p>
