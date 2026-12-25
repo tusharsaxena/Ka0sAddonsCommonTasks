@@ -160,3 +160,31 @@ branch deleted locally and on origin.
 - Issues filed on request: TradeCraft #7 (mats bar header with a Character / Account toggle),
   ItemSearch #19 (reindex only on change, delta indexing), LootHistory #60 (gold broker and Accountant-style
   window; brainstorm first).
+
+## Owner smoke merged (owner go-ahead, 2026-12-25)
+
+`feat/2026-12-25-owner-smoke` merged `--no-ff` in 20 addons, gated on the merge, pushed and deleted
+(CombatTrail's record had already merged with PRR3-STD). dev-copilot 2.34.1 merged 1151aeb.
+
+| Addon | Merge | Retail | Forever | luacheck |
+|---|---|---|---|---|
+| AbsorbTracker | dd24c36 | 1295 | 1295 | 0/0 in 103 |
+| AuraMaster | 426e255 | 2733 | 2732 | 0/0 in 252 |
+| BankLedger | 7854998 | 2020 | 1998 | 0/0 in 143 |
+| CharacterLedger | b67ded4 | 1438 | 1438 | 0/0 in 239 |
+| ConsumableMaster | 9cf0d70 | 1762 | 1762 | 0/0 in 176 |
+| DropWatcher | 53e04e0 | 2808 | 2696 | 0/0 in 281 |
+| ItemSearch | 196e960 | 973 | 973 | 0/0 in 156 |
+| KickCD | ae1cfaa | 2178 | 2168 | 0/0 in 193 |
+| LibKa0sSkinTester | 3104f71 | 1057 | 1057 | 0/0 in 90 |
+| LootHistory | 9efdb328 | 3574 | 3555 | 0/0 in 281 |
+| MultiMeters | bad0bbf | 2846 | n/a | 0/0 in 210 |
+| OutfitterReborn | aa44adc | 1792 | 1819 | 0/0 in 217 |
+| PanelMaster | fdfb4b8 | 1351 | 1351 | 0/0 in 98 |
+| PartyFrameEnhanced | 1192419 | 807 | 807 | 0/0 in 101 |
+| PremadeGroupsFilterExtension | acdc618 | 708 | n/a | 0/0 in 84 |
+| PrettyChat | 71b9dc9 | 780 | 780 | 0/0 in 77 |
+| QuickComms | e9a063a | 2355 | 2355 | 0/0 in 207 |
+| RangeMaster | c2c241a | 1005 | 1005 | 0/0 in 127 |
+| TradeCraft | 071b1b8 | 1017 | 1017 | 0/0 in 140 |
+| WhatGroup | 60c34dd | 1221 | n/a | 0/0 in 82 |

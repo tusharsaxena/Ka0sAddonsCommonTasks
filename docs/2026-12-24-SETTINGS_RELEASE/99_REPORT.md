@@ -239,3 +239,19 @@ Branches deleted locally and on origin; `refs/notes/ka0s-review` pushed with eac
   now fail everywhere: each addon carries standard v2.138.0 (three places and both quirks stamps) and the
   current standard is v2.139.0, merged earlier the same day. B8 blocking counts range from 5 (PGFE,
   WhatGroup) to 146 (ItemSearch).
+
+## SR-FIN: run closed (2026-12-25)
+
+- **PIL-PRC, the pre-release trial on KickCD** (`/dev-copilot:wow-pre-release-check KickCD interface=120107`,
+  standard v2.139.0): **ready**. B1-B7, B9, B13, B14 pass; B8 pass on the row text (the installed 2.34.0
+  helper misread SREV-1's escaped pipe, fixed in 2.34.1); B10 n/a (schema 10 at tag and HEAD); B11 n/a by the
+  owner's ruling (no perf captures this round); B12 and B15 owed to the bump. Warnings: W1 67 older open
+  checks, W2 one enhancement (#2), W3 screenshots older than the settings work. Proposed version **2.2.0**
+  (minor: the new settings, 1d03e7d, d09c85e, 85926ce), for the owner to confirm. Not bumped, not tagged.
+- **Upstream releases this run:** standard v2.138.0 and v2.139.0 (tags pushed), dev-copilot 2.33.0, 2.34.0
+  and 2.34.1, LibKa0s v1.142.0 (tag pushed).
+- **Every run branch deleted**, locally and on origin, in every repo; no stash and no extra worktree left.
+  BetterWho's branch belongs to another session and was left alone.
+- **Open follow-ups:** LibKa0s #167 (tool window scale), #168 (composed rows' default sentence); the 21
+  "owed before the next release" issues from round 1, now mostly cleared by the owner's rulings and worth a
+  triage pass; TradeCraft #7, ItemSearch #19, LootHistory #60 (filed on request).
