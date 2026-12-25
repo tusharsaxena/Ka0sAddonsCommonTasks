@@ -100,3 +100,16 @@ holds the conventions and the hand-offs between milestones.
   - the owner's go-ahead to merge;
   - the roster row, deferred by the owner;
   - a fresh automated-test record at release.
+
+## After the build: owner fix and merge (2026-12-25)
+
+- **Owner report (Forever):** the Guilds tab's "/who all of <guild>" button raised `ADDON_ACTION_BLOCKED` for
+  `SendWho()`. The button switched to the Search tab, which hid the clicked button, before sending. Fixed in
+  BetterWho 2f62cfb: it sends first, then switches tabs. The fix also added a test, a `docs/forever-quirks.md`
+  entry and a GLD-3 note.
+- **Owner:** "basic functionality works fine, go ahead and merge push etc. Do not tag for release yet."
+  This was not a smoke run, so the rows in `06_SMOKE_TESTS.md` and BetterWho `docs/smoke-tests.md` stay blank.
+- **Merged:** BetterWho `feat/2026-12-24-better-who` was merged `--no-ff` into master at 225e590 and pushed;
+  the branch was deleted locally and on origin. The gate on the merge result: Retail 383/0/1, Forever 383/0/1,
+  luacheck 0/0 in 100 files. The vendored LibKa0s matches the v1.141.0 tag, apart from the files it prunes.
+- **Not done:** no tag, no version bump, no CurseForge project. The roster row is still deferred (see Owed).
