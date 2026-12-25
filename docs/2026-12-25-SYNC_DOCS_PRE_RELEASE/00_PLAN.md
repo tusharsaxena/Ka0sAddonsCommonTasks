@@ -37,6 +37,6 @@ Each commit passes the addon's green gate (bounded tests per client, `ka0s-bound
 - Owner-reserved items go to the owner in one batch.
 - Push the branches. Merge `--no-ff`, push and delete branches only on the owner's go-ahead. No tags, no
   version bumps.
-- Afterwards the CurseForge descriptions are stale copies of the READMEs; sync them
-  (`/dev-copilot:wow-update-curseforge-project`) once merged, on the owner's go-ahead.
+- The CurseForge descriptions are not synced in this run (owner ruling 2026-12-25: "Dont do this right
+  now"); they stay stale copies of the READMEs until the owner asks.
 - Record the result in `99_REPORT.md`.
