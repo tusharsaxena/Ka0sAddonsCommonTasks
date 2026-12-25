@@ -21,3 +21,7 @@
     (evaluated at `check`; fix: `/dev-copilot:wow-readme apply`); B13 keeps doc drift outside the
     README. `wow-pre-release-check` runs the skill's check per addon (read-only) and reports each
     finding under B16; its record (`docs/pre-release-checklist/<date>/`) carries them in 02_OWED.
+- **2026-12-26, the pilot:** "yes. loosk great, go ahead" (SearchMaster merged 7c68c50; roll out to every
+  roster addon). On unnamed slash verbs: "yes do it", on the lead's proposal: the README names the
+  player-facing window and addon verbs (show, hide, disable and their kin); the settings CLI (list, get,
+  set, reset, resetall), perf and version stay with `/<slash> help` and are not README parity findings.
