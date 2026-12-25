@@ -168,3 +168,61 @@ KickCD also lags LibKa0s (1.140.1 against 1.141.0). The proposed version is 2.1.
 - The 104 captures into KickCD `docs/settings-review/2026-12-25/captures/`, then `review`.
 - The go-ahead to tag LibKa0s v1.142.0, after a passing release run.
 - **Then:** PIL-REV (review and fix), PIL-PRC (pre-release trial on KickCD), SR-FIN.
+
+## Milestone 3: the pilot closed, the release and the merges (2026-12-25)
+
+### LibKa0s v1.142.0
+
+- Release runs 20261225-012236, 015442, 021555 and 024038 are recorded on the branch (5f8ff1d5, c1637156,
+  7a6e59e9, daccdca1). 015442 is red on the eol test only: an ANALYSIS.md left LF, fixed by a fresh
+  checkout and recorded as red.
+- Every run's perf suite at release strictness (factor 1) had one to three wall-clock checks over by 0.05
+  to 8 ms, a different check each time. An A/B of v1.141.0 against the head over IconBrowser (9 pairs)
+  gave medians 27.6/21.5 ms against 25.7/21.8 ms: no regression.
+- **Owner ruling: "Tag on the evidence".** 5c3c73b7 points the CHANGELOG release-gate line at 024038 and
+  records the ruling. Tag **v1.142.0** pushed on 5c3c73b7. SC-7 (tool window scale) is LibKa0s#167;
+  composed rows emitting `Default: <value>.` is LibKa0s#168.
+
+### The settings review reads code only
+
+- **Owner ruling (2026-12-25): no screenshots, and no capture step in the skill.** The 104-shot checklist
+  is withdrawn.
+- **Standard v2.139.0** (f4a9452, bdd90b2): options-ui-§35 reads the panel from code; the bundle is
+  `docs/settings-review/<date>/findings.md` alone, with the status lifecycle awaiting rulings, fixing,
+  fixed; a 40-character label budget as a SHOULD.
+- **dev-copilot 2.34.0** (a0dccfa, c5609ea): `wow-settings-review` steps are `review` and `fix`;
+  `identify` is a deprecated alias. wow-bump-interface names 120107.
+
+### KickCD review and fix (PIL-REV)
+
+- Owner smoke: SCOV-1..15 passed, recorded in 19aec4f ("owner reported pass (2026-12-25)").
+- 5e7db65 folds the Simulator into Advanced (strip: Master controls | Advanced | Window | Skin);
+  2c8abcb greys out dependent rows; 242cf98 glossary words and defaults; 7d9266c removes Items.Count;
+  f34c4db adds smoke rows SREV-1..9 with blank Results and closes the bundle; d51f73d review fixes
+  (SREV-10).
+- Gate: 2178 Retail / 2168 Forever passed, luacheck 0/0, perf 57 checks, 0 over.
+
+### Release checker follow-ups (SR-REL2)
+
+- **Standard v2.139.0** (f3fe789): releasing-§2.B11 leaves out handlers that only run in debug or
+  diagnostics mode; B14 is n/a when no TOC carries `## X-Curse-Project-ID:`.
+- **dev-copilot 2.34.0** (0a861b7, 9645f21): prerelease.py reads letter-joined smoke ids (`SM-CT-L12`),
+  reports `debug_named` and `curseforge.published`, and treats an id the tag's file carries in its text
+  as not new. CombatTrail: 424 checks, 22 blocking (was 339 before the text rule).
+
+### Merged (owner go-ahead, 2026-12-25)
+
+| Repo | Merge | Gate on the merge | Notes |
+|---|---|---|---|
+| WowAddonStandards | 8fbc04e | check-standard all passed | tag **v2.139.0** pushed |
+| dev-copilot | b28b8b3 | scripts/test_*.py pass, 14 overlays OK | 2.34.0; owner updates and reloads the plugin |
+| LibKa0s | 4035ec6e | 7184 passed on each client, luacheck 0/0 in 578 files | v1.142.0 already tagged on 5c3c73b7 |
+| KickCD | d6961f6 | 2178 / 2168 passed, luacheck 0/0 in 193 files | still vendors v1.141.0 |
+
+Branches deleted locally and on origin; `refs/notes/ka0s-review` pushed with each.
+
+### Still owed
+
+- **KickCD:** in-game smoke SREV-1..10; a re-vendor of LibKa0s v1.142.0; the CurseForge sync
+  (`/dev-copilot:wow-update-curseforge-project apply KickCD`); PIL-PRC, the pre-release trial.
+- **SR-FIN:** close the run once those land.

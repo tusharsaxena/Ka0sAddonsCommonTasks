@@ -57,3 +57,52 @@ Every addon was blocked at check time. The common blockers:
 - **The owner:** in-game checks (B7/B8), perf captures (B11) and screenshots (W3). One issue per addon, linked in the table above.
 - **After the merge:** the CurseForge description sync (`/dev-copilot:wow-update-curseforge-project apply`), owner pre-approved. Then re-run the check.
 - **KickCD:** its B3/B6/B13 fixes are folded into the settings pilot branch.
+
+## Round 1 merged (owner go-ahead, 2026-12-25)
+
+All 20 `feat/2026-12-24-pre-release-remediation` branches merged `--no-ff`, gated on the merge, pushed and
+deleted. The CurseForge descriptions were then synced in 19 addons and read back as matching (KickCD was
+checked only; its sync waits for its pilot merge).
+
+## Round 2 (branch `feat/2026-12-25-pre-release-remediation-2`)
+
+- **PRR2-LK:** re-vendor LibKa0s v1.142.0 (payload only; adoption candidates deferred), in all 20.
+- **PRR2-DOC:** drift the re-check found: 14 dead exports deleted, a `SetAlpha` stub on the Toast stubs
+  in DropWatcher, CharacterLedger, CombatTrail and QuickComms, and vendored-tag citations rolled to v1.142.0.
+- **PRR2-SMOKE:** CombatTrail's smoke tables converted to a Result column.
+- **CombatTrail #14** lowered from high to medium on the owner's ruling (2026-12-25), so it no longer
+  blocks under releasing-§2.B9.
+
+### Merged (owner go-ahead, 2026-12-25)
+
+Each merge was gated on the merge result (tests on both clients where dual, luacheck 0/0), pushed, and the
+branch deleted locally and on origin.
+
+| Addon | Merge | Retail | Forever | luacheck |
+|---|---|---|---|---|
+| AbsorbTracker | ba39e48 | 1295 passed | 1295 passed | 0/0 in 103 |
+| AuraMaster | b9eb375 | 2733 passed | 2732 passed | 0/0 in 252 |
+| BankLedger | 70087b8 | 2020 passed | 1998 passed | 0/0 in 143 |
+| CharacterLedger | 7eecbaa | 1438 passed | 1438 passed | 0/0 in 239 |
+| CombatTrail | 29c8cc2 | 2060 passed | 2050 passed | 0/0 in 235 |
+| ConsumableMaster | 23fdf48 | 1762 passed | 1762 passed | 0/0 in 176 |
+| DropWatcher | cac4b8b | 2808 passed | 2696 passed | 0/0 in 281 |
+| ItemSearch | a97bb8e | 973 passed | 973 passed | 0/0 in 156 |
+| LibKa0sSkinTester | 3f975b5 | 1057 passed | 1057 passed | 0/0 in 90 |
+| LootHistory | 92744dd8 | 3574 passed | 3555 passed | 0/0 in 281 |
+| MultiMeters | c7aa923 | 2846 passed | n/a | 0/0 in 210 |
+| OutfitterReborn | 4e38c7d | 1792 passed | 1819 passed | 0/0 in 217 |
+| PanelMaster | 5954aba | 1351 passed | 1351 passed | 0/0 in 98 |
+| PartyFrameEnhanced | 75f8f6b | 807 passed | 807 passed | 0/0 in 101 |
+| PremadeGroupsFilterExtension | 27c7d89 | 708 passed | n/a | 0/0 in 84 |
+| PrettyChat | c5f6e52 | 780 passed | 780 passed | 0/0 in 77 |
+| QuickComms | 3450f86 | 2355 passed | 2355 passed | 0/0 in 207 |
+| RangeMaster | 303cb56 | 1005 passed | 1005 passed | 0/0 in 127 |
+| TradeCraft | 8ae10e0 | 1017 passed | 1017 passed | 0/0 in 140 |
+| WhatGroup | b26d90d | 1221 passed | n/a | 0/0 in 82 |
+
+## Owed after round 2
+
+- **The owner, in game:** the per-client load check (B7) and the smoke rows since each tag (B8).
+- **KickCD:** re-vendor LibKa0s v1.142.0, then the CurseForge sync.
+- Then re-run `/dev-copilot:wow-pre-release-check all` on dev-copilot 2.34.0 for the remaining blockers.
