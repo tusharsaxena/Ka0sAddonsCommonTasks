@@ -34,5 +34,7 @@ order to avoid the B14 failure".
 
 ## Later rulings
 
-- **Step 1b (preview and simulation re-look): "Current for all"** (owner, 2026-12-26), recorded in each
-  release bundle's `ANALYSIS.md`.
+- **Step 1b (preview and simulation re-look): "Current for all"** (owner, 2026-12-26), then withdrawn:
+  "actually hold on - regenerate test/sim mode data for all addons in the roster". Bumps held;
+  `/dev-copilot:wow-test-sim-mode-data` runs for every roster addon (Phase 1 bundles
+  `docs/test-sim/2026-12-26/`, Phase 2 on the owner's approval), and Step 1b is then *Refreshed*.
