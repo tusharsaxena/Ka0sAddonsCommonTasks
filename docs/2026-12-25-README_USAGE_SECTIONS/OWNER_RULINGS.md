@@ -15,3 +15,9 @@
     at the skill for the shape.
   - The skill runs on its own too (`check` or `apply`, the cwd addon, named addons or `all`), which is
     how the SearchMaster pilot and the roster pass run.
+- **2026-12-25:** "Include this new README skill as part of /dev-copilot:wow-pre-release-check".
+  - Lead's call: a blocker of its own, so a README failure is named rather than folded into doc drift.
+    The standard's releasing-§2 gains **B16 — the README passes `/dev-copilot:wow-readme check`**
+    (evaluated at `check`; fix: `/dev-copilot:wow-readme apply`); B13 keeps doc drift outside the
+    README. `wow-pre-release-check` runs the skill's check per addon (read-only) and reports each
+    finding under B16; its record (`docs/pre-release-checklist/<date>/`) carries them in 02_OWED.
