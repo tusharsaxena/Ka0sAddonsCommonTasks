@@ -43,3 +43,5 @@ order to avoid the B14 failure".
   merge/push everything, create the GH tags - but do NOT push the tags". So: Phase 2 runs on the lead's
   judgement of each fix list; then bump, merge and push every addon, CurseForge apply, re-run the check;
   create each `<X.Y.Z>-release` tag locally and never push it.
+- **B11, QuickComms** (owner, 2026-12-26): "Waive B11 for QuickComms too". Its combat-edge fix (TS3-1)
+  changed the enter-combat path; the in-game capture stays owed.
