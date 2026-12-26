@@ -37,3 +37,13 @@ published), run by the lead in the owner's logged-in browser after every bump wa
 | CharacterLedger | 1864857 | 2.2.0 | 200 |
 | TradeCraft | 1864888 | 2.2.0 | 200 |
 | WhatGroup | 1489907 | 2.1.1 | 200 |
+
+## Second pass, after every addon was re-versioned to 2.2.0
+
+After the owner's 2.2.0 ruling, the 14 re-versioned addons (AbsorbTracker, AuraMaster, BankLedger, ConsumableMaster,
+MultiMeters, OutfitterReborn, PanelMaster, PartyFrameEnhanced, PremadeGroupsFilterExtension, PrettyChat, QuickComms,
+RangeMaster, SearchMaster, WhatGroup) were pushed and their descriptions synced again the same way. Every save was a
+200 PUT carrying `<td>2.2.0</td>`, and every public page shows `2.2.0	2026-12-26` at the top of Version History.
+Name, slug and summary still equal `cf-desired` in all 14. The other six were already at 2.2.0, and their README has
+not changed since the first pass (only `docs/pre-release-checklist/` did). Every published addon's page now names
+2.2.0.
