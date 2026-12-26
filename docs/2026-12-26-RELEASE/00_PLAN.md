@@ -45,3 +45,8 @@ order to avoid the B14 failure".
   create each `<X.Y.Z>-release` tag locally and never push it.
 - **B11, QuickComms** (owner, 2026-12-26): "Waive B11 for QuickComms too". Its combat-edge fix (TS3-1)
   changed the enter-combat path; the in-game capture stays owed.
+- **Every addon 2.2.0** (owner, 2026-12-26, after the bumps were pushed and synced): "for all of the addons, make
+  them a minor version increase - so they should all be on 2.2.0 now ... run this again". No `X.Y.Z-release` tag
+  had been created (none locally, none on GitHub), so there was nothing to delete; the `2.1.0-release` tags stay.
+  The 13 addons at 2.1.1 and SearchMaster at 3.0.0 are re-bumped to 2.2.0 (same Version History row, retitled; a
+  fresh `--release 2.2.0` battery); then push, CurseForge sync again, the check with `commit`, local tags.
