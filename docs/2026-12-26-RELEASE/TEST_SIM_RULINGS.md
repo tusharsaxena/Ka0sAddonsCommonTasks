@@ -11,7 +11,7 @@ wording-only change.
 | AbsorbTracker | TS-1 | |
 | AuraMaster | (nothing proposed) | TS2-4, TS-6, TS-7 stay deferred |
 | BankLedger | | TS-1 Deferred to LibKa0s#171 (ExportWindow marker); TS-2 (wording, would clear a pass), TS-3 (held large sample) |
-| CombatTrail | TS-1 (12.1.7 season gear), TS-2, TS-3 | |
+| CombatTrail | TS-1 (12.1.7 season gear), TS-2, TS-3 | TS-1's Retail stats block (`modules/MockFights.lua:62-64`; no DB2 source for 12.1.7 stat values) |
 | ConsumableMaster | (nothing proposed) | |
 | DropWatcher | TS-1 | |
 | KickCD | TS-1 to TS-6 | |
@@ -32,3 +32,17 @@ wording-only change.
 
 Step 1b per addon: *Refreshed* where a row was taken, *Current* where nothing was proposed (citing the
 bundle), and BankLedger and MultiMeters *Refreshed* with the export marker Deferred to LibKa0s#171.
+
+## After Phase 2 (2026-12-26)
+
+- Reviews: 12 of 14 clean. Fixed by the lead: SearchMaster's sample toy row (Orb of Deception, quality 3 and
+  class 4 per ForeverDB; `d2605ed`) and RangeMaster's PRESET-7 row cut off from the Pending sign-off table
+  (`7825e6a`).
+- Noted, not taken: LootHistory's sample Holdings give Hero Mistcrest up to about 2,400 while the client caps
+  it at 100 (`modules/TestData.lua:173`); settings copy still names Valorstones as an example.
+- **New smoke rows: owner ruled them passed** (AskUserQuestion answer "Rule them passed", 2026-12-26):
+  CharacterLedger SM-TS-22; CombatTrail SM-CT-M26, SM-CT-M16; KickCD SIM-32, SIM-33; LootHistory TM-5;
+  OutfitterReborn TSM-OR-13; QuickComms PAD-36; RangeMaster PRESET-7; TradeCraft TEST-10, TRACK-11;
+  SearchMaster NS-TM-2, NS-TM-6, NS-TM-7, WH-10.
+- Order: releasing-§2.B1 needs the default branch, so each `feat/2026-12-26-release` merges to master and
+  pushes before its bump; the bump commits on master.
