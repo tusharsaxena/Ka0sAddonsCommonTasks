@@ -16,6 +16,40 @@
     "releaseType": "release",
     "removed": false
   },
+  "10388178": {
+    "changelog": "- REL-BUMP: Release 2.1.0 (537863b)\n- REL-FIX: split CCN>15 spec helpers (resolveSpecKey, describeSpec, formatSpec) for the 2.1.0 gate (944f7d7)\n- SMOKE-REC: pre-release smoke marked passed on the owner's instruction (155e25e)\n- SD-FIN-09: sync docs with the code (--jobs auto in the green gate) (19b9f62)\n- JOBS-1: docs: Suite order and --jobs, and --jobs auto in the green gate (2a9c80c)\n- SD-FIN-08: sync docs with the code (CM-51 talent-tree specs, Role adoption, Forever events) (2a94880)\n- TS2-4: docs for the unlock's fade (af7fee8)\n- TS2-3: smoke row FADE-12, the unlock preview fades in (9aade11)\n- TS2-2: the lock as a routed toggle under the live fader (eda2c78)\n- TS2-1: the unlock under General Never fades in through the fader (41c1cc3)\n- TS2-0: test/sim re-look before the release (6239ae8)\n- R9-SMOKE: smoke checks since 2.0.0-release marked passed, on the owner's word (9bffbf3)\n- R8B-RV1: re-vendor LibKa0s v1.135.0 and the standard v2.134.0 (99a3864)\n- FF-REV: schema row counts name the Window tab's three rows (105 Retail, 103 Forever) (61379e9)\n- FF-2: fade the macro bar and the library windows, General > Window tab (LibKa0s#98) (f59cf00)\n- FF-1: re-vendor LibKa0s v1.134.0, standard v2.133.0 (91e4a92)\n- TS-7: docs, where the talent tree shows in test mode and how a fight holds it (fcb18a3)\n- TS-6: smoke row CM51-9, previewing another talent tree from the settings (7f30f6e)\n- TS-5: case, two talent events in one fight replay once at regen (c7fde68)\n- TS-4: case, an in-combat tree read with nothing kept under the kit's secrets (278bcc4)\n- TS-3: cases, a tree's order reaches the Stat Food ranking and the Macros tab (952f3e9)\n- TS-2: case, a tree move retracks a following banner and an unticked one keeps its tree (4f61ded)\n- TS-1: smoke row CM51-8, the talent-tree order on every Forever class (f7d788a)\n- TS-0: test/sim re-look bundle for the 2026-12-13 batch features (e53531c)\n- RV133-CM: re-vendor LibKa0s v1.133.0 (51fa50e)\n- CM-REV: hold a Forever talent event that lands in combat until regen (d996341)\n- CM-51: spec-aware stat priorities on WoW Forever, keyed by talent tree; Druid fixed (e765709)\n- RV-CM: LibKa0s#135 RV130-1, combat refusals say \"not run\" (c30fd0d)\n- RV-CM: re-vendor LibKa0s v1.132.0 (dd5afb4)",
+    "changelogCommits": 29,
+    "displayName": "2.1.0-release",
+    "fileDate": "2026-12-17T17:58:22.983Z",
+    "fileId": 10388178,
+    "fileName": "ConsumableMaster-2.1.0-release.zip",
+    "fileStatus": 4,
+    "firstSeen": "2026-12-27T21:14:04Z",
+    "gameVersions": [
+      "1.60.1",
+      "12.1.7"
+    ],
+    "isAvailable": true,
+    "releaseType": "release",
+    "removed": false
+  },
+  "10630685": {
+    "changelog": "- REL: pre-release record after the bump and the CurseForge sync (1b39ab3)\n- Release 2.2.0 (a87b318)\n- REL: pre-release record after the bump and the CurseForge sync (c0be73b)\n- Release 2.1.1 (521f069)\n- REL: complexity: split standDown, repaintInPlace and renderSlotList under CCN 15 for the 2.1.1 gate (c5700b4)\n- TS3: test/sim re-look 2026-12-26 (bundle and rulings) (e921139)\n- REL: quirks catalogs restamped to standard v2.142.0 (releasing-§2.B3, B6) (f7d2b2c)\n- REL: release blocker fixes (B16: /cm config named in the configuration line) (70cf5d5)\n- README: Usage in feature sub-sections (documentation-§1 item 5) (6a1a41f)\n- SD-FIN-10: review fixes (sign-off paragraph no longer points above) (4255c07)\n- SD-FIN-10: held items applied (smoke-tests pending paragraphs pruned) (74ac37a)\n- SD-FIN-10: README review (combo tabs, battle rez mouseover, poison In macro, Macro Bar page) (77c4b42)\n- SD-FIN-10: sync docs with the code (schema v8, frame-budget and git-suite counts, smoke index, diagnostics timing) (d69f41a)\n- SMR-06: quirks catalog stamp spelled v2.140.1 (one v) (5e48815)\n- SMR-06: standard reference v2.140.1 (quirks catalogs refreshed) (b7c539d)\n- PRR3-SMOKE: owner reported pass on the checks new since 2.1.0; the release load check (releasing-§2.B7) passed on Retail and WoW Forever (0d115f2)\n- PRR3-STD: standard reference v2.139.0 (quirks catalog stamps) (72cdaaf)\n- PRR2-DOC: fix the dead Defaults anchor in docs/macro-bar.md (a5c50cd)\n- PRR2-LK: re-vendor LibKa0s v1.142.0 (a594600)\n- PRR-DOC: sync docs after the re-vendors (c59bfc5)\n- PRR-STD: standard reference v2.138.0 (cdc0c43)\n- PRR-LK: re-vendor LibKa0s v1.141.0 (482e2a3)\n- LN-RV2-ConsumableMaster: re-vendor LibKa0s v1.140.1 (c299666)\n- LN-RV-ConsumableMaster: re-vendor LibKa0s v1.140.0 (e5bd7c7)\n- FU-RV2-ConsumableMaster: re-vendor LibKa0s v1.139.1 (163ec27)\n- FU-CM-REV: review fixes (5 confirmed of 5) (ea60f3f)\n- FU-CM-LISTS: every Macros list and the Buttons list on the pooled ReorderPool (9673d74)\n- FU-RV-ConsumableMaster: re-vendor LibKa0s v1.139.0 (a185a8c)\n- IR-FIN: sync docs (Stepper among the consumed majors, test inventory 1759) (bd61a3e)\n- IR-R-ConsumableMaster: review fixes (1 confirmed of 1) (772d1a7)\n- IR-R-ConsumableMaster: docs and smoke rows (e47371e)\n- IR-R-ConsumableMaster: #154: /cm diagnostics stepped, its deviation retired (e47e1b2)\n- IR-R-ConsumableMaster: #161: Stat Priority list on the pooled ReorderPool (81b5f01)\n- IR-R-ConsumableMaster: icon art cropped 0.08 through the library (42054fd)\n- IR-RV-ConsumableMaster: standards reference v2.137.0 (43ff78e)\n- IR-RV-ConsumableMaster: re-vendor LibKa0s v1.138.0 (6d3d0d9)\n- PL-R-ConsumableMaster: review fixes (5 confirmed of 5) (4d2967e)\n- PL-R-ConsumableMaster: docs and smoke rows (a25224f)\n- PL-R-ConsumableMaster: perf-13 in-game timer: [TIMING] lines for the Macros page, diagnostics section (faa86e8)\n- PL-R-ConsumableMaster: perf-13 idle slot: the font preload and the skin picker's warm wait for idle (087ccc8)\n- PL-R-ConsumableMaster: perf-13 report verbs: a long report writes its head now and the rest in steps (ae1e167)\n- PL-R-ConsumableMaster: perf-13 world-entry and regen frames: the addon's work runs a frame later (f993890)\n- PL-R-ConsumableMaster: item 7 STEP: a Macros tab draws its first screenful at once, the rest in steps (3d593b4)\n- PL-R-ConsumableMaster: item 6 GC: one Remove handler, bound to its row at click time (9413fbd)\n- PL-R-ConsumableMaster: item 4 CACHE: one rebuild a mutation, the pipeline's paint after it in place (b21d430)\n- PL-R-ConsumableMaster: item 3 CACHE: the pipeline's refresh re-dresses an unchanged Macros list in place (82c5cde)\n- PL-R-ConsumableMaster: frame-budget scenarios (438d557)\n- PL-R-ConsumableMaster: re-pin the Forever recompute byte ceiling (CM-51) (ff62fa2)\n- PL-RV-ConsumableMaster: standards reference v2.136.0 (33a55c3)\n- PL-RV-ConsumableMaster: re-vendor LibKa0s v1.137.0 (0d1b007)\n- SMOKE-WT: window titles smoke marked passed (owner, 2026-12-19) (2edb179)\n- WT-CM: the empty macro icon browser's title bar reads \"Consumable Master\" (e14bc08)",
+    "changelogCommits": 52,
+    "displayName": "2.2.0-release",
+    "fileDate": "2026-12-26T18:30:17.133Z",
+    "fileId": 10630685,
+    "fileName": "ConsumableMaster-2.2.0-release.zip",
+    "fileStatus": 4,
+    "firstSeen": "2026-12-27T21:14:04Z",
+    "gameVersions": [
+      "1.60.1",
+      "12.1.7"
+    ],
+    "isAvailable": true,
+    "releaseType": "release",
+    "removed": false
+  },
   "7976918": {
     "changelog": "- Add fallback macro icon and reorder category panel (cb06b4c)\n- Update top-level docs for v1.1.0 and the icon/reorder changes (4da1f6e)\n- Doc updates for v1.1.0 (fe475fb)\n- Ship v1.1.0 correctness, performance, and GC fixes (60ce1b6)\n- Plan v1.1.0 post-1.0 hardening from PE review (e808aa4)\n- Add principal-engineer code review (3b0f539)",
     "changelogCommits": 6,

@@ -15,6 +15,38 @@
     "releaseType": "release",
     "removed": false
   },
+  "10388194": {
+    "changelog": "- REL-BUMP: Release 2.1.0 (3be4fd4)\n- REL-FIX: split CCN>15 test case (synthetic activityID) for the 2.1.0 gate (9e3e85f)\n- SMOKE-REC: pre-release smoke marked passed on the owner's instruction (2cb6cce)\n- SD-FIN-09: sync docs with the code (--jobs auto in the CLAUDE.md green gate) (3ffcdd0)\n- JOBS-REV: testing.md points at the fade section below, not above (f00609b)\n- JOBS-1: document suite order and --jobs; add --jobs auto to the green gate (c159f3c)\n- SD-FIN-08: sync docs with the code (Window tab, preview strip, fade surfaces, test_real_name) (529d480)\n- TS2-3: document the preview strip and the synthetic-id case (1b1d4b4)\n- TS2-2: pin that no sample hands its synthetic activityID to the client (afb6414)\n- TS2-1: the one-shot preview wears its own amber strip (def317e)\n- TS2-0: test/sim re-look before the release (20cf23c)\n- R9-SMOKE: smoke checks since 2.0.0-release marked passed, on the owner's word (fa928c4)\n- R8B-RV1: re-vendor LibKa0s v1.135.0, standard v2.134.0 (e53b673)\n- FF-REV: FADE-7 smoke row matches what the client does in combat (d9cf853)\n- FF-3: no folded mode word in WhatGroup, nothing to replace (C6) (fa2c083)\n- FF-2: the window fade (LibKa0s#98): General > Window tab, the popup through the fader (beef094)\n- FF-1: re-vendor LibKa0s v1.134.0, standard v2.133.0 (807af12)\n- RV133-WG: re-vendor LibKa0s v1.133.0 (cf72b52)\n- RV-WG: test mode never draws the player's real name (LibKa0s#138) (9a1ff59)\n- RV-WG: LibKa0s#135 rows TS-SF-1 and RV130-SF-1; /wg test long (TS-3) (3d9cafc)\n- RV-WG: re-vendor LibKa0s v1.132.0 (kit revision 75) (ba3dcf6)",
+    "changelogCommits": 21,
+    "displayName": "2.1.0-release",
+    "fileDate": "2026-12-17T17:59:04.51Z",
+    "fileId": 10388194,
+    "fileName": "WhatGroup-2.1.0-release.zip",
+    "fileStatus": 4,
+    "firstSeen": "2026-12-27T21:14:04Z",
+    "gameVersions": [
+      "12.1.7"
+    ],
+    "isAvailable": true,
+    "releaseType": "release",
+    "removed": false
+  },
+  "10630731": {
+    "changelog": "- REL: pre-release record after the bump and the CurseForge sync (c6bc537)\n- Release 2.2.0 (961c18a)\n- REL: pre-release record after the bump and the CurseForge sync (8234a8e)\n- Release 2.1.1 (2458746)\n- TS3: test/sim re-look 2026-12-26 (bundle and rulings) (e062198)\n- REL: quirks catalogs restamped to standard v2.142.0 (releasing-§2.B3, B6) (b19e873)\n- REL: release blocker fixes (README: How the group capture works; /wg config in the configuration line) (3b11f9c)\n- README: review fixes on the Usage restructure (9abc899)\n- README: Usage in feature sub-sections (documentation-§1 item 5) (e1f7db1)\n- SD-FIN-10: held items applied (retired skin-literals test comment) (dbe3073)\n- SD-FIN-10: verify fixes (vendor gate sounds Only-in wording) (f5302e2)\n- SD-FIN-10: README review (General visibility, Master opacity, Reset position) (58df2b6)\n- SD-FIN-10: sync docs with the code (launcher menu actions, vendor carve-outs, counts, suite list) (52fc0e4)\n- SMR-06: quirks catalog stamp spelled v2.140.1 (one v) (6696546)\n- SMR-06: standard reference v2.140.1 (quirks catalogs refreshed) (09351f0)\n- PRR3-SMOKE: owner reported pass on the checks new since 2.1.0 (83cdafa)\n- PRR3-STD: standard reference v2.139.0 (quirks catalog stamps) (9ffc338)\n- PRR2-DOC: re-measure the file-size census in ARCHITECTURE.md (d667a3b)\n- PRR2-LK: re-vendor LibKa0s v1.142.0 (d5a7560)\n- PRR-DOC: sync docs after the re-vendors (cef130a)\n- PRR-STD: standard reference v2.138.0 (707f168)\n- PRR-LK: re-vendor LibKa0s v1.141.0 (646fefc)\n- LN-RV2-WhatGroup: re-vendor LibKa0s v1.140.1 (b6c7624)\n- LN-RV-WhatGroup: re-vendor LibKa0s v1.140.0 (70f79a1)\n- FU-RV2-WhatGroup: re-vendor LibKa0s v1.139.1 (71212bf)\n- FU-RV-WhatGroup: re-vendor LibKa0s v1.139.0 (53ddba9)\n- IR-R-WhatGroup: review fixes (1 confirmed of 1) (3923719)\n- IR-R-WhatGroup: docs and smoke rows (8ebdec9)\n- IR-R-WhatGroup: icon art cropped 0.08 through the library (58cd0c8)\n- IR-RV-WhatGroup: standards reference v2.137.0 (76c412a)\n- IR-RV-WhatGroup: re-vendor LibKa0s v1.138.0 (a52bb43)\n- PL-R-WhatGroup: review fixes (1 confirmed of 1) (5698f50)\n- PL-R-WhatGroup: docs and smoke rows (2799dc7)\n- PL-R-WhatGroup: long-frame watch: not armed, under the performance-§12 row (3882216)\n- PL-R-WhatGroup: large data: DEPENDENCIES.md declares \"Large data: none\" (d7ead09)\n- PL-R-WhatGroup: open timer: the popup's opens print [TIMING] lines (8a0c551)\n- PL-R-WhatGroup: frame-budget scenarios (7d6dd5d)\n- PL-RV-WhatGroup: standards reference v2.136.0 (3a6e799)\n- PL-RV-WhatGroup: re-vendor LibKa0s v1.137.0 (3b46ffe)\n- SMOKE-WT: window titles smoke marked passed (owner, 2026-12-19) (54e67e8)\n- WT-WG: debug console title reads \"WhatGroup\", not \"Ka0s WhatGroup\" (cf72e9f)",
+    "changelogCommits": 41,
+    "displayName": "2.2.0-release",
+    "fileDate": "2026-12-26T18:32:08.96Z",
+    "fileId": 10630731,
+    "fileName": "WhatGroup-2.2.0-release.zip",
+    "fileStatus": 4,
+    "firstSeen": "2026-12-27T21:14:04Z",
+    "gameVersions": [
+      "12.1.7"
+    ],
+    "isAvailable": true,
+    "releaseType": "release",
+    "removed": false
+  },
   "7779228": {
     "changelog": "- Updaated TOC and README.md (c2e9734)\n- Update README and CLAUDE.md to reflect current addon state (b92ff39)\n- Unify label colors to gold and add value color resolver (4f705ee)\n- Add Playstyle row and fix frame height overflow (4436ba1)\n- Testing push (b4c775a)\n- Initial commit (df07027)",
     "changelogCommits": 6,

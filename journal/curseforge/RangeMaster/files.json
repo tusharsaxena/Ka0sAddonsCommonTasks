@@ -15,5 +15,39 @@
     "isAvailable": true,
     "releaseType": "release",
     "removed": false
+  },
+  "10388228": {
+    "changelog": "- REL-BUMP: Release 2.1.0 (aaa4328)\n- REL-FIX: split CCN>15 function (showStrips) for the 2.1.0 gate (33bf921)\n- SMOKE-REC: pre-release smoke marked passed on the owner's instruction (e9879b3)\n- SD-FIN-09: sync docs with the code (--jobs auto in the green gate, nproc dependency) (8ff8e8a)\n- JOBS-2: docs/testing.md gains Suite order and --jobs, and the sharded gate row (d186fdc)\n- JOBS-1: test_fade shows the General page before it renders it (b484581)\n- SD-FIN-08-FIX: scope.md no longer says the ElvUI and SUF providers shipped in 2.0.0 (f562b85)\n- SD-FIN-08: sync docs with the code (compat shim count, unreleased work, stand-in fade, scope) (aea0364)\n- TS2-3: Test mode, a sweep and the unlock each reverse a fade-out mid-fade (ba9c633)\n- TS2-2: an All nameplates stand-in fades out when a preview or the unlock ends (3f22ba6)\n- TS2-1: a preview's strip rides the display's fade-out (da127a4)\n- TS2-0: test/sim re-look before the release (417d18a)\n- R9-SMOKE: smoke checks since 2.0.0-release marked passed, on the owner's word (73c50e1)\n- R8B-RV1: re-vendor LibKa0s v1.135.0, standard v2.134.0 (b17e811)\n- FF-REV: pin the preset picker's close-mark guard during its fade-out (8c459f9)\n- FF-3: no folded mode word to replace (no change) (3a3c692)\n- FF-2: the window fade, the General > Window tab (LibKa0s#98) (8be9d79)\n- FF-1: re-vendor LibKa0s v1.134.0 (a3864a0)\n- TS-REV: the Spell chips note says Test mode lights only the chips the character knows (0a3f2a5)\n- TS-4: the Spell chips tab names /rm sim (8d1e7c8)\n- TS-3: pin a preview on ElvUI and Shadowed Unit Frames containers (186ccf8)\n- TS-2: pin the chip row Test mode draws for the class's stored list (3e5c040)\n- TS-1: Test mode and the sweep answer a chip only when live would ask it (48a5e31)\n- TS-0: test/sim re-look bundle for the 2026-12-13 batch features (38128e9)\n- RV133-RM: re-vendor LibKa0s v1.133.0 (6a209a3)\n- RM-REV: CONT-17's name step no longer adds a spell already listed; docs name the ElvUI/SUF limits (2532557)\n- RM-14: spell chip list editor, a list per class (4c5146f)\n- RM-10: unit-frame providers for ElvUI and Shadowed Unit Frames (83fedd4)\n- RV-RM: re-vendor LibKa0s v1.132.0 (kit revision 75); General's Defaults keeps the skin picker seen (50414ad)",
+    "changelogCommits": 29,
+    "displayName": "2.1.0-release",
+    "fileDate": "2026-12-17T18:00:04.63Z",
+    "fileId": 10388228,
+    "fileName": "RangeMaster-2.1.0-release.zip",
+    "fileStatus": 4,
+    "firstSeen": "2026-12-27T21:14:04Z",
+    "gameVersions": [
+      "1.60.1",
+      "12.1.7"
+    ],
+    "isAvailable": true,
+    "releaseType": "release",
+    "removed": false
+  },
+  "10630729": {
+    "changelog": "- REL: pre-release record after the bump and the CurseForge sync (d1d22b0)\n- Release 2.2.0 (4706b22)\n- REL: pre-release record after the bump and the CurseForge sync (71452a3)\n- REL: 2.1.1 row names only the picker bug players had (7fe3166)\n- Release 2.1.1 (2bf0a34)\n- REL: perf gate (B4): the preset picker reads Test mode after the skin picker is down (c102b25)\n- REL: doc drift (B13): Documentation map names the pre-release record (663aafd)\n- REL: smoke rows ruled passed by the owner (2026-12-26) (7ba0427)\n- TS3-3: PRESET-7 joins the Pending sign-off table (7825e6a)\n- TS3-1 + TS3-2 + TS3-3: preset picker refused under a running sweep, first-run waits for its stop, Test mode kept (7fd905d)\n- REL: quirks catalogs restamped to standard v2.142.0 (releasing-§2.B3, B6) (f221fc5)\n- REL: release blocker fixes (README names /rm config in the configuration line) (9791d93)\n- README: Usage in feature sub-sections (documentation-§1 item 5) (7047cde)\n- SD-FIN-10: held items applied (anchor mode count, skin-default comment) (f80cae3)\n- SD-FIN-10: README review (dead zone on any band set, Skin tab, Profiles page, set matching) (9e22ebd)\n- SD-FIN-10: sync docs with the code (own-look defaults, starter seed, BandSets tag, Stepper) (ace0570)\n- SMR-06: quirks catalog stamp spelled v2.140.1 (one v) (491a289)\n- SMR-06: standard reference v2.140.1 (quirks catalogs refreshed) (fff7b02)\n- PRR3-SMOKE: owner reported pass on the checks new since 2.1.0; the release load check (releasing-§2.B7) passed on Retail and WoW Forever (ddeaae9)\n- PRR3-STD: standard reference v2.139.0 (quirks catalog stamps) (4f2070b)\n- PRR2-DOC: name LibKa0s v1.142.0 in the docs that cite the vendored tag (165b884)\n- PRR2-LK: re-vendor LibKa0s v1.142.0 (dc495bd)\n- PRR-DOC: sync docs after the re-vendors (c0804d2)\n- PRR-STD: standard reference v2.138.0 (36d63e9)\n- PRR-LK: re-vendor LibKa0s v1.141.0 (dd70ec3)\n- LN-RV2-RangeMaster: re-vendor LibKa0s v1.140.1 (5631dc6)\n- LN-RV-RangeMaster: re-vendor LibKa0s v1.140.0 (e36c29a)\n- SD-FU: sync docs with the IR follow-ups (LibKa0s v1.139.1 cited) (f94330c)\n- FU-RV2-RangeMaster: re-vendor LibKa0s v1.139.1 (4d34940)\n- FU-RV-RangeMaster: re-vendor LibKa0s v1.139.0 (593baa1)\n- IR-R-RangeMaster: review fixes (0 confirmed of 0) (0b38dfe)\n- IR-R-RangeMaster: docs and smoke rows (7637b46)\n- IR-R-RangeMaster: #161: the element order and spell list on the pooled ReorderPool (4a1c043)\n- IR-R-RangeMaster: icon art cropped 0.08 through the library (7cbf533)\n- IR-RV-RangeMaster: standards reference v2.137.0 (41c6444)\n- IR-RV-RangeMaster: re-vendor LibKa0s v1.138.0 (44b179a)\n- PL-R-RangeMaster: review fixes (1 confirmed of 1) (91d1142)\n- PL-R-RangeMaster: docs and smoke rows (1b4d44c)\n- PL-R-RangeMaster: IDLE: first-run pickers off the login and regen frames (e5766ad)\n- PL-R-RangeMaster: MEASURE: open timers on the preset picker, band set dialog and settings pages (0b5a523)\n- PL-R-RangeMaster: frame-budget scenarios (ca5ade5)\n- PL-RV-RangeMaster: standards reference v2.136.0 (0d90d0b)\n- PL-RV-RangeMaster: re-vendor LibKa0s v1.137.0 (edba879)",
+    "changelogCommits": 43,
+    "displayName": "2.2.0-release",
+    "fileDate": "2026-12-26T18:31:57.71Z",
+    "fileId": 10630729,
+    "fileName": "RangeMaster-2.2.0-release.zip",
+    "fileStatus": 4,
+    "firstSeen": "2026-12-27T21:14:04Z",
+    "gameVersions": [
+      "1.60.1",
+      "12.1.7"
+    ],
+    "isAvailable": true,
+    "releaseType": "release",
+    "removed": false
   }
 }

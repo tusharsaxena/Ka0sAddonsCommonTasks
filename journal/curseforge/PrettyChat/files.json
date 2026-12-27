@@ -16,6 +16,40 @@
     "releaseType": "release",
     "removed": false
   },
+  "10388183": {
+    "changelog": "- REL-BUMP: Release 2.1.0 (8bef7f9)\n- SMOKE-REC: pre-release smoke marked passed on the owner's instruction (66ac109)\n- SD-FIN-09: sync docs with the code (--jobs auto in every gate list, nproc) (08e4028)\n- JOBS-1: docs/testing.md: Suite order and --jobs, --jobs auto in the gate (a819655)\n- SD-FIN-08-FIX: module-map names the Categories suite as the band occupant (d3a6fd9)\n- SD-FIN-08: sync docs with the code (RenderSample plain slots, Window tab, size band, counts) (9972807)\n- TS2-2: record which link-slot PC-23 lines arrive plain, smoke TEST-12 (f655716)\n- TS2-1: the preview report and the picker's eye through the console's fade, smoke TEST-11 (bd951ae)\n- TS2-0: test/sim re-look before the release (698c5bb)\n- R9-SMOKE: smoke checks since 2.0.0-release marked passed, on the owner's word (25cce06)\n- R8B-RV1: re-vendor LibKa0s v1.135.0 (e0d785b)\n- FF-2: General > Window tab, the fade config the library windows read (LibKa0s#98) (e652266)\n- FF-1: re-vendor LibKa0s v1.134.0 (4597b32)\n- TS-4: name Test this category and the category-off line in the slash reference (9602e2b)\n- TS-3: the category-off note under a filter and while stood down, smoke TEST-10 (d400b11)\n- TS-2: the gate notice on Forever, smoke FOREVER-19 (e99637c)\n- TS-1: a skill or zone slot previews as plain text, smoke TEST-9 and FOREVER-18 (91b2e70)\n- TS-0: test/sim re-look bundle for the 2026-12-13 batch features (c2a736b)\n- RV133-PC: re-vendor LibKa0s v1.133.0 (f538b8b)\n- PC-REV: regenerate the test inventory and badge for PC-23's case; index RV-132 (d96304c)\n- PC-23: restyle the skill-up line and other progression lines (issue #23) (56fe33f)\n- PC-22: Categories: Test this category beside each Enable <Category> (8a37b6d)\n- PC-21: Categories: gray the tab of a category whose Enable is off (d9ad606)\n- PC-20: Categories: show the gate notice only when a master gate is closed (c123bfe)\n- RV-PC: pin /pc test under the kit's real-name check (LibKa0s#138) (dba2a78)\n- RV-PC: re-vendor LibKa0s v1.132.0 (8350156)",
+    "changelogCommits": 26,
+    "displayName": "2.1.0-release",
+    "fileDate": "2026-12-17T17:58:35.39Z",
+    "fileId": 10388183,
+    "fileName": "PrettyChat-2.1.0-release.zip",
+    "fileStatus": 4,
+    "firstSeen": "2026-12-27T21:14:04Z",
+    "gameVersions": [
+      "1.60.1",
+      "12.1.7"
+    ],
+    "isAvailable": true,
+    "releaseType": "release",
+    "removed": false
+  },
+  "10630713": {
+    "changelog": "- REL: pre-release record after the bump and the CurseForge sync (7173737)\n- Release 2.2.0 (cf4b9c7)\n- REL: pre-release record after the bump and the CurseForge sync (ddeeee2)\n- Release 2.1.1 (f470087)\n- TS3: test/sim re-look 2026-12-26 (bundle and rulings) (21aae8a)\n- REL: quirks catalogs restamped to standard v2.142.0 (releasing-§2.B3, B6) (2837a63)\n- REL: release blocker fixes (README config verb, How it works titled for the domain) (9e3d3ec)\n- README: Usage in feature sub-sections (documentation-§1 item 5) (5904be0)\n- SD-FIN-10: held items applied (Schema four-row comment, SessionSummary seam row) (66d56ba)\n- SD-FIN-10: verify fixes (launcher menu lists the library's Open settings row) (aa3e8f7)\n- SD-FIN-10: README review (doubled-bar color codes, broker entry, minimap toggle, /pc enable and disable) (fe4f899)\n- SD-FIN-10: sync docs with the code (launcher skin entry, nine row kinds, v1.142.0 load list) (69e010b)\n- SMR-06: quirks catalog stamp spelled v2.140.1 (one v) (ffc7427)\n- SMR-06: standard reference v2.140.1 (quirks catalogs refreshed) (fcb79e6)\n- PRR3-SMOKE: owner reported pass on the checks new since 2.1.0; the release load check (releasing-§2.B7) passed on Retail and WoW Forever (e053140)\n- PRR3-STD: standard reference v2.139.0 (quirks catalog stamps) (90fae16)\n- PRR2-DOC: vendored-tag citations to v1.142.0 (verify follow-up) (8823b1f)\n- PRR2-DOC: re-measure the 1000-1500 band, cite LibKa0s v1.142.0 (6098c81)\n- PRR2-LK: re-vendor LibKa0s v1.142.0 (00cb3e1)\n- PRR-DOC: sync docs after the re-vendors (1e21d83)\n- PRR-STD: standard reference v2.138.0 (a57b363)\n- PRR-LK: re-vendor LibKa0s v1.141.0 (b72d193)\n- LN-RV2-PrettyChat: re-vendor LibKa0s v1.140.1 (3a5d450)\n- LN-RV-PrettyChat: re-vendor LibKa0s v1.140.0 (0e796a9)\n- SD-FU: sync docs with the IR follow-ups (LibKa0s v1.139.1 and kit revision 81 cited) (8fb7885)\n- FU-RV2-PrettyChat: re-vendor LibKa0s v1.139.1 (1950458)\n- FU-RV-PrettyChat: re-vendor LibKa0s v1.139.0 (a281842)\n- IR-R-PrettyChat: review fixes (0 confirmed of 0) (441fc4a)\n- IR-R-PrettyChat: docs and smoke rows (8ada025)\n- IR-R-PrettyChat: #154: diagnostics queue behind a filling report on the stepped console (b139da8)\n- IR-RV-PrettyChat: standards reference v2.137.0 (10e5d0b)\n- IR-RV-PrettyChat: re-vendor LibKa0s v1.138.0 (7c589bc)\n- PL-R-PrettyChat: review fixes (6 confirmed of 6) (f84956d)\n- PL-R-PrettyChat: docs and smoke rows (70b764f)\n- PL-R-PrettyChat: CACHE + GC: a string select redraws the editor pane alone (3a14dd5)\n- PL-R-PrettyChat: STEP: the Test report and the picker eye's sample fill a step a frame (352b8c6)\n- PL-R-PrettyChat: frame-budget scenarios (9fd6f86)\n- PL-RV-PrettyChat: standards reference v2.136.0 (f284e13)\n- PL-RV-PrettyChat: re-vendor LibKa0s v1.137.0 (2a5585c)",
+    "changelogCommits": 39,
+    "displayName": "2.2.0-release",
+    "fileDate": "2026-12-26T18:31:31.603Z",
+    "fileId": 10630713,
+    "fileName": "PrettyChat-2.2.0-release.zip",
+    "fileStatus": 4,
+    "firstSeen": "2026-12-27T21:14:04Z",
+    "gameVersions": [
+      "1.60.1",
+      "12.1.7"
+    ],
+    "isAvailable": true,
+    "releaseType": "release",
+    "removed": false
+  },
   "4783288": {
     "changelog": "- Tagging for initial release (705c392)",
     "changelogCommits": 1,
