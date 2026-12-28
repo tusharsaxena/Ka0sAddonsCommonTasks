@@ -25,3 +25,4 @@ Git is the only state. At most one uncommitted item per repo can be lost.
 - 2026-12-28: spec approved in the mockup round; plan written. Waiting for the go-ahead to build.
 - 2026-12-28: go-ahead to build. Branches cut in LibKa0s, LootHistory and WowAddonStandards; M1 and the first part of M3 (LH-01 to LH-11, LH-14, LH-15) started.
 - 2026-12-28 20:55: M1 passed. M2 started on every addon but SearchMaster (its pre-release branch is still in use).
+- 2026-12-28 22:55: SearchMaster's pre-release branch is on `master` (d2fca08) and the owner said to start. Baseline: 1015 passed, 0 failed, 1 skipped; lint 0/0. Branch cut; RV-SM and the seven SM items started. The pre-release work had taken five smoke ids the plan reserves, so the plan's IS-75, IS-76, NS-TIP-37, NS-WIN-28, NS-TM-8 and DIAG-8 are built as IS-76, IS-77, NS-TIP-38, NS-WIN-29, NS-TM-9 and DIAG-14.
