@@ -1,3 +1,4 @@
 when	checkpoint	evidence
 2026-12-28	plan written and reviewed (83 items, 6 task files); NOT started, waiting for the owner's go-ahead	no addon, library or standard repo changed
 2026-12-28	OWNER GO-AHEAD to build ("Yes go ahead"); no merge without a further one	baselines on master, 0 failed, lint 0/0: LibKa0s 564d94c5 7223 passed 4 skipped; LootHistory 69a45685 3589 passed 4 skipped; WowAddonStandards 3601228 check-standard passes
+2026-12-28	M1 passed and pushed	LibKa0s 6e7b6354: 7418 passed 0 failed 4 skipped, lint 0/0, complexity green, pytest 65, perf 58/58 in the release bundle; WowAddonStandards 346edda: check-standard green; tag v1.148.0 LOCAL only
