@@ -1,0 +1,84 @@
+id	milestone	repo	title	deps	effort	smoke	issues
+WS-01	M1	WowAddonStandards	Standard: Tool window scale row, sample marker, saved index table, the kit's blind-spot row, library-stack rows	-	S	-	LK#167 LK#170 LK#144 SM#19 LK#171
+LK-170	M1	LibKa0s	Kit: lizard_sighted handles while/for headers that span lines	-	S	-	LK#170
+LK-169	M1	LibKa0s	Charts: Ctx:renderHeatmap (ChartsHeatmap.lua), ported from Better Who	-	M	-	LK#169
+LK-171A	M1	LibKa0s	ExportWindow: test/sim marker strip on the export dialog	-	M	-	LK#171
+LK-171B	M1	LibKa0s	CopyWindow: the same marker on the copy window	LK-171A	S	-	LK#171
+LK-168	M1	LibKa0s	Options: composed rows end their tooltip with the default sentence, resolved at hover	-	L	-	LK#168
+LK-167	M1	LibKa0s	Options: Tool window scale row (opt-in) and one scale helper in the six tool windows and the skin picker	LK-168,LK-171B	L	-	LK#167
+LK-19A	M1	LibKa0s	Stepper.Index: the shared index that rebuilds only when its source changed	-	M	-	SM#19
+LK-19B	M1	LibKa0s	Recipes: indexes on Stepper.Index	LK-19A	S	-	SM#19
+LK-19C	M1	LibKa0s	ForeverDBCreatures: indexes on Stepper.Index, skins and vendors kept when equal, tighter drops loop	LK-19A	M	-	SM#19
+LK-19D	M1	LibKa0s	Stepper.Index store: saved base indexes with exact key and discard; format picked by a measured spike	LK-19C	L	-	SM#19
+LK-21	M1	LibKa0s	ForeverDB: DropsOf and ItemSources rows carry optional seen and looted	LK-19D	S	-	SM#21
+LK-144A	M1	LibKa0s	ForeverDBSources.lua: Readable, DescribeSources, MergeNamedObjects, IsTestSource, ChanceText	LK-21	L	-	LK#144
+LK-144B	M1	LibKa0s	Recipes: GatherKind(name, item)	LK-19B	S	-	LK#144
+LK-26	M1	LibKa0s	Verdict: opt-in questItem kind	-	S	-	DW#26
+LK-REL	M1	LibKa0s	Release record for the next minor and its LOCAL tag	LK-170,LK-169,LK-167,LK-19D,LK-144A,LK-144B,LK-26,WS-01	S	-	-
+WS-01B	M1	WowAddonStandards	Standard: library file count at the run's LibKa0s tag	LK-REL	S	-	-
+RV-AM	M2	AuraMaster	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-AT	M2	AbsorbTracker	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-BL	M2	BankLedger	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-BW	M2	BetterWho	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-CL	M2	CharacterLedger	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-CM	M2	ConsumableMaster	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-CT	M2	CombatTrail	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-DW	M2	DropWatcher	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-KC	M2	KickCD	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-LH	M3	LootHistory	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-MM	M2	MultiMeters	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-OR	M2	OutfitterReborn	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-PC	M2	PrettyChat	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-PF	M2	PartyFrameEnhanced	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-PG	M2	PremadeGroupsFilterExtension	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-PM	M2	PanelMaster	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-QC	M2	QuickComms	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-RM	M2	RangeMaster	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-SM	M2	SearchMaster	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-ST	M2	LibKa0sSkinTester	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-TC	M2	TradeCraft	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+RV-WG	M2	WhatGroup	Re-vendor LibKa0s to the run's tag; Tool window scale row and default	LK-REL	S	yes	LK#167 LK#168
+SM-20A	M2	SearchMaster	One quest resolver for both keys (map log, Blizzard tracker, EllesmereUI tracker)	RV-SM	S	yes	SM#20
+SM-20B	M2	SearchMaster	Ctrl-Alt-S opens the quest; unknown quests use the client's title; strings, docs, smoke	SM-20A	S	yes	SM#20
+SM-19A	M2	SearchMaster	Retire IS.WarmNames; diagnostics show built / kept / saved	RV-SM,SM-20B	S	yes	SM#19
+SM-19B	M2	SearchMaster	Saved indexes: SearchMasterIndexDB, its account-wide setting, and the login-cost record	SM-19A,WS-01	M	yes	SM#19
+SM-21A	M2	SearchMaster	Thin-drop rule in the model: pulled rate, thin and rough flags	RV-SM,SM-19B	M	yes	SM#21
+SM-21B	M2	SearchMaster	Tooltip, window and item tooltip: 1 of 1, about, rough line; test mode, docs, smoke	SM-21A	M	yes	SM#21
+SM-144	M2	SearchMaster	Source rules forwarded to LibKa0s, bodies deleted	SM-21B	M	yes	LK#144
+TC-144	M2	TradeCraft	Source rows from LibKa0s: same-named nodes merged, extra mining veins, one chance text	RV-TC	M	yes	LK#144
+DW-26A	M2	DropWatcher	Tradeable quest items kind, its row (on), wording, Insights, History	RV-DW	M	yes	DW#26
+DW-26B	M2	DropWatcher	Darkmoon card wording for the 32 cards, test-mode sample, docs, smoke	DW-26A	S	yes	DW#26
+DW-169	M2	DropWatcher	Insights heatmap: when items drop	RV-DW,DW-26B	S	yes	LK#169
+CT-169	M2	CombatTrail	Insights heatmap: when you fight	RV-CT	S	yes	LK#169
+BL-169	M2	BankLedger	Insights heatmap: when the bank is used	RV-BL	M	yes	LK#169
+BL-171	M2	BankLedger	Export marker wired; export window scale combines with Master scale	RV-BL,BL-169	S	yes	LK#171 LK#167
+BW-169	M2	BetterWho	Its own heatmap code replaced by the library's, no visual change	RV-BW	S	yes	LK#169
+BW-171	M2	BetterWho	Export marker wired	RV-BW,BW-169	S	yes	LK#171
+MM-171	M2	MultiMeters	Export marker wired	RV-MM	S	yes	LK#171
+LH-01	M3	LootHistory	Peel modules/Browser.lua under the file cap; no behavior change	-	S	-	LH#60
+LH-02	M3	LootHistory	Money: one coin formatter, gold silver copper icons on every on-screen amount	LH-01	L	yes	LH#60
+LH-03	M3	LootHistory	Data fixes: a warband reading of zero is not trusted, flights booked as Travel, faction kept per character	-	M	yes	LH#60
+LH-04	M3	LootHistory	Store: gold by source per day, session record, migration and backfill	LH-03	M	-	LH#60
+LH-05	M3	LootHistory	GoldModel: balances and every period, This year included	LH-04	M	-	LH#60
+LH-06	M3	LootHistory	Browser: sub headers (child tabs sharing one header tab)	LH-01	M	-	LH#60
+LH-07	M3	LootHistory	One Insights tab: History and Farm as sub headers	LH-06	M	yes	LH#60
+LH-08	M3	LootHistory	Gold tab: Summary	LH-05,LH-06,LH-02	M	yes	LH#60
+LH-09	M3	LootHistory	Gold tab: Income & Expenses	LH-08	M	yes	LH#60
+LH-10	M3	LootHistory	Gold tab: History (line and daily bars)	LH-08	M	yes	LH#60
+LH-11	M3	LootHistory	Gold leaves the History list and History insights; a money toast opens the Gold tab; Timeline and Holdings keep gold	LH-07,LH-08	L	yes	LH#60
+LH-12	M3	LootHistory	Heatmap in Insights: History	LH-07,RV-LH	S	yes	LK#169
+LH-13	M3	LootHistory	Insights: Gold	LH-07,LH-09,LH-12	M	yes	LH#60
+LH-14	M3	LootHistory	Gold broker, its tooltip and its deviation row	LH-05,LH-02,LH-08	M	yes	LH#60
+LH-15	M3	LootHistory	Gold settings, /lh gold, launcher menu entry, key binding	LH-14,LH-08	M	yes	LH#60
+LH-16	M3	LootHistory	Export marker wired; export window scale combines with Master scale	RV-LH	S	yes	LK#171 LK#167
+LH-17	M3	LootHistory	Gold in test and sim mode, perf budgets, docs, README	LH-13,LH-15,LH-11,LH-16	M	yes	LH#60
+LH-20	M4	LootHistory	Farm auto rules: pure start, end, keep, split, trim	LH-17	M	-	LH#61
+LH-21	M4	LootHistory	Auto start settings tab and defaults	LH-20	M	yes	LH#61
+LH-22	M4	LootHistory	The watcher: backdated start with replay, one owner of the gain slot	LH-21	L	yes	LH#61
+LH-23	M4	LootHistory	Instances: start without asking, the left pause, return within 5 minutes	LH-22	M	yes	LH#61
+LH-24	M4	LootHistory	Ending: 15 idle minutes, zone split, shortest kept, quiet after Stop	LH-23	M	yes	LH#61
+LH-25	M4	LootHistory	The notice (Stop, Open panel) and the chat line with its link	LH-24	M	yes	LH#61
+LH-26	M4	LootHistory	Automatic mark in lists, hover, summary, details, export	LH-24	M	yes	LH#61
+LH-27	M4	LootHistory	Farm auto in test and sim mode, perf scenario, docs, README	LH-25,LH-26	M	yes	LH#61
+REC-01	M5	Ka0sAddonsCommonTasks	06_SMOKE_TESTS.md: every new or changed smoke row of the run, Results blank	SM-20B,SM-19B,SM-144,TC-144,DW-26B,DW-169,CT-169,BL-169,BL-171,BW-169,BW-171,MM-171,LH-16,LH-27	S	-	-
+WS-02	M5	WowAddonStandards	Roster: Loot History launcher entry gains Gold	LH-15	S	-	LH#60

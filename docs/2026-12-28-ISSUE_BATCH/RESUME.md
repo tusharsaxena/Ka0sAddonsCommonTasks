@@ -1,0 +1,25 @@
+# Resume
+
+**The build has not started. It starts only on the owner's explicit go-ahead.** Record that go-ahead as a row of `checkpoints.tsv`.
+
+Git is the only state. At most one uncommitted item per repo can be lost.
+
+1. **Where are we?** `bash plan-data/resume-state.sh` (or with `M3`, or a repo name). An item is done when a commit
+   `<ID>: ...` is on `feat/2026-12-28-issue-batch` in its repo, or on `master` after the merge, or when
+   `plan-data/exceptions.tsv` lists it with a command that proves it. The `ready:` line is what can start now.
+2. **Dirty trees.** The script names them. On the run branch, a dirty tree is one interrupted item: read the diff, then finish
+   it or stash it. Never `reset --hard` or `checkout .` work you have not read. On any other branch it belongs to someone else:
+   leave it alone and work on something else until it is clean.
+3. **Relaunch.** Start the ready items, one agent at a time per repo, following `04_EXECUTION_PLAN.md` §3. Items already
+   committed are skipped. An item with no `refs/notes/ka0s-review` note still needs its review.
+4. **Checkpoint.** When a milestone shows no open items, run §4 of the plan, push, and add a row to `checkpoints.tsv`.
+5. **Owner's steps.** The in-game smoke run, and the go-ahead to merge. Nothing merges and no tag is pushed before that.
+
+## Repos other sessions were using on 2026-12-28
+
+- **SearchMaster** was on `feat/2026-12-28-pre-release`. Start RV-SM only when that branch is merged, or the owner says otherwise. Then recheck the line numbers in `tasks/L3`.
+- **BetterWho** had its debug branch merged that afternoon. Check it is clean before RV-BW.
+
+## Execution log
+
+- 2026-12-28: spec approved in the mockup round; plan written. Waiting for the go-ahead to build.
