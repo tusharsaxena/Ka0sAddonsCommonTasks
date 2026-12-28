@@ -1,2 +1,3 @@
 when	checkpoint	evidence
 2026-12-28	plan written and reviewed (83 items, 6 task files); NOT started, waiting for the owner's go-ahead	no addon, library or standard repo changed
+2026-12-28	OWNER GO-AHEAD to build ("Yes go ahead"); no merge without a further one	baselines on master, 0 failed, lint 0/0: LibKa0s 564d94c5 7223 passed 4 skipped; LootHistory 69a45685 3589 passed 4 skipped; WowAddonStandards 3601228 check-standard passes

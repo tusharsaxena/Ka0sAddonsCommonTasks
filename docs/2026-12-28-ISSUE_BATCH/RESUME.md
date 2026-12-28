@@ -1,6 +1,6 @@
 # Resume
 
-**The build has not started. It starts only on the owner's explicit go-ahead.** Record that go-ahead as a row of `checkpoints.tsv`.
+The owner gave the go-ahead to build on 2026-12-28 (`checkpoints.tsv`). Merging needs a further one.
 
 Git is the only state. At most one uncommitted item per repo can be lost.
 
@@ -23,3 +23,4 @@ Git is the only state. At most one uncommitted item per repo can be lost.
 ## Execution log
 
 - 2026-12-28: spec approved in the mockup round; plan written. Waiting for the go-ahead to build.
+- 2026-12-28: go-ahead to build. Branches cut in LibKa0s, LootHistory and WowAddonStandards; M1 and the first part of M3 (LH-01 to LH-11, LH-14, LH-15) started.
