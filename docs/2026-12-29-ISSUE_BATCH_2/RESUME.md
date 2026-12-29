@@ -1,0 +1,14 @@
+# Resume
+
+The owner's request of 2026-12-29 is the go-ahead to build and to push feature branches. Merging needs a further one. Git is the only state.
+
+1. `bash plan-data/resume-state.sh` (or with `M1`, or a repo name). `ready:` is what can start now.
+2. A dirty tree on the run branch is one interrupted item: read the diff, then finish or stash it. Never reset work you have not read. On another branch
+   it belongs to someone else.
+3. Relaunch the ready items, one agent at a time per repo (`04_EXECUTION_PLAN.md` section 3).
+4. When a milestone shows nothing open, run section 4, push, and add a row to `checkpoints.tsv`.
+5. The owner's steps: the smoke run and the go-ahead to merge.
+
+## Execution log
+
+- 2026-12-29: four questions answered, plan written, build started.

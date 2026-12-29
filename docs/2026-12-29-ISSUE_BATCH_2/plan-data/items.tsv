@@ -1,0 +1,37 @@
+id	milestone	repo	title	deps	issues
+LK-175	M1	LibKa0s	Verdict: no debug text built while the host's logging is off	-	LibKa0s#175
+LK-179	M1	LibKa0s	Options: the Tool window scale tooltip names only what the host has	-	LibKa0s#179
+LK-178	M1	LibKa0s	Charts: a section may ask for a wider value column	-	LibKa0s#178
+LK-177	M1	LibKa0s	ForeverDB: MergeNamedObjects pools the samples	-	LibKa0s#177
+LK-176	M1	LibKa0s	Recipes: GatherNode reads ForeverDB's node by id	-	LibKa0s#176
+LK-27	M1	LibKa0s	Verdict: a tradeable class-locked quest item is no tier token	-	DropWatcher#27
+LK-REL	M1	LibKa0s	v1.149.0 release record and local tag	LK-175,LK-176,LK-177,LK-178,LK-179,LK-27	-
+LH-DEF	M1	LootHistory	Gold broker text defaults to This character and session	-	-
+LH-TIP	M1	LootHistory	Gold broker tooltip: current character first, factions, separators, arrows	-	-
+LH-62	M1	LootHistory	Perf: farmSessionsFirstOpen measures a first open	-	LootHistory#62
+DW-28	M1	DropWatcher	Item tooltip: Kind: Reagent	-	DropWatcher#28
+RM-24	M1	RangeMaster	Tests: the skin picker case passes at every shard count	-	RangeMaster#24
+SM-22	M1	SearchMaster	Objectives debug line once, ProfessionTone and the services read removed	-	SearchMaster#22
+R2-AM	M2	AuraMaster	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-AT	M2	AbsorbTracker	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-BL	M2	BankLedger	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-BW	M2	BetterWho	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-CL	M2	CharacterLedger	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-CM	M2	ConsumableMaster	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-CT	M2	CombatTrail	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-DW	M2	DropWatcher	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL,DW-28	LibKa0s#179
+R2-KC	M2	KickCD	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-LH	M2	LootHistory	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL,LH-DEF,LH-TIP,LH-62	LibKa0s#179
+R2-MM	M2	MultiMeters	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-OR	M2	OutfitterReborn	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-PC	M2	PrettyChat	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-PF	M2	PartyFrameEnhanced	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-PG	M2	PremadeGroupsFilterExtension	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-PM	M2	PanelMaster	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-QC	M2	QuickComms	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-RM	M2	RangeMaster	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL,RM-24	LibKa0s#179
+R2-SM	M2	SearchMaster	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL,SM-22	LibKa0s#179
+R2-ST	M2	LibKa0sSkinTester	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-TC	M2	TradeCraft	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+R2-WG	M2	WhatGroup	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+REC-01	M3	Ka0sAddonsCommonTasks	The smoke sheet	R2-LH,R2-DW,R2-SM	-
