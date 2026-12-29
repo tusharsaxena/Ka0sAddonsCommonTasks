@@ -15,7 +15,8 @@ Loot History checks still without a result. The full steps are in each addon's `
 | Addon | Row | Client | Check | Result |
 |---|---|---|---|---|
 | LootHistory | GOLD-11 | Both | The gold broker shows this character's gold and, once it moved, the session's change, on a profile that never picked a text | |
-| LootHistory | GOLD-12 | Both | Hover the gold broker: your character first, thin line, the others by gold, thin line, totals; Alliance or Horde badges with names lined up; green up and red down arrows without signs, a plain dash for no change. Switch the skin and hover again | |
+| LootHistory | GOLD-12 | Both | Hover the gold broker: the new window with a bar for each character, the 30-day gold line, then *Change, everyone* with a bar for each period. It closes when you move off, and follows the skin | |
+| LootHistory | GOLD-16 | Retail | The Warband bank has its own bar and is in the total and the line; moving gold into it changes neither | |
 | LootHistory | INS-31 | Both | Insights > History (or `/lh test`): amounts over 10,000 gold on Value By Source, its × Character chart and Gains Vs Losses By Character show gold, silver and copper uncut, also at the window's smallest size; Insights > Gold on All time too | |
 | DropWatcher | COLL-10 | Both | Hover a crafting reagent's icon: `Kind: Reagent`. The rest of the row as before | |
 | DropWatcher | COLL-13 | Forever | A tradeable, class-locked quest item (an Ahn'Qiraj idol, a Dire Maul class book) reads Quest item for every class: no upgrade, no Can't use, no toast. With Tradeable quest items unticked it stays out of Drops | |
@@ -75,3 +76,4 @@ The steps are in BetterWho's `docs/smoke-tests.md`.
 | BetterWho | UNITTIP-26 | Forever | The Better Who block on your own frame | |
 | BetterWho | PARTY-27 | Forever | No row for you in the party summary | |
 | BetterWho | WINDOW-19 | Forever | *Look up your target* on yourself opens your own card | |
+| BetterWho | HOOKS-8 | Forever | **Better Who** on your own frame's right-click menu opens your own card | |
