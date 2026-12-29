@@ -36,3 +36,4 @@ R2-TC	M2	TradeCraft	Re-vendor LibKa0s to the run's tag; scale tooltip names its 
 R2-WG	M2	WhatGroup	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
 MM-64	M2	MultiMeters	Perf: four Insights checks back within their ceilings	R2-MM	MultiMeters#64
 REC-01	M3	Ka0sAddonsCommonTasks	The smoke sheet	R2-LH,R2-DW,R2-SM	-
+BW-SELF	M3	BetterWho	Your own character in the history, read as an inspected player; not in the party summary	R2-BW	-

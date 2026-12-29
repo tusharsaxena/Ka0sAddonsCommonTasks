@@ -62,3 +62,15 @@ Every addon but PrettyChat and PremadeGroupsFilterExtension also says "Separate 
 | LootHistory | GOLD-15 | |
 | LootHistory | FARM-87 | |
 | LootHistory | FARM-74 | |
+
+## Part 4. Your own character in Better Who (added 2026-12-30)
+
+The steps are in BetterWho's `docs/smoke-tests.md`.
+
+| Addon | Row | Client | What it checks | Result |
+|---|---|---|---|---|
+| BetterWho | INSPECT-33 | Forever | You are in History with your gear, talents, PvP and statistics | |
+| BetterWho | INSPECT-34 | Forever | Gear, enchant and talent changes arrive by themselves; a fight is waited out | |
+| BetterWho | INSPECT-35 | Forever | Rescan and Forget player on your own card | |
+| BetterWho | UNITTIP-26 | Forever | The Better Who block on your own frame | |
+| BetterWho | PARTY-27 | Forever | No row for you in the party summary | |
