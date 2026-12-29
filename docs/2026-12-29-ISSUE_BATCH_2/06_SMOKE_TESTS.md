@@ -74,3 +74,4 @@ The steps are in BetterWho's `docs/smoke-tests.md`.
 | BetterWho | INSPECT-35 | Forever | Rescan and Forget player on your own card | |
 | BetterWho | UNITTIP-26 | Forever | The Better Who block on your own frame | |
 | BetterWho | PARTY-27 | Forever | No row for you in the party summary | |
+| BetterWho | WINDOW-19 | Forever | *Look up your target* on yourself opens your own card | |
