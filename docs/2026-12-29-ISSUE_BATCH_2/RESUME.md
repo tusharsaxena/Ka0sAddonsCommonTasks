@@ -12,3 +12,4 @@ The owner's request of 2026-12-29 is the go-ahead to build and to push feature b
 ## Execution log
 
 - 2026-12-29: four questions answered, plan written, build started.
+- 2026-12-29 M1 passed. To tell the owner: a Gold broker text of Account total picked before this run was the old default, so the game never saved it; it has to be picked once more. Ceilings re-pinned in LootHistory: goldBrokerRefresh api 7 to 10, goldTooltip api 521 to 547, farmSessionsFirstOpen bytes 519600 to 522500, testStart lowered. LK-27 reads "does not bind on pickup" as bind type 0, 2 or 3. Search Master reads nodes through GatherKind only, so LK-176 has nothing to adopt there (call). The five addons with their own scale sentence drop it.

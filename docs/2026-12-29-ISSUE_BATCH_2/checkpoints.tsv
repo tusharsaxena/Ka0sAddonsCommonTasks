@@ -1,2 +1,3 @@
 when	checkpoint	evidence
 2026-12-29	plan written; build started on the owner's request	all 22 addons and LibKa0s clean on master at v1.148.0; LibKa0s 94db3d5a, LootHistory 4b9ba43e
+2026-12-29	M1 passed and pushed	LibKa0s 0332dad9 7441 passed 0 failed 4 skipped on both clients, tag v1.149.0 LOCAL only; LootHistory 76e54dbf Retail 3978, Forever 3950, 0 failed; DropWatcher 8210110 Retail 2827, Forever 2715, 0 failed; RangeMaster afd3041 1012, 0 failed; SearchMaster d4196de 1057, 0 failed; lint 0/0 in all five; reviews found nothing but four small Loot History points, fixed
