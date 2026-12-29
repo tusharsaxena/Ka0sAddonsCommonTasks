@@ -34,4 +34,5 @@ R2-SM	M2	SearchMaster	Re-vendor LibKa0s to the run's tag; scale tooltip names it
 R2-ST	M2	LibKa0sSkinTester	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
 R2-TC	M2	TradeCraft	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
 R2-WG	M2	WhatGroup	Re-vendor LibKa0s to the run's tag; scale tooltip names its own windows	LK-REL	LibKa0s#179
+MM-64	M2	MultiMeters	Perf: four Insights checks back within their ceilings	R2-MM	MultiMeters#64
 REC-01	M3	Ka0sAddonsCommonTasks	The smoke sheet	R2-LH,R2-DW,R2-SM	-
