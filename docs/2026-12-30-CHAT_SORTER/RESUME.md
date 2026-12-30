@@ -25,3 +25,9 @@ This bundle is committed from a worktree, because other sessions use the shared 
   `feat/2026-12-30-chat-sorter` to it at each checkpoint. Delete the worktree, the link and that branch at cleanup.
 - **For CS-ADDONS, from reading EllesmereUI's source (not yet measured):** its copy of a removed line may linger until the next chat
   line. It can rewrite the stored line, so match the text as stored. Never hook a chat window that is closed or temporary.
+- **2026-12-30, after M2:** ChatSorter 648660b. The owner has not linked the addon or run the probe yet, so CS-ADDONS ships with hiding
+  switched off by one constant until the records are in.
+- **BetterWho worktree:** `/tmp/claude-1000/s/409343407571/scratchpad/BetterWho-api`, branch `feat/2026-12-30-chat-sorter`, from `origin/master`.
+- **For CS-EDIT (lead's call):** the regex view keeps the *but none of* row, since our regex has no look-ahead. *Turn into regex* writes
+  every order for up to three *any of* rows, and past that says why it cannot.
+- **Before release:** `isMark` in `modules/Clean.lua` measured complexity 17 (limit 15). CS-GATE fixes it.
