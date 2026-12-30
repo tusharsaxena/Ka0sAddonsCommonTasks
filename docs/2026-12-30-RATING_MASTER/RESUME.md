@@ -26,3 +26,7 @@ This bundle is committed from a worktree, because other sessions use the shared 
 
 - **2026-12-30, Forever probe read:** see `inputs/PROBE_FOREVER.md`. Its six fixes are item RM-PFIX, run after M2 and
   before M3. `/rtm probe shift`, `/rtm probe combat` and the Retail run are still owed by the owner.
+- **2026-12-30, M2 checkpoint:** remote `feat/2026-12-30-rating-master` is at f319b1f. The local checkout in GIT/RatingMaster is
+  behind on purpose, because the owner may still be probing with it; fast-forward it with `git pull --ff-only` later.
+- **Lead's call:** Forever racial traits that raise a stat by a percentage (20598, 20591, 20550) count like talents. RM-PFIX
+  adds them. Buffs still do not count.
