@@ -67,7 +67,7 @@ character sheet has no such rule for players, so Intellect gives no regen unless
 **What `~` means.** Only that the number comes from a published formula instead of the client or Blizzard's own interface
 code. An answer from a client function carries no `~`. What these functions return is not yet confirmed in game, so the probe
 run (§10) comes before the main smoke test, and a function that answers wrongly is replaced in code.
- Character Ledger's
+Character Ledger's
 `defaults/StatMeaning_Forever.lua` already records several of these formulas with sources and is ours to reuse. A function
 the client lacks drops that line; it never guesses.
 

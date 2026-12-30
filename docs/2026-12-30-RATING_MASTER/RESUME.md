@@ -1,0 +1,14 @@
+# Resume
+
+1. `KA0S_GIT=/mnt/d/Profile/Users/Tushar/Documents/GIT bash docs/2026-12-30-RATING_MASTER/plan-data/resume-state.sh` shows what is done.
+2. If RatingMaster's tree is dirty, read the diff. Finish the first TODO item, or stash with a message naming it. Never
+   `reset --hard` unread work.
+3. Relaunch from the first TODO item in manifest order. Agents skip an item already committed.
+4. At each milestone run the plan's checkpoint, push the feature branches and `refs/notes/ka0s-review`, add a row to `checkpoints.tsv`.
+   The lead pushes, not agents.
+5. Never merge, tag, bump a version, touch the roster or CurseForge, or close an issue without the owner.
+6. After the merge, delete every branch, stash and worktree this run made (RatingMaster, Ka0sAddonsCommonTasks).
+
+This bundle is committed from a worktree, because other sessions use the shared checkout.
+
+## Later developments
