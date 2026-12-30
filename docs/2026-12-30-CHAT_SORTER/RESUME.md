@@ -89,3 +89,4 @@ This bundle is committed from a worktree, because other sessions use the shared 
 - **Retail log:** still 24,441 bytes, written 18:13, before the present client session began. The owner leaves logging on.
 - **2026-12-30, after R3:** ChatSorter b19cef3 (CS-CONTEXT, CS-PERF) is pushed on the feature branch, not merged. The main folder is still on `master` 2caa96c: two Retail
   clients were running at the switch. New files, so a full restart. The owner tries MENU-1..6, then gives the merge go-ahead. Retail log 73,171 bytes at 19:01.
+- **2026-12-30, R4 in two worktrees:** CS-LOGFLOW in `ChatSorter-build`, CS-FLOAT in `ChatSorter-float` (branch `build/2026-12-30-chat-sorter-float`, from b19cef3). The lead merges the second into the first; expect README's badge, `tests/run.lua` and `docs/test-cases.md` to need a hand.
