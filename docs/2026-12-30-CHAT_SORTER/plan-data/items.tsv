@@ -30,3 +30,5 @@ CS-DOCS	M7	ChatSorter	README, docs, smoke list	CS-LOGS	M
 CS-GATE	M7	ChatSorter	test bundle and first audit	CS-DOCS	M
 CS-REVIEW	M7	ChatSorter	independent review and fixes	CS-GATE	L
 CS-CHK	M7	Ka0sAddonsCommonTasks	smoke pointer and report	CS-REVIEW	S
+CS-LOGFLOW	R4	ChatSorter	reusable chat log workflow (CHATLOG_WORKFLOW.md)	CS-CONTEXT	L
+CS-FLOAT	R4	ChatSorter	floating button (FLOATING_BUTTON.md)	owner picks a design	M

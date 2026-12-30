@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Chat Sorter floating button</title>
+<meta name="claude:search" content="Clickable mockups of a small floating button for Chat Sorter, a World of Warcraft addon window. Three designs sit on a dusk game scene and react as made-up ads arrive: a round button with a colored ring, a one-line ticker, and a stack of tag tiles. Buttons send test ads and alerts.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Oxanium:wght@700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark}
+body{margin:0;background:#241a10;color:#eee6da;font:16px/1.5 "Fira Sans",sans-serif;overflow-x:clip}
+.band{padding:32px max(4vw,16px)}.in{max-width:1180px;margin:auto}.alt{background:#1a120a}
+h1,h2,h3{font-family:Oxanium,"Fira Sans",sans-serif;line-height:1.08;margin:0 0 10px}h1{font-size:clamp(32px,5vw,44px)}h2{font-size:clamp(25px,3.4vw,32px)}h3{font-size:20px}
+p{max-width:70ch;margin:0 0 14px;color:#cdbfab}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid #ffb02e;outline-offset:2px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.pick button{background:#3a2a18;border:1px solid #6a4d2a;padding:9px 14px;min-height:44px;border-radius:4px}
+.pick button[aria-pressed=true]{background:#ffb02e;color:#20140a;font-weight:600}
+.scene{position:relative;height:470px;overflow:hidden;border:1px solid #000;background:linear-gradient(#3b2b4d,#a4553f 46%,#d98a4c 60%)}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:40px}
+.name{position:absolute;top:14px;background:#000b;padding:3px 12px;font-weight:600;border-radius:3px}
+.said{position:absolute;bottom:12px;left:12px;right:12px;text-align:center;font-size:14px;color:#fff;background:#000a;padding:4px 8px;min-height:30px}
+/* ring */
+.orb{position:relative;width:92px;height:92px;border:0;background:none;padding:0}
+.orb svg{position:absolute;inset:0;overflow:visible}.orb img{position:absolute;inset:14px;width:64px;height:64px;border-radius:50%;box-shadow:0 2px 8px #000a}
+.num{position:absolute;right:2px;bottom:2px;min-width:26px;height:24px;line-height:22px;background:#17120d;border:1px solid #e2a467;border-radius:12px;font-size:14px;font-weight:600;padding:0 6px;text-align:center}
+.al{position:absolute;min-width:24px;height:24px;line-height:24px;border-radius:12px;font-size:14px;font-weight:600;color:#17120d;text-align:center;padding:0 6px;box-shadow:0 0 0 2px #17120d}
+.pulse{fill:none;stroke-width:4;animation:pu .9s ease-out forwards}@keyframes pu{from{r:42px;opacity:1}to{r:64px;opacity:0}}
+.peek{position:absolute;top:calc(50% + 40px);width:min(270px,94%);background:#17120df5;border:1px solid #000;box-shadow:0 8px 24px #000a;padding:8px 10px;font-size:13px;text-align:left;opacity:0;pointer-events:none;transition:opacity .15s;z-index:3}
+.orbw:hover~.peek,.orbw:focus-within~.peek{opacity:1}
+.peek div,.tick{display:flex;gap:8px;align-items:center}.peek span:last-child,.tick .m{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sq{width:10px;height:10px;flex:none}
+/* ticker */
+.tick{width:min(300px,94%);height:44px;background:#17120df0;border:1px solid #000;box-shadow:0 4px 16px #0009;padding:0 10px 0 5px;font-size:14px;text-align:left}
+.tick img{width:34px;height:34px;border-radius:50%}.tick .m{flex:1}.tick b{color:#f0a940;font-weight:600}.tick i{font-style:normal;font-weight:600}
+.in1{animation:sl .3s ease-out}@keyframes sl{from{transform:translateY(12px);opacity:0}}
+/* tiles */
+.tiles{width:132px;background:#17120df0;border:1px solid #000;box-shadow:0 4px 16px #0009;padding:5px}
+.tiles .hd{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:2px 4px 6px;font-weight:600;font-size:14px}.hd img{width:30px;height:30px;border-radius:50%}
+.tiles .t{display:flex;width:100%;align-items:center;gap:6px;border:0;background:#0b0805;margin-top:3px;padding:3px 7px 3px 0;font-size:13px;line-height:20px;text-align:left}
+.t s{width:5px;height:20px;flex:none}.t b{margin-left:auto}.hot{animation:ho 1s}@keyframes ho{from{background:#fff6}}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:26px}.three p{margin:0 0 8px}
+dl{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:10px 20px;margin:0}dt{color:#f0a940;font-weight:600}dd{margin:0}
+small{color:#9b9186;font-size:14px}
+@media(max-width:760px){dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:12px}.scene{height:1020px}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pulse{display:none}}
+</style></head><body>
+<section class="band"><div class="in">
+<h1>A floating button for Chat Sorter</h1>
+<p>Three ways to show what is coming in without opening the board. Ads arrive by themselves; send some with the buttons below, and point at or click each design.</p>
+<div class="scene"><svg viewBox="0 0 1180 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="860" cy="210" r="46" fill="#ffd9a0"/><path d="M0 300Q120 190 260 270T520 240T800 280T1010 220T1180 290V470H0Z" fill="#7a4247"/><path d="M0 350Q160 270 330 340T640 320T900 350T1180 320V470H0Z" fill="#4e2f35"/><path d="M590 330V235l18-22 18 22v14h40v-14l14-17 14 17v95Z" fill="#33212a"/><path d="M0 410Q220 350 480 400T900 390T1180 410V470H0Z" fill="#22161a"/></svg>
+<div class="cols">
+<div class="cell"><div class="name">A. Ring</div><div class="orbw"><button class="orb" id="orb" aria-label="Open the board"><svg viewBox="0 0 92 92"><g id="ring"></g><g id="pul"></g></svg><img src="logo.png" alt=""><span id="onum" class="num">0</span><span id="oal"></span></button></div><div class="peek" id="peek"></div><div class="said" id="s0" aria-live="polite">Click the logo or a dot</div></div>
+<div class="cell"><div class="name">B. Ticker</div><button class="tick" id="tick"></button><div class="said" id="s1" aria-live="polite">Click the line</div></div>
+<div class="cell"><div class="name">C. Tag stack</div><div class="tiles" id="tiles"></div><div class="said" id="s2" aria-live="polite">Click a tag</div></div>
+</div></div>
+<div class="pick" id="send"></div><small>Players and messages are made up.</small>
+</div></section>
+<section class="band alt"><div class="in"><h2>What each one is good at</h2><div class="three">
+<div><h3>A. Ring (my pick)</h3><p>The ring shows which tags the last ads had, each in its own color. A wave in the ad's color goes out when one arrives. The number is what's new since you last opened the board.</p><p>Point at it to read the last three ads. It takes the least room and never shows text by itself.</p></div>
+<div><h3>B. Ticker</h3><p>Always shows the newest ad in one line. You see the most without touching it.</p><p>It's also the most distracting: it puts back on your screen some of the text the addon took out of chat.</p></div>
+<div><h3>C. Tag stack</h3><p>One row for each tag with something new, busiest first. One click opens the board on that tag.</p><p>Exact numbers, but it grows as more tags fill up and covers more of the game.</p></div>
+</div></div></section>
+<section class="band"><div class="in"><h2>The same for all three</h2><dl>
+<dt>Left-click</dt><dd>Opens or closes the board. Opening it sets the number back to zero.</dd>
+<dt>Right-click</dt><dd>The same menu as the minimap button.</dd>
+<dt>Drag</dt><dd>Moves it. It can be locked in place, and it keeps its spot for each profile.</dd>
+<dt>Alert dots</dt><dd>Gold for something you asked for, red for a warning. They use the same colors and switches as the dots on the minimap button, and a click opens the notification list.</dd>
+<dt>When it's quiet</dt><dd>It fades after a while without news, and comes back when something arrives or you point at it.</dd>
+<dt>In combat</dt><dd>No waves or movement. There's a setting to hide it in combat and in instances.</dd>
+<dt>Settings</dt><dd>On or off, size, opacity, lock, fading, and which tags count.</dd>
+</dl></div></section>
+<script>{
+const T={Goods:'#f0a940',Boosts:'#ff9a62','Mythic+':'#6cc5ff','Raids & delves':'#b48cff',Crafting:'#d9b27c',Recruiting:'#5fc98f',Junk:'#ff7a6b'};
+const M=[['Goods','Samplo','WTS stack of ore, cheap'],['Boosts','Mockra','WTS timed keys, all levels'],['Mythic+','Testa','LFM +12, need a tank'],['Raids & delves','Demoth','LF2M heroic, need healers'],['Crafting','Fakina','LF alchemist, tip ready'],['Recruiting','Placeho','Friendly guild wants raiders'],['Junk','Spamlo','Visit our site for gold']];
+const $=i=>document.getElementById(i),log=[];let fresh=0,al={wanted:0,warning:0},n={};
+const say=(i,t)=>$('s'+i).textContent=t;
+function seen(i,t){fresh=0;n={};say(i,t);draw()}
+function draw(hot){
+ const last=log.slice(0,16),c={};last.forEach(a=>c[a[0]]=(c[a[0]]||0)+1);
+ let at=0;const R=42,C=2*Math.PI*R;
+ $('ring').innerHTML=`<circle cx="46" cy="46" r="${R}" fill="#17120dcc" stroke="#000" stroke-width="8"/>`+Object.keys(T).filter(k=>c[k]).map(k=>{const l=c[k]/last.length*C,s=`<circle cx="46" cy="46" r="${R}" fill="none" stroke="${T[k]}" stroke-width="6" stroke-dasharray="${Math.max(l-3,1)} ${C}" stroke-dashoffset="${-at}" transform="rotate(-90 46 46)"/>`;at+=l;return s}).join('');
+ if(hot)$('pul').innerHTML=`<circle class="pulse" cx="46" cy="46" r="42" stroke="${hot}"/>`;
+ $('onum').textContent=fresh>99?'99+':fresh;$('onum').hidden=!fresh;
+ $('oal').innerHTML=(al.wanted?`<span class="al" style="left:-6px;top:2px;background:#ffd100">${al.wanted}</span>`:'')+(al.warning?`<span class="al" style="right:-6px;top:2px;background:#ff6b5e">${al.warning}</span>`:'');
+ $('peek').innerHTML=log.slice(0,3).map(a=>`<div><span class="sq" style="background:${T[a[0]]}"></span><span>${a[1]}: ${a[2]}</span></div>`).join('');
+ const a=log[0];$('tick').innerHTML=`<img src="logo.png" alt=""><span class="sq" style="background:${T[a[0]]}"></span><span class="m ${hot?'in1':''}"><b>${a[1]}</b> ${a[2]}</span>`+(al.warning?`<i style="color:#ff6b5e">${al.warning}</i>`:'')+(al.wanted?`<i style="color:#ffd100">${al.wanted}</i>`:'')+`<i>${fresh}</i>`;
+ $('tiles').innerHTML=`<button class="hd" data-k=""><img src="logo.png" alt=""><span>${fresh} new</span></button>`+Object.keys(n).sort((x,y)=>n[y]-n[x]).slice(0,6).map(k=>`<button class="t ${hot===T[k]?'hot':''}" data-k="${k}"><s style="background:${T[k]}"></s><span>${k}</span><b>${n[k]}</b></button>`).join('');
+}
+function add(i,quiet){const a=M[i];log.unshift(a);log.length=Math.min(log.length,40);fresh++;n[a[0]]=(n[a[0]]||0)+1;draw(quiet?0:T[a[0]])}
+[0,1,0,3,2,5,0,1,4,3,0].forEach(i=>add(i,1));al.wanted=1;draw();
+$('orb').onclick=e=>{if(e.target.className==='al'){al={wanted:0,warning:0};say(0,'The notification list opens');draw()}else seen(0,'The board opens')};
+$('tick').onclick=()=>seen(1,'The board opens on that ad');
+$('tiles').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(!k)return seen(2,'The board opens');fresh-=n[k];delete n[k];say(2,'The board opens on '+k);draw()};
+let auto=true;
+$('send').innerHTML='<button id="auto" aria-pressed="true">Ads arriving</button><button data-a="burst">Send a burst</button><button data-a="wanted">Something you want</button><button data-a="warning">A warning</button>';
+$('send').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='auto'){auto=!auto;b.setAttribute('aria-pressed',auto);return}const k=b.dataset.a;if(k==='burst'){for(let i=0;i<8;i++)setTimeout(()=>add(Math.random()*M.length|0),i*140)}else{al[k]++;draw(k==='wanted'?'#ffd100':'#ff6b5e')}};
+setInterval(()=>auto&&add(Math.random()*M.length|0),3200);
+}</script></body></html>

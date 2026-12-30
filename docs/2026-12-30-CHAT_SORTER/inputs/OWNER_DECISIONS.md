@@ -38,3 +38,6 @@ Source: CommonTasks issue #3 and the brainstorm of 2026-12-30.
 **D22 (2026-12-30).** "smoke tests pass; go ahead and merge and proceed with next steps". And a feature: "right click on a chat > Filter - it should open the Rules > New Rule
 interface with some pre propulated conditions from that chat and "paste a message to try this rule" should already have that exat message added - Same thing for Right click >
 Mute", with a menu of: other items, a separator, a Chat Sorter header, Filter, Mute.
+
+**D23 (2026-12-30).** Two more things: "Floaty button type thing which opens chat sorter board, with visual indications of whats coming in (new ux design for this)", and
+"Reusable workflow that reads through chatlog and identifies new default filters to be added (can be rerun perdiodically)".
