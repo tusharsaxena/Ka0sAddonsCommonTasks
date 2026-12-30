@@ -44,3 +44,5 @@ Mute", with a menu of: other items, a separator, a Chat Sorter header, Filter, M
 
 **D24 (2026-12-30).** Floating button: "Build all 3 - default ring and ticker are on". A better picture than the logo is wanted, picked by the owner from a gallery of 24. "while iwant all 3
 built, have settings so user can enable/disable/coifgure all 3": each design has its own on/off and its own settings.
+
+**D25 (2026-12-30).** The picture is **Funnel** (game-icons.net, Delapouite): "make sure to color it approriatley per skin colors. And choose the right size".
