@@ -69,3 +69,7 @@ This bundle is committed from a worktree, because other sessions use the shared 
 - **2026-12-30, second round (R2):** `SECOND_ROUND.md` holds D19 to D21 as items CS-SIDE, CS-BOARD2, CS-RULES2, CS-WINDOWS. Run it after M5, before CS-LOGS.
 - **2026-12-30, after M5:** ChatSorter 884af5c, pushed, the owner's new logo included. The main folder is at M4 (3a086db) with the same four logo files
   uncommitted: before the next fast-forward, check they are identical to the branch's and check them out first.
+- **2026-12-30, after R2:** ChatSorter 8bfd8fb, pushed. The main folder is still at M4: a client was running. Its four logo files are identical to the
+  branch's, so `git checkout -- media/logos` and then the fast-forward is safe once the game is closed. A full client restart is needed.
+- **CS-LOGS is split:** `CS-LOGS-FOREVER` builds the Forever and shared rules from the Forever log (724 KB) now. `CS-LOGS` does Retail once its log is
+  large enough. The Retail log stood at 22 KB, unchanged since 16:00.

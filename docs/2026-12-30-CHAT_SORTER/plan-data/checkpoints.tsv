@@ -4,3 +4,4 @@ M2	2026-12-30	lead re-ran the gate at 648660b: Retail 275/0/1, Forever 275/0/1, 
 M3	2026-12-30	lead re-ran the gate at b8e9897: Retail 366/0/1, Forever 366/0/1, luacheck 0/0 (78 files); review: 1 high, 2 medium, 2 low, all in CS-LEARN and fixed in CS-VFY-M3; BetterWho 83f62f5 lint 0/0	ChatSorter b8e9897 + refs/notes/ka0s-review pushed
 M4	2026-12-30	lead re-ran the gate at 3a086db: Retail 440/0/1, Forever 440/0/1, luacheck 0/0 (101 files); review: 3 medium, 2 low, all fixed in CS-VFY-M4	ChatSorter 3a086db + refs/notes/ka0s-review pushed
 M5	2026-12-30	lead re-ran the gate at 59b8df7: Retail 524/0/1, Forever 524/0/1, luacheck 0/0 (115 files); review: 2 medium, 2 low, all fixed in CS-VFY-M5	ChatSorter 884af5c (logo art on top) + refs/notes/ka0s-review pushed
+R2	2026-12-30	lead re-ran the gate at 8bfd8fb: Retail 564/0/1, Forever 564/0/1, luacheck 0/0 (117 files); review: 1 high, 2 medium, 3 low, all fixed in CS-VFY-R2	ChatSorter 8bfd8fb + refs/notes/ka0s-review pushed
