@@ -24,3 +24,11 @@ Source: CommonTasks issue #3 and the brainstorm of 2026-12-30.
 | D17 | Standing run rules: checkpointed plan, feature branch, push at milestones, merge only on go-ahead, clean up afterwards. |
 
 **D19 (2026-12-30).** "chat messages should be acted upon (parsed, hidden, etc) on all chat windows, not just the main one."
+
+**D20 (2026-12-30), feedback after trying M4.**
+1. "compact mode is not useful, remove it" (this ends the *full window shrinking to compact* decision).
+2. Board tags: "this should be a single select not multi select. Have an "All" tag on top which shows all".
+3. The Rules tab: "this interface is very confusing and noisy - simplify it".
+4. "differentiate between WTS and WTB; LFG LFM; etc etc - e.g. buyer side and seller side".
+5. The "×" column becomes "#", and its rows lose the ×.
+6. "Basic tests u asked for pass" (M4: board, sizes, rules, tags, muted, a whisper; no per-client detail given).
