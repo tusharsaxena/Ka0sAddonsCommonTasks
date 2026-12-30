@@ -41,9 +41,9 @@ Three separate parts, each testable without the game:
    "estimate" flag.
 3. **Comparer:** two results in, the change out.
 
-**Reader.** `C_Item.GetItemStats` first. Effects it does not report are read from the tooltip's lines
-(`C_TooltipInfo`), and each stat is counted once, never from both. Use and proc effects, and set bonuses you do not have,
-go in the "not counted" list.
+**Reader.** `C_Item.GetItemStats` first. A stat it does not report is read from the tooltip's lines (`C_TooltipInfo`) by
+matching the client's own localized strings, never typed English (localization standard). Each stat is counted once, never
+from both. Anything unmatched, use and proc effects, and set bonuses you do not have go in the "not counted" list.
 
 **Converter.** In this order: a client function; a formula from Blizzard's own interface code; a published formula,
 flagged as an estimate.
@@ -54,10 +54,20 @@ flagged as an estimate.
 | Attributes to attack power | `GetAttackPowerForStat`, `GetRangedAttackPowerForStat` | both |
 | Agility and Intellect to crit | `GetCritChanceFromStat`, `GetSpellCritChanceFromStat` | Forever |
 | Stamina to health | `UnitHPPerStamina` | both |
-| Intellect to mana | none; 15 each past the first 20, from Blizzard's Forever character sheet | Forever |
-| Spirit to regen | `GetManaRegenFromSpirit`, `GetHealthRegenFromSpirit` answer for your current Spirit; scaled to the item's | Forever |
+| Agility to dodge | `GetDodgeChanceFromAttribute` answers for your current Agility; scaled to the item's | both |
+| Agility to armor | none; 2 each, from Blizzard's Forever character sheet | Forever |
+| Strength to block value | none; 1 for each 20, same source, shield classes only | Forever |
+| Intellect to mana | none; 15 each past the first 20, same source; not for warriors or rogues | Forever |
+| Spirit to regen | `GetManaRegenFromSpirit`, `GetHealthRegenFromSpirit` answer for your current Spirit; scaled to the item's. Health while standing is 0.75 of it | Forever |
 
-These names are listed for the clients; what they return is not yet confirmed (§10). Character Ledger's
+**Mana per 5 seconds is two results.** *Mana per 5s* is what gear gives all the time. *Mana per 5s (not casting)* is
+Spirit's. The mockups show 13 Intellect giving 1.3 mana per 5s, copied from the owner's RatingBuster screenshot. Blizzard's
+character sheet has no such rule for players, so Intellect gives no regen unless a talent with a source does.
+
+**What `~` means.** Only that the number comes from a published formula instead of the client or Blizzard's own interface
+code. An answer from a client function carries no `~`. What these functions return is not yet confirmed in game, so the probe
+run (§10) comes before the main smoke test, and a function that answers wrongly is replaced in code.
+ Character Ledger's
 `defaults/StatMeaning_Forever.lua` already records several of these formulas with sources and is ours to reuse. A function
 the client lacks drops that line; it never guesses.
 
@@ -71,6 +81,24 @@ most).
 
 **Combat.** Character values can be secret in combat. The converter then uses the last values it read outside combat.
 A secret value is never compared, added or printed.
+
+### The stats
+
+One fixed catalog. A result a client does not have is not listed there.
+
+| Group | Results | Clients |
+|---|---|---|
+| Attributes | Strength, Agility, Stamina, Intellect; Spirit (Forever) | both |
+| Basics | Health, Mana, Mana per 5s, Mana per 5s (not casting), Health per 5s, Armor | both, regen on Forever |
+| Physical | Attack power, Ranged attack power, Hit, Crit, Ranged hit, Ranged crit, Haste, Expertise, Weapon skill, Weapon damage per second, Weapon speed | both, less where absent |
+| Spell | Spell damage, one per school, Healing, Spell hit, Spell crit, Spell haste, Spell penetration | Forever |
+| Defense | Defense, Dodge, Parry, Block, Block value, Resistances (one per school) | both, less where absent |
+| Retail | Mastery, Versatility, Leech, Avoidance, Speed | Retail |
+
+**Defaults (our call).** *Always*: what the class and tree or specialization is played for, plus Health, at most eight.
+Weapon damage per second is *Always* on weapons for physical classes. Attributes are *With Shift* on Forever, where their
+results are shown instead. On Retail the main attribute and Stamina are *Always*. Everything else the class can use is *With
+Shift*, and the rest *Never*.
 
 ## 5. Comparing
 
@@ -93,14 +121,16 @@ Set bonuses: an active bonus on worn gear that the swap would break is listed un
 
 ### 6.1 On the item's lines
 
-Yellow text in brackets after a stat, such as `+13 Intellect (+0.23% spell crit, +1.3 mana per 5s)`. At most two results on a
-line; Shift shows all. The line pattern comes from the client's own strings (`ITEM_MOD_...`), so it should follow the
-player's language. Wording with no such string is matched in English only, and other languages leave that line alone.
+Yellow text in brackets after a stat, such as `+13 Intellect (+203 mana, +0.23% spell crit)`. At most two results on a line; Shift shows
+all. The line pattern comes from the client's own strings (`ITEM_MOD_...`), so it follows the player's language. A line with no
+such string is left alone. This is the addon's own code, guarded against secret values: LibKa0s's tooltip block never reads a
+line's text.
 
 ### 6.2 The block
 
 It sits under the item's text and uses `LibKa0s-TooltipBlock-1.0`, so fonts and colors follow the skin. Heading, badge, what
-it compares against, then the stats in your order.
+it compares against, then the stats in your order. The library's rows have two columns, so the third column, the badge and the
+bars are regions hung on the line with fixed widths. Nothing measures the game's tooltip, whose width can be secret.
 
 | Layout | Shows |
 |---|---|
@@ -130,15 +160,18 @@ A badge: `Upgrade 2.4%`, `Downgrade 3.1%` or `No change`. Source, in *Automatic*
 no badge. Other choices are Pawn, My weights and Off.
 
 It is (new value less old value) divided by old value. If the old value is zero or less there is no percentage. The value is
-the score of the item itself, not of your whole character. If Pawn is not ready, the badge is missing until the next hover.
+the score of the item itself, not of your whole character. With Pawn, it is Pawn's value **with** enchants and gems, so the
+badge agrees with the rows above it (D6). It can therefore differ from the figure Pawn prints, which leaves enchants out
+(**our call**). LibKa0s's shared Pawn read also leaves them out, so this addon reads Pawn itself. If Pawn is not ready, the badge is missing until the next hover.
 
 Own weights cover every stat the reader knows, and import a Pawn string. LibKa0s's scorer knows twelve stats and lacks spell
 power and hit, so the wider list lives in this addon first and a LibKa0s issue asks for it there (**our call**).
 
 ### 6.6 The game's comparison lines
 
-Hidden by default (D8): the "If you replace this item" lines under the worn item's tooltip. Only those lines go; the worn
-item's tooltip stays. If they cannot be removed cleanly and without taint, the lines stay and the switch is not offered.
+Hidden by default (D8): the "If you replace this item" lines under the worn item's tooltip. Only those lines go, along with the "press a key to swap" hint that belongs to them; the worn
+item's tooltip stays. The game adds them after the item's own text, so they are removed after that step, never by replacing a
+Blizzard function. If they cannot be removed cleanly and without taint, the lines stay and the switch is not offered.
 
 ## 7. Settings
 
@@ -146,7 +179,9 @@ Pages: General, Item lines, Summary, Stats, Comparison, Upgrade figure, Profiles
 
 **Live preview.** Four sample items (chest, ring, two-hander, trinket), a Normal and a Shift view, updating as you change
 options. The mockup draws it inside the page. The game's settings page is likely too narrow, so it is a panel docked to
-the right of the settings window (**our call**). *Test mode* opens the same panel.
+the right of the settings window (**our call**). It never floats alone: *Test mode*, `/rtm test` and the skin picker open the settings with the panel
+beside it, and closing the settings ends it. It carries the standard's test marker, ends when combat starts and is refused
+during combat. Samples are our own made-up data and are never passed to the client as items.
 
 Launcher menu: Enabled, Test mode. There is nothing to lock and no main window. Skin picker preview: test. No sim mode,
 since nothing here is driven by combat events.
@@ -176,7 +211,7 @@ performance suite.
 4. Whether the game's comparison lines can be removed cleanly.
 5. Whether pressing Shift redraws an open tooltip, or the addon must do it.
 
-The build does not wait: each is coded behind one replaceable function, and an unconfirmed result shows `~`.
+The build does not wait: each is coded behind one replaceable function.
 
 ## 11. Done when
 
