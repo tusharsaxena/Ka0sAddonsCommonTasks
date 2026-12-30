@@ -1,8 +1,7 @@
 # Report: Ka0s Rating Master
 
-**State, 2026-12-30:** built, reviewed and pushed on `feat/2026-12-30-rating-master` in RatingMaster (f70d7f8) and here. Not merged,
-not tagged, version 0.1.0, not in the roster and not on CurseForge. It waits for the owner's in-game results
-([06_SMOKE_TESTS.md](06_SMOKE_TESTS.md)) and go-ahead to merge.
+**State, 2026-12-30:** merged into `master` of RatingMaster (fa1ed47) and of this repo on the owner's go-ahead. Not tagged, version
+0.1.0, not in the roster and not on CurseForge. No result is written in the in-game checklist ([06_SMOKE_TESTS.md](06_SMOKE_TESTS.md)).
 
 ## What it does
 
@@ -45,7 +44,6 @@ not tagged, version 0.1.0, not in the roster and not on CurseForge. It waits for
 - A gem's "Primary Stat" is not counted in a language that words it differently from the character sheet.
 - The full list is `docs/known-limitations.md` in RatingMaster.
 
-## After the go-ahead
+## Left
 
-Merge both repos, then delete `feat/2026-12-30-rating-master` in both and the worktree `scratchpad/ct-rating-master`. The roster row, the
-version and CurseForge wait for the owner's word.
+The roster row, the version, a tag and CurseForge wait for the owner's word, and so does closing RatingMaster#1 and #2.

@@ -80,3 +80,5 @@ This bundle is committed from a worktree, because other sessions use the shared 
   second copy of a worn item is compared, and the arrow is off the item lines. Reviewed, fixed, in `feat` at f70d7f8. The data is made by
   `plan-data/use_effects_gen.py` from wago.tools CSVs and tried in ten languages by `use_effects_languages.py`; four rows it still makes
   were taken out by hand (23720, 50708, 1291101, 253258), one shortened (468164) and one marked `more` (397399).
+- **2026-12-30, merged** on the owner's "looks good, go ahead and merge": RatingMaster `master` is at fa1ed47. The feature branches and this
+  bundle's worktree are deleted. Left: roster row, version, tag, CurseForge and issues #1 and #2, all on the owner's word.
