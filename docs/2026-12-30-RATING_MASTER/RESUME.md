@@ -47,3 +47,6 @@ This bundle is committed from a worktree, because other sessions use the shared 
   (A to E). GIT/RatingMaster is still at 729016a.
 - **Owner's pick for the item lines, 2026-12-30: style B** ("White figures, quiet words"): `+10 Stamina · +150 health`, figures in the
   light value color, words and dots muted, no brackets. Item RM-FB-03, after RM-FB-02.
+- **Changed by the owner minutes later:** "B with the text formatting of D", with a picture of D's Intellect line. So RM-FB-03 builds what
+  the picture shows: `+10 Intellect › +150 mana, +10 ranged attack power, ...`, on the same line, an arrow, commas, figures and
+  words all in the muted gray, no brackets.
