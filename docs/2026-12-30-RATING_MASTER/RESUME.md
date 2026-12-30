@@ -50,3 +50,4 @@ This bundle is committed from a worktree, because other sessions use the shared 
 - **Changed by the owner minutes later:** "B with the text formatting of D", with a picture of D's Intellect line. So RM-FB-03 builds what
   the picture shows: `+10 Intellect › +150 mana, +10 ranged attack power, ...`, on the same line, an arrow, commas, figures and
   words all in the muted gray, no brackets.
+  Drawn in `inputs/mockups/ItemLineChosen.html`: hover, Shift, a trinket, and a sentence line (arrow after the full stop).
