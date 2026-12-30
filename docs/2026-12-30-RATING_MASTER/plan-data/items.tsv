@@ -11,6 +11,7 @@ RM-PFIX	M2	RatingMaster	fix what the Forever probe showed	RM-SCORE	M
 RM-BLOCK	M3	RatingMaster	tooltip block, three layouts, Shift detail	RM-SCORE	L
 RM-LINES	M3	RatingMaster	text on item lines	RM-BLOCK	M
 RM-HIDE	M3	RatingMaster	hide the game's comparison lines	RM-LINES	M
+RM-SPHIT	M4	RatingMaster	plain hit counts for spells on Forever	RM-HIDE	S
 RM-SET	M4	RatingMaster	settings pages	RM-HIDE	L
 RM-PREV	M4	RatingMaster	docked preview and test mode	RM-SET	M
 RM-PERF	M5	RatingMaster	offline performance scenarios	RM-PREV	M

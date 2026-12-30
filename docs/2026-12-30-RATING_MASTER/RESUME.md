@@ -30,3 +30,6 @@ This bundle is committed from a worktree, because other sessions use the shared 
   behind on purpose, because the owner may still be probing with it; fast-forward it with `git pull --ff-only` later.
 - **Lead's call:** Forever racial traits that raise a stat by a percentage (20598, 20591, 20550) count like talents. RM-PFIX
   adds them. Buffs still do not count.
+- **2026-12-30, M3 checkpoint:** remote `feat/2026-12-30-rating-master` is at 81b2931; GIT/RatingMaster is still behind on purpose.
+- **Lead's call, item RM-SPHIT:** on Forever plain hit counts toward Spell hit. Evidence: the level 60 hunter's sheet shows 16
+  for ratings 6, 7 and 8, from one item with "chance to hit by 1.6%". Runs first in M4.
