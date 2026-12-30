@@ -64,3 +64,5 @@ This bundle is committed from a worktree, because other sessions use the shared 
   specialization). Conversions and combat behavior are as assumed. RM-FB-04 fixes a grayed main attribute that GetItemStats counts; the
   owner confirmed that graying goes by specialization (Devourer uses Intellect, Havoc Agility). Still owed: a Retail run on a geared
   character (enchants, gems, comparison), and Forever's `shift` and `combat` (not in the saved file at 15:33).
+- **Owner, 2026-12-30:** the item lines look good but are "too spammy and long". Six shorter options drawn in
+  `inputs/mockups/ItemLineShorter.html`; the lead suggests 3 (stats set to Always, short names, the rest on Shift). Awaiting the pick (RM-FB-05).
