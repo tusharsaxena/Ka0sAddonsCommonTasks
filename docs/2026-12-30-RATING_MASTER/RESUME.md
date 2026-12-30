@@ -56,3 +56,7 @@ This bundle is committed from a worktree, because other sessions use the shared 
   Ours today: text 11, height 17, padding 8, and a width guessed at 6.6 a letter.
 - **RM-FB-02 and RM-FB-03 are built and pushed (586a179)**, and GIT/RatingMaster is at that commit. The owner needs only a /reload.
   Next: the owner's look in the game, then RM-CHK (`06_SMOKE_TESTS.md`, `99_REPORT.md`).
+- **Issues filed on the owner's word, 2026-12-30:** RatingMaster#2 (a second copy of a worn item), LibKa0s#181 (WoW Forever's stats in the
+  weights scorer), LibKa0s#182 (the first-run skin picker out of the login frame). RatingMaster#1 (Use effects) was there. The separator's
+  144 bytes turned out to be the test kit's stand-in, so no issue. Open question to the owner: keep weights and lists set before the
+  first talent point (offered, not answered).
