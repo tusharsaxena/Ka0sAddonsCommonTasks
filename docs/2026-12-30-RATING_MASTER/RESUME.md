@@ -45,3 +45,5 @@ This bundle is committed from a worktree, because other sessions use the shared 
   RM-FB-02 is being built: "vs. Equipped <name>" heading, no secondary lines in full detail, and item lines that always show
   every result and ignore Shift. The owner is choosing a style for the item lines from `inputs/mockups/ItemLineStyles.html`
   (A to E). GIT/RatingMaster is still at 729016a.
+- **Owner's pick for the item lines, 2026-12-30: style B** ("White figures, quiet words"): `+10 Stamina · +150 health`, figures in the
+  light value color, words and dots muted, no brackets. Item RM-FB-03, after RM-FB-02.
