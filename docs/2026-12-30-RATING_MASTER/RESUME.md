@@ -77,6 +77,6 @@ This bundle is committed from a worktree, because other sessions use the shared 
   build and fix worktrees and branches are deleted: from here, work on `feat` in GIT/RatingMaster. Left: the owner's smoke, the merge
   go-ahead, cleanup.
 - **2026-12-30, RM-FB-08, 09 and 10** (owner's requests): use effects count (option A of `inputs/mockups/UseEffects.html`, the owner's pick), a
-  second copy of a worn item is compared, and the arrow is off the item lines. Reviewed, fixed, in `feat` at c8fbcf8. The data is made by
+  second copy of a worn item is compared, and the arrow is off the item lines. Reviewed, fixed, in `feat` at f70d7f8. The data is made by
   `plan-data/use_effects_gen.py` from wago.tools CSVs and tried in ten languages by `use_effects_languages.py`; four rows it still makes
   were taken out by hand (23720, 50708, 1291101, 253258), one shortened (468164) and one marked `more` (397399).

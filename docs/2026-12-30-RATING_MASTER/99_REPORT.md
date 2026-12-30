@@ -1,6 +1,6 @@
 # Report: Ka0s Rating Master
 
-**State, 2026-12-30:** built, reviewed and pushed on `feat/2026-12-30-rating-master` in RatingMaster (c8fbcf8) and here. Not merged,
+**State, 2026-12-30:** built, reviewed and pushed on `feat/2026-12-30-rating-master` in RatingMaster (f70d7f8) and here. Not merged,
 not tagged, version 0.1.0, not in the roster and not on CurseForge. It waits for the owner's in-game results
 ([06_SMOKE_TESTS.md](06_SMOKE_TESTS.md)) and go-ahead to merge.
 
