@@ -66,3 +66,4 @@ This bundle is committed from a worktree, because other sessions use the shared 
   chat window. **Not covered on either client:** whispers, guild chat, instances. CombatStatus was not loaded on Retail.
 - **Lead's decision:** turn `HIDE_ADDON_LINES` on, both clients, together with `CS-WINDOWS` after M5. Smoke must then check whispers and
   replies, guild chat, a dungeon, and `/cs` with CombatStatus on Retail.
+- **2026-12-30, second round (R2):** `SECOND_ROUND.md` holds D19 to D21 as items CS-SIDE, CS-BOARD2, CS-RULES2, CS-WINDOWS. Run it after M5, before CS-LOGS.

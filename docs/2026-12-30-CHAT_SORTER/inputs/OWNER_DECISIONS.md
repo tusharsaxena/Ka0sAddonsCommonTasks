@@ -32,3 +32,5 @@ Source: CommonTasks issue #3 and the brainstorm of 2026-12-30.
 4. "differentiate between WTS and WTB; LFG LFM; etc etc - e.g. buyer side and seller side".
 5. The "×" column becomes "#", and its rows lose the ×.
 6. "Basic tests u asked for pass" (M4: board, sizes, rules, tags, muted, a whisper; no per-client detail given).
+
+**D21 (2026-12-30).** The second-round mockups are approved ("Yes"): the offer and wanted split, the single Goods tag, the Rules tab as drawn.
