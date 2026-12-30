@@ -32,3 +32,5 @@ CS-REVIEW	M7	ChatSorter	independent review and fixes	CS-GATE	L
 CS-CHK	M7	Ka0sAddonsCommonTasks	smoke pointer and report	CS-REVIEW	S
 CS-LOGFLOW	R4	ChatSorter	reusable chat log workflow (CHATLOG_WORKFLOW.md)	CS-CONTEXT	L
 CS-FLOAT	R4	ChatSorter	floating button (FLOATING_BUTTON.md)	owner picks a design	M
+CS-CHANNELS	R5	ChatSorter	list the player channels you are in; numbered copies (D27)	CS-FLOAT	S
+CS-SIDECHIP	R5	ChatSorter	Offer and Wanted as filled chips (D28)	CS-CHANNELS	S

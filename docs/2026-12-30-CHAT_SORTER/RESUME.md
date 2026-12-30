@@ -96,3 +96,5 @@ This bundle is committed from a worktree, because other sessions use the shared 
   scripts drop such a channel unless its name is passed in. The owner is asked which channel it is.
 - **2026-12-30, R4 merged on the feature branch:** 54c8289 holds the chat log workflow and the floating buttons. Not on `master`: the owner tries MENU-1..6 and FLOAT-1..12 first. The main folder is
   switched to the feature branch once no client runs. `learn_busy_longest` sits on its 0.2 ms limit in tests/perf.lua: look at it in CS-GATE.
+- **2026-12-30, R5 on the feature branch (4e0f484), not merged:** Retail rules from 616 lines (604 tagged; all of the log was read, so there is no unseen figure), the player channels listed in settings, side chips. The busy
+  Forever channel was `LookingForGroup 6`, a numbered copy of the game's own, so the correction above is settled: public, nothing to rebuild. Main folder still at 54c8289 while a client runs.

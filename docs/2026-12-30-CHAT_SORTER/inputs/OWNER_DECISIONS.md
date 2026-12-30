@@ -46,3 +46,10 @@ Mute", with a menu of: other items, a separator, a Chat Sorter header, Filter, M
 built, have settings so user can enable/disable/coifgure all 3": each design has its own on/off and its own settings.
 
 **D25 (2026-12-30).** The picture is **Funnel** (game-icons.net, Delapouite): "make sure to color it approriatley per skin colors. And choose the right size".
+
+**D26 (2026-12-30).** Retail rules from the small log: "Just go with 144, retail has very few players now so it's ok".
+
+**D27 (2026-12-30).** Channels: "I don't have any private channels on forever". The busy channel in the Forever log was `LookingForGroup 6`, a numbered copy of the game's own. "Yes include this and any other private
+channels in the filter channel list by default. If a user wants to opt out of a specific channel, they can do so via settings".
+
+**D28 (2026-12-30).** "Add offer and wanted as tags in this view as well - inside the row with history data. Have reserved distinct colors for offer and wanted - maybe dark background with light text color".
