@@ -73,3 +73,6 @@ This bundle is committed from a worktree, because other sessions use the shared 
   public sources. This includes P-PLAIN.
 - Next: the independent review of everything after 3688c93, `06_SMOKE_TESTS.md`, `99_REPORT.md`, a fresh test record, owner smoke.
 - **RM-FB-07** (owner said yes, 2026-12-30): on WoW Forever a list and weights from before the first talent point serve each tree without its own. Built on `fix/2026-12-30-carry-over` (worktree `scratchpad/rm-w`, delete at cleanup), in `feat`.
+- **2026-12-30, wrap-up done:** both reviews are in and fixed, the test record is `20261230-162829`, checklist and report are written. The
+  build and fix worktrees and branches are deleted: from here, work on `feat` in GIT/RatingMaster. Left: the owner's smoke, the merge
+  go-ahead, cleanup.
