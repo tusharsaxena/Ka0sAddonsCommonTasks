@@ -54,3 +54,8 @@ This bundle is committed from a worktree, because other sessions use the shared 
   are uncommitted; commit them on the build branch once M5's agents are done. `docs/smoke-tests.md` calls the logo a shield: check it.
 - **Owner's answers, 2026-12-30:** the probe's test lines *eventually disappeared* (asked about both clients), and `/cs` opened Chat Sorter
   (asked without naming a client).
+- **D19, every chat window (owner, 2026-12-30).** Player chat already does this: the client's filter runs for each window, and the event
+  is read whichever window shows it. **Gap to close after M5, commit subject `CS-WINDOWS: `:** `AddonLines` hooks only the windows open at
+  login. Also hook one that is opened or reopened later (`FCF_OpenNewWindow` and its kin, read the source for each path), once per frame.
+  Whisper pop-outs and the combat log stay unhooked (`docs/ARCHITECTURE.md` says why). Tests: a window opened after login is heard and
+  cleaned, one reopened is not hooked twice, and a channel shown only in a second window is judged, hidden and filed. Add a smoke row.

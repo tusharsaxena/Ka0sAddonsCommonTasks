@@ -22,3 +22,5 @@ Source: CommonTasks issue #3 and the brainstorm of 2026-12-30.
 | D16 | Real default rules are built last, from the owner's chat logs. Until then the build uses placeholder rules. No log, name or real message enters a repo. |
 | D18 | **Learning mode** (added later on 2026-12-30): find repeated patterns no rule covers and suggest a rule. See [`../LEARNING_MODE.md`](../LEARNING_MODE.md). |
 | D17 | Standing run rules: checkpointed plan, feature branch, push at milestones, merge only on go-ahead, clean up afterwards. |
+
+**D19 (2026-12-30).** "chat messages should be acted upon (parsed, hidden, etc) on all chat windows, not just the main one."
