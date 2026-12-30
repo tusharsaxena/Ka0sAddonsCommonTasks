@@ -1,7 +1,7 @@
 # Report: Ka0s Chat Sorter
 
-**State, 2026-12-31:** `master` of ChatSorter holds everything the owner asked for (31c9dfa). The last round, fixes from a review and an audit, is on
-`feat/2026-12-30-chat-sorter` (4542f24) and waits for a go-ahead. Version 0.1.0, not tagged, not in the roster, not on CurseForge.
+**State, 2026-12-31:** merged into `master` of ChatSorter (d73687a) and of this repo on the owner's go-ahead, after they passed the smoke tests.
+Version 0.1.0, not tagged, not in the roster, not on CurseForge.
 
 ## What it does
 
@@ -15,7 +15,7 @@
 - Both clients 667 passed, 0 failed, 1 skipped of 668. Lint 0/0 in 134 files, 36 of 36 budgets, no function above CCN 15.
 - The shipped rules tag 604 of 616 lines of a Retail chat log. All of that log was read to write them, so there is no figure for unseen chat.
 - Reviews and audit: `docs/reviews/2026-12-31`, `docs/audits/2026-12-31` in ChatSorter. The answers to the last review were read by the lead only.
-- The owner tried rounds 1 to 4 in the game. Not tried: the side chips, the list of player channels, the last round.
+- The owner: "smoke tests pass", 2026-12-31. They did not say which checks or which client.
 
 ## Known gaps
 

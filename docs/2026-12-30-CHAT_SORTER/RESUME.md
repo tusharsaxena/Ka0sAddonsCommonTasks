@@ -103,3 +103,5 @@ This bundle is committed from a worktree, because other sessions use the shared 
 - **2026-12-31, M7 on the feature branch (4542f24), not merged:** the review found that Retail's shipped rules hid plain talk (F-001). That is on `master` until this is merged. Mythic+ and Raids
   now start on "show once" on Retail, and a run that is sold is Boosts alone. The review's F-012 is open: the results in the two probe files are the owner's to write.
   New smoke checks: BOARD-11, LISTEN-6. Next: the owner's go-ahead, merge, then the cleanup of the branches and worktrees named above and `scratchpad/LibKa0s`.
+- **2026-12-31, M7 merged:** ChatSorter `master` d73687a, pushed, on the owner's "smoke tests pass, go ahead and merge". They did not say which checks or which client, so no Result line was filled in.
+  The run is closed: its branches and worktrees are deleted. Open, for the owner: the roster, a tag, a release, issue #3.
