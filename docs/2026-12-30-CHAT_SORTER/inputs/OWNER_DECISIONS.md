@@ -1,0 +1,23 @@
+# Owner decisions: Ka0s Chat Sorter (2026-12-30)
+
+Source: CommonTasks issue #3 and the brainstorm of 2026-12-30.
+
+| Id | Decision |
+|---|---|
+| D1 | Name **Ka0s Chat Sorter**, repo and folder `ChatSorter`, public. |
+| D2 | Slash `/cs` and `/chatsorter`. CombatStatus also uses `/cs`; Chat Sorter should win it, and `/chatsorter` is the backup. |
+| D3 | Retail and WoW Forever from one codebase, each with its own shipped defaults. |
+| D4 | Hide services, trade, recruitment and junk from chat out of the box. Groups show once. A first-run message explains it. |
+| D5 | Watched by default: Trade, Services, LookingForGroup, General, custom channels, say, yell. Available but off: guild, party, raid, system. Whispers never. |
+| D6 | Other addons' chat output is in version 1, in its own category, and **hidden from chat by default**. |
+| D7 | Rules: a builder, a simple text form, and regex. A tester explains each match. |
+| D8 | **Tags, not groups.** A message can match several rules and carry several tags. |
+| D9 | When tags disagree about chat, *Block* always wins; otherwise the most visible setting wins. |
+| D10 | Ads are kept 1 day by default, adjustable. |
+| D11 | Rules are account-wide. Window position and chat settings are per profile. |
+| D12 | Muting an advertiser is for this session or always, on an editable list, never the game's ignore list. |
+| D13 | Layout: the full window (tags, table, detail) with a button that shrinks it to a narrow compact window. |
+| D14 | A small notification center on the button, with a different color for each kind of alert. |
+| D15 | Not in the roster (`ADDONS.md`) until the owner says so. |
+| D16 | Real default rules are built last, from the owner's chat logs. Until then the build uses placeholder rules. No log, name or real message enters a repo. |
+| D17 | Standing run rules: checkpointed plan, feature branch, push at milestones, merge only on go-ahead, clean up afterwards. |

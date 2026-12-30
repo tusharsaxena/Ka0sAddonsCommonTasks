@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Chat Sorter mockups</title>
+<meta name="claude:search" content="Clickable mockups of Chat Sorter, a World of Warcraft addon window that files chat ads under tags. Switch between the full and compact board, filter by tag, build a rule and test a pasted message against it, and see tag, channel and alert screens. Dark brown game-window look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Oxanium:wght@700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark}
+body{margin:0;background:#241a10;color:#eee6da;font:16px/1.5 "Fira Sans",sans-serif;overflow-x:clip}
+.band{padding:36px max(4vw,16px)}.in{max-width:1180px;margin:auto}
+.band:nth-of-type(even){background:#1a120a}
+h1,h2{font-family:Oxanium,"Fira Sans",sans-serif;line-height:1.08;margin:0 0 10px}h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(25px,3.4vw,34px)}
+p{max-width:70ch;margin:0 0 14px;color:#cdbfab}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:2px solid #ffb02e;outline-offset:1px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.pick button{background:#3a2a18;border:1px solid #6a4d2a;padding:10px 16px;min-height:44px;border-radius:4px}
+.pick button[aria-pressed=true]{background:#ffb02e;color:#20140a;border-color:#ffb02e;font-weight:600}
+.scroll{overflow-x:auto;padding-bottom:6px}
+.dt{position:absolute;min-width:20px;height:20px;border-radius:10px;font-size:12px;line-height:20px;text-align:center;padding:0 5px;color:#fff}.nt .dt{position:static;flex:none}.nt{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid #352b21}
+/* game window */
+.w{background:#17120d;border:1px solid #000;box-shadow:0 14px 40px #0009;font-size:13px;line-height:1.35;color:#e9e4dc;margin:auto}
+.w .t{background:#000;text-align:center;font-weight:600;padding:7px;position:relative}
+.w .t span{position:absolute;right:10px;color:#aaa;letter-spacing:6px}
+.tabs{display:flex;padding:6px 8px 0;gap:4px}.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 20px;color:#bbb}
+.tabs button[aria-pressed=true]{background:#0c0907;color:#fff;border-color:#e2a467;font-weight:600}
+.bar{display:flex;gap:6px;padding:8px;align-items:center;flex-wrap:wrap}
+.b{background:#0f0b08;border:1px solid #4a3f35;padding:4px 12px;color:#e9e4dc;white-space:nowrap}.b:hover{border-color:#e2a467}
+.b.p{border-color:#e2a467;color:#ffcf96}
+.f{background:#080604;border:1px solid #4a3f35;padding:4px 8px;flex:1;color:#fff}
+.gold{color:#f0a940}.dim{color:#9b9186}.g{color:#5fd07a}.r{color:#ff7a6b}
+.tag{display:inline-block;border:1px solid;padding:0 6px;font-size:12px;margin:1px 3px 1px 0;border-radius:2px;white-space:nowrap}
+.ft{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-top:1px solid #352b21;color:#9b9186}
+.main{display:flex;border-top:1px solid #352b21}
+.rail{width:158px;flex:none;border-right:1px solid #352b21;padding:6px 0}
+.rail button{display:flex;width:100%;gap:8px;align-items:center;background:none;border:0;padding:4px 10px;text-align:left}
+.rail button:hover,.row:hover{background:#ffd1000f}.rail button[aria-pressed=true]{background:#e2a46733;box-shadow:inset 2px 0 #e2a467}
+.rail i{width:9px;height:9px;flex:none}.rail b{margin-left:auto;font-weight:400;color:#9b9186}
+.list{flex:1;height:392px;overflow-y:auto}
+.row{display:grid;gap:8px;padding:4px 10px;align-items:center;cursor:pointer;width:100%;background:none;border:0;text-align:left}
+.row:nth-child(odd){background-color:#ffffff0b}.row.s{outline:1px solid #e2a467;outline-offset:-1px;background:#000}.old{opacity:.5}
+.A .row{grid-template-columns:118px 1fr 150px 48px 34px 42px}.A .d .row{grid-template-columns:100px 1fr 172px 42px 30px 38px}
+.el{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h{color:#f0a940;cursor:default;position:sticky;top:0;background:#17120d!important;z-index:1}
+.det{width:262px;flex:none;border-left:1px solid #352b21;padding:12px}.det h3{margin:0;font-size:16px}
+.det .msg{background:#0b0805;border:1px solid #352b21;padding:8px;margin:8px 0;overflow-wrap:anywhere}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0}.kv span:nth-child(odd){color:#9b9186}
+.acts{display:flex;flex-wrap:wrap;gap:5px}
+.C .row{grid-template-columns:118px 1fr 48px 34px 42px;padding-left:26px}
+.sec{display:flex;gap:8px;padding:6px 10px;background:#0c0907;font-weight:600;border-top:1px solid #352b21;width:100%;border-left:0;border-right:0;border-bottom:0;text-align:left}
+.B .row{display:block;padding:7px 10px;border-bottom:1px solid #2a2119}.B .row>div{display:flex;gap:8px;align-items:center}
+.chips{padding:0 8px 8px;display:flex;flex-wrap:wrap;gap:5px}.chips button{background:#0f0b08;border:1px solid;padding:3px 9px;border-radius:2px}.chips button[aria-pressed=true]{color:#17120d!important;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr)}
+.cond{display:flex;gap:8px;padding:8px;background:#0f0b08;border:1px solid #352b21;margin-bottom:6px;align-items:flex-start}
+.cond>b{width:104px;flex:none;padding-top:4px;color:#f0a940;font-weight:500}
+.word{display:inline-flex;gap:6px;background:#2b2118;border:1px solid #57483a;padding:2px 7px;margin:0 4px 4px 0;align-items:center}.word.l{border-color:#4ea4c9;color:#8fd3f0}
+.word button{background:none;border:0;padding:0 2px;color:#9b9186}.cond input{background:none;border:0;border-bottom:1px dashed #57483a;width:92px;color:#fff}
+.lab{color:#f0a940;font-weight:600;margin:12px 0 6px}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 10px;text-align:left;font-weight:400}th{color:#f0a940}tr:nth-child(even) td{background:#ffffff0b}
+.sg{display:inline-flex;border:1px solid #4a3f35}.sg button{background:#0f0b08;border:0;padding:3px 10px;color:#9b9186}.sg button[aria-pressed=true]{background:#e2a467;color:#17120d;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.chat{background:#0b0d10d9;border:1px solid #000;padding:10px;font-size:14px;line-height:1.4}
+.chat div{margin-bottom:2px}.tr{color:#ffc0c0}.gu{color:#40ff40}.sy{color:#ffff00}
+.toast{background:#17120d;border:1px solid #e2a467;padding:12px;display:flex;gap:12px;font-size:14px}
+.ic{width:42px;height:42px;background:linear-gradient(#8b4a1c,#3b1c0c);border:1px solid #e2a467;flex:none;display:grid;place-items:center;font:700 18px Oxanium}
+label.ck{display:flex;gap:8px;padding:4px 0;align-items:center}input[type=checkbox]{accent-color:#e2a467;width:16px;height:16px}
+.note{font-size:14px;margin-top:12px}
+h3.c{margin:0 0 8px;font-size:17px;font-weight:600}
+</style></head><body>
+<section class="band"><div class="in"><h1>Chat Sorter</h1>
+<p>Click through it: tags filter, rows select, and the search box works. Players and messages are samples.</p>
+<div class="pick" id="lay"></div><p id="why"></p><div class="scroll"><div id="win"></div></div></div></section>
+<section class="band"><div class="in"><h2>Build a rule, then prove it works</h2>
+<p>Add or remove words and the text version and tester update. Blue words are ready-made lists, which already include the usual short names and misspellings.</p>
+<div class="scroll"><div class="w" style="width:980px"><div class="t">Chat Sorter<span>– ×</span></div><div class="tabs"><button>Board</button><button aria-pressed="true">Rules</button><button>Tags</button><button>Muted</button></div>
+<div class="main two"><div style="border-right:1px solid #352b21;padding:8px"><div class="bar" style="padding:0 0 8px"><button class="b p">+ New rule</button><button class="b">Import</button><button class="b">Export</button></div><div id="rl"></div></div>
+<div style="padding:12px"><div class="bar" style="padding:0"><b style="font-size:16px" id="rn"></b><span style="flex:1"></span><span class="sg" id="md"></span></div><div id="ed"></div>
+<div class="lab">Give it these tags</div><div id="rt"></div>
+<div class="lab">Where</div><div><span class="word">Trade</span><span class="word">Services</span><span class="word">LookingForGroup</span><span class="word">General</span><button class="b">All watched channels</button></div>
+<div class="lab">Try a message</div><input class="f" id="tst" style="width:100%" aria-label="Message to test" value="WTS SUMMOM TANARIS/GADGETZAN 2G whisper inv"><div id="res" style="padding:10px 0 0"></div></div></div></div></div>
+</div></section>
+<section class="band"><div class="in"><h2>Tags decide what chat shows</h2>
+<p>A message can carry several tags. <b>Block</b> beats everything. Otherwise the most visible setting wins, so nothing you want to see is hidden by a second tag.</p>
+<div class="scroll"><div class="w" style="width:860px"><div class="t">Chat Sorter<span>– ×</span></div><div class="tabs"><button>Board</button><button>Rules</button><button aria-pressed="true">Tags</button><button>Muted</button></div><div id="tg"></div><div class="ft"><span>Click a setting to change it</span><span>+ New tag</span></div></div></div></div></section>
+<section class="band"><div class="in"><h2>In the game</h2><div class="grid" style="margin-top:18px">
+<div><h3 class="c">Chat today</h3><div class="chat"><div class="tr">[2. Trade] [Samplebrew]: WTS SUMMOM TANARIS 2G</div><div class="tr">[5. Services] [Samplebrew]: WTS SUMMOM TANARIS 2G</div><div class="tr">[2. Trade] [Mockhex]: Portals to SW, IF, Darn! 2g</div><div class="gu">[Guild] [Mockshield]: anyone up for BRD?</div><div class="tr">[2. Trade] [Samplebrew]: WTS SUMMOM TANARIS 2G</div><div class="tr">[2. Trade] [Mockaxe]: can someone share the weekly plz?</div></div></div>
+<div><h3 class="c">Chat with the addon</h3><div class="chat"><div class="gu">[Guild] [Mockshield]: anyone up for BRD?</div><div class="tr">[2. Trade] [Mockaxe]: can someone share the weekly plz?</div></div></div>
+<div><h3 class="c">An alert for something you want</h3><div class="toast"><div class="ic">CS</div><div><b class="gold">Persuader for sale</b><br>Mockglaive: WTS Persuader 180g<div class="acts" style="margin-top:8px"><button class="b p">Whisper</button><button class="b">Open board</button></div></div></div></div>
+<div><h3 class="c">First run</h3><div class="toast"><div class="ic">CS</div><div><b class="gold">Ads now go to the board</b><br>Summons, services, trade and recruitment are out of your chat box. Open them here, or with your key.<div class="acts" style="margin-top:8px"><button class="b p">Open board</button><button class="b">Keep ads in chat</button></div></div></div></div>
+<div><h3 class="c">Minimap button</h3><div class="toast" style="align-items:center;gap:22px"><div style="position:relative;width:62px;height:62px;flex:none"><div class="ic" style="width:62px;height:62px;border-radius:50%;border:4px solid #8a6a35">CS</div><b class="dt" style="background:#e5483b;top:-7px;right:-7px">1</b><b class="dt" style="background:#f0b429;top:21px;right:-15px;color:#201400">2</b><b class="dt" style="background:#3f8fe0;bottom:-7px;right:-5px">7</b></div><div>Each colour is a kind of alert, with a count. Click a dot to open the list. Dots clear once you have seen them.</div></div></div>
+<div><h3 class="c">Notifications</h3><div class="toast" style="display:block;padding:0"><div class="nt"><b class="dt" style="background:#e5483b">1</b><span><b>Warnings</b><br><span class="dim">SampleAddon: could not load its data</span></span></div><div class="nt"><b class="dt" style="background:#f0b429;color:#201400">2</b><span><b>Things you want</b><br><span class="dim">Mockglaive: WTS Persuader 180g<br>Mockreed: WTS summon Winterspring 3g</span></span></div><div class="nt"><b class="dt" style="background:#3f8fe0">7</b><span><b>Addon messages</b><br><span class="dim">SampleAddon 4, Mock Auctions 3</span></span></div><div class="ft"><span>Click a line to open it on the board</span><span>Clear all</span></div></div></div>
+<div><h3 class="c">Settings: which chat is watched</h3><div class="toast" style="display:block" id="ch"></div></div>
+</div></div></section>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const T={Summons:['#b48cff','Hide'],Portals:['#6cc5ff','Hide'],'Food & water':['#6fe0d0','Hide'],Enchanting:['#e08cff','Hide'],Crafting:['#d9b27c','Hide'],Selling:['#f0a940','Hide'],Buying:['#ffd86b','Hide'],Groups:['#7fdc7a','Show once'],Recruiting:['#5fc98f','Hide'],Boosts:['#ff9a62','Hide'],Junk:['#ff7a6b','Block'],Addons:['#a9b4c2','Hide']};
+const M=[['Samplebrew','WTS SUMMOM TANARIS/GADGETZAN 2G whisper INV',['Summons'],'2g',12,1,'Trade, Services, LFG'],['Mockhex','55 mage water + portals to all cities, tips appreciated',['Portals','Food & water'],'tips',5,2,'Trade, Services'],['Sampleoak','Portals to SW, IF, Darn! 2g, I can pick your alts up',['Portals'],'2g',9,3,'Trade, Services'],['Mockbristle','LF1M heals BRD, then full arena run',['Groups'],'',2,3,'LFG'],['Mockglaive','WTS [Persuader] 180g',['Selling'],'180g',3,4,'Trade'],['Sampleveil','Enchanting LFW: Crusader, Fiery, 8% speed. Your mats',['Enchanting','Crafting'],'tips',7,6,'Trade'],['Mockwing','WTB [Staff of Jordan] paying well',['Buying'],'',2,8,'Trade'],['Samplestep','Sample Hearth is recruiting 50+, evenings, all roles',['Recruiting'],'',4,9,'Trade, LFG'],['Mockreed','WTS summon Winterspring/Everlook 3g',['Summons'],'3g',6,11,'Trade, LFG'],['Samplefen','WTS SM boost, 5 runs 20g',['Boosts','Groups'],'20g',8,14,'Services'],['Mockanvil','Transmute: Arcanite, 5g fee',['Crafting'],'5g',3,18,'Trade'],['Samplebow','LFM Barrow Deeps, need tank + warlock',['Groups'],'',4,22,'LFG'],['Mockspam','cheap g0ld at sample site',['Junk'],'',31,25,'General, Trade'],['SampleAddon','Auction scan finished: 4,182 items',['Addons'],'',1,26,'Addon output'],['Mockdune','WTB summon Winterspring',['Summons','Buying'],'',2,95,'Trade'],['Samplevein','WTS Greenhammer 218g',['Selling'],'218g',5,140,'Trade'],['Mockfield','Free enchants for skill ups, your mats',['Enchanting'],'free',3,200,'Trade']];
+const why={A:'The ◧ button in the title bar shrinks this to the compact window. Each size remembers its own place on screen.',B:'The same board, small enough to leave open while you play. The ◧ button brings the full window back.',C:'C. Sections you open and close. Easy to scan, but an ad with two tags is listed twice.'};
+let L='A',on=new Set,sel=0,q='',shut=new Set;
+const age=m=>m<60?m+'m':Math.floor(m/60)+'h',tag=t=>`<span class="tag" style="color:${T[t][0]}">${E(t)}</span>`,cnt=t=>M.filter(m=>m[2].includes(t)).length;
+const hit=m=>(!on.size||m[2].some(t=>on.has(t)))&&(m[0]+m[1]).toLowerCase().includes(q.toLowerCase());
+const det=()=>{const m=M[sel];return`<div class="det"><h3 class="gold">${E(m[0])}</h3><div class="msg">${E(m[1])}</div>${m[2].map(tag).join('')}<div class="kv"><span>Price</span><span>${m[3]||'not given'}</span><span>Seen in</span><span>${m[6]}</span><span>Repeats</span><span>${m[4]} times</span><span>Last seen</span><span>${age(m[5])} ago</span></div><div class="acts"><button class="b p">Whisper</button><button class="b">Invite</button><button class="b">Better Who</button><button class="b">Change tags</button><button class="b">Mute ▾</button></div></div>`};
+const row=(m,x)=>{const i=M.indexOf(m),c=`class="row${i===sel?' s':''}${m[5]>60?' old':''}" data-r="${i}"`;
+ if(L==='B')return`<button ${c}><div><b class="gold">${E(m[0])}</b><span class="dim">${m[4]}× · ${age(m[5])}</span><b style="margin-left:auto">${m[3]}</b></div><div>${E(m[1])}</div><div>${m[2].map(tag).join('')}</div></button>`;
+ return`<button ${c}><span class="gold el">${E(m[0])}</span><span class="el">${E(m[1])}</span>${x?'':`<span class="el">${m[2].map(tag).join('')}</span>`}<span>${m[3]}</span><span class="dim">${m[4]}×</span><span class="dim">${age(m[5])}</span></button>`};
+const win=()=>{const v=M.filter(hit),top=`<div class="t">Chat Sorter<span><button data-m aria-label="Switch between full and compact" style="background:none;border:0;padding:0 8px 0 0">◧</button>– ×</span></div><div class="tabs"><button aria-pressed="true">Board</button><button>Rules</button><button>Tags</button><button>Muted</button></div><div class="bar"><input class="f" id="q" aria-label="Search ads" placeholder="Search players and messages" value="${E(q)}">${L==='B'?'':'<button class="b">Seen: Any time ▾</button><button class="b">Channel: Any ▾</button>'}<button class="b" data-clr>Clear</button></div>`,ft=`<div class="ft"><span>${v.length} ads · ${v.reduce((a,m)=>a+m[4],0)} messages merged</span><span>Kept 1 day</span></div>`;
+let b;if(L==='A')b=`<div class="main"><div class="rail">${Object.keys(T).map(t=>`<button data-t="${E(t)}" aria-pressed="${on.has(t)}"><i style="background:${T[t][0]}"></i>${E(t)}<b>${cnt(t)}</b></button>`).join('')}</div><div class="list d"><div class="row h"><span>Player</span><span>Message</span><span>Tags</span><span>Price</span><span>×</span><span>Age</span></div>${v.map(m=>row(m)).join('')}</div>${det()}</div>`;
+if(L==='B')b=`<div class="chips">${Object.keys(T).map(t=>`<button data-t="${E(t)}" aria-pressed="${on.has(t)}" style="color:${T[t][0]};${on.has(t)?'background:'+T[t][0]:''}">${E(t)} ${cnt(t)}</button>`).join('')}</div><div class="list" style="border-top:1px solid #352b21">${v.map(m=>row(m)).join('')}</div>`;
+if(L==='C')b=`<div class="main"><div class="list">${Object.keys(T).map(t=>{const r=v.filter(m=>m[2].includes(t));return r.length?`<button class="sec" data-s="${E(t)}" style="color:${T[t][0]}">${shut.has(t)?'▸':'▾'} ${E(t)} <span class="dim">${r.length}</span></button>`+(shut.has(t)?'':r.map(m=>row(m,1)).join('')):''}).join('')}</div>${det()}</div>`;
+const st=document.querySelector('#win .list')?.scrollTop||0;
+$('win').innerHTML=`<div class="w ${L}" style="width:${L==='B'?430:1160}px">${top}${b}${ft}</div>`;document.querySelector('#win .list').scrollTop=st;$('why').textContent=why[L];
+$('lay').innerHTML=[['A','Full window'],['B','Compact window']].map(([k,n])=>`<button data-l="${k}" aria-pressed="${L===k}">${n}</button>`).join('')};
+$('lay').onclick=e=>{const b=e.target.closest('[data-l]');if(b){L=b.dataset.l;win()}};
+$('win').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.t)on.has(d.t)?on.delete(d.t):on.add(d.t);else if(d.s)shut.has(d.s)?shut.delete(d.s):shut.add(d.s);else if(d.r)sel=+d.r;else if('m'in d)L=L==='A'?'B':'A';else if('clr'in d){on.clear();q=''}else return;win()};
+$('win').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;win();$('q').focus();$('q').setSelectionRange(p,p)};
+/* rules */
+const LS={'{selling}':['wts','selling','for sale'],'{summon}':['summon','summons','summom','sum'],'{place}':['tanaris','gadgetzan','winterspring','everlook','hyjal','epl'],'{portal}':['portal','portals','port'],'{food}':['water','food'],'{dungeon}':['brd','sm','strat','scholo','barrow deeps'],'{looking}':['lfm','lfg','lf1m','lf2m']};
+const R=[{n:'Summons for sale',t:['Summons'],any:[['{selling}','cheap'],['{summon}']],no:['lf','wtb'],rx:'\\b(wts|selling)\\b.*\\bsumm?[ou][nm]s?\\b'},{n:'Mage portals',t:['Portals'],any:[['{portal}']],no:['wtb','lf'],rx:'\\bport(al)?s?\\b'},{n:'Food and water',t:['Food & water'],any:[['mage','{selling}'],['{food}']],no:[],rx:'\\b(mage|wts)\\b.*\\b(water|food)\\b'},{n:'Dungeon groups',t:['Groups'],any:[['{looking}'],['{dungeon}']],no:['guild'],rx:'\\blf(g|\\d?m)\\b.*\\b(brd|sm|strat|scholo)\\b'}];
+let ri=0,mode='Builder';
+const norm=s=>' '+s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ',find=(w,m)=>(LS[w]||[w]).find(x=>norm(m).includes(norm(x)));
+const wd=(w,g,i)=>`<span class="word${LS[w]?' l':''}" title="${E((LS[w]||[]).join(', '))}">${E(w)}<button data-x="${g},${i}" aria-label="Remove ${E(w)}">×</button></span>`;
+const simple=r=>r.any.filter(g=>g.length).map(g=>g.join(' / ')).join('  +  ')+r.no.map(w=>'  -'+w).join('');
+const test=()=>{const m=$('tst').value;let o=R.map((r,i)=>{if(i===ri&&mode==='Regex'){try{const x=new RegExp(r.rx,'i').exec(m);return x&&{r,h:['“'+x[0]+'”']}}catch(e){return{r,e:1}}}
+const gs=r.any.filter(g=>g.length),h=gs.map(g=>g.map(w=>find(w,m)).find(Boolean));return gs.length&&h.every(Boolean)&&!r.no.some(w=>find(w,m))?{r,h}:null}).filter(Boolean);
+const bad=o.find(x=>x.e);o=o.filter(x=>!x.e);
+$('res').innerHTML=(bad?'<div class="r">This pattern is not finished yet.</div>':'')+(o.length?o.map(x=>`<div><span class="g">Matches</span> ${E(x.r.n)} because of <b>${x.h.map(E).join('</b> and <b>')}</b> ${x.r.t.map(tag).join('')}</div>`).join(''):'<span class="dim">No rule matches, so this message stays in chat.</span>')};
+const rules=()=>{const r=R[ri];$('rl').innerHTML=R.map((x,i)=>`<button class="b" data-i="${i}" style="display:block;width:100%;text-align:left;margin-bottom:4px;${i===ri?'border-color:#e2a467;background:#2b2118':''}">☰ ${E(x.n)}<br>${x.t.map(tag).join('')}</button>`).join('');$('rn').textContent=r.n;
+$('md').innerHTML=['Builder','Text','Regex'].map(m=>`<button data-m="${m}" aria-pressed="${m===mode}">${m}</button>`).join('');
+$('ed').innerHTML=mode==='Builder'?`<div class="lab">A message matches when it has</div>`+r.any.map((g,k)=>`<div class="cond"><b>${k?'and any of':'any of'}</b><div>${g.map((w,i)=>wd(w,k,i)).join('')}<input data-a="${k}" id="a${k}" aria-label="Add a word" placeholder="+ word"></div></div>`).join('')+`<div class="cond"><b class="r">but none of</b><div>${r.no.map((w,i)=>wd(w,'n',i)).join('')}<input data-a="n" id="an" aria-label="Add a word to leave out" placeholder="+ word"></div></div><button class="b" data-add>+ and any of…</button>`:mode==='Text'?`<div class="lab">The same rule as text</div><div class="cond"><code style="font-size:14px">${E(simple(r))}</code></div><div class="dim"><b>/</b> means or, <b>+</b> means and, <b>-</b> means not, <b>{…}</b> is a ready-made list</div>`:`<div class="lab">Regex, for full control</div><input class="f" id="rx" aria-label="Regex" style="width:100%;font-family:monospace" value="${E(r.rx)}"><div class="dim" style="margin-top:6px">Works with ( | ) [ ] ? * + \\b \\d and more. A rule that takes too long is stopped and flagged.</div>`;
+$('rt').innerHTML=r.t.map(tag).join('')+'<button class="b">+ tag</button>';test()};
+$('rl').onclick=e=>{const b=e.target.closest('[data-i]');if(b){ri=+b.dataset.i;rules()}};$('md').onclick=e=>{const m=e.target.dataset.m;if(m){mode=m;rules()}};
+$('ed').onclick=e=>{const d=e.target.dataset,r=R[ri];if(d.x){const[g,i]=d.x.split(',');(g==='n'?r.no:r.any[g]).splice(+i,1);rules()}else if('add'in d){r.any.push([]);rules();$('a'+(r.any.length-1)).focus()}};
+$('ed').onchange=e=>{const a=e.target.dataset.a,v=e.target.value.trim().toLowerCase();if(a&&v){(a==='n'?R[ri].no:R[ri].any[a]).push(v);rules()}};$('ed').oninput=e=>{if(e.target.id==='rx'){R[ri].rx=e.target.value;test()}};$('tst').oninput=test;
+/* tags */
+const tags=()=>{$('tg').innerHTML='<table><tr><th>Tag</th><th>In chat</th><th>Alert</th><th>Ads now</th></tr>'+Object.keys(T).map(t=>`<tr><td>${tag(t)}</td><td><span class="sg">${['Show','Show once','Hide','Block'].map(s=>`<button data-k="${E(t)}" data-v="${s}" aria-pressed="${T[t][1]===s}">${s}</button>`).join('')}</span></td><td><button class="b">Off ▾</button></td><td>${cnt(t)}</td></tr>`).join('')+'</table>'};
+$('tg').onclick=e=>{const d=e.target.dataset;if(d.k){T[d.k][1]=d.v;tags()}};
+$('ch').innerHTML=[['Trade and Services',1],['LookingForGroup',1],['General',1],['Custom channels',1],['Say and yell',1],['Other addons’ messages',1],['Guild',0],['Party and raid',0],['System messages',0]].map(([n,c],i)=>`<label class="ck"><input type="checkbox" id="c${i}" ${c?'checked':''}>${n}</label>`).join('')+'<div class="dim" style="margin-top:6px">Whispers are never read.</div>';
+win();rules();tags()}</script></body></html>
