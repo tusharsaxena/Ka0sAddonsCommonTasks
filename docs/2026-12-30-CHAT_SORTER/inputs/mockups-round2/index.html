@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Chat Sorter, second round</title>
+<meta name="claude:search" content="Clickable mockups of the second round of Chat Sorter, a World of Warcraft addon window: a board with one tag at a time and an All tag, ads split into offers and wanted, and a simplified Rules page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Oxanium:wght@700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark}
+body{margin:0;background:#241a10;color:#eee6da;font:16px/1.5 "Fira Sans",sans-serif;overflow-x:clip}
+.band{padding:36px max(4vw,16px)}.in{max-width:1180px;margin:auto}
+.band:nth-of-type(even){background:#1a120a}
+h1,h2{font-family:Oxanium,"Fira Sans",sans-serif;line-height:1.08;margin:0 0 10px}h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(25px,3.4vw,34px)}
+p{max-width:70ch;margin:0 0 14px;color:#cdbfab}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:2px solid #ffb02e;outline-offset:1px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.pick button{background:#3a2a18;border:1px solid #6a4d2a;padding:10px 16px;min-height:44px;border-radius:4px}
+.pick button[aria-pressed=true]{background:#ffb02e;color:#20140a;border-color:#ffb02e;font-weight:600}
+.scroll{overflow-x:auto;padding-bottom:6px}
+.dt{position:absolute;min-width:20px;height:20px;border-radius:10px;font-size:12px;line-height:20px;text-align:center;padding:0 5px;color:#fff}.nt .dt{position:static;flex:none}.nt{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid #352b21}
+/* game window */
+.w{background:#17120d;border:1px solid #000;box-shadow:0 14px 40px #0009;font-size:13px;line-height:1.35;color:#e9e4dc;margin:auto}
+.w .t{background:#000;text-align:center;font-weight:600;padding:7px;position:relative}
+.w .t span{position:absolute;right:10px;color:#aaa;letter-spacing:6px}
+.tabs{display:flex;padding:6px 8px 0;gap:4px}.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 20px;color:#bbb}
+.tabs button[aria-pressed=true]{background:#0c0907;color:#fff;border-color:#e2a467;font-weight:600}
+.bar{display:flex;gap:6px;padding:8px;align-items:center;flex-wrap:wrap}
+.b{background:#0f0b08;border:1px solid #4a3f35;padding:4px 12px;color:#e9e4dc;white-space:nowrap}.b:hover{border-color:#e2a467}
+.b.p{border-color:#e2a467;color:#ffcf96}
+.f{background:#080604;border:1px solid #4a3f35;padding:4px 8px;flex:1;color:#fff}
+.gold{color:#f0a940}.dim{color:#9b9186}.g{color:#5fd07a}.r{color:#ff7a6b}
+.tag{display:inline-block;border:1px solid;padding:0 6px;font-size:12px;margin:1px 3px 1px 0;border-radius:2px;white-space:nowrap}
+.ft{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-top:1px solid #352b21;color:#9b9186}
+.main{display:flex;border-top:1px solid #352b21}
+.rail{width:158px;flex:none;border-right:1px solid #352b21;padding:6px 0}
+.rail button{display:flex;width:100%;gap:8px;align-items:center;background:none;border:0;padding:4px 10px;text-align:left}
+.rail button:hover,.row:hover{background:#ffd1000f}.rail button[aria-pressed=true]{background:#e2a46733;box-shadow:inset 2px 0 #e2a467}
+.rail i{width:9px;height:9px;flex:none}.rail b{margin-left:auto;font-weight:400;color:#9b9186}
+.list{flex:1;height:392px;overflow-y:auto}
+.row{display:grid;gap:8px;padding:4px 10px;align-items:center;cursor:pointer;width:100%;background:none;border:0;text-align:left}
+.row:nth-child(odd){background-color:#ffffff0b}.row.s{outline:1px solid #e2a467;outline-offset:-1px;background:#000}.old{opacity:.5}
+.A .row{grid-template-columns:118px 1fr 150px 48px 34px 42px}.A .d .row{grid-template-columns:100px 1fr 172px 42px 30px 38px}
+.el{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h{color:#f0a940;cursor:default;position:sticky;top:0;background:#17120d!important;z-index:1}
+.det{width:262px;flex:none;border-left:1px solid #352b21;padding:12px}.det h3{margin:0;font-size:16px}
+.det .msg{background:#0b0805;border:1px solid #352b21;padding:8px;margin:8px 0;overflow-wrap:anywhere}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0}.kv span:nth-child(odd){color:#9b9186}
+.acts{display:flex;flex-wrap:wrap;gap:5px}
+.C .row{grid-template-columns:118px 1fr 48px 34px 42px;padding-left:26px}
+.sec{display:flex;gap:8px;padding:6px 10px;background:#0c0907;font-weight:600;border-top:1px solid #352b21;width:100%;border-left:0;border-right:0;border-bottom:0;text-align:left}
+.B .row{display:block;padding:7px 10px;border-bottom:1px solid #2a2119}.B .row>div{display:flex;gap:8px;align-items:center}
+.chips{padding:0 8px 8px;display:flex;flex-wrap:wrap;gap:5px}.chips button{background:#0f0b08;border:1px solid;padding:3px 9px;border-radius:2px}.chips button[aria-pressed=true]{color:#17120d!important;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr)}
+.cond{display:flex;gap:8px;padding:8px;background:#0f0b08;border:1px solid #352b21;margin-bottom:6px;align-items:flex-start}
+.cond>b{width:104px;flex:none;padding-top:4px;color:#f0a940;font-weight:500}
+.word{display:inline-flex;gap:6px;background:#2b2118;border:1px solid #57483a;padding:2px 7px;margin:0 4px 4px 0;align-items:center}.word.l{border-color:#4ea4c9;color:#8fd3f0}
+.word button{background:none;border:0;padding:0 2px;color:#9b9186}.cond input{background:none;border:0;border-bottom:1px dashed #57483a;width:92px;color:#fff}
+.lab{color:#f0a940;font-weight:600;margin:12px 0 6px}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 10px;text-align:left;font-weight:400}th{color:#f0a940}tr:nth-child(even) td{background:#ffffff0b}
+.sg{display:inline-flex;border:1px solid #4a3f35}.sg button{background:#0f0b08;border:0;padding:3px 10px;color:#9b9186}.sg button[aria-pressed=true]{background:#e2a467;color:#17120d;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.chat{background:#0b0d10d9;border:1px solid #000;padding:10px;font-size:14px;line-height:1.4}
+.chat div{margin-bottom:2px}.tr{color:#ffc0c0}.gu{color:#40ff40}.sy{color:#ffff00}
+.toast{background:#17120d;border:1px solid #e2a467;padding:12px;display:flex;gap:12px;font-size:14px}
+.ic{width:42px;height:42px;background:linear-gradient(#8b4a1c,#3b1c0c);border:1px solid #e2a467;flex:none;display:grid;place-items:center;font:700 18px Oxanium}
+label.ck{display:flex;gap:8px;padding:4px 0;align-items:center}input[type=checkbox]{accent-color:#e2a467;width:16px;height:16px}
+.note{font-size:14px;margin-top:12px}
+h3.c{margin:0 0 8px;font-size:17px;font-weight:600}
+
+.of{color:#f0c36b}.wa{color:#7cc4ff}
+.X .row{grid-template-columns:112px 58px minmax(0,1fr) 132px 44px 30px 40px}.num{text-align:right}
+.rr{display:flex;width:100%;gap:9px;align-items:center;background:none;border:0;padding:6px 10px;text-align:left}.rr i{width:9px;height:9px;flex:none}.rr:hover{background:#ffd1000f}.rr[aria-pressed=true]{background:#e2a46733;box-shadow:inset 2px 0 #e2a467}.rr.off{opacity:.45}
+.rp{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:430px;border-top:1px solid #352b21}.rl{border-right:1px solid #352b21;display:flex;flex-direction:column}
+.ln{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid #2a2119;align-items:start}.ln>b{color:#f0a940;font-weight:500;padding-top:3px}
+.ln input.a{background:none;border:0;border-bottom:1px dashed #57483a;width:96px;color:#fff}
+.menu{position:relative;display:inline-block}.menu>div{position:absolute;right:0;top:100%;background:#0c0907;border:1px solid #e2a467;z-index:3;min-width:190px;padding:4px}.menu>div button{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 10px}.menu>div button:hover{background:#ffd1000f}
+.sug{margin:8px;border:1px solid #4d7f50;padding:6px 10px;background:none;text-align:left}
+td.k{white-space:nowrap}
+</style></head><body>
+<section class="band"><div class="in"><h1>One tag at a time, offers apart from wanted</h1>
+<p>Pick a tag on the left, or All. Then use Offers or Wanted to see one side of the trade.</p>
+<div class="scroll"><div class="w" style="width:1080px"><div class="t">Chat Sorter<span>– ×</span></div><div class="tabs"><button aria-pressed="true">Board</button><button>Rules</button><button>Tags</button><button>Muted</button></div>
+<div class="bar"><input class="f" id="q" aria-label="Search ads" placeholder="Search players and messages"><span class="sg" id="sd"></span><button class="b">Seen: Any time ▾</button><button class="b">Channel: Any ▾</button></div>
+<div class="main X"><div class="rail" id="rail" style="width:172px"></div><div class="list" id="list"></div></div><div class="ft"><span id="cnt"></span><span>Kept 1 day</span></div></div></div></div></section>
+<section class="band"><div class="in"><h2>Which side is it?</h2><p>The side is read from the words, separately from the tag. An ad that shows neither gets no side and appears only under Both.</p>
+<div class="scroll"><table style="max-width:860px"><tr><th>Kind of ad</th><th>Offers: has something to give</th><th>Wanted: is looking for it</th></tr>
+<tr><td class="k">Items and services</td><td>WTS, selling, a crafter LFW (looking for work)</td><td>WTB, buying, LF enchanter (my mats)</td></tr>
+<tr><td class="k">Groups</td><td>LFM, LF1M, need a tank</td><td>LFG, tank looking for a group</td></tr>
+<tr><td class="k">Guilds</td><td>guild recruiting</td><td>looking for a guild</td></tr></table></div></div></section>
+<section class="band"><div class="in"><h2>A quieter Rules page</h2>
+<p>One line per rule, with the same colour squares as the board. A rule reads top to bottom as a sentence. Everything you rarely need is under More.</p>
+<div class="scroll"><div class="w" style="width:860px"><div class="t">Chat Sorter<span>– ×</span></div><div class="tabs"><button>Board</button><button aria-pressed="true">Rules</button><button>Tags</button><button>Muted</button></div>
+<div class="rp"><div class="rl"><button class="sug" id="sug">2 suggestions to look at</button><div id="rl" style="flex:1"></div><div style="padding:8px"><button class="b p" style="width:100%">+ New rule</button></div></div><div style="padding:12px 14px" id="ed"></div></div>
+<div class="ft"><span id="rc"></span><span>Click a square to switch a rule on or off</span></div></div></div></div></section>
+<script>
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T={Summons:'#b48cff',Portals:'#6cc5ff','Food & water':'#6fe0d0',Lockboxes:'#c9d07a',Enchanting:'#e08cff',Crafting:'#d9b27c',Goods:'#f0a940',Groups:'#7fdc7a',Recruiting:'#5fc98f',Boosts:'#ff9a62',Junk:'#ff7a6b',Addons:'#a9b4c2'};
+const M=[['Samplebrew','o','WTS SUMMOM TANARIS / GADGETZAN 2G','Summons','2g',20,'now'],['Mockreed','w','WTB summon Winterspring, paying 3g','Summons','3g',4,'now'],['Mockhex','o','Portals to SW, IF, Darn! 2g','Portals','2g',12,'now'],['Fakelance','w','LF enchanter for Crusader, my mats','Enchanting','',3,'1m'],['Mockglaive','o','WTS Persuader 180g','Goods','180g',9,'1m'],['Testwick','w','WTB Large Brilliant Shard 6g each','Goods','6g',5,'2m'],['Mockshield','o','LFM BRD, need tank and healer','Groups','',7,'2m'],['Demotusk','w','Holy priest LFG Strat or Scholo','Groups','',2,'3m'],['Sampleknot','o','<Mock Guild> recruiting healers for raids','Recruiting','',8,'4m'],['Fakebolt','','anyone selling or buying lockboxes?','Lockboxes','',1,'5m']];
+let tag='All',side='';
+const SD=[['','Both'],['o','Offers'],['w','Wanted']];
+function board(){const q=$('q').value.toLowerCase(),base=M.filter(m=>(!side||m[1]===side)&&(m[0]+m[2]).toLowerCase().includes(q)),v=base.filter(m=>tag==='All'||m[3]===tag);
+$('sd').innerHTML=SD.map(([k,n])=>`<button data-s="${k}" aria-pressed="${k===side}">${n}</button>`).join('');
+$('rail').innerHTML=['All',...Object.keys(T)].map(t=>`<button data-t="${E(t)}" aria-pressed="${t===tag}"><i style="background:${T[t]||'#eee6da'}"></i>${E(t)}<b>${t==='All'?base.length:base.filter(m=>m[3]===t).length}</b></button>`).join('');
+$('list').innerHTML='<div class="row h"><span>Player</span><span>Side</span><span>Message</span><span>Tags</span><span class="num">Price</span><span class="num">#</span><span class="num">Age</span></div>'+v.map(m=>`<div class="row"><span class="el">${m[0]}</span><span class="${m[1]==='o'?'of':'wa'}">${m[1]==='o'?'Offer':m[1]?'Wanted':''}</span><span class="el">${E(m[2])}</span><span><span class="tag" style="color:${T[m[3]]}">${E(m[3])}</span></span><span class="num">${m[4]}</span><span class="num">${m[5]}</span><span class="num dim">${m[6]}</span></div>`).join('')+(v.length?'':'<div style="padding:20px" class="dim">No ads here right now.</div>');
+$('cnt').textContent=v.length+' ads'}
+const R=[['Summons','Summons','',[['summon','summons','summom']],['guild'],1],['Mage portals','Portals','',[['portal','portals','port']],[],1],['Food and water','Food & water','',[['water','food'],['mage']],[],1],['Lockboxes opened','Lockboxes','',[['lockbox','lock box']],[],1],['Enchanting','Enchanting','',[['enchanter','enchanting','enchant']],[],1],['Crafters','Crafting','',[['blacksmith','tailor','alchemist']],[],1],['Goods','Goods','',[['wts','wtb','selling','buying']],[],1],['Dungeon groups','Groups','',[['lfm','lfg','lf1m'],['brd','strat','scholo']],[],1],['Guilds recruiting','Recruiting','',[['recruiting','recruits']],[],1],['Boosts','Boosts','o',[['boost','boosting','carry']],[],0],['Gold sites','Junk','',[['cheap gold']],[],1]];
+let sel=0,open='',msg='WTS SUMMOM TANARIS 2G';
+const wd=w=>`<span class="word">${E(w)}<button aria-label="Remove ${E(w)}">×</button></span>`;
+function rules(){$('rl').innerHTML=R.map((r,i)=>`<button class="rr ${r[5]?'':'off'}" data-r="${i}" aria-pressed="${i===sel}"><i data-o="${i}" style="${r[5]?'background:'+T[r[1]]:'border:1px solid #9b9186'}"></i><span class="el">${E(r[0])}</span></button>`).join('');
+$('rc').textContent=R.length+' rules, '+R.filter(r=>r[5]).length+' on';const r=R[sel],hit=r[3].every(g=>g.some(w=>msg.toLowerCase().includes(w)))&&!r[4].some(w=>msg.toLowerCase().includes(w));
+$('ed').innerHTML=`<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><b style="font-size:16px;flex:1">${E(r[0])}</b><span class="menu"><button class="b" data-m>More ▾</button>${open?'<div><button>Edit as text</button><button>Edit as regex</button><button>Only in some channels</button><button>Alert me</button><button>Remove rule</button><hr style="border-color:#352b21"><button>Word lists</button><button>Import rules</button><button>Export rules</button></div>':''}</span></div>
+${r[3].map((g,i)=>`<div class="ln"><b>${i?'and any of':'If it says any of'}</b><div>${g.map(wd).join('')}<input class="a" aria-label="Add a word" placeholder="+ word"></div></div>`).join('')}
+<div class="ln"><b>but not</b><div>${r[4].map(wd).join('')}<input class="a" aria-label="Add a word to leave out" placeholder="+ word"></div></div>
+<div class="ln"><b>and it is</b><div><span class="sg">${[['','Offer or wanted'],['o','Only offers'],['w','Only wanted']].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===r[2]}">${n}</button>`).join('')}</span></div></div>
+<div class="ln" style="border:0"><b>then tag it</b><div><span class="tag" style="color:${T[r[1]]};padding:2px 9px">${E(r[1])}</span> <button class="b" style="padding:2px 9px">Change</button></div></div>
+<div style="display:flex;gap:8px;margin:12px 0 18px"><button class="b p">Save</button><button class="b">Undo</button></div>
+<div style="border-top:1px solid #352b21;padding-top:10px"><input class="f" id="tst" style="width:100%" aria-label="Try a message" placeholder="Paste a message to try this rule" value="${E(msg)}"><div style="margin-top:7px" class="${hit?'g':'dim'}" id="res">${hit?'This rule catches it.':'This rule does not catch it.'}</div></div>`}
+document.onclick=e=>{const d=e.target.closest('button,i')?.dataset||{};let c;if((c=e.target.closest('[data-o]'))){R[c.dataset.o][5]^=1;rules()}else if((c=e.target.closest('[data-r]'))){sel=+c.dataset.r;open='';rules()}else if('m' in d){open=!open;rules()}else if('k' in d){R[sel][2]=d.k;rules()}else if('t' in d){tag=d.t;board()}else if('s' in d){side=d.s;board()}else if(open){open='';rules()}};
+document.oninput=e=>{if(e.target.id==='q')board();if(e.target.id==='tst'){msg=e.target.value;const p=e.target.selectionStart;rules();const n=$('tst');n.focus();n.setSelectionRange(p,p)}};
+board();rules();
+</script></body></html>

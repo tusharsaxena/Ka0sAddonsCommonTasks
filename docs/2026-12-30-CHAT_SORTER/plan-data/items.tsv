@@ -1,0 +1,36 @@
+id	ms	repo	title	deps	effort
+CS-PLAN	M0	Ka0sAddonsCommonTasks	bundle: decisions, spec, plan, manifest	-	S
+CS-REPO	M1	ChatSorter	GitHub repo, labels, first commit	-	S
+CS-SCAF	M1	ChatSorter	scaffold born compliant, /cs claim	CS-REPO	L
+CS-PROBE	M1	ChatSorter	chat seams and /cs probe	CS-SCAF	M
+CS-CLEAN	M2	ChatSorter	message cleaning and prices	CS-PROBE	S
+CS-REGEX	M2	ChatSorter	regex engine with step limit	CS-CLEAN	M
+CS-RULES	M2	ChatSorter	rule text, lists, index, placeholders	CS-REGEX	L
+CS-JUDGE	M2	ChatSorter	judge and store	CS-RULES	L
+CS-LISTEN	M3	ChatSorter	chat filter and events	CS-JUDGE	M
+CS-LEARN	M3	ChatSorter	learning mode: find patterns, suggest rules	CS-LISTEN	L
+CS-ADDONS	M3	ChatSorter	other addons' messages	CS-LISTEN	L
+CS-BWAPI	M3	BetterWho	public OpenCard function	-	S
+CS-BOARD	M4	ChatSorter	board, full and compact	CS-ADDONS	L
+CS-EDIT	M4	ChatSorter	rules tab, tester, import and export	CS-BOARD	L
+CS-TABS	M4	ChatSorter	tags and muted tabs	CS-EDIT	M
+CS-SUGGEST	M4	ChatSorter	suggestions in the Rules tab	CS-TABS, CS-LEARN	M
+CS-NOTIFY	M5	ChatSorter	notification dots, list, toasts	CS-TABS	M
+CS-SET	M5	ChatSorter	settings, commands, first run	CS-NOTIFY	M
+CS-DEMO	M5	ChatSorter	test and sim mode	CS-SET	M
+CS-SIDE	R2	ChatSorter	offer or wanted on every ad (SECOND_ROUND.md)	CS-DEMO	M
+CS-BOARD2	R2	ChatSorter	board: one tag, All, side, no compact (SECOND_ROUND.md)	CS-SIDE	M
+CS-RULES2	R2	ChatSorter	simpler Rules tab (SECOND_ROUND.md)	CS-BOARD2	L
+CS-WINDOWS	R2	ChatSorter	every chat window, addon lines hidden (SECOND_ROUND.md)	CS-RULES2	M
+CS-LOGS-FOREVER	M6	ChatSorter	Forever default rules from the owner log	CS-WINDOWS	L
+CS-CONTEXT	R3	ChatSorter	Filter and Mute on a chat right-click (CONTEXT_MENU.md)	CS-LOGS-FOREVER	M
+CS-LOGS	M6	ChatSorter	real default rules from the logs	CS-DEMO, owner's logs	L
+CS-PERF	M7	ChatSorter	offline performance scenarios	CS-DEMO	M
+CS-DOCS	M7	ChatSorter	README, docs, smoke list	CS-LOGS	M
+CS-GATE	M7	ChatSorter	test bundle and first audit	CS-DOCS	M
+CS-REVIEW	M7	ChatSorter	independent review and fixes	CS-GATE	L
+CS-CHK	M7	Ka0sAddonsCommonTasks	smoke pointer and report	CS-REVIEW	S
+CS-LOGFLOW	R4	ChatSorter	reusable chat log workflow (CHATLOG_WORKFLOW.md)	CS-CONTEXT	L
+CS-FLOAT	R4	ChatSorter	floating button (FLOATING_BUTTON.md)	owner picks a design	M
+CS-CHANNELS	R5	ChatSorter	list the player channels you are in; numbered copies (D27)	CS-FLOAT	S
+CS-SIDECHIP	R5	ChatSorter	Offer and Wanted as filled chips (D28)	CS-CHANNELS	S
