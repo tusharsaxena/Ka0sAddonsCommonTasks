@@ -73,3 +73,7 @@ This bundle is committed from a worktree, because other sessions use the shared 
   branch's, so `git checkout -- media/logos` and then the fast-forward is safe once the game is closed. A full client restart is needed.
 - **CS-LOGS is split:** `CS-LOGS-FOREVER` builds the Forever and shared rules from the Forever log (724 KB) now. `CS-LOGS` does Retail once its log is
   large enough. The Retail log stood at 22 KB, unchanged since 16:00.
+- **2026-12-30, after CS-LOGS-FOREVER:** ChatSorter 105af79, pushed. Shared and Forever rules are real; Retail's own are placeholders until its log is
+  large enough (`CS-LOGS`), and its Goods rule still hides plain talk that says *selling* or *buying*. The lead searched the unpushed commits and note for
+  the near-real lines the review found: none left. Main folder still at M4, a client was running.
+- **M7 waits** for the owner's feedback on R2 and for `CS-LOGS`, so that the docs are written once. README Usage is over the 1250-word guideline.
