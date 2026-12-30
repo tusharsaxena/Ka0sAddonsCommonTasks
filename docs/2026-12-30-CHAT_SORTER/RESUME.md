@@ -52,3 +52,5 @@ This bundle is committed from a worktree, because other sessions use the shared 
   - P-SLASH: the records cannot say whether `/cs` or `/chatsorter` was typed.
 - **Logo:** the owner replaced the PNG and JPG in the main folder. The lead made both TGAs from the PNG there (layout-§4 recipe). All four
   are uncommitted; commit them on the build branch once M5's agents are done. `docs/smoke-tests.md` calls the logo a shield: check it.
+- **Owner's answers, 2026-12-30:** the probe's test lines *eventually disappeared* (asked about both clients), and `/cs` opened Chat Sorter
+  (asked without naming a client).
