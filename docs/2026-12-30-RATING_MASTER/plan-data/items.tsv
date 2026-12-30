@@ -1,0 +1,21 @@
+id	ms	repo	title	deps	effort
+RM-PLAN	M0	Ka0sAddonsCommonTasks	bundle: decisions, spec, plan, manifest	-	S
+RM-REPO	M1	RatingMaster	GitHub repo, labels, first commit	-	S
+RM-SCAF	M1	RatingMaster	scaffold born compliant	RM-REPO	L
+RM-PROBE	M1	RatingMaster	stat seams and /rtm probe	RM-SCAF	M
+RM-READ	M2	RatingMaster	stat catalog and item reader	RM-PROBE	M
+RM-CONV	M2	RatingMaster	character context and converter	RM-READ	L
+RM-COMP	M2	RatingMaster	comparer for every slot case	RM-CONV	M
+RM-SCORE	M2	RatingMaster	upgrade figure, weights, answer cache	RM-COMP	M
+RM-PFIX	M2	RatingMaster	fix what the Forever probe showed	RM-SCORE	M
+RM-BLOCK	M3	RatingMaster	tooltip block, three layouts, Shift detail	RM-SCORE	L
+RM-LINES	M3	RatingMaster	text on item lines	RM-BLOCK	M
+RM-HIDE	M3	RatingMaster	hide the game's comparison lines	RM-LINES	M
+RM-SPHIT	M4	RatingMaster	plain hit counts for spells on Forever	RM-HIDE	S
+RM-SET	M4	RatingMaster	settings pages	RM-HIDE	L
+RM-PREV	M4	RatingMaster	docked preview and test mode	RM-SET	M
+RM-PERF	M5	RatingMaster	offline performance scenarios	RM-PREV	M
+RM-DOCS	M5	RatingMaster	README, docs, smoke list	RM-PERF	M
+RM-GATE	M5	RatingMaster	test bundle and first audit	RM-DOCS	M
+RM-REVIEW	M5	RatingMaster	independent review and fixes	RM-GATE	L
+RM-CHK	M5	Ka0sAddonsCommonTasks	smoke pointer and report	RM-REVIEW	S
