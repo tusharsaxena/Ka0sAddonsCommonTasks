@@ -13,7 +13,7 @@ while IFS=$'\t' read -r id ms repo title deps rest; do
   total=$((total+1)); d="$GIT/$repo"; [ "$repo" = Ka0sAddonsCommonTasks ] && d="$PLAN_REPO"; state=TODO; pat="(^|\+ )$id(:| \+)"
   if cut -f1 "$HERE/exceptions.tsv" | grep -qx "$id"; then state=DONE-EXC
   elif git -C "$d" rev-parse -q --verify "$BR" >/dev/null 2>&1 &&
-       git -C "$d" log --branches="$BR" --branches=build/2026-12-30-rating-master --since=$SINCE --format=%s | grep -qE "$pat"; then state=DONE
+       git -C "$d" log $(git -C "$d" for-each-ref --format="%(refname)" "refs/heads/$BR" refs/heads/build/2026-12-30-rating-master) --since=$SINCE --format=%s | grep -qE "$pat"; then state=DONE
   elif git -C "$d" log "$(defbr "$d")" --since=$SINCE --format=%s 2>/dev/null | grep -qE "$pat"; then state=DONE-MERGED
   fi
   case $state in DONE*) done=$((done+1));; esac
