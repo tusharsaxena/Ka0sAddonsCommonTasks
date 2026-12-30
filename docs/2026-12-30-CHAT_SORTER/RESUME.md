@@ -98,3 +98,8 @@ This bundle is committed from a worktree, because other sessions use the shared 
   switched to the feature branch once no client runs. `learn_busy_longest` sits on its 0.2 ms limit in tests/perf.lua: look at it in CS-GATE.
 - **2026-12-30, R5 on the feature branch (4e0f484), not merged:** Retail rules from 616 lines (604 tagged; all of the log was read, so there is no unseen figure), the player channels listed in settings, side chips. The busy
   Forever channel was `LookingForGroup 6`, a numbered copy of the game's own, so the correction above is settled: public, nothing to rebuild. Main folder still at 54c8289 while a client runs.
+- **2026-12-30, R3 to R5 merged:** ChatSorter `master` 31c9dfa, pushed, on the owner's "works, go ahead and merge". Their client had not loaded the side chips or the list of player channels
+  yet, so BOARD-10 and PANEL-6 are not covered by that.
+- **2026-12-31, M7 on the feature branch (4542f24), not merged:** the review found that Retail's shipped rules hid plain talk (F-001). That is on `master` until this is merged. Mythic+ and Raids
+  now start on "show once" on Retail, and a run that is sold is Boosts alone. The review's F-012 is open: the results in the two probe files are the owner's to write.
+  New smoke checks: BOARD-11, LISTEN-6. Next: the owner's go-ahead, merge, then the cleanup of the branches and worktrees named above and `scratchpad/LibKa0s`.
