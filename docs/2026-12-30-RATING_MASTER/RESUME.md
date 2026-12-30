@@ -36,3 +36,8 @@ This bundle is committed from a worktree, because other sessions use the shared 
 - **2026-12-30, M4 checkpoint:** 74f7606 is on the remote feature branch and in GIT/RatingMaster, so the owner can try the tooltip and
   settings while M5 is built in the worktree. Plain crit also counts for spells on Forever, from public game data;
   probe check P-PLAIN confirms it in game. Do not fast-forward GIT/RatingMaster again without telling the owner to restart.
+- **2026-12-30, owner's first look (Forever hunter):** the block "looks largely fine". Two points:
+  - No text on the item's own lines. Cause: EllesmereUI's Simplified Stats colors them first. Fixed in RM-FB-01, made on
+    `fix/2026-12-30-colored-lines` (worktree scratchpad/rm-fix) while M5 ran, and pushed to the feature branch. The build branch
+    does NOT have it: merge `feat/2026-12-30-rating-master` into it before the next fast-forward, then delete the fix branch.
+  - Use effects should count somehow: RatingMaster#1.
