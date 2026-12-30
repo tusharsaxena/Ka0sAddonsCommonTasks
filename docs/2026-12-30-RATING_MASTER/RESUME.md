@@ -60,3 +60,7 @@ This bundle is committed from a worktree, because other sessions use the shared 
   weights scorer), LibKa0s#182 (the first-run skin picker out of the login frame). RatingMaster#1 (Use effects) was there. The separator's
   144 bytes turned out to be the test kit's stand-in, so no issue. Open question to the owner: keep weights and lists set before the
   first talent point (offered, not answered).
+- **First Retail probe read, 2026-12-30** (account folder CAMRY1; main, shift, combat; a level 10 demon hunter without a real
+  specialization). Conversions and combat behavior are as assumed. RM-FB-04 fixes a grayed main attribute that GetItemStats counts; the
+  owner confirmed that graying goes by specialization (Devourer uses Intellect, Havoc Agility). Still owed: a Retail run on a geared
+  character (enchants, gems, comparison), and Forever's `shift` and `combat` (not in the saved file at 15:33).
