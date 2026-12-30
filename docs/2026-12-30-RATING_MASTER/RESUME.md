@@ -66,3 +66,9 @@ This bundle is committed from a worktree, because other sessions use the shared 
   character (enchants, gems, comparison), and Forever's `shift` and `combat` (not in the saved file at 15:33).
 - **Owner, 2026-12-30:** the item lines look good but are "too spammy and long". Six shorter options drawn in
   `inputs/mockups/ItemLineShorter.html`; the lead suggests 3 (stats set to Always, short names, the rest on Shift). Awaiting the pick (RM-FB-05).
+- **Owner, 2026-12-30: option 3** (built, RM-FB-05): item lines say the stats set to Always in short names, and Shift adds the rest.
+- **Probes are closed.** Forever `shift` and `combat` (level 60 hunter) and a full Retail run (level 90 hunter, account folder
+  ADD1KTED2KA0S) were read on 2026-12-30. Health, mastery and haste agree with the sheet. RM-FB-06 counts Retail's gems and joined
+  enchants, which were skipped. Owner: "no more probes"; anything still unknown comes from wago.tools, ForeverDB or other
+  public sources. This includes P-PLAIN.
+- Next: the independent review of everything after 3688c93, `06_SMOKE_TESTS.md`, `99_REPORT.md`, a fresh test record, owner smoke.
