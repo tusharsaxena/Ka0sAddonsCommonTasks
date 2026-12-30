@@ -54,3 +54,5 @@ This bundle is committed from a worktree, because other sessions use the shared 
 - **Owner, same day:** the upgrade badge is larger than Search Master's. RM-FB-03 also brings it to that size. Search Master
   (`core/Constants.lua` BADGE): text 10, height 14, side padding 5, corners 4, ink 0.15, the fill hung from the text's own ends.
   Ours today: text 11, height 17, padding 8, and a width guessed at 6.6 a letter.
+- **RM-FB-02 and RM-FB-03 are built and pushed (586a179)**, and GIT/RatingMaster is at that commit. The owner needs only a /reload.
+  Next: the owner's look in the game, then RM-CHK (`06_SMOKE_TESTS.md`, `99_REPORT.md`).
