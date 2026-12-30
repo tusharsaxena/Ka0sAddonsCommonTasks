@@ -51,3 +51,6 @@ This bundle is committed from a worktree, because other sessions use the shared 
   the picture shows: `+10 Intellect › +150 mana, +10 ranged attack power, ...`, on the same line, an arrow, commas, figures and
   words all in the muted gray, no brackets.
   Drawn in `inputs/mockups/ItemLineChosen.html`: hover, Shift, a trinket, and a sentence line (arrow after the full stop).
+- **Owner, same day:** the upgrade badge is larger than Search Master's. RM-FB-03 also brings it to that size. Search Master
+  (`core/Constants.lua` BADGE): text 10, height 14, side padding 5, corners 4, ink 0.15, the fill hung from the text's own ends.
+  Ours today: text 11, height 17, padding 8, and a width guessed at 6.6 a letter.
