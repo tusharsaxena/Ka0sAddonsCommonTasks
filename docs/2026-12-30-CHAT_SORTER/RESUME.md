@@ -39,3 +39,16 @@ This bundle is committed from a worktree, because other sessions use the shared 
 - **2026-12-30, after M4:** ChatSorter 3a086db, pushed. The owner has linked the addon in both clients. **The main folder is still at M2
   (648660b)**: a client was running and the probe was not saved yet when M4 landed. Fast-forward it once the owner says the probe is done
   and the game is closed (M4 adds files, and a running client does not see new files on `/reload`).
+- **2026-12-30, Forever probe records read (build 1.60.1.71619, records 15:13 to 15:25).** Lead's reading; the `Result:` lines in
+  `docs/forever-probes.md` stay the owner's.
+  - P-REMOVE: 5 of 5 lines left the game's chat in each of three runs, though every line was stored `changed`.
+  - P-COPY: EllesmereUI's copy kept 4 lines for at least two seconds in the first run, and none in the other two. It was 0 after the next
+    chat line in all three. The owner answered `yes` (still visible) in the first run and did not answer in the others.
+  - P-TWICE: `older left`. P-STACK: `ChatSorter` for all 15, the timer lines (through another addon's AceTimer) included.
+  - P-CHAT: 479 lines in ten minutes. Every chat-event row had `handler = true`; addons named were ChatSorter, Posty_Forever and
+    Auctionator, never EllesmereUI's chat or Pretty Chat. 17 lines named nobody and stay in chat.
+  - P-SECRET: none hidden, outside an instance only. P-TAINT: nothing blocked, but the watch heard no whisper or guild line.
+  - P-CHANNEL: zone channel ids General 1, Trade 2, LocalDefense 22, LookingForGroup 26, Services 42.
+  - P-SLASH: the records cannot say whether `/cs` or `/chatsorter` was typed.
+- **Logo:** the owner replaced the PNG and JPG in the main folder. The lead made both TGAs from the PNG there (layout-§4 recipe). All four
+  are uncommitted; commit them on the build branch once M5's agents are done. `docs/smoke-tests.md` calls the logo a shield: check it.
