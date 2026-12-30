@@ -36,3 +36,6 @@ This bundle is committed from a worktree, because other sessions use the shared 
 - **Hiding addon lines** is `NS.Constants.HIDE_ADDON_LINES`, off until the probe records say it is safe (recipe in `docs/common-tasks.md`).
 - **BetterWho is Forever-only**, so the Better Who button can only appear there. API in BetterWho 83f62f5.
 - **For CS-GATE:** `Store.Query` measures complexity 17, besides `isMark`.
+- **2026-12-30, after M4:** ChatSorter 3a086db, pushed. The owner has linked the addon in both clients. **The main folder is still at M2
+  (648660b)**: a client was running and the probe was not saved yet when M4 landed. Fast-forward it once the owner says the probe is done
+  and the game is closed (M4 adds files, and a running client does not see new files on `/reload`).
