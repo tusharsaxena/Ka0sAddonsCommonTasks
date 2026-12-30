@@ -14,3 +14,7 @@ This bundle is committed from a worktree, because other sessions use the shared 
 **Two things wait for the owner:** the probe results (CS-ADDONS) and the chat logs of both clients (CS-LOGS). Nothing else does.
 
 ## Later developments
+- **2026-12-30, learning mode (D18):** added after the plan was frozen. `LEARNING_MODE.md` is its spec and holds the item sections for
+  CS-LEARN (M3) and CS-SUGGEST (M4), and the changes it makes to CS-NOTIFY, CS-SET and CS-DEMO.
+- **CS-BWAPI needs its own worktree:** BetterWho's checkout is on another session's branch (`feat/2026-12-30-retention-90`). Branch from
+  `origin/master` and remove the worktree at cleanup.
