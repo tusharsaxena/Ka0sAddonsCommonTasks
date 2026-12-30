@@ -33,3 +33,6 @@ This bundle is committed from a worktree, because other sessions use the shared 
 - **2026-12-30, M3 checkpoint:** remote `feat/2026-12-30-rating-master` is at 81b2931; GIT/RatingMaster is still behind on purpose.
 - **Lead's call, item RM-SPHIT:** on Forever plain hit counts toward Spell hit. Evidence: the level 60 hunter's sheet shows 16
   for ratings 6, 7 and 8, from one item with "chance to hit by 1.6%". Runs first in M4.
+- **2026-12-30, M4 checkpoint:** 74f7606 is on the remote feature branch and in GIT/RatingMaster, so the owner can try the tooltip and
+  settings while M5 is built in the worktree. Plain crit also counts for spells on Forever, from public game data;
+  probe check P-PLAIN confirms it in game. Do not fast-forward GIT/RatingMaster again without telling the owner to restart.
