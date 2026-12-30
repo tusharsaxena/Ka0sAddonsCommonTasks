@@ -7,7 +7,7 @@ No probe is part of this.
 ## Both clients
 
 **1. Item lines** (LINE-1, LINE-3). Hover a bag item with Agility, Intellect or your own main attribute.
-Expected: soft gray text such as `+18 Agility › +36 RAP, +0.34% ranged crit`, short names, nothing cut off. Hold Shift: the
+Expected: soft gray text such as `+18 Agility +36 RAP, +0.34% ranged crit`, no arrow, short names, nothing cut off. Hold Shift: the
 rest joins after it. Let go: it leaves. The worn item's tooltip beside it does the same.
 - Result (Retail):
 - Result (WoW Forever):
@@ -49,6 +49,17 @@ Expected: the next hover follows each change, on the lines and in the table.
 
 **9. Test mode** (PREV-2). `/rtm test`, then every sample with Normal and With Shift.
 Expected: no text outside the tooltip's edge, and the longer lines under With Shift.
+- Result (Retail):
+- Result (WoW Forever):
+
+**13. A use effect** (TIP-11). Hover a trinket whose Use: raises a stat for some seconds, then wear it and hover another one.
+Expected: gray text after the Use: line, **On use, 10% of the time:** under the table, and **You lose on use** the other way round.
+With Pawn on, the badge counts it; untick **Count use effects** on Upgrade figure and the badge's figure changes.
+- Result (Retail):
+- Result (WoW Forever):
+
+**14. A second copy** (TIP-12). With two of the same item, wear one and hover the one in your bag, then the worn one.
+Expected: the bag one is compared, all changes 0, and never says **You are wearing this**.
 - Result (Retail):
 - Result (WoW Forever):
 
