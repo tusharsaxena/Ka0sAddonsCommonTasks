@@ -90,3 +90,7 @@ This bundle is committed from a worktree, because other sessions use the shared 
 - **2026-12-30, after R3:** ChatSorter b19cef3 (CS-CONTEXT, CS-PERF) is pushed on the feature branch, not merged. The main folder is still on `master` 2caa96c: two Retail
   clients were running at the switch. New files, so a full restart. The owner tries MENU-1..6, then gives the merge go-ahead. Retail log 73,171 bytes at 19:01.
 - **2026-12-30, R4 in two worktrees:** CS-LOGFLOW in `ChatSorter-build`, CS-FLOAT in `ChatSorter-float` (branch `build/2026-12-30-chat-sorter-float`, from b19cef3). The lead merges the second into the first; expect README's badge, `tests/run.lua` and `docs/test-cases.md` to need a hand.
+- **2026-12-30, CS-LOGFLOW built (4a4d7f6, 085c8a5), not pushed yet:** Retail 616/0/1, luacheck 0/0; the lead's Forever rerun was waiting for a slot on a busy machine.
+- **Correction to CS-LOGS-FOREVER:** its "3,260 public lines" were 1,543 from the game's own channels, 1,715 from one busy numbered channel that is not one of the game's own (131 players), and 2
+  from a third. A log cannot tell a public custom channel from a private community, so that filter may have let a private one through. No text from it is in the repo, by the reviews made then. The new
+  scripts drop such a channel unless its name is passed in. The owner is asked which channel it is.
