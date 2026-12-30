@@ -1,1 +1,2 @@
 milestone	date	evidence	heads
+M1	2026-12-30	lead re-ran the gate at 25e0b31: Retail 171/0/1, Forever 171/0/1, luacheck 0/0 (50 files); verify: 5 low findings, all fixed in RM-VFY-M1	RatingMaster 25e0b31 + refs/notes/ka0s-review pushed

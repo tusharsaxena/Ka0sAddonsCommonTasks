@@ -12,3 +12,14 @@
 This bundle is committed from a worktree, because other sessions use the shared checkout.
 
 ## Later developments
+- **2026-12-30, after M1:** the probe is in RatingMaster 25e0b31 and the owner was told. Records live in
+  `RatingMasterDB.global.probe` (`main`, `shift`, `combat`), not in a saved variable of their own: the standard forbids that. Read them
+  from `WTF/Account/<account>/SavedVariables/RatingMaster.lua` in each client.
+- **Build copy.** The game loads the main RatingMaster folder, so from M2 on items are committed on `build/2026-12-30-rating-master`
+  in a worktree, and the lead fast-forwards `feat/2026-12-30-rating-master` to it at each checkpoint. Delete the worktree and that
+  branch at cleanup. If the worktree is gone, the commits are still in the main repo: add it again.
+- **Settled by M1:** no scale, opacity, lock or Reset position. A General visibility dropdown (always, in combat, out of combat, never)
+  stands in for *Show in combat*; tooltip code asks `NS.MayShow()`.
+- **Lead's call for RM-PREV:** the first-run skin picker must not open the settings by itself at login. Only the picker's eye, the
+  launcher and `/rtm test` open the preview.
+- **Unconfirmed on Retail:** `GetRangedAttackPowerForStat` and the crit and regen functions. The probe settles it.
