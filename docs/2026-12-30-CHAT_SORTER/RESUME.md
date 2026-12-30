@@ -18,3 +18,10 @@ This bundle is committed from a worktree, because other sessions use the shared 
   CS-LEARN (M3) and CS-SUGGEST (M4), and the changes it makes to CS-NOTIFY, CS-SET and CS-DEMO.
 - **CS-BWAPI needs its own worktree:** BetterWho's checkout is on another session's branch (`feat/2026-12-30-retention-90`). Branch from
   `origin/master` and remove the worktree at cleanup.
+- **2026-12-30, after M1:** `/cs probe` is in ChatSorter 17ab4b2. Records are in `ChatSorterDB.global.probe`
+  (`WTF/Account/<account>/SavedVariables/ChatSorter.lua` in each client).
+- **Build copy:** the game loads the main ChatSorter folder, so from M2 on items are committed on `build/2026-12-30-chat-sorter` in
+  a worktree (`/tmp/claude-1000/s/409343407571/scratchpad/ChatSorter-build`, beside a `LibKa0s` link the vendor test needs). The lead fast-forwards
+  `feat/2026-12-30-chat-sorter` to it at each checkpoint. Delete the worktree, the link and that branch at cleanup.
+- **For CS-ADDONS, from reading EllesmereUI's source (not yet measured):** its copy of a removed line may linger until the next chat
+  line. It can rewrite the stored line, so match the text as stored. Never hook a chat window that is closed or temporary.

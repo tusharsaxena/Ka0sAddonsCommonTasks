@@ -1,1 +1,2 @@
 milestone	date	evidence	heads
+M1	2026-12-30	lead re-ran the gate at 17ab4b2: Retail 213/0/1, Forever 213/0/1, luacheck 0/0 (58 files); review: 2 low findings, both fixed in CS-VFY-M1	ChatSorter 17ab4b2 + refs/notes/ka0s-review pushed
