@@ -59,3 +59,10 @@ This bundle is committed from a worktree, because other sessions use the shared 
   login. Also hook one that is opened or reopened later (`FCF_OpenNewWindow` and its kin, read the source for each path), once per frame.
   Whisper pop-outs and the combat log stay unhooked (`docs/ARCHITECTURE.md` says why). Tests: a window opened after login is heard and
   cleaned, one reopened is not hooked twice, and a channel shown only in a second window is judged, hidden and filed. Add a smoke row.
+- **2026-12-30, Retail probe records read (build 12.1.7.71586, records 15:21 to 15:32).** Same answers as Forever: 5 of 5 lines left the
+  game's chat in both runs (stored `as written` here), all 10 attributed to ChatSorter, `older left`, no chat event line named an addon,
+  nothing hidden from addons, nothing blocked. EllesmereUI's copy lasted over two seconds in one run and was 0 after the next line in both.
+  Channel ids match (General 1, Trade 2, LocalDefense 22, Services 42); LookingForGroup was not joined. A quiet run: 58 lines, one open
+  chat window. **Not covered on either client:** whispers, guild chat, instances. CombatStatus was not loaded on Retail.
+- **Lead's decision:** turn `HIDE_ADDON_LINES` on, both clients, together with `CS-WINDOWS` after M5. Smoke must then check whispers and
+  replies, guild chat, a dungeon, and `/cs` with CombatStatus on Retail.
