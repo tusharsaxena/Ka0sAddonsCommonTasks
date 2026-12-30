@@ -82,3 +82,8 @@ This bundle is committed from a worktree, because other sessions use the shared 
 - **BetterWho is not merged.** Its own `origin/master` (b5ff32b) fails one test, `testsim_scan` ("expected Scan incomplete, got Scanning…"), with or without our commit:
   1335/1 without, 1339/1 with. The merge is resolved but uncommitted in `BetterWho-api`. Merge once master is green. The Better Who button is unsmoked.
 - **R3:** `CONTEXT_MENU.md`, item CS-CONTEXT. CS-PERF runs after it. CS-LOGS (Retail) still waits for its log; CS-DOCS and later wait for both.
+- **2026-12-30, BetterWho merged (D22):** `testsim_scan` failed whole and passed split (`--jobs`): test_history empties the shared timer queue and the card's
+  bar kept a dead timer. Test-only fix, b068d98. Gate on the merged tree: 1340/0/1 whole and split, luacheck 0/0. `master` pushed. HOOKS-9 is the owner's to run.
+- **Retail placeholders, seen in the owner's window (for CS-LOGS):** sales of raid or Mythic+ runs land in Goods and not Boosts; plain talk about Mythic+ is
+  taken as an ad; symbols the font lacks show as empty boxes in the Message column; one seller's reworded ad makes a row per wording.
+- **Retail log:** still 24,441 bytes, written 18:13, before the present client session began. The owner leaves logging on.
