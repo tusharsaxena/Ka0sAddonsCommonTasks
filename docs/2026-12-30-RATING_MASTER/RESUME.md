@@ -72,3 +72,4 @@ This bundle is committed from a worktree, because other sessions use the shared 
   enchants, which were skipped. Owner: "no more probes"; anything still unknown comes from wago.tools, ForeverDB or other
   public sources. This includes P-PLAIN.
 - Next: the independent review of everything after 3688c93, `06_SMOKE_TESTS.md`, `99_REPORT.md`, a fresh test record, owner smoke.
+- **RM-FB-07** (owner said yes, 2026-12-30): on WoW Forever a list and weights from before the first talent point serve each tree without its own. Built on `fix/2026-12-30-carry-over` (worktree `scratchpad/rm-w`, delete at cleanup), in `feat`.
