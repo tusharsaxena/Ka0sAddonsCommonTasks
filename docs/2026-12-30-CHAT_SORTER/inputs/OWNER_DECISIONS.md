@@ -34,3 +34,7 @@ Source: CommonTasks issue #3 and the brainstorm of 2026-12-30.
 6. "Basic tests u asked for pass" (M4: board, sizes, rules, tags, muted, a whisper; no per-client detail given).
 
 **D21 (2026-12-30).** The second-round mockups are approved ("Yes"): the offer and wanted split, the single Goods tag, the Rules tab as drawn.
+
+**D22 (2026-12-30).** "smoke tests pass; go ahead and merge and proceed with next steps". And a feature: "right click on a chat > Filter - it should open the Rules > New Rule
+interface with some pre propulated conditions from that chat and "paste a message to try this rule" should already have that exat message added - Same thing for Right click >
+Mute", with a menu of: other items, a separator, a Chat Sorter header, Filter, Mute.

@@ -77,3 +77,8 @@ This bundle is committed from a worktree, because other sessions use the shared 
   large enough (`CS-LOGS`), and its Goods rule still hides plain talk that says *selling* or *buying*. The lead searched the unpushed commits and note for
   the near-real lines the review found: none left. Main folder still at M4, a client was running.
 - **M7 waits** for the owner's feedback on R2 and for `CS-LOGS`, so that the docs are written once. README Usage is over the 1250-word guideline.
+- **2026-12-30, merged (D22):** ChatSorter `master` 2caa96c, pushed, the same tree the owner tried (105af79). Finalize ran without its doc sync: CS-DOCS does the whole sync
+  in M7. The run branches stay until the end of the run and are cleaned up then.
+- **BetterWho is not merged.** Its own `origin/master` (b5ff32b) fails one test, `testsim_scan` ("expected Scan incomplete, got Scanning…"), with or without our commit:
+  1335/1 without, 1339/1 with. The merge is resolved but uncommitted in `BetterWho-api`. Merge once master is green. The Better Who button is unsmoked.
+- **R3:** `CONTEXT_MENU.md`, item CS-CONTEXT. CS-PERF runs after it. CS-LOGS (Retail) still waits for its log; CS-DOCS and later wait for both.

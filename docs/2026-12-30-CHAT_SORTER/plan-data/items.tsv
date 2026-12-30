@@ -23,6 +23,7 @@ CS-BOARD2	R2	ChatSorter	board: one tag, All, side, no compact (SECOND_ROUND.md)	
 CS-RULES2	R2	ChatSorter	simpler Rules tab (SECOND_ROUND.md)	CS-BOARD2	L
 CS-WINDOWS	R2	ChatSorter	every chat window, addon lines hidden (SECOND_ROUND.md)	CS-RULES2	M
 CS-LOGS-FOREVER	M6	ChatSorter	Forever default rules from the owner log	CS-WINDOWS	L
+CS-CONTEXT	R3	ChatSorter	Filter and Mute on a chat right-click (CONTEXT_MENU.md)	CS-LOGS-FOREVER	M
 CS-LOGS	M6	ChatSorter	real default rules from the logs	CS-DEMO, owner's logs	L
 CS-PERF	M7	ChatSorter	offline performance scenarios	CS-DEMO	M
 CS-DOCS	M7	ChatSorter	README, docs, smoke list	CS-LOGS	M
