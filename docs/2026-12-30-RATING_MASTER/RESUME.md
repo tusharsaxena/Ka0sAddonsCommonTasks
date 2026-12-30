@@ -41,3 +41,7 @@ This bundle is committed from a worktree, because other sessions use the shared 
     `fix/2026-12-30-colored-lines` (worktree scratchpad/rm-fix) while M5 ran, and pushed to the feature branch. The build branch
     does NOT have it: merge `feat/2026-12-30-rating-master` into it before the next fast-forward, then delete the fix branch.
   - Use effects should count somehow: RatingMaster#1.
+- **2026-12-30, M5 checkpoint and feedback round 1:** RM-FB-01 is merged into the build branch (8341fed) and the fix branch is gone.
+  RM-FB-02 is being built: "vs. Equipped <name>" heading, no secondary lines in full detail, and item lines that always show
+  every result and ignore Shift. The owner is choosing a style for the item lines from `inputs/mockups/ItemLineStyles.html`
+  (A to E). GIT/RatingMaster is still at 729016a.
