@@ -1,3 +1,4 @@
 milestone	date	evidence	heads
 M1	2026-12-30	lead re-ran the gate at 17ab4b2: Retail 213/0/1, Forever 213/0/1, luacheck 0/0 (58 files); review: 2 low findings, both fixed in CS-VFY-M1	ChatSorter 17ab4b2 + refs/notes/ka0s-review pushed
 M2	2026-12-30	lead re-ran the gate at 648660b: Retail 275/0/1, Forever 275/0/1, luacheck 0/0 (72 files); review: 3 medium, 1 low, all fixed in CS-VFY-M2	ChatSorter 648660b + refs/notes/ka0s-review pushed
+M3	2026-12-30	lead re-ran the gate at b8e9897: Retail 366/0/1, Forever 366/0/1, luacheck 0/0 (78 files); review: 1 high, 2 medium, 2 low, all in CS-LEARN and fixed in CS-VFY-M3; BetterWho 83f62f5 lint 0/0	ChatSorter b8e9897 + refs/notes/ka0s-review pushed

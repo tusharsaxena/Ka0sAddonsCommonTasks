@@ -31,3 +31,8 @@ This bundle is committed from a worktree, because other sessions use the shared 
 - **For CS-EDIT (lead's call):** the regex view keeps the *but none of* row, since our regex has no look-ahead. *Turn into regex* writes
   every order for up to three *any of* rows, and past that says why it cannot.
 - **Before release:** `isMark` in `modules/Clean.lua` measured complexity 17 (limit 15). CS-GATE fixes it.
+- **2026-12-30, after M3:** ChatSorter b8e9897, pushed. **The local `feat` branch in the main folder stays at M2 (648660b) until M4 is
+  done**, because from M3 on ads leave chat and there is no board to read them on. Fast-forward it at the M4 checkpoint.
+- **Hiding addon lines** is `NS.Constants.HIDE_ADDON_LINES`, off until the probe records say it is safe (recipe in `docs/common-tasks.md`).
+- **BetterWho is Forever-only**, so the Better Who button can only appear there. API in BetterWho 83f62f5.
+- **For CS-GATE:** `Store.Query` measures complexity 17, besides `isMark`.
