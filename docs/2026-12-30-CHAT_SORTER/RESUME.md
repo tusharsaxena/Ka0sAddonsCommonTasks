@@ -94,3 +94,5 @@ This bundle is committed from a worktree, because other sessions use the shared 
 - **Correction to CS-LOGS-FOREVER:** its "3,260 public lines" were 1,543 from the game's own channels, 1,715 from one busy numbered channel that is not one of the game's own (131 players), and 2
   from a third. A log cannot tell a public custom channel from a private community, so that filter may have let a private one through. No text from it is in the repo, by the reviews made then. The new
   scripts drop such a channel unless its name is passed in. The owner is asked which channel it is.
+- **2026-12-30, R4 merged on the feature branch:** 54c8289 holds the chat log workflow and the floating buttons. Not on `master`: the owner tries MENU-1..6 and FLOAT-1..12 first. The main folder is
+  switched to the feature branch once no client runs. `learn_busy_longest` sits on its 0.2 ms limit in tests/perf.lua: look at it in CS-GATE.
