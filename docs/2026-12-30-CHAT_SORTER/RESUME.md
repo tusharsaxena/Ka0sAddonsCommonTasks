@@ -87,3 +87,5 @@ This bundle is committed from a worktree, because other sessions use the shared 
 - **Retail placeholders, seen in the owner's window (for CS-LOGS):** sales of raid or Mythic+ runs land in Goods and not Boosts; plain talk about Mythic+ is
   taken as an ad; symbols the font lacks show as empty boxes in the Message column; one seller's reworded ad makes a row per wording.
 - **Retail log:** still 24,441 bytes, written 18:13, before the present client session began. The owner leaves logging on.
+- **2026-12-30, after R3:** ChatSorter b19cef3 (CS-CONTEXT, CS-PERF) is pushed on the feature branch, not merged. The main folder is still on `master` 2caa96c: two Retail
+  clients were running at the switch. New files, so a full restart. The owner tries MENU-1..6, then gives the merge go-ahead. Retail log 73,171 bytes at 19:01.
