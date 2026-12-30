@@ -23,3 +23,6 @@ This bundle is committed from a worktree, because other sessions use the shared 
 - **Lead's call for RM-PREV:** the first-run skin picker must not open the settings by itself at login. Only the picker's eye, the
   launcher and `/rtm test` open the preview.
 - **Unconfirmed on Retail:** `GetRangedAttackPowerForStat` and the crit and regen functions. The probe settles it.
+
+- **2026-12-30, Forever probe read:** see `inputs/PROBE_FOREVER.md`. Its six fixes are item RM-PFIX, run after M2 and
+  before M3. `/rtm probe shift`, `/rtm probe combat` and the Retail run are still owed by the owner.

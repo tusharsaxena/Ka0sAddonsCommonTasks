@@ -7,6 +7,7 @@ RM-READ	M2	RatingMaster	stat catalog and item reader	RM-PROBE	M
 RM-CONV	M2	RatingMaster	character context and converter	RM-READ	L
 RM-COMP	M2	RatingMaster	comparer for every slot case	RM-CONV	M
 RM-SCORE	M2	RatingMaster	upgrade figure, weights, answer cache	RM-COMP	M
+RM-PFIX	M2	RatingMaster	fix what the Forever probe showed	RM-SCORE	M
 RM-BLOCK	M3	RatingMaster	tooltip block, three layouts, Shift detail	RM-SCORE	L
 RM-LINES	M3	RatingMaster	text on item lines	RM-BLOCK	M
 RM-HIDE	M3	RatingMaster	hide the game's comparison lines	RM-LINES	M
