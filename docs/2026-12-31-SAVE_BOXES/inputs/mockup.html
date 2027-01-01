@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Better Who: saving notes and tags</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--page:#17130f;--win:#201a14;--deep:#0b0907;--line:#4a4037;--gold:#f5b041;--tan:#c99b72;--mut:#a39a90;--info:#5cc8f5;--warn:#ff9340;--good:#5fd08a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:#f2ece4;font:400 16px/1.5 "Fira Sans","Segoe UI",system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:32px 20px 70px}
+h1{font-size:32px;line-height:1.15;margin:0 0 8px;font-weight:600}h2{font-size:21px;margin:44px 0 4px;font-weight:600}
+p{margin:0 0 14px;max-width:68ch;color:#d8cfc4}
+.sc{overflow-x:auto;padding-bottom:4px}
+.w{width:920px;background:var(--win);border:1px solid #000;font:500 13px/18px "Fira Sans","Segoe UI",system-ui,sans-serif}
+.tb{height:36px;background:#000;display:grid;place-items:center;font-weight:600}
+.fig{display:flex;gap:90px;padding:12px 16px}.fig b{display:block;color:var(--gold);font-size:18px;line-height:24px;font-weight:600}.fig span{color:var(--mut)}
+.row{display:grid;grid-template-columns:255px 145px 1fr;margin:0 16px 8px;padding:9px 10px;height:74px;background:var(--deep);border:1px solid var(--line)}
+.nm{font-size:18px;line-height:24px;font-weight:600}.sub{color:var(--mut)}
+.stars{color:#c99b72;font-size:20px;line-height:24px;letter-spacing:2px}.stars i{font-style:normal;color:#3a332c}
+.tags{display:flex;gap:6px;height:24px;margin-bottom:5px}
+.chip{border:1px solid var(--line);padding:2px 8px;height:22px;line-height:16px;color:var(--info)}
+.chip.good{color:var(--good)}.chip.caution{color:var(--gold)}.chip.bad{color:#ff6b6b}
+.chip.new{animation:pop 2s}@keyframes pop{0%,60%{border-color:var(--good);background:#143222}}
+button{font:inherit;cursor:pointer;border:1px solid #6b5138;background:#1d1814;color:#fff;height:22px;line-height:16px;padding:2px 10px}
+button:focus-visible{outline:2px solid var(--info);outline-offset:1px}
+.f{display:flex;border:1px solid var(--line);height:24px;background:#000}
+.f input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;padding:0 7px}
+.f input::placeholder{color:var(--mut)}
+.f button{height:22px;border:0;border-left:1px solid var(--line);width:70px;padding:0}
+.f .save{background:none;color:#6f665d;cursor:default}
+.f .tone{width:66px;background:#1d1814}
+.f:focus-within{border-color:var(--tan)}
+.f.un{border-color:var(--warn)}.f.un .save{background:#a97f5b;color:#fff;cursor:pointer;border-left-color:var(--warn)}
+.f.ok .save{color:var(--good)}.f.just{border-color:var(--good)}
+.ft{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:10px 16px;color:var(--mut)}
+.ft .warn{color:var(--warn)}.ft button{width:100px;height:28px;background:#a97f5b;border-color:#c99b72}
+.st{display:grid;grid-template-columns:150px 420px 1fr;gap:14px 20px;align-items:center;font:500 13px/18px "Fira Sans","Segoe UI",system-ui,sans-serif;width:920px}
+.st .d{color:#d8cfc4;font-size:15px;line-height:21px}.st b{font-size:15px;font-weight:600}
+</style></head><body><main>
+<h1>Saving notes and tags</h1>
+<p>Try it: type a note, then press Enter or Save. Click away without saving and the box stays orange. The people are samples.</p>
+<div class="sc"><div class="w"><div class="tb">Party summary</div>
+<div class="fig"><div><b>Scholomance</b><span>Dungeon</span></div><div><b>30 Dec 23:08</b><span>started</span></div><div><b>1 h 2 min</b><span>together</span></div><div><b>4</b><span>players</span></div></div>
+<div id="rows"></div>
+<div class="ft"><span id="foot"></span><button id="close">Close</button></div></div></div>
+
+<h2>What each look means</h2>
+<p>The same box is used in the party summary, the card and the full card.</p>
+<div class="sc"><div class="st" id="states"></div></div>
+
+<h2>Adding a tag</h2>
+<p>Press + tag in any row above. The tag line gets the same Save button, after the Good, Caution or Bad choice. Once saved, the new tag flashes green for two seconds.</p>
+<div class="sc"><div style="width:560px;font:500 13px/18px 'Fira Sans','Segoe UI',system-ui,sans-serif"><div class="f un"><input value="Knows the pulls" readonly aria-label="Sample tag"><button class="tone" style="color:var(--good)" tabindex="-1">Good</button><button class="save" tabindex="-1">Save</button></div></div></div>
+</main><script>
+const P=[['Mockshield','#c69b6d','60 Warrior · <Sample Company>',3,'Tank','Talks too much'],['Testleaf','#ff7c0a','60 Druid',5,'Healer',''],['Samplina','#fff','60 Priest · <Placeholder>',5,'DPS',''],['Demodin','#f48cba','60 Paladin · <Sample Company>',0,'DPS','']]
+ .map(a=>({n:a[0],c:a[1],s:a[2],r:a[3],tags:[[a[4],'']],saved:a[5],draft:a[5],adding:false,tag:'',tone:0,just:0}));
+const T=[['Good','good'],['Caution','caution'],['Bad','bad']],TC=['var(--good)','var(--gold)','#ff6b6b'];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const rows=document.getElementById('rows'),foot=document.getElementById('foot');
+function footer(){const n=P.filter(p=>p.draft.trim()!==p.saved).length+P.filter(p=>p.adding&&p.tag.trim()).length;foot.className=n?'warn':'';foot.textContent=n?n+' not saved yet':'Reopen the last one with /bwho party'}
+function look(f,b,un,ok,just){f.className='f'+(un?' un':ok?' ok':'')+(just?' just':'');b.textContent=ok&&!un?'✓ Saved':'Save';b.setAttribute('aria-disabled',!un)}
+function draw(){rows.textContent='';P.forEach((p,i)=>{const r=el('div','row'),a=el('div'),b=el('div'),c=el('div');
+ const nm=el('div','nm',p.n);nm.style.color=p.c;a.append(nm,el('div','sub',p.s));
+ const s=el('div','stars','★'.repeat(p.r));s.append(el('i','','★'.repeat(5-p.r)));b.append(s,el('div','sub','first group'));
+ const tg=el('div','tags');
+ if(p.adding){const f=el('div','f');f.style.flex=1;const x=el('input');x.value=p.tag;x.maxLength=32;x.placeholder='New tag';x.setAttribute('aria-label','New tag for '+p.n);const o=el('button','tone',T[p.tone][0]);o.style.color=TC[p.tone];const v=el('button','save','Save');
+  const up=()=>{p.tag=x.value;look(f,v,!!x.value.trim(),false);footer()};
+  const go=()=>{if(!x.value.trim())return;p.tags.push([x.value.trim(),T[p.tone][1],1]);p.adding=false;p.tag='';draw();setTimeout(()=>p.tags.forEach(t=>t[2]=0),50)};
+  x.oninput=up;x.onkeydown=e=>{if(e.key==='Enter')go();if(e.key==='Escape'){p.adding=false;p.tag='';draw()}};o.onclick=()=>{p.tone=(p.tone+1)%3;o.textContent=T[p.tone][0];o.style.color=TC[p.tone]};v.onclick=go;f.append(x,o,v);tg.append(f);up();setTimeout(()=>x.focus({preventScroll:true}))}
+ else{p.tags.forEach(t=>tg.append(el('span','chip '+t[1]+(t[2]?' new':''),t[0])));const q=el('button','','+ tag');q.onclick=()=>{p.adding=true;p.tone=0;draw()};tg.append(q)}
+ const f=el('div','f'),x=el('input'),v=el('button','save');x.value=p.draft;x.placeholder='Add a note';x.maxLength=200;x.setAttribute('aria-label','Note on '+p.n);
+ const up=j=>{const un=x.value.trim()!==p.saved;look(f,v,un,p.saved!=='',j);footer()};
+ const go=()=>{if(x.value.trim()===p.saved)return;p.saved=p.draft=x.value.trim();x.value=p.saved;up(true);x.blur();setTimeout(()=>up(false),2000)};
+ x.oninput=()=>{p.draft=x.value;up()};x.onkeydown=e=>{if(e.key==='Enter')go();if(e.key==='Escape'){x.value=p.draft=p.saved;up();x.blur()}};v.onclick=go;f.append(x,v);up();
+ c.append(tg,f);r.append(a,b,c);rows.append(r)});footer()}
+draw();
+document.getElementById('close').onclick=()=>{foot.className=foot.className;const n=P.some(p=>p.draft.trim()!==p.saved||(p.adding&&p.tag.trim()));foot.textContent=n?'Closing keeps the unsaved text for next time, still unsaved':'Closed, everything is saved'};
+[['Empty','','Add a note','','Save','Nothing to save, so the button is gray.'],['Not saved','un','','Talks too much','Save','Orange border and a lit button. It stays this way if you click elsewhere.'],['Just saved','ok just','','Talks too much','✓ Saved','Green border for two seconds after Enter or Save.'],['Saved','ok','','Talks too much','✓ Saved','The normal border. The check stays for as long as the text matches what is stored.']].forEach(a=>{const f=el('div','f '+a[1]),x=el('input'),v=el('button','save',a[4]);x.value=a[3];x.placeholder=a[2];x.readOnly=true;x.tabIndex=-1;x.setAttribute('aria-label',a[0]);v.tabIndex=-1;f.append(x,v);document.getElementById('states').append(el('b','',a[0]),f,el('div','d',a[5]))});
+</script></body></html>
