@@ -56,3 +56,8 @@ v1.151.0 and v1.151.1 were never published. v1.152.0 replaces both.
 | WhatGroup | `9705b81` |
 
 ChatSorter still vendors v1.151.1 on its own branch and was told about v1.152.0.
+
+## Shipped, 2027-01-02
+
+LibKa0s v1.152.0 and the standard v2.154.0 are on master with their tags. The 22 addons above went out as 2.3.0: merged,
+pushed and tagged `2.3.0-release` on 2027-01-02. ChatSorter is not part of that release and still needs v1.152.0.
